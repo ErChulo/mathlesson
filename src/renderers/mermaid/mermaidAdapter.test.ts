@@ -62,7 +62,7 @@ describe('mermaidAdapter', () => {
     const container = document.createElement('div');
     const instance = await adapter.mount({ source: flowchartSource, container, context: createContext() });
 
-    expect(calls.initialize[0]).toMatchObject({ startOnLoad: false, securityLevel: 'loose' });
+    expect(calls.initialize[0]).toMatchObject({ startOnLoad: false, securityLevel: 'strict' });
     expect(calls.render).toEqual([{ id: flowchartSource.diagramId, source: flowchartSource.source }]);
     expect(container.querySelector('svg')).not.toBeNull();
     expect(container.querySelector('script')).toBeNull();

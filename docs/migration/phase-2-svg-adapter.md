@@ -12,13 +12,26 @@ Renderer adapter infrastructure and native SVG rendering.
 
 The v4.9.22 baseline treats SVG as native inline DOM, preserves inline SVG in JSON and HTML exports, keeps it responsive through CSS, and repairs missing `viewBox` values from explicit width and height in quiz/student runtime paths.
 
-This slice implements explicit-source SVG rendering in the React shell. It validates SVG markup, rejects non-SVG roots, removes script and inline event-handler risks, removes `javascript:` URL attributes, repairs missing `viewBox` from width and height, preserves canonical source on the typed source and export path, avoids duplicate initialization for unchanged source, rerenders when source changes, and cleans generated DOM on unmount.
+This slice implements explicit-source SVG rendering in the React shell. It validates SVG markup, rejects non-SVG roots, sanitizes markup with the shared allowlist sanitizer (see Sanitization Policy), repairs missing `viewBox` from width and height, preserves canonical source on the typed source and export path, avoids duplicate initialization for unchanged source, rerenders when source changes, and cleans generated DOM on unmount.
 
 Invalid SVG markup shows a generic fallback in the live DOM. The canonical SVG markup remains available through the typed source object and future export paths, not by exposing raw markup in runtime DOM.
 
 ## Dependency Version
 
-No new dependency is installed. SVG rendering uses browser-native DOM APIs.
+SVG rendering uses browser-native DOM APIs. Sanitization (gate G1) uses exact-pinned `dompurify@3.5.1`.
+
+## Sanitization Policy
+
+`src/security/sanitizeSvg.ts` is shared by the SVG and Mermaid adapters. On top of the DOMPurify SVG profile it:
+
+- removes `foreignObject` and all animation elements
+- removes `<style>` from lesson SVG
+- allows `use` only with same-document (`#id`) references, and `image`/`feImage` only with `#id` or `data:image` references
+- removes CSS attributes that load remote resources
+
+Tests: `src/security/svgPayloads.test.ts` (the four audit S1 payloads and the policy above, in jsdom). Browser-engine coverage in CI arrives with gate G4.
+
+Not covered: inline `style` attributes that only change layout (for example `position:fixed`) are kept.
 
 ## Affected Files
 

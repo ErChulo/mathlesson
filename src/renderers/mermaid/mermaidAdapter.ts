@@ -1,3 +1,4 @@
+import { sanitizeSvgMarkup } from '../../security/sanitizeSvg';
 import { createAdapterDiagnostic, getSourceExcerpt } from '../core/diagnostics';
 import type { AdapterDiagnostic, AdapterValidation, ExportTarget, RendererAdapter, RendererContext } from '../core/types';
 
@@ -23,6 +24,7 @@ export type MermaidInstance = {
 
 export type MermaidRenderResult = {
   svg: string;
+  /** Returned by Mermaid for click callbacks. Deliberately never called (audit S2). */
   bindFunctions?: (element: Element) => void;
 };
 
@@ -55,7 +57,10 @@ export function createMermaidConfig(theme: MermaidTheme): Record<string, unknown
     startOnLoad: false,
     theme: theme === 'light' ? 'base' : 'dark',
     darkMode: theme === 'dark',
-    securityLevel: 'loose',
+    securityLevel: 'strict',
+    htmlLabels: false,
+    // Keys a diagram's own %%{init}%% directive must not override.
+    secure: ['secure', 'securityLevel', 'startOnLoad', 'maxTextSize', 'maxEdges', 'suppressErrorRendering', 'htmlLabels', 'themeCSS', 'themeVariables', 'fontFamily', 'dompurifyConfig'],
     flowchart: { curve: 'basis', htmlLabels: false, useMaxWidth: true },
     sequence: { mirrorActors: false, useMaxWidth: true },
   };
@@ -76,12 +81,6 @@ function createMermaidDiagnostic(
     sourceExcerpt: typeof source === 'string' ? getSourceExcerpt(source) : undefined,
     cause,
   });
-}
-
-function sanitizeMermaidSvg(svg: string): string {
-  return svg
-    .replace(/<script\b[\s\S]*?<\/script>/gi, '')
-    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
 }
 
 function validateMermaid(source: unknown): AdapterValidation<MermaidSource> {
@@ -177,11 +176,10 @@ export function createMermaidAdapter(rendererProvider: MermaidRendererProvider):
       const renderer = await resolveMermaidRenderer(rendererProvider);
       renderer.initialize(createMermaidConfig(source.theme));
       const result = await renderer.render(source.diagramId, source.source);
-      const renderedSvg = sanitizeMermaidSvg(result.svg || '');
+      const renderedSvg = sanitizeSvgMarkup(result.svg || '', { allowStyleElement: true });
       container.innerHTML = renderedSvg;
       container.dataset.rendererAdapter = MERMAID_ADAPTER_ID;
       container.dataset.rendererSourceId = source.sourceId;
-      if (result.bindFunctions) result.bindFunctions(container);
 
       const instance: MermaidInstance = { adapterId: MERMAID_ADAPTER_ID, source, sourceKey, renderedSvg };
       mountedInstances.set(container, instance);

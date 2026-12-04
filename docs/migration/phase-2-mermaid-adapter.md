@@ -12,7 +12,7 @@ Renderer adapter infrastructure and Mermaid rendering.
 
 The v4.9.22 baseline renders Mermaid diagrams from `pre.mermaid` source text, initializes Mermaid with `startOnLoad: false`, uses Mermaid major version `11`, preserves source separately from rendered SVG, rerenders from source on theme refresh, reports errors inline, guards duplicate initialization, and treats hidden-container rendering as a known risk.
 
-This slice implements explicit-source Mermaid rendering in the React shell. It validates known diagram starts, renders source through Mermaid, preserves canonical source on the typed source and export path, records diagnostics for invalid or failed renders, prevents duplicate initialization for unchanged source, rerenders when source or theme changes, sanitizes generated SVG for scripts and inline event handlers, and cleans generated SVG on unmount.
+This slice implements explicit-source Mermaid rendering in the React shell. It validates known diagram starts, renders source through Mermaid, preserves canonical source on the typed source and export path, records diagnostics for invalid or failed renders, prevents duplicate initialization for unchanged source, rerenders when source or theme changes, runs Mermaid with `securityLevel: 'strict'` and HTML labels off, never binds Mermaid click callbacks, sanitizes generated SVG with the shared sanitizer (`docs/migration/phase-2-svg-adapter.md`, keeping Mermaid's own `<style>` unless it loads a resource), and cleans generated SVG on unmount.
 
 Invalid source and Mermaid render failures show a generic fallback in the live DOM. The canonical Mermaid source remains available through the typed source object and future export paths, not by exposing raw diagram source in runtime DOM.
 
@@ -20,7 +20,7 @@ Invalid source and Mermaid render failures show a generic fallback in the live D
 
 Baseline audit evidence records Mermaid as the `11` major line in `docs/audit/dependency-inventory.md`.
 
-This slice installs exact-pinned `mermaid@11.16.0`, the resolved npm `11.x` package at implementation time, to avoid broad or floating renderer dependencies while staying on the baseline major line.
+This slice installs exact-pinned `mermaid@11.16.0` (updated to `11.17.2` in gate G1), an npm `11.x` package, to avoid broad or floating renderer dependencies while staying on the baseline major line.
 
 ## Affected Files
 
