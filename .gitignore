@@ -1,7 +1,9 @@
 .codegraph/
 node_modules/
 dist/
+dist-offline/
 build/
+!tools/build/
 coverage/
 .vitepress/cache/
 .vitepress/dist/

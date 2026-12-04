@@ -9,14 +9,17 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -p tsconfig.json && vite build",
+    "build": "tsc -p tsconfig.json && npm run build:web && npm run build:offline",
+    "build:web": "vite build",
+    "build:offline": "vite build --mode offline",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
     "safety:guard": "node tools/analysis/verify-safety-policy.mjs",
     "bundle:report": "node tools/analysis/report-renderer-bundles.mjs",
-    "check": "npm run typecheck && npm run safety:guard && npm run test:coverage && npm run build && npm run bundle:report"
+    "check": "npm run typecheck && npm run safety:guard && npm run build && npm run test:coverage && npm run bundle:report",
+    "csp:smoke": "node tools/manual/csp-smoke.mjs"
   },
   "dependencies": {
     "dompurify": "3.5.1",
@@ -38,6 +41,7 @@
     "jsdom": "26.1.0",
     "typescript": "7.0.2",
     "vite": "7.3.8",
+    "vite-plugin-singlefile": "2.3.4",
     "vitest": "3.2.7"
   }
 }

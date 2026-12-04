@@ -61,6 +61,7 @@ This contradicts ADR-0010 ("lesson content is untrusted by default"). Fix: allow
 **S4 (M) — Dev-toolchain advisories.** `vitest` and `tinypool` (critical), `vite` (high). Dev-only, but they run on your machine. Update vitest ≥ patched line, vite 7.x patched.
 
 **S5 (M) — No CSP.** Neither `index.html` nor legacy has a Content-Security-Policy. Legacy has 0 SRI attributes on 26 CDN URLs. Add a CSP meta (`script-src 'self'`, no `unsafe-eval`) to the React build.
+*Status (gate GB):* fixed for both delivery targets. See [ADR-0015](../architecture/adr/adr-0015-content-security-policy.md): T1 web sends the policy as an HTTP header from `vercel.json`, and T2 offline has a `<meta>` policy with sha256 script hashes. Neither uses `unsafe-eval`. `style-src 'unsafe-inline'` is required by Mermaid, and the ADR records why. The browser check with 0 violations is in [csp-smoke-2026-12-04.md](../testing/csp-smoke-2026-12-04.md).
 
 ### Correctness
 
