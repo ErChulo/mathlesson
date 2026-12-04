@@ -1,3 +1,4 @@
+import { sanitizeSvgMarkup } from '../../security/sanitizeSvg';
 import { createAdapterDiagnostic, getSourceExcerpt } from '../core/diagnostics';
 import type { AdapterDiagnostic, AdapterValidation, ExportTarget, RendererAdapter, RendererContext } from '../core/types';
 
@@ -62,27 +63,7 @@ function parseSvg(source: SvgSource): SVGSVGElement {
   return svg as unknown as SVGSVGElement;
 }
 
-function sanitizeSvg(svg: SVGSVGElement, title?: string): SVGSVGElement {
-  svg.querySelectorAll('script').forEach((node) => node.remove());
-
-  for (const element of svg.querySelectorAll('*')) {
-    for (const attribute of Array.from(element.attributes)) {
-      const name = attribute.name.toLowerCase();
-      const value = attribute.value.trim().toLowerCase();
-      if (name.startsWith('on') || value.startsWith('javascript:')) {
-        element.removeAttribute(attribute.name);
-      }
-    }
-  }
-
-  for (const attribute of Array.from(svg.attributes)) {
-    const name = attribute.name.toLowerCase();
-    const value = attribute.value.trim().toLowerCase();
-    if (name.startsWith('on') || value.startsWith('javascript:')) {
-      svg.removeAttribute(attribute.name);
-    }
-  }
-
+function prepareSvg(svg: SVGSVGElement, title?: string): SVGSVGElement {
   if (!svg.getAttribute('viewBox')) {
     const width = parseFloat(svg.getAttribute('width') || '');
     const height = parseFloat(svg.getAttribute('height') || '');
@@ -100,8 +81,9 @@ function sanitizeSvg(svg: SVGSVGElement, title?: string): SVGSVGElement {
 }
 
 function renderSvgMarkup(source: SvgSource): string {
-  const svg = sanitizeSvg(parseSvg(source), source.title);
-  return new XMLSerializer().serializeToString(svg);
+  const svg = prepareSvg(parseSvg(source), source.title);
+  // Sanitize last, so nothing touches the markup between sanitizing and injection.
+  return sanitizeSvgMarkup(new XMLSerializer().serializeToString(svg));
 }
 
 function validateSvg(source: unknown): AdapterValidation<SvgSource> {

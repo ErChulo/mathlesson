@@ -81,6 +81,12 @@ describe('lesson SVG resource and reference policy', () => {
     expect(container.querySelector('rect[fill="url(#r)"]')).not.toBeNull();
   });
 
+  it('keeps backslashes in non-CSS attributes', () => {
+    const container = mountLessonSvg('<svg viewBox="0 0 1 1" aria-label="the \\alpha angle"><rect/></svg>');
+
+    expect(container.querySelector('svg')).toHaveAttribute('aria-label', 'the \\alpha angle');
+  });
+
   it('keeps benign shapes, text, links, viewBox and accessible name', () => {
     const container = document.createElement('div');
     svgAdapter.mount({
