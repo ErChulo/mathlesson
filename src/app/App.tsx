@@ -128,7 +128,7 @@ export function App() {
   return (
     <div className={appClassName}>
       <button
-        aria-label="Open navigation"
+        aria-label="Open navigation menu"
         className="mobile-menu-button"
         type="button"
         onClick={() => setMobileSidebarOpen(true)}
@@ -210,7 +210,7 @@ export function App() {
             <span>{activePanel.label}</span>
           </div>
         </div>
-        <div className="topbar-actions" aria-label="Shell controls">
+        <div className="topbar-actions" role="group" aria-label="Shell controls">
           <span className="status-chip">v4.9.22 baseline preserved</span>
           <button type="button" onClick={() => setTheme(nextTheme(theme))}>
             Theme: {theme}
