@@ -1,5 +1,7 @@
 # Phase 0 Audit Summary
 
+> **Amended by [ADR-0013](../architecture/adr/adr-0013-behavioral-parity.md):** parity means behavioral parity, not visual parity. Visual redesign is allowed and expected.
+
 Status: ready for review. Phase 0 is evidence, documentation, and tooling only; it does not scaffold the React application.
 
 Date: 2026-07-25

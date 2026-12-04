@@ -1,5 +1,7 @@
 # Proposed React Component Tree
 
+> **Amended by [ADR-0013](adr/adr-0013-behavioral-parity.md):** parity means behavioral parity, not visual parity. Visual redesign is allowed and expected.
+
 Objective: preserve v4.9.22 behavior while moving lifecycle-heavy work behind adapters and keeping algorithms outside components.
 
 This is not a visual redesign. Components are proposed only where they own UI composition or user interaction. Pure parsing, grading, persistence, export, and renderer lifecycle work should be functions or services.

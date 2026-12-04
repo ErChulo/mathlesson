@@ -1,5 +1,7 @@
 # ADR-0004: Baseline Parity And Evidence Gates
 
+> **Amended by [ADR-0013](adr-0013-behavioral-parity.md):** parity means behavioral parity, not visual parity. Visual redesign is allowed and expected.
+
 Status: Proposed
 
 Date: 2026-07-25

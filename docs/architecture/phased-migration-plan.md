@@ -1,5 +1,7 @@
 # Phased Migration Plan
 
+> **Amended by [ADR-0013](adr/adr-0013-behavioral-parity.md):** parity means behavioral parity, not visual parity. Visual redesign is allowed and expected.
+
 Each phase must remain buildable and testable. Phase 0 does not begin production React implementation.
 
 ## Phase 0 - Audit And Architecture Map

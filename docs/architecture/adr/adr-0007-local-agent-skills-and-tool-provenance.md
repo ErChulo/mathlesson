@@ -1,5 +1,7 @@
 # ADR-0007: Local Agent Skills And Tool Provenance
 
+> **Amended by [ADR-0013](adr-0013-behavioral-parity.md):** parity is behavioral. Design skills may inform implementation now; they must not change behavior covered by parity.
+
 Status: Proposed
 
 Date: 2026-07-25
