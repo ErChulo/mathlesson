@@ -1,5 +1,7 @@
 # Skills Manifest
 
+> **Amended by [ADR-0013](../architecture/adr/adr-0013-behavioral-parity.md):** parity means behavioral parity, not visual parity. Visual redesign is allowed and expected.
+
 Installation date: 2026-07-25
 
 Telemetry setup: commands were run with `DISABLE_TELEMETRY=1`.

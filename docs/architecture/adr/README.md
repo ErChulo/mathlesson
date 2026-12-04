@@ -25,3 +25,6 @@ These ADRs capture proposed Phase 0 decisions for the MathLesson React migration
 | [ADR-0009](adr-0009-renderer-adapter-contract.md) | Proposed | Renderer adapter contract, lifecycle, fixtures, and test gates |
 | [ADR-0010](adr-0010-canonical-source-and-executable-content-policy.md) | Accepted | Canonical source ownership, DOM non-canonical enforcement, and executable content policy |
 | [ADR-0011](adr-0011-renderer-bundle-budget-policy.md) | Accepted | Renderer dynamic-import budget policy and bundle reporting |
+| [ADR-0012](adr-0012-delivery-targets.md) | Accepted | Two delivery targets from one tree: offline single HTML file (primary invariant) and web build for Vercel |
+| [ADR-0013](adr-0013-behavioral-parity.md) | Accepted | Parity with v4.9.22 means behavioral parity; visual redesign is allowed |
+| [ADR-0014](adr-0014-license-mit.md) | Accepted | MIT license; `.agents/` and dependencies keep their own licenses |

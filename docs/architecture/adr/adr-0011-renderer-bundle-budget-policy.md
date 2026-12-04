@@ -1,5 +1,7 @@
 # ADR-0011: Renderer Bundle Budget Policy
 
+> **Scope narrowed by [ADR-0012](adr-0012-delivery-targets.md):** these budgets apply to the web target. The offline single-file target gets its own total-size budget (gate G6).
+
 Status: Accepted
 
 Date: 2026-07-25

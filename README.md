@@ -16,11 +16,15 @@ Run `npm run check` to typecheck, test, and build the shell.
 
 ## Node And CI
 
-Supported runtime: Node 22 (`.nvmrc`, `engines`). Use `nvm use` before installing.
+Supported runtime: Node 22 or newer (`engines`: `>=22`); Node 22 is the reference version (`.nvmrc`). Use `nvm use` before installing.
 
 CI (`.github/workflows/ci.yml`) runs on every pull request and every push to `main`:
 
-- `check (node 22)` and `check (node 26)`: `npm ci && npm run check` (typecheck, safety guard, tests with a coverage floor, build, bundle budgets). Node 26 is a forward-compatibility canary.
+- `check (node 22)` and `check (node 26)`: `npm ci && npm run check` (typecheck, safety guard, tests with a coverage floor, build, bundle budgets). Node 26 keeps newer Node releases working.
 - `audit (runtime deps)`: `npm audit --omit=dev --audit-level=high`.
 
 See `docs/release/ci-and-branch-protection.md` for local reproduction and the branch protection settings for `main`.
+
+## License
+
+MIT. See `LICENSE` and `docs/architecture/adr/adr-0014-license-mit.md`. `.agents/` contains third-party skills under their own licenses.

@@ -16,7 +16,7 @@ Workflow: `.github/workflows/ci.yml`. Triggers: every `pull_request`, and `push`
 
 Notes:
 
-- `engines` declares `>=22 <23`. On Node 26, `npm ci` prints an `EBADENGINE` warning but does not fail (no `engine-strict`). The Node 26 job exists so that a Node upgrade does not surprise us.
+- `engines` declares `>=22`. Node 22 (`.nvmrc`) is the reference runtime; the Node 26 job keeps newer Node releases working.
 - The audit job can turn red when a new advisory is published, even with no code change. That is intended: fix the dependency, do not lower the level.
 - `moderate` and `low` runtime advisories (currently mermaid via katex, and katex) do not fail the gate. They are tracked by gate G1.
 
