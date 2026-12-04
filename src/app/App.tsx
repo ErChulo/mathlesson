@@ -1,4 +1,4 @@
-import { startTransition, useEffect, useState } from 'react';
+import { startTransition, useCallback, useEffect, useState } from 'react';
 import { KaTeXBlock } from '../components/renderers/KaTeXBlock';
 import { MediaBlock } from '../components/renderers/MediaBlock';
 import { MermaidBlock } from '../components/renderers/MermaidBlock';
@@ -43,10 +43,11 @@ function nextTheme(current: ThemeName): ThemeName {
 export function App() {
   const [lessonKey, setLessonKey] = usePersistentJsonState(storageKeys.lesson, firstLessonKey, isKnownLessonKey);
   const lesson = getLessonByKey(lessonKey);
+  const isLessonPanelId = useCallback((value: unknown): value is string => isPanelIdForLesson(lesson, value), [lesson]);
   const [activePanelId, setActivePanelId] = usePersistentJsonState(
     storageKeys.section(lesson.key),
     lesson.sections[0].id,
-    (value): value is string => isPanelIdForLesson(lesson, value),
+    isLessonPanelId,
   );
   const [theme, setTheme] = usePersistentJsonState<ThemeName>(storageKeys.theme, 'dark', isThemeName);
   const [layout, setLayout] = usePersistentJsonState<LayoutState>(
