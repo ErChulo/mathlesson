@@ -1,0 +1,100 @@
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { lintCsp } from '../../tools/analysis/csp-lint.mjs';
+import { readVercelCsp } from '../../tools/build/csp-plugin.mjs';
+import { cspHeader, hashInlineScripts, injectOfflineCsp, readMetaCsp, verifyBuiltHtml } from '../../tools/build/csp.mjs';
+
+const root = process.cwd();
+
+const expectedWeb =
+  "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; " +
+  "media-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
+
+const expectedOffline = (hashes: string[]) =>
+  `default-src 'none'; script-src ${hashes.map((h) => `'${h}'`).join(' ')}; style-src 'unsafe-inline'; img-src 'self' data:; ` +
+  "font-src 'self' data:; media-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";
+
+const page = (body: string) => `<!doctype html>\n<html>\n  <head>\n    <meta charset="UTF-8" />\n    <title>t</title>\n    ${body}\n  </head>\n  <body></body>\n</html>\n`;
+
+function readBuilt(path: string) {
+  const full = join(root, path);
+  if (!existsSync(full)) throw new Error(`${path} is missing: run npm run build before the tests (npm run check does).`);
+  return readFileSync(full, 'utf8');
+}
+
+describe('CSP policy (ADR-0015)', () => {
+  it('web policy is the approved header', () => {
+    expect(cspHeader('web')).toBe(expectedWeb);
+  });
+
+  it('offline policy lists script hashes and no frame-ancestors (ignored in meta)', () => {
+    const hash = `sha256-${'A'.repeat(43)}=`;
+    expect(cspHeader('offline', { scriptHashes: [hash] })).toBe(expectedOffline([hash]));
+    expect(cspHeader('offline', { scriptHashes: [hash] })).not.toContain('frame-ancestors');
+  });
+
+  it('offline policy without a script hash is refused', () => {
+    expect(() => cspHeader('offline')).toThrow(/at least one inline script hash/);
+  });
+
+  it('neither policy uses unsafe-eval, and both pass the guard lint', () => {
+    for (const csp of [cspHeader('web'), cspHeader('offline', { scriptHashes: [`sha256-${'A'.repeat(43)}=`] })]) {
+      expect(csp).not.toContain('unsafe-eval');
+      expect(lintCsp(csp)).toEqual([]);
+    }
+  });
+
+  it('hashes the exact inline script text (sha256, base64)', () => {
+    const code = 'console.log("hi")';
+    const expected = `sha256-${createHash('sha256').update(code).digest('base64')}`;
+    expect(hashInlineScripts(page(`<script type="module">${code}</script><script src="/x.js"></script>`))).toEqual([expected]);
+  });
+
+  it('injects the meta tag after <meta charset> and the result verifies', () => {
+    const html = injectOfflineCsp(page('<script type="module">run()</script>'));
+    expect(readMetaCsp(html)).toEqual([expectedOffline(hashInlineScripts(html))]);
+    expect(html.indexOf('Content-Security-Policy')).toBeLessThan(html.indexOf('<script'));
+    expect(verifyBuiltHtml(html, 'offline')).toEqual([]);
+  });
+
+  it('negative: an inline script added after hashing has no hash and fails verification', () => {
+    const html = injectOfflineCsp(page('<script type="module">run()</script>')).replace('</body>', '<script>alert(1)</script></body>');
+    expect(verifyBuiltHtml(html, 'offline').join('\n')).toMatch(/has no matching hash in script-src/);
+  });
+
+  it('negative: offline HTML rejects external scripts, inline handlers and a late meta tag', () => {
+    const external = injectOfflineCsp(page('<script type="module">run()</script><script src="https://cdn.example/x.js"></script>'));
+    expect(verifyBuiltHtml(external, 'offline').join('\n')).toMatch(/must not load external scripts/);
+
+    const handler = injectOfflineCsp(page('<script type="module">run()</script>')).replace('<body>', '<body onload="x()">');
+    expect(verifyBuiltHtml(handler, 'offline').join('\n')).toMatch(/inline event handler/);
+
+    const meta = readMetaCsp(injectOfflineCsp(page('<script type="module">run()</script>')))[0];
+    const late = page(`<script type="module">run()</script><meta http-equiv="Content-Security-Policy" content="${meta}" />`);
+    expect(verifyBuiltHtml(late, 'offline').join('\n')).toMatch(/must come before every script/);
+  });
+
+  it('negative: web HTML rejects inline scripts and meta policies', () => {
+    expect(verifyBuiltHtml(page('<script>x()</script>'), 'web').join('\n')).toMatch(/must not contain inline <script>/);
+    expect(verifyBuiltHtml(page(`<meta http-equiv="Content-Security-Policy" content="${expectedWeb}" />`), 'web').join('\n')).toMatch(/HTTP header/);
+  });
+});
+
+describe('built targets carry the expected CSP', () => {
+  it('T1 web: vercel.json sends the policy and dist/index.html has no inline script', () => {
+    expect(readVercelCsp(root)).toBe(expectedWeb);
+    const html = readBuilt('dist/index.html');
+    expect(verifyBuiltHtml(html, 'web')).toEqual([]);
+    expect(html).toMatch(/<script type="module" crossorigin src="\/assets\/index-[\w-]+\.js"><\/script>/);
+  });
+
+  it('T2 offline: dist-offline/index.html has the expected meta and hashes every inline script', () => {
+    const html = readBuilt('dist-offline/index.html');
+    const hashes = hashInlineScripts(html);
+    expect(hashes.length).toBeGreaterThan(0);
+    expect(readMetaCsp(html)).toEqual([expectedOffline(hashes)]);
+    expect(verifyBuiltHtml(html, 'offline')).toEqual([]);
+  });
+});
