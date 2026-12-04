@@ -14,14 +14,6 @@ export const defaultLayoutState: LayoutState = {
   wide: false,
 };
 
-export const storageKeys = {
-  lesson: 'ml_lesson',
-  section: (lessonKey: string) => `ml_section_${lessonKey}`,
-  theme: 'ml_theme_v1',
-  layout: 'ml_workspace_layout_v1',
-  advancedNavOpen: 'ml_advanced_nav_open',
-} as const;
-
 export function isThemeName(value: unknown): value is ThemeName {
   return value === 'dark' || value === 'light';
 }

@@ -11,8 +11,8 @@ Branch: `migration/phase-1-shell`
 | App scaffold | Vite, React, TypeScript, Vitest, jsdom, Testing Library, exact pinned npm versions |
 | Shell layout | Sidebar, topbar, content panel host, responsive mobile sidebar, wide/standard content toggle |
 | Navigation | Static placeholder lessons and panels that mirror the future migration destinations |
-| Persistence | Baseline-compatible shell keys: `ml_lesson`, `ml_section_{lessonKey}`, `ml_theme_v1`, `ml_workspace_layout_v1`, `ml_advanced_nav_open` |
-| Theme | Dark/light toggle stored as legacy JSON string |
+| Persistence | React-only shell keys: `mlr_lesson`, `mlr_section_{lessonKey}`, `mlr_theme_v1`, `mlr_workspace_layout_v1`, `mlr_advanced_nav_open`. Legacy `ml_*` keys are not read or written (audit E1) |
+| Theme | Dark/light toggle stored as a JSON string |
 | Reduced motion | `prefers-reduced-motion` detection stored on the document as shell context |
 | Tests | Persistence compatibility and shell interaction tests |
 

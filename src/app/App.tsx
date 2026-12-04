@@ -10,11 +10,11 @@ import {
   defaultLayoutState,
   isLayoutState,
   isThemeName,
-  storageKeys,
   type LayoutState,
   type SidebarMode,
   type ThemeName,
 } from './persistence';
+import { storageKeys } from './storageKeys';
 import {
   advancedPanels,
   firstLessonKey,

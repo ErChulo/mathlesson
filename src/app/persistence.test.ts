@@ -5,11 +5,11 @@ import {
   isThemeName,
   readJsonValue,
   readRawValue,
-  storageKeys,
   writeJsonValue,
   writeRawValue,
   type StorageLike,
 } from './persistence';
+import { storageKeys } from './storageKeys';
 
 class MemoryStorage implements StorageLike {
   private values = new Map<string, string>();
@@ -28,7 +28,7 @@ class MemoryStorage implements StorageLike {
 }
 
 describe('persistence helpers', () => {
-  it('round-trips JSON values with legacy key names', () => {
+  it('round-trips JSON values under the namespaced keys', () => {
     const storage = new MemoryStorage();
 
     writeJsonValue(storage, storageKeys.theme, 'light');

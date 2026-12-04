@@ -20,6 +20,9 @@ const htmlInjectionAllowlist = new Set([
   'src/renderers/svg/svgAdapter.ts',
 ]);
 
+// Browser storage key names live in one module (audit E1).
+const storageKeyModule = new Set(['src/app/storageKeys.ts']);
+
 function rel(path) {
   return relative(root, path).replaceAll('\\', '/');
 }
@@ -75,6 +78,12 @@ const rules = [
     // Assigning an empty string (clearing a container) is always fine.
     pattern: /\.(?:inner|outer)HTML\s*\+?=(?!=)(?!\s*(?:''|""|``)\s*;)|\binsertAdjacentHTML\s*\(|\bdangerouslySetInnerHTML\b/g,
     allow: htmlInjectionAllowlist,
+  },
+  {
+    label: 'Storage key literals belong in src/app/storageKeys.ts.',
+    // Any ml_/mlr_ literal, or any literal passed straight to a storage accessor.
+    pattern: /['"`]mlr?_|\b(?:getItem|setItem|removeItem)\s*\(\s*['"`]|\b(?:localStorage|sessionStorage)\s*(?:\?\.)?\[\s*['"`]/g,
+    allow: storageKeyModule,
   },
 ];
 

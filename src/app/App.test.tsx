@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App';
-import { storageKeys } from './persistence';
+import { storageKeys } from './storageKeys';
 
 describe('App shell', () => {
   beforeEach(() => {
@@ -29,7 +29,7 @@ describe('App shell', () => {
     });
   });
 
-  it('persists theme and layout using baseline-compatible keys', () => {
+  it('persists theme and layout under the React storage keys', () => {
     render(<App />);
 
     fireEvent.click(screen.getByRole('button', { name: /Theme: dark/i }));
@@ -53,7 +53,7 @@ describe('App shell', () => {
     expect(window.localStorage.getItem(storageKeys.section('audit'))).toBe('"phase-plan"');
   });
 
-  it('persists advanced nav disclosure as the legacy raw value', () => {
+  it('persists advanced nav disclosure as a raw value', () => {
     render(<App />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Advanced panels' }));

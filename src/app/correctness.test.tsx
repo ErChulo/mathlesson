@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
 import { createMemoryStorage } from '../test/storage';
-import { storageKeys } from './persistence';
+import { storageKeys } from './storageKeys';
 
 const demoSection = storageKeys.section('demo');
 const auditSection = storageKeys.section('audit');
