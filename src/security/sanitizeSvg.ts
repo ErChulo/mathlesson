@@ -2,7 +2,8 @@
  * The one SVG sanitizer for every adapter that injects SVG (audit S1, E2).
  *
  * Allowlist-based (DOMPurify SVG profile) with a stricter policy on top:
- * no foreignObject, no animation, no remote resource loads.
+ * no foreignObject, no animation, no remote resource loads, and no positioning
+ * styles that would lift the SVG out of its block (N1).
  */
 import createDOMPurify from 'dompurify';
 
@@ -30,6 +31,53 @@ function cssLoadsResources(css: string): boolean {
   return /@import|\\|image-set\s*\(|\bimage\s*\(|url\(\s*(?!["']?#)/i.test(text);
 }
 
+/**
+ * Properties that place a box relative to the viewport or above other content (audit
+ * review item N1). An outer <svg style="position:fixed;inset:0;z-index:…"> would cover
+ * the whole app. SVG drawing never needs them: inside SVG, CSS position does not apply.
+ */
+const POSITIONING_PROPERTY = /^(?:position|inset(?:-[a-z]+)*|top|right|bottom|left|z-index)$/;
+
+/**
+ * Split a style attribute into declarations: on ';' outside quotes and parentheses,
+ * with comments dropped. Backslash escapes never reach here (cssLoadsResources).
+ */
+function splitDeclarations(css: string): string[] {
+  const declarations: string[] = [];
+  let current = '';
+  let quote = '';
+  let depth = 0;
+  for (let i = 0; i < css.length; i += 1) {
+    const char = css[i];
+    if (quote) {
+      current += char;
+      if (char === quote) quote = '';
+    } else if (char === '/' && css[i + 1] === '*') {
+      const end = css.indexOf('*/', i + 2);
+      i = end === -1 ? css.length : end + 1;
+    } else if (char === '"' || char === "'") {
+      quote = char;
+      current += char;
+    } else if (char === ';' && depth === 0) {
+      declarations.push(current);
+      current = '';
+    } else {
+      if (char === '(') depth += 1;
+      if (char === ')' && depth > 0) depth -= 1;
+      current += char;
+    }
+  }
+  declarations.push(current);
+  return declarations.map((declaration) => declaration.trim()).filter(Boolean);
+}
+
+/** The style text without positioning declarations, or null when nothing was removed. */
+function withoutPositioning(css: string): string | null {
+  const declarations = splitDeclarations(css);
+  const kept = declarations.filter((declaration) => !POSITIONING_PROPERTY.test(declaration.split(':', 1)[0].trim().toLowerCase()));
+  return kept.length === declarations.length ? null : kept.join(';');
+}
+
 function isAllowedResourceUrl(element: string, value: string): boolean {
   if (value.startsWith('#')) return true;
   return element !== 'use' && /^data:image\//i.test(value);
@@ -48,7 +96,16 @@ purifier.addHook('uponSanitizeAttribute', (node, data) => {
     return;
   }
 
-  if (CSS_ATTRIBUTES.has(name) && cssLoadsResources(value)) data.keepAttr = false;
+  if (CSS_ATTRIBUTES.has(name) && cssLoadsResources(value)) {
+    data.keepAttr = false;
+    return;
+  }
+
+  if (name === 'style') {
+    const kept = withoutPositioning(value);
+    if (kept === '') data.keepAttr = false;
+    else if (kept !== null) data.attrValue = kept;
+  }
 });
 
 purifier.addHook('uponSanitizeElement', (node, data) => {

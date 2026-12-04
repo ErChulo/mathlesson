@@ -84,15 +84,21 @@ describe('N1 positioning styles', () => {
     ).querySelector('svg');
     const style = svg?.getAttribute('style') ?? '';
 
-    expect(style).not.toMatch(/(^|;)\s*(position|top|left|inset[\w-]*|z-index)\s*:/i);
-    expect(style).toContain('fill:red');
-    expect(style).toContain("font-family:'a;position:fixed'");
+    // The ';position:fixed' inside the quoted string is part of a font name, not a declaration.
+    expect(style).toBe("fill:red;font-family:'a;position:fixed'");
   });
 
   it('strips them from Mermaid output too', async () => {
     const container = await mountMermaidOutput('<svg id="m" style="position:absolute;top:0;max-width:100px"><rect/></svg>');
 
     expect(container.querySelector('svg')?.getAttribute('style')).toBe('max-width:100px');
+  });
+
+  it('removes the attribute when only positioning was set, and leaves other styles untouched', () => {
+    const only = mountLessonSvg('<svg viewBox="0 0 1 1" style="position:fixed;z-index:1"><rect style="fill:red; stroke:blue"/></svg>');
+
+    expect(only.querySelector('svg')).not.toHaveAttribute('style');
+    expect(only.querySelector('rect')).toHaveAttribute('style', 'fill:red; stroke:blue');
   });
 });
 
