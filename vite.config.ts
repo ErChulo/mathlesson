@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { defineConfig } from 'vitest/config';
+import { webResponseHeaders } from './tools/build/csp.mjs';
 import { cspPlugin } from './tools/build/csp-plugin.mjs';
 
 // Two delivery targets from one source tree (ADR-0012), each with its CSP (ADR-0015).
@@ -14,10 +15,13 @@ export default defineConfig(({ mode }) => {
     build: offline
       ? { outDir: 'dist-offline', manifest: false, chunkSizeWarningLimit: 16 * 1024 }
       : { outDir: 'dist', manifest: true },
+    // vite preview serves T1 in the e2e tests (gate G4) with the vercel.json headers.
+    preview: { headers: webResponseHeaders() },
     test: {
       css: true,
       environment: 'jsdom',
       setupFiles: 'src/test/setup.ts',
+      include: ['src/**/*.test.{ts,tsx}'],
       coverage: {
         provider: 'v8',
         include: ['src/**/*.{ts,tsx}'],

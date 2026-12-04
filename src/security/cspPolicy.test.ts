@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { lintCsp } from '../../tools/analysis/csp-lint.mjs';
 import { readVercelCsp } from '../../tools/build/csp-plugin.mjs';
-import { cspHeader, hashInlineScripts, injectOfflineCsp, readMetaCsp, verifyBuiltHtml } from '../../tools/build/csp.mjs';
+import { cspHeader, webResponseHeaders, hashInlineScripts, injectOfflineCsp, readMetaCsp, verifyBuiltHtml } from '../../tools/build/csp.mjs';
 
 const root = process.cwd();
 
@@ -83,6 +83,17 @@ describe('CSP policy (ADR-0015)', () => {
 });
 
 describe('built targets carry the expected CSP', () => {
+  it('T1 web: vercel.json and vite preview (e2e target) send exactly webResponseHeaders()', () => {
+    const vercel = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8')) as {
+      headers: Array<{ source: string; headers: Array<{ key: string; value: string }> }>;
+    };
+    const all = vercel.headers.find((rule) => rule.source === '/(.*)')!.headers;
+
+    expect(Object.fromEntries(all.map(({ key, value }) => [key, value]))).toEqual(webResponseHeaders());
+    expect(webResponseHeaders()['Content-Security-Policy']).toBe(cspHeader('web'));
+    expect(readFileSync(join(root, 'vite.config.ts'), 'utf8')).toMatch(/preview:\s*\{\s*headers:\s*webResponseHeaders\(\)\s*\}/);
+  });
+
   it('T1 web: vercel.json sends the policy and dist/index.html has no inline script', () => {
     expect(readVercelCsp(root)).toBe(expectedWeb);
     const html = readBuilt('dist/index.html');

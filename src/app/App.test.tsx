@@ -18,6 +18,21 @@ describe('App shell', () => {
     expect(screen.getByText(/v4.9.22 baseline preserved/i)).toBeInTheDocument();
   });
 
+  it('U10: the mobile menu button name contains its visible text (WCAG 2.5.3)', () => {
+    render(<App />);
+
+    const menu = screen.getByRole('button', { name: 'Open navigation menu' });
+    expect(menu).toHaveTextContent('Menu');
+  });
+
+  it('U1: shell controls are a labelled group', () => {
+    render(<App />);
+
+    const group = screen.getByRole('group', { name: 'Shell controls' });
+    expect(group).toHaveClass('topbar-actions');
+    expect(group).toContainElement(screen.getByRole('button', { name: /Theme: dark/i }));
+  });
+
   it('mounts the KaTeX adapter in the renderer placeholder panel', async () => {
     const { container } = render(<App />);
 

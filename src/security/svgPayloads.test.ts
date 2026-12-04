@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { RendererContext } from '../renderers/core/types';
 import { createMermaidAdapter, createMermaidConfig } from '../renderers/mermaid/mermaidAdapter';
 import { svgAdapter } from '../renderers/svg/svgAdapter';
-import { s1Payloads } from './__fixtures__/svgPayloads';
+import { n1Payloads, s1Payloads } from './__fixtures__/svgPayloads';
 
 const context: RendererContext = {
   lessonId: 'l',
@@ -66,6 +66,33 @@ describe('S1 payloads through the SVG adapter', () => {
 
   it('S1-4 removes style elements', () => {
     expect(mountLessonSvg(s1Payloads.styleElement).querySelector('style')).toBeNull();
+  });
+});
+
+describe('N1 positioning styles', () => {
+  it('strips position, inset, offsets and z-index from lesson SVG and keeps other declarations', () => {
+    const svg = mountLessonSvg(n1Payloads.fixedOverlay).querySelector('svg');
+    const style = svg?.getAttribute('style') ?? '';
+
+    expect(style).not.toMatch(/position|inset|z-index|(^|;)\s*(top|right|bottom|left)\s*:/i);
+    expect(style).toContain('background:red');
+  });
+
+  it('strips them in every case and spelling, and after comments', () => {
+    const svg = mountLessonSvg(
+      '<svg viewBox="0 0 1 1" style="POSITION : Fixed; /*x*/top:0;Left:0;inset-inline:0;z-index:9;fill:red;font-family:\'a;position:fixed\'"><rect/></svg>',
+    ).querySelector('svg');
+    const style = svg?.getAttribute('style') ?? '';
+
+    expect(style).not.toMatch(/(^|;)\s*(position|top|left|inset[\w-]*|z-index)\s*:/i);
+    expect(style).toContain('fill:red');
+    expect(style).toContain("font-family:'a;position:fixed'");
+  });
+
+  it('strips them from Mermaid output too', async () => {
+    const container = await mountMermaidOutput('<svg id="m" style="position:absolute;top:0;max-width:100px"><rect/></svg>');
+
+    expect(container.querySelector('svg')?.getAttribute('style')).toBe('max-width:100px');
   });
 });
 

@@ -41,6 +41,37 @@ jobs:
           path: coverage/coverage-summary.json
           if-no-files-found: ignore
 
+  e2e:
+    # Gate G4. The name "e2e" is ready to be a required check in branch protection.
+    # Runs in the Playwright image whose version equals @playwright/test (tools/e2e/docker.sh
+    # uses the same image). Screenshot baselines are made only in this container.
+    name: e2e
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
+      options: --ipc=host
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node --version && npm --version
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:e2e
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
   audit:
     name: audit (runtime deps)
     runs-on: ubuntu-24.04
