@@ -71,6 +71,20 @@ jobs:
             test-results/
           retention-days: 14
           if-no-files-found: ignore
+      # Baselines are made only here. After a failure, re-render the screenshot spec in
+      # this container and upload the result. The job stays red; a person reviews the
+      # PNGs and commits them (docs/testing/e2e.md).
+      - name: Generate screenshot baseline candidates
+        if: failure()
+        run: npx playwright test screenshot.e2e.ts --update-snapshots=all --reporter=line || true
+      - name: Upload screenshot baseline candidates
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: baseline-candidates
+          path: e2e/__screenshots__/
+          retention-days: 14
+          if-no-files-found: ignore
 
   audit:
     name: audit (runtime deps)
