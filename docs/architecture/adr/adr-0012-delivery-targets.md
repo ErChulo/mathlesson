@@ -38,7 +38,7 @@ If the two targets ever conflict, the offline target wins.
 
 ## Consequences
 
-- **CSP finding S5 is split by target.** The audit's `script-src 'self'` applies to the web target only; the offline target needs hashes. `style-src` may need `'unsafe-inline'` for Mermaid's SVG `<style>` output and KaTeX style attributes. If it does, the gate that implements the CSP records that here rather than hiding it.
+- **CSP finding S5 is split by target.** (Implemented in gate GB; see [ADR-0015](adr-0015-content-security-policy.md). Measurement showed `'unsafe-inline'` in `style-src` is required, by Mermaid.) The audit's `script-src 'self'` applies to the web target only; the offline target needs hashes. `style-src` may need `'unsafe-inline'` for Mermaid's SVG `<style>` output and KaTeX style attributes. If it does, the gate that implements the CSP records that here rather than hiding it.
 - **The bundle budgets in ADR-0011 apply to the web target only.** Gate G6 adds the offline total-size budget in a new ADR. Lazy loading does not reduce what the offline file transfers, only how much it parses up front. Partial bundles (such as Plotly) are therefore the main size lever for offline.
 - **Storage collisions get more likely (audit E1).** Chrome gives every `file://` page one shared storage origin, so legacy and React files opened from disk can read each other's `localStorage` keys. Namespacing React storage keys (gate G2) is therefore required, not optional.
 - **The offline file will be large** (several MB) until the partial bundles of gate G6 land.
@@ -48,4 +48,4 @@ If the two targets ever conflict, the offline target wins.
 
 Gate GB (`gate/gb-build-targets`): `build:web`, `build:offline`, the CSP policy module, `vercel.json`, the offline verifier, and both builds in `npm run check`. Gate G4 adds the runtime proof (opens from `file://` with zero network requests, no CSP violations).
 
-Until gate GB merges, this decision is recorded but not enforced. No test yet proves the offline invariant.
+Gate GB added `build:web`, `build:offline`, the CSP policy module and its build-time verifier (ADR-0015), and `vercel.json`, and put both builds in `npm run check`. The offline CSP sets `connect-src 'none'` and `default-src 'none'`, so the browser blocks remote loads. But no automated test yet proves the full invariant, that the file opens from `file://` with zero network requests. Gate G4 adds that test.

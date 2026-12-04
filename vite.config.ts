@@ -1,28 +1,37 @@
 import react from '@vitejs/plugin-react';
+import { viteSingleFile } from 'vite-plugin-singlefile';
 import { defineConfig } from 'vitest/config';
+import { cspPlugin } from './tools/build/csp-plugin.mjs';
 
-export default defineConfig({
-  plugins: [react()],
-  build: {
-    manifest: true,
-  },
-  test: {
-    css: true,
-    environment: 'jsdom',
-    setupFiles: 'src/test/setup.ts',
-    coverage: {
-      provider: 'v8',
-      include: ['src/**/*.{ts,tsx}'],
-      exclude: ['src/test/**', 'src/**/*.test.{ts,tsx}', 'src/main.tsx', 'src/**/*.d.ts'],
-      reporter: ['text', 'text-summary', 'json-summary'],
-      // Floors = Math.floor of coverage measured on 2026-12-04 (Node 22 and 26 identical:
-      // statements 90.18, branches 71.45, functions 87.58, lines 90.18). Raise only; never lower.
-      thresholds: {
-        statements: 90,
-        branches: 71,
-        functions: 87,
-        lines: 90,
+// Two delivery targets from one source tree (ADR-0012), each with its CSP (ADR-0015).
+//   vite build                 -> web target, dist/, CSP sent by vercel.json
+//   vite build --mode offline  -> one self-contained dist-offline/index.html, CSP in <meta>
+export default defineConfig(({ mode }) => {
+  const offline = mode === 'offline';
+
+  return {
+    plugins: offline ? [react(), viteSingleFile(), cspPlugin('offline')] : [react(), cspPlugin('web')],
+    build: offline
+      ? { outDir: 'dist-offline', manifest: false, chunkSizeWarningLimit: 16 * 1024 }
+      : { outDir: 'dist', manifest: true },
+    test: {
+      css: true,
+      environment: 'jsdom',
+      setupFiles: 'src/test/setup.ts',
+      coverage: {
+        provider: 'v8',
+        include: ['src/**/*.{ts,tsx}'],
+        exclude: ['src/test/**', 'src/**/*.test.{ts,tsx}', 'src/main.tsx', 'src/**/*.d.ts'],
+        reporter: ['text', 'text-summary', 'json-summary'],
+        // Floors = Math.floor of coverage measured on 2026-12-04 (Node 22 and 26 identical:
+        // statements 90.18, branches 71.45, functions 87.58, lines 90.18). Raise only; never lower.
+        thresholds: {
+          statements: 90,
+          branches: 71,
+          functions: 87,
+          lines: 90,
+        },
       },
     },
-  },
+  };
 });

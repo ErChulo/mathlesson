@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { lintCsp } from './csp-lint.mjs';
 
 // An alternative root can be passed for testing the guard itself.
 const root = process.argv[2]
@@ -90,6 +91,44 @@ for (const file of listFiles(sourceRoot).filter(isProductionSource)) {
       }
     }
   }
+}
+
+// CSP (ADR-0015): no 'unsafe-eval', no wildcard or scheme sources, 'unsafe-inline'
+// only in style-src, and the 'none' directives present. Checks the policy module,
+// the header vercel.json sends, and any CSP meta tag in the source index.html.
+const cspSources = [];
+const policyModule = join(root, 'tools/build/csp.mjs');
+const vercelConfig = join(root, 'vercel.json');
+const isRepository = !process.argv[2];
+
+if (existsSync(policyModule)) {
+  const { cspHeader } = await import(pathToFileURL(policyModule).href);
+  const placeholderHash = `sha256-${'A'.repeat(43)}=`;
+  cspSources.push(['tools/build/csp.mjs (web)', cspHeader('web')]);
+  cspSources.push(['tools/build/csp.mjs (offline)', cspHeader('offline', { scriptHashes: [placeholderHash] })]);
+} else if (isRepository) {
+  failures.push('tools/build/csp.mjs: missing. The CSP policy module is required (ADR-0015).');
+}
+
+if (existsSync(vercelConfig)) {
+  const config = JSON.parse(readFileSync(vercelConfig, 'utf8'));
+  for (const rule of config.headers ?? []) {
+    for (const header of rule.headers ?? []) {
+      if (/^content-security-policy(-report-only)?$/i.test(header.key)) cspSources.push([`vercel.json ${rule.source}`, header.value]);
+    }
+  }
+} else if (isRepository) {
+  failures.push('vercel.json: missing. The web target sends its CSP from vercel.json (ADR-0015).');
+}
+
+const sourceIndex = join(root, 'index.html');
+if (existsSync(sourceIndex)) {
+  const metas = readFileSync(sourceIndex, 'utf8').matchAll(/<meta\s+http-equiv=["']Content-Security-Policy["']\s+content="([^"]*)"/gi);
+  for (const match of metas) cspSources.push(['index.html <meta>', match[1]]);
+}
+
+for (const [label, csp] of cspSources) {
+  for (const problem of lintCsp(csp)) failures.push(`${label}: ${problem}`);
 }
 
 if (failures.length) {
