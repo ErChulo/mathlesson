@@ -27,12 +27,12 @@ export default defineConfig(({ mode }) => {
         include: ['src/**/*.{ts,tsx}'],
         exclude: ['src/test/**', 'src/**/*.test.{ts,tsx}', 'src/main.tsx', 'src/**/*.d.ts'],
         reporter: ['text', 'text-summary', 'json-summary'],
-        // Floors = Math.floor of coverage measured on 2026-12-04 (Node 22 and 26 identical:
-        // statements 90.18, branches 71.45, functions 87.58, lines 90.18). Raise only; never lower.
+        // Floors = Math.floor of coverage measured on 2026-12-04, gate G4 (Node 22 and 26 identical:
+        // statements 90.57, branches 72.98, functions 88.05, lines 90.57). Raise only; never lower.
         thresholds: {
           statements: 90,
-          branches: 71,
-          functions: 87,
+          branches: 72,
+          functions: 88,
           lines: 90,
         },
       },

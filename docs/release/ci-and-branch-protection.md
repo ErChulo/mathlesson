@@ -11,6 +11,7 @@ Workflow: `.github/workflows/ci.yml`. Triggers: every `pull_request`, and `push`
 | `check (node 22)` | 22 (supported runtime) | `npm ci`, `npm run check` |
 | `check (node 26)` | 26 (forward-compatibility canary) | `npm ci`, `npm run check` |
 | `audit (runtime deps)` | from `.nvmrc` | `npm audit --omit=dev --audit-level=high` |
+| `e2e` | the Node in the Playwright image | `npm ci`, `npm run build`, `npm run test:e2e` in `mcr.microsoft.com/playwright:v1.65.2-noble` (pinned by digest). Gate G4; see [e2e.md](../testing/e2e.md). |
 
 `npm run check` = typecheck → safety guard → `vitest run --coverage` (fails below the floor) → build → bundle budget report.
 
@@ -24,14 +25,14 @@ Notes:
 
 Provider: `@vitest/coverage-v8`. Configured in `vite.config.ts` (`test.coverage.thresholds`).
 
-Measured 2026-12-04, identical on Node 22.23.5 and Node 26.13.0:
+Measured 2026-12-04 (gate G4), identical on Node 22.23.5 and Node 26.13.0:
 
 | Metric | Measured | Floor |
 | --- | ---: | ---: |
-| Statements | 90.18% | 90 |
-| Branches | 71.45% | 71 |
-| Functions | 87.58% | 87 |
-| Lines | 90.18% | 90 |
+| Statements | 90.57% | 90 |
+| Branches | 72.98% | 72 |
+| Functions | 88.05% | 88 |
+| Lines | 90.57% | 90 |
 
 Rule: floors are `Math.floor` of a measured value. Raise them when coverage rises. Never lower them to make a check pass.
 
@@ -65,6 +66,7 @@ Do this after the G3 PR has run CI at least once: GitHub only offers check names
      - `check (node 22)`
      - `check (node 26)`
      - `audit (runtime deps)`
+     - `e2e` (gate G4; add it once it has run green on a PR)
 4. **Bypass list: leave empty.** The owner is a repository admin; any bypass entry lets a red PR merge and breaks the gate.
 5. Save.
 

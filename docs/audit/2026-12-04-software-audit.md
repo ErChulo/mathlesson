@@ -77,7 +77,7 @@ Fix: key the state by storage key (derive value from `[key, value]` pair, or rem
 
 | ID | Sev | Finding |
 |---|---|---|
-| U1 | M | axe `aria-prohibited-attr`: `aria-label` on a plain `div` (`.topbar-actions`). Add `role="toolbar"` or remove the label. |
+| U1 | M | axe `aria-prohibited-attr`: `aria-label` on a plain `div` (`.topbar-actions`). Add `role="toolbar"` or remove the label. *Status (gate G4):* fixed with `role="group"`. `toolbar` would promise arrow-key navigation the app does not have. Tested in `App.test.tsx` and by axe in `e2e/a11y.e2e.ts`. |
 | U2 | M | Mermaid node labels are clipped ("Canonical sourc", "Rendered SV"). Text width is measured with a font that differs from the render font. |
 | U3 | M | Plotly: title clipped at top margin; grid lines pure white on dark theme. Theme layout does not set `gridcolor`, `margin.t`. |
 | U4 | M | Mobile: header controls stack into 4 rows (about 250 px of 844 px). "Sidebar: expanded" has no effect on mobile. |
@@ -86,6 +86,7 @@ Fix: key the state by storage key (derive value from `[key, value]` pair, or rem
 | U7 | L | Controls show state as text ("Theme: dark") instead of toggle semantics (`aria-pressed`). |
 | U8 | L | 404 on `/favicon.ico`. |
 | U9 | L | Display heading size dominates the panel (3 lines for 3 words at 1440 px). |
+| U10 | M | Found in gate G4 (axe `label-content-name-mismatch`, mobile only): the mobile menu button shows "Menu" but was named "Open navigation" (WCAG 2.5.3). *Status (gate G4):* renamed to "Open navigation menu". |
 
 ### Performance
 
@@ -98,7 +99,7 @@ Fix: key the state by storage key (derive value from `[key, value]` pair, or rem
 | ID | Sev | Finding |
 |---|---|---|
 | R1 | H | No CI. `npm run check` runs only by hand. Add GitHub Actions: `npm ci && npm run check` on PR and main. |
-| R2 | H | No e2e tests. The top risks (R-001…R-004 MathLive iPhone) need Playwright + WebKit, plus a manual real-device gate. |
+| R2 | H | No e2e tests. The top risks (R-001…R-004 MathLive iPhone) need Playwright + WebKit, plus a manual real-device gate.  *Status (gate G4):* Playwright (Chromium and WebKit, desktop and mobile) runs against both targets in the CI job `e2e`; see [e2e.md](../testing/e2e.md). The MathLive real-device gate stays with the MathLive phase. |
 | R3 | M | No coverage measure. Add `@vitest/coverage-v8`; set a floor (e.g. 80% lines on `src/renderers`). |
 | R4 | M | No LICENSE. Default is "all rights reserved". |
 | R5 | M | No tags or CHANGELOG. Version stays 0.1.0 through 16 PRs. |
