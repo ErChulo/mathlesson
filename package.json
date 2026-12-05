@@ -29,7 +29,7 @@
     "dompurify": "3.5.1",
     "katex": "0.16.47",
     "mermaid": "11.17.2",
-    "plotly.js-dist-min": "2.32.0",
+    "plotly.js-basic-dist-min": "2.32.0",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },

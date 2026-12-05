@@ -41,6 +41,7 @@ The auto fixture in `e2e/support/fixtures.ts` makes every test fail on any `secu
 | `ui.e2e.ts` | Gate G5. U6: with no stored choice the theme follows `prefers-color-scheme`. U7: `aria-pressed` toggles and the "Sidebar" group. U8: a `data:` favicon and no 4xx or 5xx response. U9 (desktop): the heading is one line. U4 (mobile): the header is one row, at most 96px. U5 (mobile): the drawer takes focus, Tab and Shift+Tab stay in it, Escape returns focus to the menu button, and the closed drawer has no tab stops. Reduced motion (mobile): the drawer's transition is 0s with `prefers-reduced-motion`, above 0 without. |
 | `renderers.e2e.ts` | Gate G5. U2: every Mermaid node label fits inside its node shape. U3: the Plotly title is inside the plot, and the grid stroke equals `--color-border`. Plotly title text equals `--color-text` in dark, and again after a toggle to light. N1: every renderer container's computed `contain` includes `paint`. |
 | `screenshot.e2e.ts` | Pixel baseline of the main screen, one per project, on T1. |
+| `perf.e2e.ts` | Gate G6. Time to the first visible `<h1>`, the median of 5 cold loads, on T1 and T2, `chromium-desktop` only. The limit is in `perf-budget.json`. See [perf-budget.md](perf-budget.md). |
 
 ## Screenshot Baselines
 

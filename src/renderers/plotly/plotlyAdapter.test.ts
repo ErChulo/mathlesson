@@ -72,6 +72,24 @@ describe('plotlyAdapter', () => {
     expect(validation.diagnostics[0]).toMatchObject({ rendererId: 'plotly', severity: 'error', code: 'plotly-invalid-source' });
   });
 
+  it('G6: rejects a trace type the partial bundle lacks, before loading Plotly', () => {
+    const provider = vi.fn(createFakeRenderer);
+    const adapter = createPlotlyAdapter(provider);
+    const validation = adapter.validate({ ...plotlySource, data: [{ type: 'surface', z: [[1, 2]] }] });
+
+    expect(validation.ok).toBe(false);
+    expect(validation.diagnostics[0]).toMatchObject({ rendererId: 'plotly', severity: 'error', code: 'plotly-unsupported-trace' });
+    expect(provider).not.toHaveBeenCalled();
+  });
+
+  it('G6: rejects a 3D scene layout, which the partial bundle lacks', () => {
+    const adapter = createPlotlyAdapter(createFakeRenderer());
+    const validation = adapter.validate({ ...plotlySource, layout: { scene: { xaxis: { title: 'x' } } } });
+
+    expect(validation.ok).toBe(false);
+    expect(validation.diagnostics[0]).toMatchObject({ code: 'plotly-unsupported-trace' });
+  });
+
   it('mounts visible containers with newPlot, baseline config, metadata, and source preservation', async () => {
     const renderer = createFakeRenderer();
     const adapter = createPlotlyAdapter(renderer);
@@ -212,6 +230,11 @@ describe('Plotly theme from design tokens (gate G5)', () => {
       const relayout = createPlotlyThemeRelayout(palette);
       expect(relayout).toMatchObject({ 'font.color': palette.text, 'font.family': palette.fontFamily, 'xaxis.gridcolor': palette.border, 'yaxis.gridcolor': palette.border });
     }
+  });
+
+  it('G6: the theme relayout writes no 3D scene keys (the partial bundle has no scene subplot)', () => {
+    const keys = Object.keys(createPlotlyThemeRelayout(testPaletteA));
+    expect(keys.filter((key) => key.startsWith('scene.'))).toEqual([]);
   });
 
   it('U3: a lesson axis title does not drop the themed grid color', () => {

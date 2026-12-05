@@ -144,7 +144,7 @@ Order is by dependency. Each gate has a pass condition.
 | G3 CI | GitHub Actions running `check` + coverage + audit; branch protection on main | red PR cannot merge |
 | G4 E2E | Playwright (Chromium + WebKit, mobile viewports); axe in e2e | 0 serious axe; screenshots stored as baselines |
 | G5 Design system | Tokens (color, type scale, spacing, radius, motion), components (Button, Toggle, Select, Drawer, Card, Callout), dark/light from `prefers-color-scheme` | U1–U9 closed; all screens use tokens only |
-| G6 Performance budget | Partial Plotly bundle; budget in `bundle:report` fails the build | main chunk < 250 KB gzip; Plotly chunk < 400 KB gzip |
+| G6 Performance budget | Partial Plotly bundle; budget in `bundle:report` fails the build | main chunk < 250 KB gzip; Plotly chunk < 400 KB gzip. *Status (gate G6):* entry 86.2 KiB gzip, Plotly 353.8 KiB gzip (CI). `perf-budget.json` limits every chunk and T2, and `npm run bundle:report` fails `check` on a breach. N5: T2 8.49 MiB → 5.91 MiB. See [perf-budget.md](../testing/perf-budget.md) and ADR-0017. |
 | G7 Release | CHANGELOG, semver tag `v0.2.0-rc.1` | tag on main after G1–G6 |
 
 After G7, continue Phase 2 (MathLive first — it carries 4 of the 5 critical risks), then Phases 3–5 directly in the new design system.

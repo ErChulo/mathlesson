@@ -24,9 +24,10 @@ These ADRs capture proposed Phase 0 decisions for the MathLesson React migration
 | [ADR-0008](adr-0008-mathweaver-provenance-boundary.md) | Proposed | Defer MathWeaver inspection until after parity |
 | [ADR-0009](adr-0009-renderer-adapter-contract.md) | Proposed | Renderer adapter contract, lifecycle, fixtures, and test gates |
 | [ADR-0010](adr-0010-canonical-source-and-executable-content-policy.md) | Accepted | Canonical source ownership, DOM non-canonical enforcement, and executable content policy |
-| [ADR-0011](adr-0011-renderer-bundle-budget-policy.md) | Accepted | Renderer dynamic-import budget policy and bundle reporting |
+| [ADR-0011](adr-0011-renderer-bundle-budget-policy.md) | Accepted (budgets replaced by G6) | Renderer dynamic-import budget policy and bundle reporting; limits now in `perf-budget.json` |
 | [ADR-0012](adr-0012-delivery-targets.md) | Accepted | Two delivery targets from one tree: offline single HTML file (primary invariant) and web build for Vercel |
 | [ADR-0013](adr-0013-behavioral-parity.md) | Accepted | Parity with v4.9.22 means behavioral parity; visual redesign is allowed |
 | [ADR-0014](adr-0014-license-mit.md) | Accepted | MIT license; `.agents/` and dependencies keep their own licenses |
 | [ADR-0015](adr-0015-content-security-policy.md) | Accepted | Content-Security-Policy per delivery target: HTTP header for web, hashed `<meta>` for offline; `style-src 'unsafe-inline'` justified by Mermaid |
 | [ADR-0016](adr-0016-design-tokens.md) | Accepted | Design tokens: CSS custom properties in one file, plain-hex colors that renderers read at runtime, theme from `prefers-color-scheme` |
+| [ADR-0017](adr-0017-plotly-partial-bundle.md) | Accepted | Ship `plotly.js-basic-dist-min` (scatter, bar, pie); lessons may use only what it draws; 3D needs a new ADR |

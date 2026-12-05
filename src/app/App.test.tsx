@@ -1,9 +1,17 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App';
 import { storageKeys } from './storageKeys';
 
 describe('App shell', () => {
+  // KaTeX loads through import() since gate G6, and the Renderers section also mounts Mermaid. The
+  // first import of each in a vitest worker transforms the package (and KaTeX's CSS), which takes
+  // seconds under a full parallel run, and the KaTeX mount waits behind Mermaid's. Pay that cost
+  // here, with its own timeout, so the KaTeX test below measures the mount, not the transforms.
+  beforeAll(async () => {
+    await Promise.all([import('../renderers/katex/katexRuntime'), import('mermaid')]);
+  }, 60_000);
+
   beforeEach(() => {
     window.localStorage.clear();
     document.documentElement.removeAttribute('data-theme');
@@ -39,9 +47,13 @@ describe('App shell', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Renderers' }));
 
     expect(await screen.findByRole('heading', { name: 'Renderer container boundary' })).toBeInTheDocument();
-    await waitFor(() => {
-      expect(container.querySelector('[data-source-id="phase-2-katex-demo-display"] .katex-display')).toBeInTheDocument();
-    });
+    // The import is warm (beforeAll), but the mount still waits a microtask chain; allow for a busy worker.
+    await waitFor(
+      () => {
+        expect(container.querySelector('[data-source-id="phase-2-katex-demo-display"] .katex-display')).toBeInTheDocument();
+      },
+      { timeout: 5_000 },
+    );
   });
 
   it('persists theme and layout under the React storage keys', () => {
