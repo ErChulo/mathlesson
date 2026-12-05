@@ -1,0 +1,767 @@
+{
+  "host": "plotly.js-basic-dist-min@2.32.0",
+  "listedBy": "npm view plotly.js@2.32.0 dependencies --json",
+  "created": "2026-12-05",
+  "packages": [
+    {
+      "name": "@plotly/d3",
+      "requestedAs": "@plotly/d3",
+      "range": "3.8.1",
+      "version": "3.8.1",
+      "license": "BSD-3-Clause",
+      "files": [
+        {
+          "file": "texts/@plotly__d3@3.8.1/LICENSE",
+          "sha256": "e4796bd1fdc09e06a3683957a177d59b38aec4143df81b2d25472438f5763482",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/@plotly/d3/-/d3-3.8.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@plotly/d3-sankey",
+      "requestedAs": "@plotly/d3-sankey",
+      "range": "0.7.2",
+      "version": "0.7.2",
+      "license": "BSD-3-Clause",
+      "files": [
+        {
+          "file": "texts/@plotly__d3-sankey@0.7.2/LICENSE",
+          "sha256": "2bf785e778d67a4f5266cffcd4f2cc5bb98cde73791666e7efeb8002ba32dfa5",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/@plotly/d3-sankey/-/d3-sankey-0.7.2.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@plotly/d3-sankey-circular",
+      "requestedAs": "@plotly/d3-sankey-circular",
+      "range": "0.33.1",
+      "version": "0.33.1",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/@plotly__d3-sankey-circular@0.33.1/LICENSE",
+          "sha256": "793031003729acb6fc69e8e6c5ef754dd9f5be4e68ac1e70ced1cc7c1dabae94",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/@plotly/d3-sankey-circular/-/d3-sankey-circular-0.33.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@plotly/mapbox-gl",
+      "requestedAs": "@plotly/mapbox-gl",
+      "range": "1.13.4",
+      "version": "1.13.4",
+      "license": "BSD-3-Clause",
+      "files": [
+        {
+          "file": "texts/@plotly__mapbox-gl@1.13.4/LICENSE.txt",
+          "sha256": "dcd8c5e27012f2c0754081a51b5e742ca71f4928d557bd204ab14447b9b76f44",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/@plotly/mapbox-gl/-/mapbox-gl-1.13.4.tgz"
+        }
+      ],
+      "declaredLicense": "SEE LICENSE IN LICENSE.txt"
+    },
+    {
+      "name": "@plotly/regl",
+      "requestedAs": "regl",
+      "range": "^2.1.2",
+      "version": "2.1.2",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/@plotly__regl@2.1.2/LICENSE",
+          "sha256": "42d997d1f47c9222dec2844468fc2a4fd144c6950d698eade460e94537ddcdd3",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/@plotly/regl/-/regl-2.1.2.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@turf/area",
+      "requestedAs": "@turf/area",
+      "range": "^6.4.0",
+      "version": "6.5.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/@turf__area@6.5.0/LICENSE",
+          "sha256": "f9b32b82fd5a1d3a990526d86da97f42fb805d9f4d9f978125c4679b674fce44",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/@turf/area/-/area-6.5.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@turf/bbox",
+      "requestedAs": "@turf/bbox",
+      "range": "^6.4.0",
+      "version": "6.5.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/@turf__bbox@6.5.0/LICENSE",
+          "sha256": "f9b32b82fd5a1d3a990526d86da97f42fb805d9f4d9f978125c4679b674fce44",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/@turf/bbox/-/bbox-6.5.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "@turf/centroid",
+      "requestedAs": "@turf/centroid",
+      "range": "^6.0.2",
+      "version": "6.5.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/@turf__centroid@6.5.0/LICENSE",
+          "sha256": "f9b32b82fd5a1d3a990526d86da97f42fb805d9f4d9f978125c4679b674fce44",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/@turf/centroid/-/centroid-6.5.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "base64-arraybuffer",
+      "requestedAs": "base64-arraybuffer",
+      "range": "^1.0.2",
+      "version": "1.0.2",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/base64-arraybuffer@1.0.2/LICENSE",
+          "sha256": "f3eca6ff762533fa5a77caf954a143e48afa204668cf97dce758c45a9e006be3",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/base64-arraybuffer/-/base64-arraybuffer-1.0.2.tgz"
+        }
+      ]
+    },
+    {
+      "name": "canvas-fit",
+      "requestedAs": "canvas-fit",
+      "range": "^1.5.0",
+      "version": "1.5.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/canvas-fit@1.5.0/LICENSE.md",
+          "sha256": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/canvas-fit/-/canvas-fit-1.5.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "color-alpha",
+      "requestedAs": "color-alpha",
+      "range": "1.0.4",
+      "version": "1.0.4",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/color-alpha@1.0.4/license",
+          "sha256": "d7faad981dff71dff21e4d0cc3ffdaa67a7fe1cd4a75a50e2a7439b029d220c0",
+          "source": "repository-later",
+          "url": "https://github.com/colorjs/color-alpha/blob/0f38515cca1ff2571b43ddf7c3ad33f328df1645/license",
+          "commit": "0f38515cca1ff2571b43ddf7c3ad33f328df1645",
+          "laterThanRelease": true
+        }
+      ]
+    },
+    {
+      "name": "color-normalize",
+      "requestedAs": "color-normalize",
+      "range": "1.5.0",
+      "version": "1.5.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/color-normalize@1.5.0/LICENSE.borrowed-from-color-rgba",
+          "sha256": "aa81b6e6ec7319e1af6e32ba5544200e324266fb4a63b40762f93e3343f1ce7d",
+          "source": "borrowed",
+          "borrowedFrom": "https://github.com/colorjs/color-rgba",
+          "url": "https://github.com/colorjs/color-rgba/blob/75b3d827a5136088dc29a9b4ee72a30496b57d22/LICENSE",
+          "commit": "75b3d827a5136088dc29a9b4ee72a30496b57d22",
+          "laterThanRelease": true
+        },
+        {
+          "file": "texts/color-normalize@1.5.0/README-license-line.txt",
+          "sha256": "d1fe07295a1cde72ffca9bb92a7a85a9b4a3919c0298efc954f94587d1f8683d",
+          "source": "readme-section",
+          "url": "https://registry.npmjs.org/color-normalize/-/color-normalize-1.5.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "color-parse",
+      "requestedAs": "color-parse",
+      "range": "2.0.0",
+      "version": "2.0.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/color-parse@2.0.0/LICENSE",
+          "sha256": "af45ae40c7d031f40e77e09fd33b12700e96ea861c4a73f0dff3294d47e60a81",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/color-parse/-/color-parse-2.0.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "color-rgba",
+      "requestedAs": "color-rgba",
+      "range": "2.1.1",
+      "version": "2.1.1",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/color-rgba@2.1.1/LICENSE",
+          "sha256": "aa81b6e6ec7319e1af6e32ba5544200e324266fb4a63b40762f93e3343f1ce7d",
+          "source": "repository-later",
+          "url": "https://github.com/colorjs/color-rgba/blob/75b3d827a5136088dc29a9b4ee72a30496b57d22/LICENSE",
+          "commit": "75b3d827a5136088dc29a9b4ee72a30496b57d22",
+          "laterThanRelease": true
+        }
+      ]
+    },
+    {
+      "name": "country-regex",
+      "requestedAs": "country-regex",
+      "range": "^1.1.0",
+      "version": "1.1.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/country-regex@1.1.0/LICENSE",
+          "sha256": "295a58ae617eab21d154117b48e9875ed7be5d50d246094105af2af055a79a45",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/country-regex/-/country-regex-1.1.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "d3-force",
+      "requestedAs": "d3-force",
+      "range": "^1.2.1",
+      "version": "1.2.1",
+      "license": "BSD-3-Clause",
+      "files": [
+        {
+          "file": "texts/d3-force@1.2.1/LICENSE",
+          "sha256": "e1211892da0b0e0585b7aebe8f98c1274fba15bafe47fa1f4ee8a7a502c06304",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/d3-force/-/d3-force-1.2.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "d3-format",
+      "requestedAs": "d3-format",
+      "range": "^1.4.5",
+      "version": "1.4.5",
+      "license": "BSD-3-Clause",
+      "files": [
+        {
+          "file": "texts/d3-format@1.4.5/LICENSE",
+          "sha256": "7eea8533ea92bd8c32a901e89ecb0305890905bb12711449565ddff96891146d",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/d3-format/-/d3-format-1.4.5.tgz"
+        }
+      ]
+    },
+    {
+      "name": "d3-geo",
+      "requestedAs": "d3-geo",
+      "range": "^1.12.1",
+      "version": "1.12.1",
+      "license": "BSD-3-Clause",
+      "files": [
+        {
+          "file": "texts/d3-geo@1.12.1/LICENSE",
+          "sha256": "c3c9d41a75b64963748657932167ec4c56404b8fd557d4f89c9eeda6e2fdf39a",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/d3-geo/-/d3-geo-1.12.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "d3-geo-projection",
+      "requestedAs": "d3-geo-projection",
+      "range": "^2.9.0",
+      "version": "2.9.0",
+      "license": "BSD-3-Clause",
+      "files": [
+        {
+          "file": "texts/d3-geo-projection@2.9.0/LICENSE",
+          "sha256": "4108a126a74cc35d4d5ae39ca5d0cc926fa7c8ec40e459a0c6d3481c69decbd8",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/d3-geo-projection/-/d3-geo-projection-2.9.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "d3-hierarchy",
+      "requestedAs": "d3-hierarchy",
+      "range": "^1.1.9",
+      "version": "1.1.9",
+      "license": "BSD-3-Clause",
+      "files": [
+        {
+          "file": "texts/d3-hierarchy@1.1.9/LICENSE",
+          "sha256": "e1211892da0b0e0585b7aebe8f98c1274fba15bafe47fa1f4ee8a7a502c06304",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/d3-hierarchy/-/d3-hierarchy-1.1.9.tgz"
+        }
+      ]
+    },
+    {
+      "name": "d3-interpolate",
+      "requestedAs": "d3-interpolate",
+      "range": "^3.0.1",
+      "version": "3.0.2",
+      "license": "ISC",
+      "files": [
+        {
+          "file": "texts/d3-interpolate@3.0.2/LICENSE",
+          "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/d3-interpolate/-/d3-interpolate-3.0.2.tgz"
+        }
+      ]
+    },
+    {
+      "name": "d3-time",
+      "requestedAs": "d3-time",
+      "range": "^1.1.0",
+      "version": "1.1.0",
+      "license": "BSD-3-Clause",
+      "files": [
+        {
+          "file": "texts/d3-time@1.1.0/LICENSE",
+          "sha256": "e1211892da0b0e0585b7aebe8f98c1274fba15bafe47fa1f4ee8a7a502c06304",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/d3-time/-/d3-time-1.1.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "d3-time-format",
+      "requestedAs": "d3-time-format",
+      "range": "^2.2.3",
+      "version": "2.3.0",
+      "license": "BSD-3-Clause",
+      "files": [
+        {
+          "file": "texts/d3-time-format@2.3.0/LICENSE",
+          "sha256": "7a3cb0e5055874e67db9aa2d5fe26de23204fa994ffbad198901ffe9c812a717",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/d3-time-format/-/d3-time-format-2.3.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "fast-isnumeric",
+      "requestedAs": "fast-isnumeric",
+      "range": "^1.1.4",
+      "version": "1.1.4",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/fast-isnumeric@1.1.4/LICENSE",
+          "sha256": "71f353d5dca49bf6335eaa74ce0f92914f4b820e73a55d4277ac69a5b144a445",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/fast-isnumeric/-/fast-isnumeric-1.1.4.tgz"
+        }
+      ]
+    },
+    {
+      "name": "gl-mat4",
+      "requestedAs": "gl-mat4",
+      "range": "^1.2.0",
+      "version": "1.2.0",
+      "license": "Zlib",
+      "files": [
+        {
+          "file": "texts/gl-mat4@1.2.0/LICENSE.md",
+          "sha256": "28b772abdf0b639145dca52fb975cb322bac45ee098da1aa316d41e1d3c4493a",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/gl-mat4/-/gl-mat4-1.2.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "gl-text",
+      "requestedAs": "gl-text",
+      "range": "^1.4.0",
+      "version": "1.4.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/gl-text@1.4.0/license.md",
+          "sha256": "350454cc29b984110ff0936b4459fc8ea8f26b9b5cb7ca15664cca643577db9e",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/gl-text/-/gl-text-1.4.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "has-hover",
+      "requestedAs": "has-hover",
+      "range": "^1.0.1",
+      "version": "1.0.1",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/has-hover@1.0.1/license",
+          "sha256": "d7faad981dff71dff21e4d0cc3ffdaa67a7fe1cd4a75a50e2a7439b029d220c0",
+          "source": "repository-later",
+          "url": "https://github.com/dfcreative/has-hover/blob/d6ea395a32403b0ab54e5bb9350a59a4dbab3e00/license",
+          "commit": "d6ea395a32403b0ab54e5bb9350a59a4dbab3e00",
+          "laterThanRelease": true
+        }
+      ]
+    },
+    {
+      "name": "has-passive-events",
+      "requestedAs": "has-passive-events",
+      "range": "^1.0.0",
+      "version": "1.0.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/has-passive-events@1.0.0/license.md",
+          "sha256": "e9dd54ddece97061ebc2153110fcfeac1b0579e8556c0b07b195f004b00ff7fc",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/has-passive-events/-/has-passive-events-1.0.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "is-mobile",
+      "requestedAs": "is-mobile",
+      "range": "^4.0.0",
+      "version": "4.0.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/is-mobile@4.0.0/README-license-section.txt",
+          "sha256": "a1bd5deadb6a06dd74efa852c1b8b23f63b67f2214fbe9c8bd591da51da69268",
+          "source": "readme-section",
+          "url": "https://registry.npmjs.org/is-mobile/-/is-mobile-4.0.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "mouse-change",
+      "requestedAs": "mouse-change",
+      "range": "^1.4.0",
+      "version": "1.4.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/mouse-change@1.4.0/LICENSE",
+          "sha256": "632d884bc3370b825072b2ba58896b727fbea1f8a81c6278babbc65d7dca4954",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/mouse-change/-/mouse-change-1.4.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "mouse-event-offset",
+      "requestedAs": "mouse-event-offset",
+      "range": "^3.0.2",
+      "version": "3.0.2",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/mouse-event-offset@3.0.2/LICENSE.md",
+          "sha256": "91515553fda3d86e82454bab0eb876a2cb9a31c0dcb8be640870fed624e53697",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/mouse-event-offset/-/mouse-event-offset-3.0.2.tgz"
+        }
+      ]
+    },
+    {
+      "name": "mouse-wheel",
+      "requestedAs": "mouse-wheel",
+      "range": "^1.2.0",
+      "version": "1.2.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/mouse-wheel@1.2.0/LICENSE",
+          "sha256": "632d884bc3370b825072b2ba58896b727fbea1f8a81c6278babbc65d7dca4954",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/mouse-wheel/-/mouse-wheel-1.2.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "native-promise-only",
+      "requestedAs": "native-promise-only",
+      "range": "^0.8.1",
+      "version": "0.8.1",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/native-promise-only@0.8.1/LICENSE-from-web-page.txt",
+          "sha256": "613405a39fbf9ca4ccc0f490e0c79ae6bb70b75b86b98b4383051f0bf74872db",
+          "source": "web-page",
+          "url": "https://getify.mit-license.org/",
+          "retrieved": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "name": "parse-svg-path",
+      "requestedAs": "parse-svg-path",
+      "range": "^0.1.2",
+      "version": "0.1.2",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/parse-svg-path@0.1.2/License",
+          "sha256": "2d5ffdfe09268750ba687a149db8392038772e7f156db3a98b615a7de0cab76e",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/parse-svg-path/-/parse-svg-path-0.1.2.tgz"
+        }
+      ]
+    },
+    {
+      "name": "point-in-polygon",
+      "requestedAs": "point-in-polygon",
+      "range": "^1.1.0",
+      "version": "1.1.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/point-in-polygon@1.1.0/LICENSE",
+          "sha256": "a38ee3303e4f0cdffb18ca280b58b856dbc1bf916b0bb6018efc057ed2dcabbd",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/point-in-polygon/-/point-in-polygon-1.1.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "polybooljs",
+      "requestedAs": "polybooljs",
+      "range": "^1.2.0",
+      "version": "1.2.2",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/polybooljs@1.2.2/LICENSE",
+          "sha256": "6a3969e97bc3b992c17bfdcd6fcabd9b5688650cc0078235d512c014e86b716e",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/polybooljs/-/polybooljs-1.2.2.tgz"
+        }
+      ]
+    },
+    {
+      "name": "probe-image-size",
+      "requestedAs": "probe-image-size",
+      "range": "^7.2.3",
+      "version": "7.5.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/probe-image-size@7.5.0/LICENSE",
+          "sha256": "95e3f7f0e81e9b4940cdfaa1956aaff5e4dfd2fb1565041e7c78eb9a606f23e3",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/probe-image-size/-/probe-image-size-7.5.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "regl-error2d",
+      "requestedAs": "regl-error2d",
+      "range": "^2.0.12",
+      "version": "2.0.12",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/regl-error2d@2.0.12/license",
+          "sha256": "2907ee84b30a5ca0f0fb134e24f60daf292a598bf5819e418eb2eb2b32262ed8",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/regl-error2d/-/regl-error2d-2.0.12.tgz"
+        }
+      ]
+    },
+    {
+      "name": "regl-line2d",
+      "requestedAs": "regl-line2d",
+      "range": "^3.1.3",
+      "version": "3.1.4",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/regl-line2d@3.1.4/license",
+          "sha256": "2907ee84b30a5ca0f0fb134e24f60daf292a598bf5819e418eb2eb2b32262ed8",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/regl-line2d/-/regl-line2d-3.1.4.tgz"
+        },
+        {
+          "file": "texts/regl-line2d@3.1.4/license.md",
+          "sha256": "2907ee84b30a5ca0f0fb134e24f60daf292a598bf5819e418eb2eb2b32262ed8",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/regl-line2d/-/regl-line2d-3.1.4.tgz"
+        }
+      ]
+    },
+    {
+      "name": "regl-scatter2d",
+      "requestedAs": "regl-scatter2d",
+      "range": "^3.3.1",
+      "version": "3.4.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/regl-scatter2d@3.4.0/license",
+          "sha256": "2907ee84b30a5ca0f0fb134e24f60daf292a598bf5819e418eb2eb2b32262ed8",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/regl-scatter2d/-/regl-scatter2d-3.4.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "regl-splom",
+      "requestedAs": "regl-splom",
+      "range": "^1.0.14",
+      "version": "1.0.14",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/regl-splom@1.0.14/license.md",
+          "sha256": "350454cc29b984110ff0936b4459fc8ea8f26b9b5cb7ca15664cca643577db9e",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/regl-splom/-/regl-splom-1.0.14.tgz"
+        }
+      ]
+    },
+    {
+      "name": "strongly-connected-components",
+      "requestedAs": "strongly-connected-components",
+      "range": "^1.0.1",
+      "version": "1.0.1",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/strongly-connected-components@1.0.1/LICENSE",
+          "sha256": "e67aed7df22dc8031e4fcf5338fe91cb33e3817e5c58a99a2a2802eea9069791",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/strongly-connected-components/-/strongly-connected-components-1.0.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "superscript-text",
+      "requestedAs": "superscript-text",
+      "range": "^1.0.0",
+      "version": "1.0.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/superscript-text@1.0.0/LICENSE",
+          "sha256": "632d884bc3370b825072b2ba58896b727fbea1f8a81c6278babbc65d7dca4954",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/superscript-text/-/superscript-text-1.0.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "svg-path-sdf",
+      "requestedAs": "svg-path-sdf",
+      "range": "^1.1.3",
+      "version": "1.1.3",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/svg-path-sdf@1.1.3/LICENSE",
+          "sha256": "bd00fb23cb5881bc49a1498e1c3056bf2a8f25e0d2b53966258568060b57cb32",
+          "source": "repository-later",
+          "url": "https://github.com/dy/svg-path-sdf/blob/dbd29506311c1d2e5bae371e4069a83ef5182728/LICENSE",
+          "commit": "dbd29506311c1d2e5bae371e4069a83ef5182728",
+          "laterThanRelease": true
+        }
+      ]
+    },
+    {
+      "name": "tinycolor2",
+      "requestedAs": "tinycolor2",
+      "range": "^1.4.2",
+      "version": "1.6.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/tinycolor2@1.6.0/LICENSE",
+          "sha256": "c6cb470a9ba0a50d57611aeec1f31da609c5aefdbee8eac7f289bcb0e30625fa",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/tinycolor2/-/tinycolor2-1.6.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "to-px",
+      "requestedAs": "to-px",
+      "range": "1.0.1",
+      "version": "1.0.1",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/to-px@1.0.1/LICENSE",
+          "sha256": "632d884bc3370b825072b2ba58896b727fbea1f8a81c6278babbc65d7dca4954",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/to-px/-/to-px-1.0.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "topojson-client",
+      "requestedAs": "topojson-client",
+      "range": "^3.1.0",
+      "version": "3.1.0",
+      "license": "ISC",
+      "files": [
+        {
+          "file": "texts/topojson-client@3.1.0/LICENSE",
+          "sha256": "4c4d15b635e04e691825a76db7d33f7f2033b55669a7430011694f31e6c65999",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/topojson-client/-/topojson-client-3.1.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "webgl-context",
+      "requestedAs": "webgl-context",
+      "range": "^2.2.0",
+      "version": "2.2.0",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/webgl-context@2.2.0/LICENSE.md",
+          "sha256": "91515553fda3d86e82454bab0eb876a2cb9a31c0dcb8be640870fed624e53697",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/webgl-context/-/webgl-context-2.2.0.tgz"
+        }
+      ]
+    },
+    {
+      "name": "world-calendars",
+      "requestedAs": "world-calendars",
+      "range": "^1.0.3",
+      "version": "1.0.4",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "texts/world-calendars@1.0.4/LICENSE",
+          "sha256": "61b072bb9553d8840cc44a3fe259b890566c3cf85b0907a043f2d73ffc802c36",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/world-calendars/-/world-calendars-1.0.4.tgz"
+        }
+      ]
+    }
+  ]
+}

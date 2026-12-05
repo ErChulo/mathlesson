@@ -2,10 +2,6 @@
 
 T1 is the web build (`dist/`). T2 is the offline single file (ADR-0012).
 
-## Blocker For v0.2.0-rc.1
-
-**Do not tag yet.** [ADR-0014](../architecture/adr/adr-0014-license-mit.md) requires the builds to ship third-party license notices before the first release, and they do not. A separate pull request must fix this and be merged first.
-
 ## Before Tagging
 
 1. The release pull request is merged into `main`. It sets the version in `package.json` and `package-lock.json` (`npm version <version> --no-git-tag-version`) and adds the `CHANGELOG.md` section.
@@ -36,4 +32,4 @@ npm run build
 
 ## Where The T2 File Is
 
-`dist-offline/index.html`. It opens from `file://`. It is a local build output: it is not committed, and CI does not upload it.
+`dist-offline/index.html`. It opens from `file://` and carries the third-party notices; T1 ships them as `dist/THIRD-PARTY-NOTICES.txt` ([ADR-0014](../architecture/adr/adr-0014-license-mit.md)). It is a local build output: it is not committed, and CI does not upload it.
