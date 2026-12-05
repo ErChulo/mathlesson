@@ -69,7 +69,17 @@ describe('S1 payloads through the SVG adapter', () => {
   });
 });
 
+/** The positioning test from the PR #24 review: matches anywhere, inside quotes too. */
+const positioningAnywhere = /(?:^|[^\w-])(?:position|inset(?:-[a-z]+)*|top|right|bottom|left|z-index)\s*:/i;
+
 describe('N1 positioning styles', () => {
+  it.each(Object.entries(n1Payloads))('N1 corpus %s: no positioning text survives in the style attribute', (_name, payload) => {
+    const style = mountLessonSvg(payload).querySelector('svg')?.getAttribute('style') ?? '';
+
+    expect(style).not.toMatch(positioningAnywhere);
+    expect(style).not.toMatch(/[\n\r\f]/);
+  });
+
   it('strips position, inset, offsets and z-index from lesson SVG and keeps other declarations', () => {
     const svg = mountLessonSvg(n1Payloads.fixedOverlay).querySelector('svg');
     const style = svg?.getAttribute('style') ?? '';

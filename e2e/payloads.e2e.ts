@@ -67,24 +67,25 @@ for (const target of targetIds) {
       }
     });
 
-    test('N1: an inline position:fixed SVG stays inside its block', async ({ page }) => {
-      await openFixture(page, target);
-      const name = Object.keys(n1Payloads)[0];
-      const svg = page.locator(`[data-payload="${name}"] svg`);
-      await expect(svg).toBeAttached();
+    for (const name of Object.keys(n1Payloads)) {
+      test(`N1 ${name}: an inline position:fixed SVG stays inside its block`, async ({ page }) => {
+        await openFixture(page, target);
+        const svg = page.locator(`[data-payload="${name}"] svg`);
+        await expect(svg).toBeAttached();
 
-      const position = await svg.evaluate((node) => getComputedStyle(node).position);
-      expect(position).not.toBe('fixed');
+        const position = await svg.evaluate((node) => getComputedStyle(node).position);
+        expect(position).not.toBe('fixed');
 
-      const box = await svg.boundingBox();
-      const viewport = page.viewportSize()!;
-      expect(box, 'the SVG has a layout box').not.toBeNull();
-      expect(box!.width * box!.height, 'the SVG does not cover the viewport').toBeLessThan((viewport.width * viewport.height) / 2);
+        const box = await svg.boundingBox();
+        const viewport = page.viewportSize()!;
+        expect(box, 'the SVG has a layout box').not.toBeNull();
+        expect(box!.width * box!.height, 'the SVG does not cover the viewport').toBeLessThan((viewport.width * viewport.height) / 2);
 
-      // Nothing from the payload sits on top of the page header.
-      const header = await page.locator('.topbar').boundingBox();
-      const onTop = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('.topbar') !== null, [header!.x + 5, header!.y + 5]);
-      expect(onTop, 'the page header is not covered').toBe(true);
-    });
+        // Nothing from the payload sits on top of the page header.
+        const header = await page.locator('.topbar').boundingBox();
+        const onTop = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('.topbar') !== null, [header!.x + 5, header!.y + 5]);
+        expect(onTop, 'the page header is not covered').toBe(true);
+      });
+    }
   });
 }
