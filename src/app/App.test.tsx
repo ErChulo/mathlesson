@@ -30,7 +30,7 @@ describe('App shell', () => {
 
     const group = screen.getByRole('group', { name: 'Shell controls' });
     expect(group).toHaveClass('topbar-actions');
-    expect(group).toContainElement(screen.getByRole('button', { name: /Theme: dark/i }));
+    expect(group).toContainElement(screen.getByRole('button', { name: 'Dark theme' }));
   });
 
   it('mounts the KaTeX adapter in the renderer placeholder panel', async () => {
@@ -47,9 +47,9 @@ describe('App shell', () => {
   it('persists theme and layout under the React storage keys', () => {
     render(<App />);
 
-    fireEvent.click(screen.getByRole('button', { name: /Theme: dark/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Sidebar: expanded/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Wide content/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Dark theme' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Collapsed' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Wide content' }));
 
     expect(window.localStorage.getItem(storageKeys.theme)).toBe('"light"');
     expect(window.localStorage.getItem(storageKeys.layout)).toBe(JSON.stringify({ sidebar: 'collapsed', wide: true }));

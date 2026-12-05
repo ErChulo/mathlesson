@@ -1,0 +1,169 @@
+/*
+ * Design tokens: the one place for design values (gate G5, ADR-0016, docs/design/design-system.md).
+ * Component CSS uses var(--…) only; `npm run safety:guard` enforces it (tools/analysis/css-token-lint.mjs).
+ *
+ * Rules:
+ * - Every --color-* value is plain hex (#rrggbb or #rrggbbaa). Mermaid and Plotly read these values
+ *   through getComputedStyle (src/design/readTokens.ts) and must be able to parse them.
+ * - The dark and light blocks define the same --color-* and --shadow-* names.
+ */
+
+:root {
+  /* Primitive scales. Components use the semantic tokens below, which point here. */
+  --space-05: 0.125rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 3rem;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+
+  /* Type */
+  --font-family-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-size-label: var(--font-size-xs);
+  --font-size-caption-sm: var(--font-size-xs);
+  --font-size-chip: var(--font-size-xs);
+  --font-size-note: var(--font-size-sm);
+  --font-size-caption: var(--font-size-sm);
+  --font-size-body: clamp(var(--font-size-md), 2vw, var(--font-size-lg));
+  /* U9: one line for a short heading at desktop widths. */
+  --font-size-display: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  --font-weight-bold: 700;
+  --font-weight-heavy: 800;
+  --line-height-display: 1.1;
+  --line-height-body: 1.7;
+  --letter-spacing-label: 0.08em;
+  --letter-spacing-display: -0.02em;
+
+  /* Spacing (semantic) */
+  --space-hairline: var(--space-05);
+  --space-eyebrow: var(--space-1);
+  --space-stack-xs: var(--space-1);
+  --space-chip-y: var(--space-1);
+  --space-chip-x: var(--space-3);
+  --space-stack-sm: var(--space-2);
+  --space-inline-sm: var(--space-2);
+  --space-control-y: var(--space-2);
+  --space-field-y: var(--space-3);
+  --space-collapsed-x: var(--space-3);
+  --space-field-x: var(--space-3);
+  --space-stack-md: var(--space-3);
+  --space-logo-gap: var(--space-3);
+  --space-menu-top: var(--space-3);
+  --space-eyebrow-bottom: var(--space-3);
+  --space-control-x: var(--space-4);
+  --space-inset: var(--space-4);
+  --space-block: var(--space-5);
+  --space-sidebar: var(--space-5);
+  --space-heading-bottom: var(--space-5);
+  --space-topbar-x: var(--space-6);
+  --space-topbar-y-mobile: var(--space-3);
+  --space-logo-bottom: var(--space-6);
+  --space-card: clamp(var(--space-6), 4vw, var(--space-8));
+  --space-section: var(--space-7);
+  /* Clears the fixed mobile menu button: its left offset plus its width. */
+  --space-topbar-menu: 6.25rem;
+  --space-segment: var(--space-05);
+
+  /* Radius */
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --motion-duration-base: 180ms;
+  --motion-duration-instant: 0s;
+  --motion-easing-standard: ease;
+  --motion-iterations-reduced: 1;
+
+  /* Stacking */
+  --z-topbar: 10;
+  --z-backdrop: 15;
+  --z-sidebar: 20;
+  --z-menu: 40;
+
+  /* Layout */
+  --layout-sidebar: 280px;
+  --layout-sidebar-collapsed: 84px;
+  --layout-drawer: 22rem;
+  --layout-drawer-max: 86vw;
+  --layout-content: 980px;
+  --layout-content-wide: 1280px;
+  --layout-card-min-height: 22rem;
+  --layout-plot-min: 18rem;
+  --layout-media-min-height: 12rem;
+  --layout-logo: 2.5rem;
+  --layout-display-measure: 24ch;
+  --layout-text-measure: 68ch;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+}
+
+/* prefers-reduced-motion: every duration token becomes 0. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-base: 0s;
+  }
+}
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0d1117;
+  --color-surface: #161b22;
+  --color-surface-raised: #1f2937;
+  --color-surface-sidebar: #161b22;
+  --color-surface-topbar: #0d1117;
+  --color-surface-card: #161b22;
+  --color-surface-math: #253847;
+  --color-surface-diagram: #233443;
+  --color-surface-block: #233341;
+  --color-surface-media: #0c0f13;
+  --color-surface-active: #2c4b5a;
+  --color-border: #303846;
+  --color-border-accent: #4e99a8;
+  --color-border-warning: #967c35;
+  --color-text: #e6edf3;
+  --color-text-muted: #9ca3af;
+  --color-accent: #67e8f9;
+  --color-accent-strong: #22d3ee;
+  --color-on-accent: #001018;
+  --color-warning: #fbbf24;
+  --color-focus-ring: #67e8f959;
+  --color-backdrop: #0000008c;
+  --shadow-lg: 0 24px 80px #00000059;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f4f7fb;
+  --color-surface: #ffffff;
+  --color-surface-raised: #edf3fb;
+  --color-surface-sidebar: #ffffff;
+  --color-surface-topbar: #f4f7fb;
+  --color-surface-card: #ffffff;
+  --color-surface-math: #dae8f4;
+  --color-surface-diagram: #dfebf6;
+  --color-surface-block: #e1ecf6;
+  --color-surface-media: #8c8c8c;
+  --color-surface-active: #e0f2fe;
+  --color-border: #cfd9e8;
+  --color-border-accent: #5f9bc1;
+  --color-border-warning: #b89e78;
+  --color-text: #111827;
+  --color-text-muted: #5b6472;
+  --color-accent: #0369a1;
+  --color-accent-strong: #075985;
+  --color-on-accent: #ffffff;
+  --color-warning: #92400e;
+  --color-focus-ring: #0369a159;
+  --color-backdrop: #0000008c;
+  --shadow-lg: 0 22px 70px #0f172a24;
+}

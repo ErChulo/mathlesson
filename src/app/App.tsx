@@ -1,15 +1,17 @@
-import { startTransition, useCallback, useEffect, useState } from 'react';
+import { startTransition, useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { KaTeXBlock } from '../components/renderers/KaTeXBlock';
 import { MediaBlock } from '../components/renderers/MediaBlock';
 import { MermaidBlock } from '../components/renderers/MermaidBlock';
 import { PlotlyBlock } from '../components/renderers/PlotlyBlock';
 import { SvgBlock } from '../components/renderers/SvgBlock';
+import { mobileMediaQuery } from '../design/breakpoints';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { usePersistentJsonState, usePersistentRawState } from '../hooks/usePersistentState';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import {
   defaultLayoutState,
   isLayoutState,
-  isThemeName,
+  isStoredTheme,
   type LayoutState,
   type SidebarMode,
   type ThemeName,
@@ -25,20 +27,22 @@ import {
   type ShellSection,
 } from './phaseOneData';
 
-const sidebarModes: SidebarMode[] = ['expanded', 'collapsed', 'hidden'];
+const sidebarModes: Array<{ mode: SidebarMode; label: string }> = [
+  { mode: 'expanded', label: 'Expanded' },
+  { mode: 'collapsed', label: 'Collapsed' },
+  { mode: 'hidden', label: 'Hidden' },
+];
+const lightSchemeQuery = '(prefers-color-scheme: light)';
+const focusableSelector = 'button:not([disabled]), select:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
+
+function focusablesIn(container: HTMLElement | null): HTMLElement[] {
+  return container ? [...container.querySelectorAll<HTMLElement>(focusableSelector)] : [];
+}
 
 function isAdvancedOpenValue(value: string): boolean {
   return value === '1' || value === '0';
 }
 
-function nextSidebarMode(current: SidebarMode): SidebarMode {
-  const index = sidebarModes.indexOf(current);
-  return sidebarModes[(index + 1) % sidebarModes.length];
-}
-
-function nextTheme(current: ThemeName): ThemeName {
-  return current === 'dark' ? 'light' : 'dark';
-}
 
 export function App() {
   const [lessonKey, setLessonKey] = usePersistentJsonState(storageKeys.lesson, firstLessonKey, isKnownLessonKey);
@@ -49,7 +53,10 @@ export function App() {
     lesson.sections[0].id,
     isLessonPanelId,
   );
-  const [theme, setTheme] = usePersistentJsonState<ThemeName>(storageKeys.theme, 'dark', isThemeName);
+  // U6: a stored theme is the user's explicit choice. Without one, the theme follows the OS.
+  const [storedTheme, setStoredTheme] = usePersistentJsonState<ThemeName | null>(storageKeys.theme, null, isStoredTheme);
+  const systemLight = useMediaQuery(lightSchemeQuery);
+  const theme: ThemeName = storedTheme ?? (systemLight ? 'light' : 'dark');
   const [layout, setLayout] = usePersistentJsonState<LayoutState>(
     storageKeys.layout,
     defaultLayoutState,
@@ -62,13 +69,20 @@ export function App() {
   );
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const reducedMotion = useReducedMotion();
+  const isMobile = useMediaQuery(mobileMediaQuery);
+  const drawerOpen = isMobile && mobileSidebarOpen;
+  const sidebarRef = useRef<HTMLElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const drawerWasOpen = useRef(false);
 
   const activeSection = lesson.sections.find((section) => section.id === activePanelId);
   const activeAdvancedPanel = advancedPanels.find((panel) => panel.id === activePanelId);
   const activePanel = activeSection ?? activeAdvancedPanel ?? lesson.sections[0];
   const advancedOpen = advancedOpenRaw === '1';
 
-  useEffect(() => {
+  // A layout effect: the theme is on <html> before the first paint, and before renderer
+  // effects read the tokens (src/design/tokens.ts).
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
@@ -93,6 +107,41 @@ export function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileSidebarOpen]);
 
+  // U5: focus moves into the open drawer and back to the menu button when it closes. This and
+  // the focus guard below do not rely on `inert` (Safari < 15.5 ignores it); `inert` is an extra layer.
+  useEffect(() => {
+    if (drawerOpen) focusablesIn(sidebarRef.current)[0]?.focus();
+    else if (drawerWasOpen.current && isMobile) menuButtonRef.current?.focus();
+    drawerWasOpen.current = drawerOpen;
+  }, [drawerOpen, isMobile]);
+
+  useEffect(() => {
+    if (!drawerOpen) return undefined;
+
+    function keepFocusInDrawer(event: FocusEvent) {
+      const drawer = sidebarRef.current;
+      if (drawer && event.target instanceof Node && !drawer.contains(event.target)) focusablesIn(drawer)[0]?.focus();
+    }
+
+    document.addEventListener('focusin', keepFocusInDrawer);
+    return () => document.removeEventListener('focusin', keepFocusInDrawer);
+  }, [drawerOpen]);
+
+  function wrapDrawerFocus(event: ReactKeyboardEvent<HTMLElement>) {
+    if (!drawerOpen || event.key !== 'Tab') return;
+    const items = focusablesIn(sidebarRef.current);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   function activatePanel(panelId: string) {
     startTransition(() => setActivePanelId(panelId));
     setMobileSidebarOpen(false);
@@ -104,8 +153,8 @@ export function App() {
     setMobileSidebarOpen(false);
   }
 
-  function cycleSidebar() {
-    setLayout((current) => ({ ...current, sidebar: nextSidebarMode(current.sidebar) }));
+  function setSidebarMode(sidebar: SidebarMode) {
+    setLayout((current) => ({ ...current, sidebar }));
   }
 
   function toggleWideContent() {
@@ -128,15 +177,23 @@ export function App() {
   return (
     <div className={appClassName}>
       <button
+        ref={menuButtonRef}
         aria-label="Open navigation menu"
         className="mobile-menu-button"
+        inert={drawerOpen}
         type="button"
         onClick={() => setMobileSidebarOpen(true)}
       >
         Menu
       </button>
 
-      <aside className="sidebar" aria-label="Lesson navigation">
+      <aside
+        ref={sidebarRef}
+        className="sidebar"
+        aria-label="Lesson navigation"
+        inert={isMobile && !mobileSidebarOpen}
+        onKeyDown={wrapDrawerFocus}
+      >
         <div className="sidebar-logo">
           <span className="logo-mark">ML</span>
           <span>
@@ -201,7 +258,7 @@ export function App() {
         />
       ) : null}
 
-      <header className="topbar">
+      <header className="topbar" inert={drawerOpen}>
         <div>
           <p className="eyebrow">Phase 1 shell</p>
           <div className="breadcrumb">
@@ -212,19 +269,28 @@ export function App() {
         </div>
         <div className="topbar-actions" role="group" aria-label="Shell controls">
           <span className="status-chip">v4.9.22 baseline preserved</span>
-          <button type="button" onClick={() => setTheme(nextTheme(theme))}>
-            Theme: {theme}
+          <button
+            type="button"
+            className="toggle"
+            aria-pressed={theme === 'dark'}
+            onClick={() => setStoredTheme(theme === 'dark' ? 'light' : 'dark')}
+          >
+            Dark theme
           </button>
-          <button type="button" onClick={cycleSidebar}>
-            Sidebar: {layout.sidebar}
-          </button>
-          <button type="button" onClick={toggleWideContent}>
-            {layout.wide ? 'Standard width' : 'Wide content'}
+          <div className="segmented layout-control" role="group" aria-label="Sidebar">
+            {sidebarModes.map(({ mode, label }) => (
+              <button key={mode} type="button" className="toggle" aria-pressed={layout.sidebar === mode} onClick={() => setSidebarMode(mode)}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <button type="button" className="toggle layout-control" aria-pressed={layout.wide} onClick={toggleWideContent}>
+            Wide content
           </button>
         </div>
       </header>
 
-      <main className="content" id="content" tabIndex={-1}>
+      <main className="content" id="content" tabIndex={-1} inert={drawerOpen}>
         <section className="panel-card" aria-labelledby="panel-heading">
           {'heading' in activePanel ? (
             <LessonPanel lessonId={lesson.key} layoutKey={`${layout.sidebar}:${layout.wide}`} section={activePanel} theme={theme} />

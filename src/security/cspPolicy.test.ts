@@ -108,4 +108,15 @@ describe('built targets carry the expected CSP', () => {
     expect(readMetaCsp(html)).toEqual([expectedOffline(hashes)]);
     expect(verifyBuiltHtml(html, 'offline')).toEqual([]);
   });
+
+  it.each(['dist/index.html', 'dist-offline/index.html'])(
+    'U8: %s declares a data: favicon (allowed by img-src data:), so no browser asks for /favicon.ico',
+    (path) => {
+      const html = readBuilt(path);
+      const icons = [...html.matchAll(/<link\b[^>]*\brel="icon"[^>]*>/g)].map((match) => match[0]);
+      expect(icons).toHaveLength(1);
+      expect(icons[0]).toMatch(/\bhref="data:image\/svg\+xml,/);
+      expect(verifyBuiltHtml(html, path.startsWith('dist-offline') ? 'offline' : 'web')).toEqual([]);
+    },
+  );
 });

@@ -1,10 +1,11 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   createPlotlyAdapter,
   type PlotlyRenderer,
   type PlotlySource,
 } from '../../renderers/plotly/plotlyAdapter';
+import { tokenPalettes } from '../../test/palettes';
 import { PlotlyBlock } from './PlotlyBlock';
 
 function createFakeRenderer(): PlotlyRenderer {
@@ -79,5 +80,37 @@ describe('PlotlyBlock', () => {
 
     expect(await screen.findByRole('status')).toHaveTextContent('Plotly source must include at least one trace.');
     expect(container.querySelector('[data-source-id="test-plotly"]')).not.toHaveAttribute('data-source-plotly');
+  });
+});
+
+describe('PlotlyBlock theme (gate G5)', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    document.documentElement.removeAttribute('data-theme');
+  });
+
+  it('a theme toggle re-renders the chart with the token palette of the new theme', async () => {
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(640);
+    const renderer = createFakeRenderer();
+    const adapter = createPlotlyAdapter(renderer);
+    document.documentElement.dataset.theme = 'dark';
+    const { rerender } = render(
+      <PlotlyBlock adapter={adapter} layoutKey="expanded:false" lessonId="demo" sectionId="plotly-renderer" source={source} theme="dark" />,
+    );
+    await waitFor(() => expect(renderer.newPlot).toHaveBeenCalledTimes(1));
+    const firstLayout = vi.mocked(renderer.newPlot).mock.calls[0][2] as { font: { color: string }; xaxis: { gridcolor: string } };
+    expect(firstLayout.font.color).toBe(tokenPalettes.dark.text);
+    expect(firstLayout.xaxis.gridcolor).toBe(tokenPalettes.dark.border);
+    // Let the mount promise settle, as it has long before a person can toggle the theme.
+    await act(async () => undefined);
+
+    document.documentElement.dataset.theme = 'light';
+    rerender(<PlotlyBlock adapter={adapter} layoutKey="expanded:false" lessonId="demo" sectionId="plotly-renderer" source={source} theme="light" />);
+
+    // A theme change re-creates the chart (the unmount effect depends on theme).
+    await waitFor(() => expect(renderer.newPlot).toHaveBeenCalledTimes(2));
+    const nextLayout = vi.mocked(renderer.newPlot).mock.calls[1][2] as { font: { color: string }; xaxis: { gridcolor: string } };
+    expect(nextLayout.font.color).toBe(tokenPalettes.light.text);
+    expect(nextLayout.xaxis.gridcolor).toBe(tokenPalettes.light.border);
   });
 });

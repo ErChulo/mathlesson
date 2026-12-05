@@ -1,5 +1,5 @@
 import { createAdapterDiagnostic, getSourceExcerpt } from '../core/diagnostics';
-import type { AdapterDiagnostic, AdapterValidation, ExportTarget, RendererAdapter, RendererContext } from '../core/types';
+import type { AdapterDiagnostic, AdapterValidation, ExportTarget, RendererAdapter, RendererContext, RendererPalette } from '../core/types';
 
 const PLOTLY_ADAPTER_ID = 'plotly' as const;
 const minimumUsableWidth = 40;
@@ -42,18 +42,6 @@ export type PlotlyInstance = {
 
 const mountedInstances = new WeakMap<HTMLElement, PlotlyInstance>();
 
-const themePalettes = {
-  dark: {
-    text: '#e6edf3',
-    muted: '#9ca3af',
-    border: '#303846',
-  },
-  light: {
-    text: '#111827',
-    muted: '#5b6472',
-    border: '#cfd9e8',
-  },
-} satisfies Record<RendererContext['theme'], Record<string, string>>;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
@@ -167,23 +155,29 @@ function validatePlotly(source: unknown): AdapterValidation<PlotlySource> {
   return { ok: true, source: { ...source, sourceId: source.sourceId.trim(), plotId: source.plotId.trim() }, diagnostics: [] };
 }
 
-export function createPlotlyBaseLayout(theme: RendererContext['theme']): PlotlyLayout {
-  const palette = themePalettes[theme];
+const FONT_SIZE = 12;
+const MARGIN_TOP = 16;
+// Room for a title line above the plot area (U3): the title sits in the top margin.
+const MARGIN_TOP_TITLED = FONT_SIZE * 4;
+
+/** Colors and font come from the design tokens (src/styles/tokens.css), never from a copy here. */
+export function createPlotlyBaseLayout(palette: RendererPalette): PlotlyLayout {
+  const axis = { gridcolor: palette.border, zerolinecolor: palette.border, color: palette.muted, linecolor: palette.border };
   return {
     paper_bgcolor: 'rgba(0,0,0,0)',
     plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { color: palette.text, family: 'Segoe UI,system-ui,sans-serif', size: 12 },
-    margin: { t: 10, b: 48, l: 48, r: 16 },
-    xaxis: { gridcolor: palette.border, zerolinecolor: palette.border, color: palette.muted, linecolor: palette.border },
-    yaxis: { gridcolor: palette.border, zerolinecolor: palette.border, color: palette.muted, linecolor: palette.border },
+    font: { color: palette.text, family: palette.fontFamily, size: FONT_SIZE },
+    margin: { t: MARGIN_TOP, b: 48, l: 48, r: 16 },
+    xaxis: { ...axis },
+    yaxis: { ...axis },
     legend: { bgcolor: 'rgba(0,0,0,0)', bordercolor: palette.border, font: { color: palette.text } },
   };
 }
 
-export function createPlotlyThemeRelayout(theme: RendererContext['theme']): PlotlyLayout {
-  const palette = themePalettes[theme];
+export function createPlotlyThemeRelayout(palette: RendererPalette): PlotlyLayout {
   return {
     'font.color': palette.text,
+    'font.family': palette.fontFamily,
     'xaxis.gridcolor': palette.border,
     'xaxis.zerolinecolor': palette.border,
     'xaxis.color': palette.muted,
@@ -207,10 +201,23 @@ export function createPlotlyThemeRelayout(theme: RendererContext['theme']): Plot
   };
 }
 
-function createPlotlyLayout(source: PlotlySource, context: RendererContext): PlotlyLayout {
-  const layout: PlotlyLayout = { ...createPlotlyBaseLayout(context.theme), ...(source.layout ?? {}) };
+// Lesson layout objects that would otherwise replace a whole themed object (U3: a lesson
+// `xaxis: { title }` used to drop the themed grid color). They merge one level deep.
+const mergedLayoutKeys = ['font', 'margin', 'xaxis', 'yaxis', 'legend'] as const;
+
+export function createPlotlyLayout(source: PlotlySource, context: RendererContext): PlotlyLayout {
+  const base = createPlotlyBaseLayout(context.palette);
+  const lesson = source.layout ?? {};
+  const layout: PlotlyLayout = { ...base, ...lesson };
+  for (const key of mergedLayoutKeys) {
+    if (isRecord(base[key]) && isRecord(lesson[key])) layout[key] = { ...base[key], ...lesson[key] };
+  }
   if (source.height !== undefined && layout.height === undefined) layout.height = source.height;
   if (source.title && layout.title === undefined) layout.title = { text: source.title };
+  const margin = layout.margin as Record<string, unknown>;
+  if (layout.title !== undefined && !(isRecord(lesson.margin) && 't' in lesson.margin)) {
+    layout.margin = { ...margin, t: MARGIN_TOP_TITLED };
+  }
   return layout;
 }
 
@@ -386,7 +393,7 @@ export function createPlotlyAdapter(rendererProvider: PlotlyRendererProvider): R
     if (mountedInstances.get(container) !== instance || !instance.renderer || !instance.mounted) return;
 
     try {
-      const relayoutResult = instance.renderer.relayout(container, createPlotlyThemeRelayout(context.theme));
+      const relayoutResult = instance.renderer.relayout(container, createPlotlyThemeRelayout(context.palette));
       if (relayoutResult instanceof Promise) {
         reportAsyncPlotlyError(instance.source, context, 'plotly-relayout-error', 'Plotly theme relayout failed.', relayoutResult);
       }

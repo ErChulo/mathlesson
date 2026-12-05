@@ -1,3 +1,4 @@
+import { testPaletteA } from '../../test/palettes';
 import { describe, expect, it } from 'vitest';
 import type { AdapterDiagnostic, RendererContext } from '../core/types';
 import { svgAdapter, type SvgSource } from './svgAdapter';
@@ -11,6 +12,7 @@ function createContext(diagnostics: AdapterDiagnostic[] = []): RendererContext {
     phase: 'app',
     theme: 'dark',
     reducedMotion: false,
+    palette: testPaletteA,
     isMobile: false,
     isVisible: true,
     containerSize: { width: 240, height: 240 },

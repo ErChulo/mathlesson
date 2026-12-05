@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { lintCsp } from './csp-lint.mjs';
+import { lintCssTokens, TOKENS_FILE } from './css-token-lint.mjs';
 
 // An alternative root can be passed for testing the guard itself.
 const root = process.argv[2]
@@ -139,6 +140,14 @@ if (existsSync(sourceIndex)) {
 for (const [label, csp] of cspSources) {
   for (const problem of lintCsp(csp)) failures.push(`${label}: ${problem}`);
 }
+
+// Design tokens (gate G5, ADR-0016): component CSS uses tokens only, and tokens.css holds
+// plain hex colors with the same names for dark and light.
+const cssFiles = listFiles(sourceRoot).filter((path) => extname(path) === '.css');
+if (isRepository && !cssFiles.some((path) => rel(path) === TOKENS_FILE)) {
+  failures.push(`${TOKENS_FILE}: missing. Design tokens live in one file (ADR-0016).`);
+}
+failures.push(...lintCssTokens(cssFiles.map((path) => [rel(path), readFileSync(path, 'utf8')])));
 
 if (failures.length) {
   console.error('Safety policy verification failed:');

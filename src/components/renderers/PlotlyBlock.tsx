@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { mobileMediaQuery } from '../../design/breakpoints';
+import { readRendererPalette } from '../../design/tokens';
 import { createLifecycleInstance, type RendererLifecycleInstance } from '../../renderers/core/lifecycle';
 import type { AdapterDiagnostic, RendererContext } from '../../renderers/core/types';
 import {
@@ -140,7 +142,8 @@ function createPlotlyContext({
     phase: 'app',
     theme,
     reducedMotion: document.documentElement.dataset.motion === 'reduced',
-    isMobile: window.matchMedia?.('(max-width: 780px)').matches ?? false,
+    palette: readRendererPalette(),
+    isMobile: window.matchMedia?.(mobileMediaQuery).matches ?? false,
     isVisible: width >= 40,
     containerSize: { width, height },
     reportDiagnostic,

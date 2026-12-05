@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { mobileMediaQuery } from '../../design/breakpoints';
+import { readRendererPalette } from '../../design/tokens';
 import { createLifecycleInstance, hasSameLifecycleSource, type RendererLifecycleInstance } from '../../renderers/core/lifecycle';
 import type { AdapterDiagnostic, RendererContext } from '../../renderers/core/types';
 import {
@@ -114,7 +116,8 @@ function createMermaidContext({
     phase: 'app',
     theme,
     reducedMotion: document.documentElement.dataset.motion === 'reduced',
-    isMobile: window.matchMedia?.('(max-width: 780px)').matches ?? false,
+    palette: readRendererPalette(),
+    isMobile: window.matchMedia?.(mobileMediaQuery).matches ?? false,
     isVisible: true,
     containerSize: {
       width: container.clientWidth,

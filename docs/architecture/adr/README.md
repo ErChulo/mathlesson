@@ -29,3 +29,4 @@ These ADRs capture proposed Phase 0 decisions for the MathLesson React migration
 | [ADR-0013](adr-0013-behavioral-parity.md) | Accepted | Parity with v4.9.22 means behavioral parity; visual redesign is allowed |
 | [ADR-0014](adr-0014-license-mit.md) | Accepted | MIT license; `.agents/` and dependencies keep their own licenses |
 | [ADR-0015](adr-0015-content-security-policy.md) | Accepted | Content-Security-Policy per delivery target: HTTP header for web, hashed `<meta>` for offline; `style-src 'unsafe-inline'` justified by Mermaid |
+| [ADR-0016](adr-0016-design-tokens.md) | Accepted | Design tokens: CSS custom properties in one file, plain-hex colors that renderers read at runtime, theme from `prefers-color-scheme` |

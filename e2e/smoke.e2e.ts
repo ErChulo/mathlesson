@@ -32,9 +32,11 @@ for (const target of targetIds) {
       const html = page.locator('html');
       await expect(html).toHaveAttribute('data-theme', 'dark');
 
-      await page.getByRole('button', { name: 'Theme: dark' }).click();
+      const toggle = page.getByRole('button', { name: 'Dark theme' });
+      await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+      await toggle.click();
       await expect(html).toHaveAttribute('data-theme', 'light');
-      await expect(page.getByRole('button', { name: 'Theme: light' })).toBeVisible();
+      await expect(toggle).toHaveAttribute('aria-pressed', 'false');
 
       await page.reload();
       await expect(html).toHaveAttribute('data-theme', 'light');
@@ -50,7 +52,7 @@ for (const target of targetIds) {
         await openNavigation(page);
         await page.getByRole('navigation', { name: 'Lesson sections' }).getByRole('button', { name: 'Plotly' }).click();
         await expect(page.locator('.main-svg').first()).toBeVisible();
-        await page.getByRole('button', { name: 'Theme: dark' }).click();
+        await page.getByRole('button', { name: 'Dark theme' }).click();
         await page.waitForTimeout(500);
 
         expect(guard.requests.length, 'the page loaded at least its own file').toBeGreaterThan(0);

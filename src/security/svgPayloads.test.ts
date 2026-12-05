@@ -1,3 +1,4 @@
+import { testPaletteA } from '../test/palettes';
 import { describe, expect, it } from 'vitest';
 import type { RendererContext } from '../renderers/core/types';
 import { createMermaidAdapter, createMermaidConfig } from '../renderers/mermaid/mermaidAdapter';
@@ -13,6 +14,7 @@ const context: RendererContext = {
   phase: 'app',
   theme: 'dark',
   reducedMotion: false,
+  palette: testPaletteA,
   isMobile: false,
   isVisible: true,
   containerSize: { width: 240, height: 240 },
@@ -177,7 +179,7 @@ describe('lesson SVG resource and reference policy', () => {
 
 describe('S2 and E2: Mermaid output', () => {
   it.each(['dark', 'light'] as const)('uses strict security level and locks style config (%s)', (theme) => {
-    const config = createMermaidConfig(theme);
+    const config = createMermaidConfig(theme, testPaletteA);
 
     expect(config.securityLevel).toBe('strict');
     expect(config.htmlLabels).toBe(false);

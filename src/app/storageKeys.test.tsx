@@ -23,8 +23,8 @@ describe('E1: React storage keys', () => {
     render(<App />);
     const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
     click('Quiz');
-    click(/Theme: dark/);
-    click(/Sidebar: expanded/);
+    click('Dark theme');
+    click('Collapsed');
     click('Advanced panels');
     fireEvent.change(screen.getByLabelText('Lesson'), { target: { value: 'audit' } });
 

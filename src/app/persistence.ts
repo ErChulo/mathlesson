@@ -18,6 +18,11 @@ export function isThemeName(value: unknown): value is ThemeName {
   return value === 'dark' || value === 'light';
 }
 
+/** A stored theme: an explicit choice, or null when the theme follows the OS (U6). */
+export function isStoredTheme(value: unknown): value is ThemeName | null {
+  return value === null || isThemeName(value);
+}
+
 export function isSidebarMode(value: unknown): value is SidebarMode {
   return value === 'expanded' || value === 'collapsed' || value === 'hidden';
 }

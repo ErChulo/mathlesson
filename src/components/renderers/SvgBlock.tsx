@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { mobileMediaQuery } from '../../design/breakpoints';
+import { readRendererPalette } from '../../design/tokens';
 import { createLifecycleInstance, hasSameLifecycleSource, type RendererLifecycleInstance } from '../../renderers/core/lifecycle';
 import type { AdapterDiagnostic, RendererContext } from '../../renderers/core/types';
 import { getSvgSourceKey, svgAdapter, type SvgInstance, type SvgSource } from '../../renderers/svg/svgAdapter';
@@ -91,7 +93,8 @@ function createSvgContext({
     phase: 'app',
     theme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
     reducedMotion: document.documentElement.dataset.motion === 'reduced',
-    isMobile: window.matchMedia?.('(max-width: 780px)').matches ?? false,
+    palette: readRendererPalette(),
+    isMobile: window.matchMedia?.(mobileMediaQuery).matches ?? false,
     isVisible: true,
     containerSize: {
       width: container.clientWidth,

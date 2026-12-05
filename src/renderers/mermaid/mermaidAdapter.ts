@@ -1,6 +1,6 @@
 import { sanitizeSvgMarkup } from '../../security/sanitizeSvg';
 import { createAdapterDiagnostic, getSourceExcerpt } from '../core/diagnostics';
-import type { AdapterDiagnostic, AdapterValidation, ExportTarget, RendererAdapter, RendererContext } from '../core/types';
+import type { AdapterDiagnostic, AdapterValidation, ExportTarget, RendererAdapter, RendererContext, RendererPalette } from '../core/types';
 
 const MERMAID_ADAPTER_ID = 'mermaid' as const;
 const MERMAID_SAFE_FALLBACK = 'Mermaid diagram could not be rendered.';
@@ -52,11 +52,23 @@ export function getMermaidSourceKey(source: MermaidSource): string {
   return JSON.stringify({ diagramId: source.diagramId, source: source.source, sourceId: source.sourceId, theme: source.theme });
 }
 
-export function createMermaidConfig(theme: MermaidTheme): Record<string, unknown> {
+/**
+ * Font and text colors come from the design tokens (src/styles/tokens.css). Mermaid measures
+ * label text with `fontFamily` and renders it with the same value (U2). Both keys are in
+ * `secure`, so a diagram's %%{init}%% cannot change one without the other.
+ */
+export function createMermaidConfig(theme: MermaidTheme, palette: RendererPalette): Record<string, unknown> {
   return {
     startOnLoad: false,
     theme: theme === 'light' ? 'base' : 'dark',
     darkMode: theme === 'dark',
+    fontFamily: palette.fontFamily,
+    themeVariables: {
+      fontFamily: palette.fontFamily,
+      textColor: palette.text,
+      primaryTextColor: palette.text,
+      lineColor: palette.muted,
+    },
     securityLevel: 'strict',
     htmlLabels: false,
     // Keys a diagram's own %%{init}%% directive must not override.
@@ -174,7 +186,7 @@ export function createMermaidAdapter(rendererProvider: MermaidRendererProvider):
 
     try {
       const renderer = await resolveMermaidRenderer(rendererProvider);
-      renderer.initialize(createMermaidConfig(source.theme));
+      renderer.initialize(createMermaidConfig(source.theme, context.palette));
       const result = await renderer.render(source.diagramId, source.source);
       const renderedSvg = sanitizeSvgMarkup(result.svg || '', { allowStyleElement: true });
       container.innerHTML = renderedSvg;

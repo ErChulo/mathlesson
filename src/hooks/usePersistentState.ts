@@ -1,4 +1,4 @@
-import { type Dispatch, type SetStateAction, useEffect, useRef, useState } from 'react';
+import { type Dispatch, type SetStateAction, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { readJsonValue, readRawValue, writeJsonValue, writeRawValue, type StorageLike } from '../app/persistence';
 
 function browserStorage(): StorageLike | undefined {
@@ -16,7 +16,9 @@ type Entry<T> = { value: T; changed: boolean };
 /**
  * State is held per storage key, so a value is never paired with another key (B1) and a
  * change made just before a key switch is still written. Storage is read once per key (B3)
- * and written from an effect, never from a render or a state updater (B2).
+ * and written from an effect, never from a render or a state updater (B2). The setter keeps
+ * its identity for as long as the key does (N8), like React's own setter for one state: `read`
+ * may be a new inline function on every render, so it is read through a ref.
  */
 function useStoredState<T>(
   key: string,
@@ -25,6 +27,10 @@ function useStoredState<T>(
 ): [T, Dispatch<SetStateAction<T>>] {
   const [entries, setEntries] = useState<ReadonlyMap<string, Entry<T>>>(() => new Map());
   const written = useRef(new WeakSet<Entry<T>>());
+  const readRef = useRef(read);
+  useLayoutEffect(() => {
+    readRef.current = read;
+  });
 
   let entry = entries.get(key);
   if (!entry) {
@@ -42,14 +48,17 @@ function useStoredState<T>(
     });
   }, [entries, write]);
 
-  function setStoredValue(next: SetStateAction<T>) {
-    setEntries((current) => {
-      const previous = current.get(key);
-      const base = previous ? previous.value : read(key);
-      const value = typeof next === 'function' ? (next as (previous: T) => T)(base) : next;
-      return new Map(current).set(key, { value, changed: true });
-    });
-  }
+  const setStoredValue = useCallback(
+    (next: SetStateAction<T>) => {
+      setEntries((current) => {
+        const previous = current.get(key);
+        const base = previous ? previous.value : readRef.current(key);
+        const value = typeof next === 'function' ? (next as (previous: T) => T)(base) : next;
+        return new Map(current).set(key, { value, changed: true });
+      });
+    },
+    [key],
+  );
 
   return [entry.value, setStoredValue];
 }
