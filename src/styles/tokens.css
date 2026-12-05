@@ -1,0 +1,146 @@
+/*
+ * Design tokens: the one place for design values (gate G5, ADR-0016, docs/design/design-system.md).
+ * Component CSS uses var(--…) only; `npm run safety:guard` enforces it (tools/analysis/css-token-lint.mjs).
+ *
+ * Rules:
+ * - Every --color-* value is plain hex (#rrggbb or #rrggbbaa). Mermaid and Plotly read these values
+ *   through getComputedStyle (src/design/readTokens.ts) and must be able to parse them.
+ * - The dark and light blocks define the same --color-* and --shadow-* names.
+ */
+
+:root {
+  /* Type */
+  --font-family-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-size-label: 0.72rem;
+  --font-size-caption-sm: 0.75rem;
+  --font-size-chip: 0.78rem;
+  --font-size-note: 0.9rem;
+  --font-size-caption: 0.95rem;
+  --font-size-body: clamp(1rem, 2vw, 1.12rem);
+  --font-size-display: clamp(2rem, 7vw, 4.8rem);
+  --font-weight-bold: 700;
+  --font-weight-heavy: 800;
+  --line-height-display: 0.95;
+  --line-height-body: 1.7;
+  --letter-spacing-label: 0.08em;
+  --letter-spacing-display: -0.05em;
+
+  /* Spacing */
+  --space-hairline: 0.1rem;
+  --space-eyebrow: 0.2rem;
+  --space-stack-xs: 0.35rem;
+  --space-chip-y: 0.42rem;
+  --space-chip-x: 0.7rem;
+  --space-stack-sm: 0.45rem;
+  --space-inline-sm: 0.5rem;
+  --space-control-y: 0.55rem;
+  --space-field-y: 0.65rem;
+  --space-collapsed-x: 0.65rem;
+  --space-field-x: 0.75rem;
+  --space-stack-md: 0.75rem;
+  --space-logo-gap: 0.8rem;
+  --space-menu-top: 0.8rem;
+  --space-eyebrow-bottom: 0.8rem;
+  --space-control-x: 0.85rem;
+  --space-inset: 1rem;
+  --space-block: 1.2rem;
+  --space-sidebar: 1.25rem;
+  --space-heading-bottom: 1.25rem;
+  --space-topbar-x: 1.35rem;
+  --space-logo-bottom: 1.4rem;
+  --space-card: clamp(1.4rem, 4vw, 3rem);
+  --space-section: 2rem;
+  --space-topbar-menu: 5.2rem;
+
+  /* Radius */
+  --radius-sm: 0.85rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.4rem;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --motion-duration-base: 180ms;
+  --motion-easing-standard: ease;
+  --motion-duration-reduced: 0.01ms;
+
+  /* Stacking */
+  --z-topbar: 10;
+  --z-backdrop: 15;
+  --z-sidebar: 20;
+  --z-menu: 40;
+
+  /* Layout */
+  --layout-sidebar: 280px;
+  --layout-sidebar-collapsed: 84px;
+  --layout-drawer: 22rem;
+  --layout-drawer-max: 86vw;
+  --layout-content: 980px;
+  --layout-content-wide: 1280px;
+  --layout-card-min-height: 22rem;
+  --layout-plot-min: 18rem;
+  --layout-media-min-height: 12rem;
+  --layout-logo: 2.6rem;
+  --layout-display-measure: 11ch;
+  --layout-text-measure: 68ch;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+}
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0d1117;
+  --color-bg-soft: #111827;
+  --color-bg-glow: #67e8f92e;
+  --color-surface: #161b22;
+  --color-surface-raised: #1f2937;
+  --color-surface-sidebar: #161b22eb;
+  --color-surface-topbar: #0d1117c7;
+  --color-surface-card: #161b22f0;
+  --color-surface-math: #253847;
+  --color-surface-diagram: #233443;
+  --color-surface-block: #233341;
+  --color-surface-media: #0c0f13;
+  --color-surface-active: #2c4b5a;
+  --color-border: #303846;
+  --color-border-accent: #4e99a8;
+  --color-border-warning: #967c35;
+  --color-text: #e6edf3;
+  --color-text-muted: #9ca3af;
+  --color-accent: #67e8f9;
+  --color-accent-strong: #22d3ee;
+  --color-on-accent: #001018;
+  --color-warning: #fbbf24;
+  --color-focus-ring: #67e8f959;
+  --color-backdrop: #0000008c;
+  --shadow-lg: 0 24px 80px #00000059;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f4f7fb;
+  --color-bg-soft: #e9eef7;
+  --color-bg-glow: #0369a12e;
+  --color-surface: #ffffff;
+  --color-surface-raised: #edf3fb;
+  --color-surface-sidebar: #ffffffeb;
+  --color-surface-topbar: #f4f7fbc7;
+  --color-surface-card: #fffffff0;
+  --color-surface-math: #dae8f4;
+  --color-surface-diagram: #dfebf6;
+  --color-surface-block: #e1ecf6;
+  --color-surface-media: #8c8c8c;
+  --color-surface-active: #c3daeb;
+  --color-border: #cfd9e8;
+  --color-border-accent: #5f9bc1;
+  --color-border-warning: #b89e78;
+  --color-text: #111827;
+  --color-text-muted: #5b6472;
+  --color-accent: #0369a1;
+  --color-accent-strong: #075985;
+  --color-on-accent: #001018;
+  --color-warning: #a16207;
+  --color-focus-ring: #0369a159;
+  --color-backdrop: #0000008c;
+  --shadow-lg: 0 22px 70px #0f172a24;
+}

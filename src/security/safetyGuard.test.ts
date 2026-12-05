@@ -96,7 +96,8 @@ describe('safety policy guard: design tokens (gate G5, ADR-0016)', () => {
 
   it('accepts component CSS built from tokens only', () => {
     const css = '.a {\n  color: var(--color-text);\n  padding: var(--space-2) var(--space-3);\n  margin: 0 auto;\n  transition: transform var(--motion-duration-base) var(--motion-easing-standard);\n}\n@media (max-width: 780px) {\n  .a { inset: 0; }\n}\n';
-    const result = runCss(css);
+    const defined = goodTokens.replace(':root,', ':root { --space-2: 0.5rem; --space-3: 0.75rem; --motion-duration-base: 180ms; --motion-easing-standard: ease; }\n:root,');
+    const result = runCss(css, defined);
     expect(result.stderr).toBe('');
     expect(result.status).toBe(0);
   });
@@ -117,6 +118,12 @@ describe('safety policy guard: design tokens (gate G5, ADR-0016)', () => {
     const result = runCss(css);
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('src/styles/app.css');
+  });
+
+  it('rejects a var() reference to a token that tokens.css does not define', () => {
+    const result = runCss('.a { color: var(--color-txet); }');
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('--color-txet');
   });
 
   it('rejects a light color token that the dark block does not define', () => {
