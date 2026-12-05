@@ -1,6 +1,8 @@
 # ADR-0011: Renderer Bundle Budget Policy
 
 > **Scope narrowed by [ADR-0012](adr-0012-delivery-targets.md):** these budgets apply to the web target. The offline single-file target gets its own total-size budget (gate G6).
+>
+> **Budgets replaced by gate G6:** the limits below are no longer enforced. Every limit now lives in `perf-budget.json`, set from CI numbers, and `npm run bundle:report` checks them ([perf-budget.md](../../testing/perf-budget.md)). The Plotly row and its 3D rationale are superseded by [ADR-0017](adr-0017-plotly-partial-bundle.md): the app ships `plotly.js-basic-dist-min`. The rule that renderers load through adapter-owned dynamic imports still holds, and since G6 it covers KaTeX too.
 
 Status: Accepted
 

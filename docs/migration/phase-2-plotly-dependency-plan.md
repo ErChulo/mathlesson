@@ -1,5 +1,7 @@
 # Phase 2 Plotly Dependency Plan
 
+> **Gate G6 ([ADR-0017](../architecture/adr/adr-0017-plotly-partial-bundle.md)):** the app now ships `plotly.js-basic-dist-min@2.32.0` (scatter, bar, pie), not `plotly.js-dist-min`. 3D traces (`surface`) and `scene`, `geo`, `mapbox`, `polar`, `ternary` and `smith` subplots cannot be drawn, and the adapter rejects them. Bringing them back needs a new ADR.
+
 Status: planning and dependency decision slice only.
 
 Branch: `migration/phase-2-plotly-dependency-plan`
