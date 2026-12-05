@@ -80,3 +80,62 @@ describe('safety policy guard: CSP (ADR-0015)', () => {
     expect(runGuard('index.html', html).status).toBe(1);
   });
 });
+
+describe('safety policy guard: design tokens (gate G5, ADR-0016)', () => {
+  const tokens = (dark: string, light: string) => `:root,\n:root[data-theme='dark'] {\n${dark}\n}\n\n:root[data-theme='light'] {\n${light}\n}\n`;
+  const goodTokens = tokens('  --color-text: #e6edf3;\n  --shadow-lg: 0 1px 2px #00000059;', '  --color-text: #111827;\n  --shadow-lg: 0 1px 2px #0f172a24;');
+
+  function runCss(component: string, tokenText = goodTokens) {
+    const root = mkdtempSync(join(tmpdir(), 'guard-'));
+    roots.push(root);
+    mkdirSync(join(root, 'src/styles'), { recursive: true });
+    writeFileSync(join(root, 'src/styles/tokens.css'), tokenText);
+    writeFileSync(join(root, 'src/styles/app.css'), component);
+    return spawnSync(process.execPath, [guard, root], { encoding: 'utf8' });
+  }
+
+  it('accepts component CSS built from tokens only', () => {
+    const css = '.a {\n  color: var(--color-text);\n  padding: var(--space-2) var(--space-3);\n  margin: 0 auto;\n  transition: transform var(--motion-duration-base) var(--motion-easing-standard);\n}\n@media (max-width: 780px) {\n  .a { inset: 0; }\n}\n';
+    const result = runCss(css);
+    expect(result.stderr).toBe('');
+    expect(result.status).toBe(0);
+  });
+
+  it.each([
+    ['a hex color', '.a { color: #fff; }'],
+    ['an rgb() color', '.a { background: rgb(0 0 0 / 55%); }'],
+    ['a color-mix()', '.a { background: color-mix(in srgb, var(--color-text) 10%, transparent); }'],
+    ['a named color', '.a { border-color: white; }'],
+    ['a literal rem padding', '.a { padding: 1rem; }'],
+    ['a literal font size', '.a { font-size: clamp(1rem, 2vw, 2rem); }'],
+    ['a literal radius', '.a { border-radius: 999px; }'],
+    ['a literal shadow', '.a { box-shadow: 0 2px 4px var(--color-text); }'],
+    ['a literal transition duration', '.a { transition: transform 180ms ease; }'],
+    ['a literal z-index', '.a { z-index: 40; }'],
+    ['a literal font family', '.a { font-family: system-ui, sans-serif; }'],
+  ])('rejects component CSS with %s', (_name, css) => {
+    const result = runCss(css);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('src/styles/app.css');
+  });
+
+  it('rejects a light color token that the dark block does not define', () => {
+    const text = tokens('  --color-text: #e6edf3;', '  --color-text: #111827;\n  --color-accent: #0369a1;');
+    const result = runCss('.a { color: var(--color-text); }', text);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('--color-accent');
+  });
+
+  it.each([
+    ['color-mix()', 'color-mix(in srgb, #ffffff 10%, #000000)'],
+    ['oklch()', 'oklch(70% 0.1 200)'],
+    ['hsl()', 'hsl(200 50% 50%)'],
+    ['a named color', 'white'],
+    ['a var() reference', 'var(--color-other)'],
+  ])('rejects a color token whose value is %s (renderers must parse it)', (_name, value) => {
+    const text = tokens(`  --color-text: ${value};`, '  --color-text: #111827;');
+    const result = runCss('.a { color: var(--color-text); }', text);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('src/styles/tokens.css');
+  });
+});
