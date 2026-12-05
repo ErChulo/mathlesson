@@ -1,0 +1,39 @@
+# Changelog
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Gate numbers refer to section 6 of [the 2026-12-04 audit](docs/audit/2026-12-04-software-audit.md). GB (build targets and CSP) was added between G0 and G1.
+
+## [0.2.0-rc.1] - 2026-12-05
+
+### Added
+
+- **G0:** decisions on delivery targets (ADR-0012), behavioral parity (ADR-0013) and the MIT license (ADR-0014), with `LICENSE`.
+- **GB:** web and offline single-file build targets. A Content-Security-Policy for both (ADR-0015), with build checks and a safety-guard lint.
+- **G1:** shared allowlist SVG sanitizer with regression tests for the audit's SVG payloads, and safety-guard rules.
+- **G2:** a single module for storage keys, a guard rule against key literals, and regression tests for B1 to B3.
+- **G3:** CI on Node 22 and Node 26, a runtime dependency audit and a coverage floor.
+- **G4:** Playwright tests in Chromium and WebKit, desktop and mobile, on both targets: smoke, axe, payload and screenshot checks.
+- **G5:** design tokens (ADR-0016), a token lint, and dark and light themes that follow `prefers-color-scheme`.
+- **G6:** size and runtime budgets in `perf-budget.json`, enforced by `npm run bundle:report` and an e2e check.
+
+### Changed
+
+- **G1:** Mermaid runs in strict mode.
+- **G2:** React storage keys use the `mlr_` prefix. Old `ml_*` keys are not migrated, so saved shell preferences reset once. Fixed the lesson-switch section memory (B1), the storage write inside a state updater (B2) and the effect that re-ran on every render (B3).
+- **G3:** build tools moved to `devDependencies`. Node 22 or newer is required.
+- **G4:** SVG positioning styles are removed. Shell controls are a labelled group (U1), and the mobile menu button name contains its visible text (U10).
+- **G5:** visual redesign: contrast, mobile header and drawer, toggle controls, Mermaid and Plotly theming, heading size and favicon (U2 to U9). Renderer containers clip their paint.
+- **G6:** Plotly uses the basic partial bundle (`plotly.js-basic-dist-min`, ADR-0017). KaTeX loads lazily on the web target.
+
+### Removed
+
+- **G6:** Plotly 3D traces (ADR-0017). Map, polar, ternary and smith plots cannot be drawn either.
+
+### Known issues
+
+- **Release blocker:** the builds do not ship third-party license notices, which ADR-0014 requires before the first release. Do not tag until this is fixed.
+- **N4:** `vitest` and `tinypool` have open advisories. They are development dependencies and are not part of builds. See [dependency-advisories.md](docs/release/dependency-advisories.md).
+- **N7:** the CSP blocks the Vercel preview toolbar.
+- **N9:** there is no cross-tab sync.
+- **N10:** one runtime limit covers both T1 (web) and T2 (offline).
+- **Mermaid size in T2:** Mermaid's diagram code is a large part of the offline file (about 2.5 MB). See [perf-budget.md](docs/testing/perf-budget.md).
+- **3D:** bringing back 3D plots needs a new ADR.
