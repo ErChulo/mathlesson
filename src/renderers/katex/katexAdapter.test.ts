@@ -1,7 +1,8 @@
+import katex from 'katex';
 import { testPaletteA } from '../../test/palettes';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { AdapterDiagnostic, RendererContext } from '../core/types';
-import { katexAdapter, type KaTeXSource } from './katexAdapter';
+import { createKaTeXAdapter, katexAdapter, type KaTeXRenderer, type KaTeXSource } from './katexAdapter';
 
 function createContext(diagnostics: AdapterDiagnostic[] = []): RendererContext {
   return {
@@ -40,42 +41,53 @@ describe('katexAdapter', () => {
     expect(validation).toEqual({ ok: true, source: blockSource, diagnostics: [] });
   });
 
-  it('renders valid block math', () => {
+  it('renders valid block math', async () => {
     const container = document.createElement('div');
-    const instance = katexAdapter.mount({ source: blockSource, container, context: createContext() });
+    const instance = await katexAdapter.mount({ source: blockSource, container, context: createContext() });
 
     expect(container.querySelector('.katex-display')).not.toBeNull();
     expect(container.dataset.rendererAdapter).toBe('katex');
     expect(instance.source).toBe(blockSource);
   });
 
-  it('renders valid inline math', () => {
+  it('renders valid inline math', async () => {
     const container = document.createElement('div');
 
-    katexAdapter.mount({ source: inlineSource, container, context: createContext() });
+    await katexAdapter.mount({ source: inlineSource, container, context: createContext() });
 
     expect(container.querySelector('.katex')).not.toBeNull();
     expect(container.querySelector('.katex-display')).toBeNull();
   });
 
-  it('reports invalid TeX through validation diagnostics without throwing', () => {
-    const validation = katexAdapter.validate({ ...inlineSource, tex: '\\def' });
+  it('reports invalid TeX through a render diagnostic and a rejected mount, with a safe fallback', async () => {
+    const diagnostics: AdapterDiagnostic[] = [];
+    const container = document.createElement('div');
+    const source = { ...inlineSource, tex: '\\def' };
 
-    expect(validation.ok).toBe(false);
-    expect(validation.diagnostics[0]).toMatchObject({
-      rendererId: 'katex',
-      severity: 'error',
-      code: 'katex-render-error',
-    });
+    expect(katexAdapter.validate(source).ok).toBe(true);
+    await expect(katexAdapter.mount({ source, container, context: createContext(diagnostics) })).rejects.toThrow();
+
+    expect(diagnostics[0]).toMatchObject({ rendererId: 'katex', severity: 'error', code: 'katex-render-error' });
+    expect(container.textContent).toBe('Math expression could not be rendered.');
+    expect(container.textContent).not.toContain('\\def');
   });
 
-  it('rerenders when source changes', () => {
+  it('rejects malformed source in validation, without loading KaTeX', () => {
+    const provider = vi.fn(() => katex as KaTeXRenderer);
+    const adapter = createKaTeXAdapter(provider);
+
+    expect(adapter.validate({ tex: 1 }).diagnostics[0]).toMatchObject({ code: 'katex-invalid-source' });
+    expect(adapter.validate({ ...inlineSource, tex: '  ' }).diagnostics[0]).toMatchObject({ code: 'katex-empty-source' });
+    expect(provider).not.toHaveBeenCalled();
+  });
+
+  it('rerenders when source changes', async () => {
     const container = document.createElement('div');
     const context = createContext();
-    const instance = katexAdapter.mount({ source: inlineSource, container, context });
+    const instance = await katexAdapter.mount({ source: inlineSource, container, context });
     const nextSource = { ...inlineSource, tex: 'x + y' };
 
-    const nextInstance = katexAdapter.update?.({ source: nextSource, instance, container, context });
+    const nextInstance = await katexAdapter.update?.({ source: nextSource, instance, container, context });
 
     expect(nextInstance?.source).toEqual(nextSource);
     expect(container.textContent).toContain('x');
@@ -83,10 +95,10 @@ describe('katexAdapter', () => {
     expect(container.dataset.rendererSourceKey).toBeUndefined();
   });
 
-  it('cleans up rendered output on unmount', () => {
+  it('cleans up rendered output on unmount', async () => {
     const container = document.createElement('div');
     const context = createContext();
-    const instance = katexAdapter.mount({ source: blockSource, container, context });
+    const instance = await katexAdapter.mount({ source: blockSource, container, context });
 
     katexAdapter.unmount({ instance, container, context });
 
@@ -105,18 +117,41 @@ describe('katexAdapter', () => {
     expect(exported).toBe(blockSource);
   });
 
-  it('skips duplicate initialization for unchanged source', () => {
+  it('skips duplicate initialization for unchanged source', async () => {
     const diagnostics: AdapterDiagnostic[] = [];
     const container = document.createElement('div');
     const context = createContext(diagnostics);
-    const firstInstance = katexAdapter.mount({ source: blockSource, container, context });
+    const firstInstance = await katexAdapter.mount({ source: blockSource, container, context });
     const firstHtml = container.innerHTML;
-    const secondInstance = katexAdapter.mount({ source: blockSource, container, context });
+    const secondInstance = await katexAdapter.mount({ source: blockSource, container, context });
 
     expect(secondInstance).toBe(firstInstance);
     expect(container.innerHTML).toBe(firstHtml);
     expect(diagnostics).toContainEqual(
       expect.objectContaining({ code: 'katex-duplicate-mount-skipped', rendererId: 'katex' }),
     );
+  });
+
+  it('G6: loads KaTeX lazily, on the first mount, not when the adapter is created or validates', async () => {
+    const provider = vi.fn(async () => katex as KaTeXRenderer);
+    const adapter = createKaTeXAdapter(provider);
+
+    adapter.validate(blockSource);
+    expect(provider).not.toHaveBeenCalled();
+
+    const container = document.createElement('div');
+    await adapter.mount({ source: blockSource, container, context: createContext() });
+    expect(provider).toHaveBeenCalledTimes(1);
+    expect(container.querySelector('.katex-display')).not.toBeNull();
+  });
+
+  it('G6: a failed KaTeX load reports a diagnostic and leaves the safe fallback', async () => {
+    const diagnostics: AdapterDiagnostic[] = [];
+    const adapter = createKaTeXAdapter(() => Promise.reject(new Error('chunk failed')));
+    const container = document.createElement('div');
+
+    await expect(adapter.mount({ source: blockSource, container, context: createContext(diagnostics) })).rejects.toThrow('chunk failed');
+    expect(diagnostics[0]).toMatchObject({ code: 'katex-render-error' });
+    expect(container.textContent).toBe('Math expression could not be rendered.');
   });
 });
