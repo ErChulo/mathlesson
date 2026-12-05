@@ -19,6 +19,9 @@ export const n1Payloads = {
   // A newline ends a CSS string. &#10; survives the XML parse (a literal newline is normalized to a space).
   newlineInString:
     '<svg viewBox="0 0 10 10" width="10" height="10" style=\'fill:"a&#10;;position:fixed;inset:0;z-index:2147483647;width:100vw;height:100vh;background:red\'><rect width="10" height="10"/></svg>',
+  // PR #24 review round 2: a comment inside the fake quote splits the name from ':'.
+  commentInFakeQuote:
+    '<svg viewBox="0 0 10 10" width="10" height="10" style=\'fill:url(#a"x);position/**/:fixed;inset/**/:0;z-index/**/:2147483647;width:100vw;height:100vh;background:red\'><rect width="10" height="10"/></svg>',
 } as const;
 
 /**

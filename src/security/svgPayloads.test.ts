@@ -79,6 +79,7 @@ describe('N1 positioning styles', () => {
 
     expect(style).not.toMatch(positioningAnywhere);
     expect(style).not.toMatch(/[\n\r\f]/);
+    expect(style).not.toContain('/*');
   });
 
   it('strips position, inset, offsets and z-index from lesson SVG and keeps other declarations', () => {
