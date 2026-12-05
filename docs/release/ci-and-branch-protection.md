@@ -29,10 +29,10 @@ Measured 2026-12-04 (gate G4), identical on Node 22.23.5 and Node 26.13.0:
 
 | Metric | Measured | Floor |
 | --- | ---: | ---: |
-| Statements | 90.57% | 90 |
-| Branches | 72.98% | 72 |
+| Statements | 90.61% | 90 |
+| Branches | 73.40% | 73 |
 | Functions | 88.05% | 88 |
-| Lines | 90.57% | 90 |
+| Lines | 90.61% | 90 |
 
 Rule: floors are `Math.floor` of a measured value. Raise them when coverage rises. Never lower them to make a check pass.
 

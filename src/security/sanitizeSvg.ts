@@ -71,11 +71,28 @@ function splitDeclarations(css: string): string[] {
   return declarations.map((declaration) => declaration.trim()).filter(Boolean);
 }
 
-/** The style text without positioning declarations, or null when nothing was removed. */
+/**
+ * Fail-closed check after the split (PR #24 review B1). The split is not a full CSS
+ * tokenizer: a bad-url token ends at ')' and a newline ends a string, so a browser can
+ * see a declaration the split hid inside "quotes". Any positioning name followed by ':'
+ * anywhere in the kept text, quotes included, means the attribute is dropped.
+ */
+const POSITIONING_ANYWHERE = /(?:^|[^\w-])(?:position|inset(?:-[a-z]+)*|top|right|bottom|left|z-index)\s*:/i;
+
+/** Newlines and form feeds end CSS strings early; a style that contains one is dropped. */
+const CSS_LINE_BREAK = /[\n\r\f]/;
+
+/**
+ * The style text without positioning declarations: null when nothing was removed,
+ * '' when the whole attribute must go.
+ */
 function withoutPositioning(css: string): string | null {
+  if (CSS_LINE_BREAK.test(css)) return '';
   const declarations = splitDeclarations(css);
   const kept = declarations.filter((declaration) => !POSITIONING_PROPERTY.test(declaration.split(':', 1)[0].trim().toLowerCase()));
-  return kept.length === declarations.length ? null : kept.join(';');
+  const text = kept.join(';');
+  if (POSITIONING_ANYWHERE.test(text)) return '';
+  return kept.length === declarations.length ? null : text;
 }
 
 function isAllowedResourceUrl(element: string, value: string): boolean {

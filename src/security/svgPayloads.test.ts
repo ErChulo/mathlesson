@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { RendererContext } from '../renderers/core/types';
 import { createMermaidAdapter, createMermaidConfig } from '../renderers/mermaid/mermaidAdapter';
 import { svgAdapter } from '../renderers/svg/svgAdapter';
+import { sanitizeSvgMarkup } from './sanitizeSvg';
 import { n1Payloads, s1Payloads } from './__fixtures__/svgPayloads';
 
 const context: RendererContext = {
@@ -90,12 +91,27 @@ describe('N1 positioning styles', () => {
 
   it('strips them in every case and spelling, and after comments', () => {
     const svg = mountLessonSvg(
-      '<svg viewBox="0 0 1 1" style="POSITION : Fixed; /*x*/top:0;Left:0;inset-inline:0;z-index:9;fill:red;font-family:\'a;position:fixed\'"><rect/></svg>',
+      '<svg viewBox="0 0 1 1" style="POSITION : Fixed; /*x*/top:0;Left:0;inset-inline:0;z-index:9;fill:red;stroke:blue"><rect/></svg>',
     ).querySelector('svg');
-    const style = svg?.getAttribute('style') ?? '';
 
-    // The ';position:fixed' inside the quoted string is part of a font name, not a declaration.
-    expect(style).toBe("fill:red;font-family:'a;position:fixed'");
+    expect(svg).toHaveAttribute('style', 'fill:red;stroke:blue');
+  });
+
+  it('fails closed: drops the whole style when positioning text survives the split, even inside quotes', () => {
+    const quoted = mountLessonSvg('<svg viewBox="0 0 1 1" style="fill:red;font-family:\'a;position:fixed\'"><rect/></svg>');
+
+    expect(quoted.querySelector('svg')).not.toHaveAttribute('style');
+  });
+
+  it('fails closed: drops the whole style when it contains a newline, carriage return or form feed', () => {
+    // Through sanitizeSvgMarkup directly (the Mermaid path): the SVG adapter's XML parse
+    // already rejects a form feed, and turns a literal newline into a space.
+    for (const breakChar of ['\n', '\r', '\f']) {
+      const host = document.createElement('div');
+      host.innerHTML = sanitizeSvgMarkup(`<svg viewBox="0 0 1 1" style="fill:red;stroke:${breakChar}blue"><rect/></svg>`);
+
+      expect(host.querySelector('svg'), JSON.stringify(breakChar)).not.toHaveAttribute('style');
+    }
   });
 
   it('strips them from Mermaid output too', async () => {
