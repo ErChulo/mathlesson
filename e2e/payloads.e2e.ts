@@ -87,5 +87,28 @@ for (const target of targetIds) {
         expect(onTop, 'the page header is not covered').toBe(true);
       });
     }
+
+    test('N1 paintOverflow: an SVG that paints far outside its block is clipped to the block', async ({ page }) => {
+      await openFixture(page, target);
+      const payload = page.locator('[data-payload="paintOverflow"]');
+      await expect(payload.locator('svg')).toBeAttached();
+      const block = await payload.locator('.svg-block').boundingBox();
+      const viewport = page.viewportSize()!;
+
+      // Points around the block, and the header: none may hit the payload's shape.
+      const points: Array<[number, number]> = [
+        [block!.x + block!.width + 12, block!.y + block!.height / 2],
+        [block!.x + block!.width / 2, block!.y + block!.height + 12],
+        [viewport.width - 4, viewport.height - 4],
+      ];
+      const header = await page.locator('.topbar').boundingBox();
+      points.push([header!.x + 5, header!.y + 5]);
+
+      const hits = await page.evaluate(
+        (list) => list.filter(([x, y]) => document.elementFromPoint(x, y)?.closest('[data-payload="paintOverflow"] svg')).map(String),
+        points.filter(([x, y]) => x >= 0 && y >= 0 && x < viewport.width && y < viewport.height),
+      );
+      expect(hits, 'points outside the block that hit the payload').toEqual([]);
+    });
   });
 }

@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { createMermaidAdapter, type MermaidRenderer } from '../../renderers/mermaid/mermaidAdapter';
+import { tokenPalettes } from '../../test/palettes';
 import { MermaidBlock } from './MermaidBlock';
 
 function createTestAdapter() {
@@ -77,5 +78,29 @@ describe('MermaidBlock', () => {
       'Mermaid diagram could not be rendered.',
     );
     expect(container).not.toHaveTextContent('raw-secret');
+  });
+});
+
+describe('MermaidBlock theme (gate G5)', () => {
+  afterEach(() => document.documentElement.removeAttribute('data-theme'));
+
+  it('a theme toggle re-renders the diagram with the token palette of the new theme', async () => {
+    const configs: Array<{ themeVariables: { textColor: string } }> = [];
+    const renderer: MermaidRenderer = {
+      initialize: (config) => configs.push(config as (typeof configs)[number]),
+      render: (id) => ({ svg: `<svg data-render-id="${id}"></svg>` }),
+    };
+    const adapter = createMermaidAdapter(renderer);
+    const props = { adapter, lessonId: 'demo', sectionId: 'math-renderers', source: { sourceId: 'm', diagramId: 'm', source: 'flowchart LR\n  A --> B' } };
+
+    document.documentElement.dataset.theme = 'dark';
+    const { rerender } = render(<MermaidBlock {...props} theme="dark" />);
+    await waitFor(() => expect(configs).toHaveLength(1));
+    expect(configs[0].themeVariables.textColor).toBe(tokenPalettes.dark.text);
+
+    document.documentElement.dataset.theme = 'light';
+    rerender(<MermaidBlock {...props} theme="light" />);
+    await waitFor(() => expect(configs).toHaveLength(2));
+    expect(configs[1].themeVariables.textColor).toBe(tokenPalettes.light.text);
   });
 });

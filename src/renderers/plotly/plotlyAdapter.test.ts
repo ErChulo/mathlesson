@@ -1,7 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AdapterDiagnostic, RendererContext } from '../core/types';
+import { testPaletteA, testPaletteB } from '../../test/palettes';
 import {
   createPlotlyAdapter,
+  createPlotlyBaseLayout,
+  createPlotlyLayout,
   createPlotlyThemeRelayout,
   type PlotlyRenderer,
   type PlotlySource,
@@ -9,7 +12,7 @@ import {
 
 function createContext(
   diagnostics: AdapterDiagnostic[] = [],
-  overrides: Partial<Pick<RendererContext, 'containerSize' | 'isVisible' | 'scheduleAfterVisible' | 'theme'>> = {},
+  overrides: Partial<Pick<RendererContext, 'containerSize' | 'isVisible' | 'scheduleAfterVisible' | 'theme' | 'palette'>> = {},
 ): RendererContext {
   return {
     lessonId: 'test-lesson',
@@ -18,6 +21,7 @@ function createContext(
     rendererId: 'plotly',
     phase: 'app',
     theme: overrides.theme ?? 'dark',
+    palette: overrides.palette ?? testPaletteA,
     reducedMotion: false,
     isMobile: false,
     isVisible: overrides.isVisible ?? true,
@@ -142,7 +146,7 @@ describe('plotlyAdapter', () => {
 
     adapter.resize?.({ instance, container, context: createContext([], { theme: 'light' }) });
 
-    expect(renderer.relayout).toHaveBeenCalledWith(container, createPlotlyThemeRelayout('light'));
+    expect(renderer.relayout).toHaveBeenCalledWith(container, createPlotlyThemeRelayout(testPaletteB));
     expect(renderer.Plots.resize).toHaveBeenCalledWith(container);
   });
 
@@ -195,5 +199,46 @@ describe('plotlyAdapter', () => {
 
     expect(container).toHaveTextContent('Plotly could not render this source.');
     expect(diagnostics).toContainEqual(expect.objectContaining({ code: 'plotly-render-error' }));
+  });
+});
+
+describe('Plotly theme from design tokens (gate G5)', () => {
+  it('builds the base layout and the theme relayout from the palette it is given', () => {
+    for (const palette of [testPaletteA, testPaletteB]) {
+      const base = createPlotlyBaseLayout(palette);
+      expect(base.font).toMatchObject({ color: palette.text, family: palette.fontFamily });
+      expect(base.xaxis).toMatchObject({ gridcolor: palette.border, color: palette.muted });
+
+      const relayout = createPlotlyThemeRelayout(palette);
+      expect(relayout).toMatchObject({ 'font.color': palette.text, 'font.family': palette.fontFamily, 'xaxis.gridcolor': palette.border, 'yaxis.gridcolor': palette.border });
+    }
+  });
+
+  it('U3: a lesson axis title does not drop the themed grid color', () => {
+    const source: PlotlySource = {
+      sourceId: 's',
+      plotId: 'p',
+      data: [{ x: [0, 1], y: [0, 1], type: 'scatter' }],
+      layout: { xaxis: { title: { text: 'x' } }, yaxis: { title: { text: 'y' }, range: [0, 2] } },
+    };
+    const layout = createPlotlyLayout(source, createContext([], { palette: testPaletteA }));
+
+    expect(layout.xaxis).toMatchObject({ title: { text: 'x' }, gridcolor: testPaletteA.border, zerolinecolor: testPaletteA.border });
+    expect(layout.yaxis).toMatchObject({ title: { text: 'y' }, range: [0, 2], gridcolor: testPaletteA.border });
+  });
+
+  it('U3: a lesson font keeps the themed color unless it sets one', () => {
+    const source: PlotlySource = { sourceId: 's', plotId: 'p', data: [{ y: [1] }], layout: { font: { size: 16 } } };
+    expect(createPlotlyLayout(source, createContext()).font).toMatchObject({ size: 16, color: testPaletteA.text });
+  });
+
+  it('U3: a title gets a top margin that fits it; no title keeps the small margin', () => {
+    const titled: PlotlySource = { sourceId: 's', plotId: 'p', title: 'Title', data: [{ y: [1] }] };
+    const untitled: PlotlySource = { sourceId: 's', plotId: 'p', data: [{ y: [1] }] };
+
+    const withTitle = createPlotlyLayout(titled, createContext()) as { margin: { t: number }; font: { size: number } };
+    const without = createPlotlyLayout(untitled, createContext()) as { margin: { t: number } };
+    expect(withTitle.margin.t).toBeGreaterThanOrEqual(withTitle.font.size * 3);
+    expect(without.margin.t).toBeLessThan(withTitle.margin.t);
   });
 });

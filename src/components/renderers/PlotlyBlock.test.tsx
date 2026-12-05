@@ -5,6 +5,7 @@ import {
   type PlotlyRenderer,
   type PlotlySource,
 } from '../../renderers/plotly/plotlyAdapter';
+import { tokenPalettes } from '../../test/palettes';
 import { PlotlyBlock } from './PlotlyBlock';
 
 function createFakeRenderer(): PlotlyRenderer {
@@ -79,5 +80,36 @@ describe('PlotlyBlock', () => {
 
     expect(await screen.findByRole('status')).toHaveTextContent('Plotly source must include at least one trace.');
     expect(container.querySelector('[data-source-id="test-plotly"]')).not.toHaveAttribute('data-source-plotly');
+  });
+});
+
+describe('PlotlyBlock theme (gate G5)', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    document.documentElement.removeAttribute('data-theme');
+  });
+
+  it('a theme toggle relayouts the mounted chart with the token palette of the new theme', async () => {
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(640);
+    const renderer = createFakeRenderer();
+    const adapter = createPlotlyAdapter(renderer);
+    document.documentElement.dataset.theme = 'dark';
+    const { rerender } = render(
+      <PlotlyBlock adapter={adapter} layoutKey="expanded:false" lessonId="demo" sectionId="plotly-renderer" source={source} theme="dark" />,
+    );
+    await waitFor(() => expect(renderer.newPlot).toHaveBeenCalledTimes(1));
+    const firstLayout = vi.mocked(renderer.newPlot).mock.calls[0][2] as { font: { color: string }; xaxis: { gridcolor: string } };
+    expect(firstLayout.font.color).toBe(tokenPalettes.dark.text);
+    expect(firstLayout.xaxis.gridcolor).toBe(tokenPalettes.dark.border);
+
+    document.documentElement.dataset.theme = 'light';
+    rerender(<PlotlyBlock adapter={adapter} layoutKey="expanded:false" lessonId="demo" sectionId="plotly-renderer" source={source} theme="light" />);
+
+    await waitFor(() =>
+      expect(renderer.relayout).toHaveBeenLastCalledWith(
+        expect.anything(),
+        expect.objectContaining({ 'font.color': tokenPalettes.light.text, 'xaxis.gridcolor': tokenPalettes.light.border }),
+      ),
+    );
   });
 });

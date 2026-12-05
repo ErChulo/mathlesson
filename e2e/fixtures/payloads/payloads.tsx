@@ -1,4 +1,4 @@
-// e2e payload fixture (gate G4: N1, N2, N3). Built by e2e/build-fixtures.mjs with the real
+// e2e payload fixture (gate G4: N1, N2, N3; gate G5: N1 paint containment). Built by e2e/build-fixtures.mjs with the real
 // web and offline Vite configs and CSP. It mounts every payload through the real
 // renderer components (SvgBlock -> svgAdapter -> sanitizeSvg, MermaidBlock -> Mermaid),
 // with the app's own stylesheet and shell landmarks, then sets window.__payloadsDone.
@@ -9,7 +9,14 @@ import { n1Payloads, n2MermaidPayloads, s1Payloads } from '../../../src/security
 import '../../../src/styles/app.css';
 
 const lesson = { lessonId: 'e2e-payloads', sectionId: 'e2e-payloads' };
-const svgCorpus: Record<string, string> = { ...s1Payloads, ...n1Payloads };
+// Gate G5 (N1 leftover): an outer SVG that tries to paint far outside its block without
+// positioning, through a huge shape and overflow="visible". Paint containment clips it.
+export const paintPayloads: Record<string, string> = {
+  paintOverflow:
+    '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" overflow="visible" style="overflow:visible">' +
+    '<rect x="-4000" y="-4000" width="8000" height="8000" fill="#ff0000"/></svg>',
+};
+const svgCorpus: Record<string, string> = { ...s1Payloads, ...n1Payloads, ...paintPayloads };
 
 function Payloads() {
   return (

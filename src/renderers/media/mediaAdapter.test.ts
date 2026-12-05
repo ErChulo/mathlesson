@@ -1,3 +1,4 @@
+import { testPaletteA } from '../../test/palettes';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AdapterDiagnostic, RendererContext } from '../core/types';
 import { mediaAdapter, type MediaSource } from './mediaAdapter';
@@ -14,6 +15,7 @@ function createContext(
     phase: 'app',
     theme: 'dark',
     reducedMotion: false,
+    palette: testPaletteA,
     isMobile: false,
     isVisible: overrides.isVisible ?? true,
     containerSize: { width: 640, height: 360 },

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { testPaletteA, testPaletteB } from '../../test/palettes';
 import type { AdapterDiagnostic, RendererContext } from '../core/types';
 import {
   createMermaidAdapter,
+  createMermaidConfig,
   type MermaidRenderResult,
   type MermaidRenderer,
   type MermaidSource,
@@ -33,6 +35,7 @@ function createContext(diagnostics: AdapterDiagnostic[] = [], isVisible = true):
     rendererId: 'mermaid',
     phase: 'app',
     theme: 'dark',
+    palette: testPaletteA,
     reducedMotion: false,
     isMobile: false,
     isVisible,
@@ -163,5 +166,30 @@ describe('mermaidAdapter', () => {
     await adapter.mount({ source: flowchartSource, container: document.createElement('div'), context: createContext(diagnostics, false) });
 
     expect(diagnostics).toContainEqual(expect.objectContaining({ code: 'mermaid-hidden-container' }));
+  });
+});
+
+describe('Mermaid theme from design tokens (gate G5)', () => {
+  it('U2: measures and renders text with the app font, which a diagram cannot override', () => {
+    for (const palette of [testPaletteA, testPaletteB]) {
+      const config = createMermaidConfig('dark', palette) as { fontFamily: string; themeVariables: Record<string, string>; secure: string[] };
+      expect(config.fontFamily).toBe(palette.fontFamily);
+      expect(config.themeVariables.fontFamily).toBe(palette.fontFamily);
+      expect(config.secure).toEqual(expect.arrayContaining(['fontFamily', 'themeVariables']));
+    }
+  });
+
+  it('takes text and line colors from the palette', () => {
+    const config = createMermaidConfig('light', testPaletteB) as { themeVariables: Record<string, string> };
+    expect(config.themeVariables).toMatchObject({ textColor: testPaletteB.text, primaryTextColor: testPaletteB.text, lineColor: testPaletteB.muted });
+  });
+
+  it('initializes Mermaid with the palette of the render context', async () => {
+    const { calls, renderer } = createRenderer();
+    const adapter = createMermaidAdapter(renderer);
+    const context = { ...createContext(), palette: testPaletteB };
+    await adapter.mount({ source: flowchartSource, container: document.createElement('div'), context });
+
+    expect(calls.initialize[0]).toMatchObject({ fontFamily: testPaletteB.fontFamily, themeVariables: { textColor: testPaletteB.text } });
   });
 });

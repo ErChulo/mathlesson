@@ -29,6 +29,9 @@ export default defineConfig({
     toHaveScreenshot: { animations: 'disabled', caret: 'hide', maxDiffPixelRatio: 0 },
   },
   use: {
+    // U6 (gate G5) makes the theme follow the OS, so pin it: every test starts in dark.
+    // Light-theme tests switch with page.emulateMedia({ colorScheme: 'light' }).
+    colorScheme: 'dark',
     // The CSP tests depend on this: every test asserts 0 violations under the real policy,
     // and csp-negative.e2e.ts asserts the policy blocks. Never set it to true.
     bypassCSP: false,

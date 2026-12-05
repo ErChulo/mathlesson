@@ -94,9 +94,9 @@ describe('B3: storage reads', () => {
     selectLesson('audit');
     getItem.mockClear();
 
-    click(/Theme:/);
-    click(/Wide content/);
-    click(/Sidebar:/);
+    click('Dark theme');
+    click('Wide content');
+    click('Collapsed');
 
     expect(getItem).not.toHaveBeenCalled();
   });
