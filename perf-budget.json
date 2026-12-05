@@ -1,0 +1,135 @@
+{
+  "$comment": "Gate G6 size and runtime budgets. Every change needs a log entry with a reason (docs/testing/perf-budget.md).",
+  "web": {
+    "chunks": {
+      "entry": {
+        "maxBytes": 288768,
+        "maxGzipBytes": 93184
+      },
+      "katex": {
+        "maxBytes": 274432,
+        "maxGzipBytes": 81920
+      },
+      "plotly": {
+        "maxBytes": 1096704,
+        "maxGzipBytes": 379904
+      },
+      "mermaidCore": {
+        "maxBytes": 686080,
+        "maxGzipBytes": 165888
+      },
+      "other": {
+        "maxBytes": 722944,
+        "maxGzipBytes": 161792
+      }
+    },
+    "initialGzipBytes": 93184
+  },
+  "offline": {
+    "totalBytes": 6512640,
+    "totalGzipBytes": 2443264
+  },
+  "runtime": {
+    "firstHeadingMedianMs": 3000
+  },
+  "log": [
+    {
+      "date": "2026-12-04",
+      "key": "web.chunks.entry.maxBytes",
+      "from": null,
+      "to": 288768,
+      "reason": "Provisional: local build + 5%, before CI numbers (G6 commit b). Replaced from CI in commit c."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "web.chunks.entry.maxGzipBytes",
+      "from": null,
+      "to": 93184,
+      "reason": "Provisional: local build + 5%, before CI numbers (G6 commit b). Replaced from CI in commit c."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "web.chunks.katex.maxBytes",
+      "from": null,
+      "to": 274432,
+      "reason": "Provisional: local build + 5%, before CI numbers (G6 commit b). Replaced from CI in commit c."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "web.chunks.katex.maxGzipBytes",
+      "from": null,
+      "to": 81920,
+      "reason": "Provisional: local build + 5%, before CI numbers (G6 commit b). Replaced from CI in commit c."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "web.chunks.plotly.maxBytes",
+      "from": null,
+      "to": 1096704,
+      "reason": "Provisional: local build + 5%, before CI numbers (G6 commit b). Replaced from CI in commit c."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "web.chunks.plotly.maxGzipBytes",
+      "from": null,
+      "to": 379904,
+      "reason": "Provisional: local build + 5%, before CI numbers (G6 commit b). Replaced from CI in commit c."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "web.chunks.mermaidCore.maxBytes",
+      "from": null,
+      "to": 686080,
+      "reason": "Provisional: local build + 5%, before CI numbers (G6 commit b). Replaced from CI in commit c."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "web.chunks.mermaidCore.maxGzipBytes",
+      "from": null,
+      "to": 165888,
+      "reason": "Provisional: local build + 5%, before CI numbers (G6 commit b). Replaced from CI in commit c."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "web.chunks.other.maxBytes",
+      "from": null,
+      "to": 722944,
+      "reason": "Provisional: local build + 5%, before CI numbers (G6 commit b). Replaced from CI in commit c."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "web.chunks.other.maxGzipBytes",
+      "from": null,
+      "to": 161792,
+      "reason": "Provisional: local build + 5%, before CI numbers (G6 commit b). Replaced from CI in commit c."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "web.initialGzipBytes",
+      "from": null,
+      "to": 93184,
+      "reason": "Provisional: local build + 5%, before CI numbers (G6 commit b). Replaced from CI in commit c."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "offline.totalBytes",
+      "from": null,
+      "to": 6512640,
+      "reason": "Provisional: local build + 5%, before CI numbers (G6 commit b). Replaced from CI in commit c."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "offline.totalGzipBytes",
+      "from": null,
+      "to": 2443264,
+      "reason": "Provisional: local build + 5%, before CI numbers (G6 commit b). Replaced from CI in commit c."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "runtime.firstHeadingMedianMs",
+      "from": null,
+      "to": 3000,
+      "reason": "Provisional: local build + 5%, before CI numbers (G6 commit b). Replaced from CI in commit c."
+    }
+  ]
+}

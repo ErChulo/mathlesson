@@ -2,6 +2,7 @@ import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { defineConfig } from 'vitest/config';
 import { webResponseHeaders } from './tools/build/csp.mjs';
+import { chunkMapPlugin } from './tools/build/chunk-map-plugin.mjs';
 import { cspPlugin } from './tools/build/csp-plugin.mjs';
 
 // Two delivery targets from one source tree (ADR-0012), each with its CSP (ADR-0015).
@@ -11,7 +12,7 @@ export default defineConfig(({ mode }) => {
   const offline = mode === 'offline';
 
   return {
-    plugins: offline ? [react(), viteSingleFile(), cspPlugin('offline')] : [react(), cspPlugin('web')],
+    plugins: offline ? [react(), viteSingleFile(), cspPlugin('offline')] : [react(), chunkMapPlugin(), cspPlugin('web')],
     build: offline
       ? { outDir: 'dist-offline', manifest: false, chunkSizeWarningLimit: 16 * 1024 }
       : { outDir: 'dist', manifest: true },

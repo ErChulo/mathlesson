@@ -42,6 +42,31 @@ export type PlotlyInstance = {
 
 const mountedInstances = new WeakMap<HTMLElement, PlotlyInstance>();
 
+/**
+ * Trace types registered by the shipped partial bundle, plotly.js-basic-dist-min 2.32.0 (ADR-0017).
+ * plotlyBundleSupport.test.ts checks this list against the bundle's own PlotSchema.
+ */
+export const PLOTLY_BUNDLE_TRACE_TYPES: readonly string[] = ['bar', 'pie', 'scatter'];
+
+/** Layout subplots that need a trace module the partial bundle lacks (numbered forms too: scene2). */
+export const PLOTLY_UNSUPPORTED_LAYOUT_KEYS: readonly string[] = ['scene', 'geo', 'mapbox', 'polar', 'ternary', 'smith'];
+
+const unsupportedLayoutKey = new RegExp(`^(${PLOTLY_UNSUPPORTED_LAYOUT_KEYS.join('|')})\\d*$`);
+
+/** What a source uses that the shipped bundle cannot draw. Empty when it is fully supported. */
+export function findUnsupportedPlotlyFeatures(source: Pick<PlotlySource, 'data' | 'layout'>): string[] {
+  const found: string[] = [];
+  for (const trace of source.data) {
+    // Plotly draws a trace with no type as scatter.
+    const type = trace.type === undefined ? 'scatter' : String(trace.type);
+    if (!PLOTLY_BUNDLE_TRACE_TYPES.includes(type)) found.push(`trace type "${type}"`);
+  }
+  for (const key of Object.keys(source.layout ?? {})) {
+    if (unsupportedLayoutKey.test(key)) found.push(`layout key "${key}"`);
+  }
+  return [...new Set(found)];
+}
+
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
@@ -152,6 +177,15 @@ function validatePlotly(source: unknown): AdapterValidation<PlotlySource> {
     return invalidPlotlySource(source, 'plotly-empty-data', 'Plotly source must include at least one trace.');
   }
 
+  const unsupported = findUnsupportedPlotlyFeatures(source);
+  if (unsupported.length) {
+    return invalidPlotlySource(
+      source,
+      'plotly-unsupported-trace',
+      `This Plotly build cannot draw ${unsupported.join(', ')}. Supported trace types: ${PLOTLY_BUNDLE_TRACE_TYPES.join(', ')}.`,
+    );
+  }
+
   return { ok: true, source: { ...source, sourceId: source.sourceId.trim(), plotId: source.plotId.trim() }, diagnostics: [] };
 }
 
@@ -188,16 +222,6 @@ export function createPlotlyThemeRelayout(palette: RendererPalette): PlotlyLayou
     'yaxis.linecolor': palette.border,
     'legend.bordercolor': palette.border,
     'legend.font.color': palette.text,
-    'scene.xaxis.gridcolor': palette.border,
-    'scene.xaxis.zerolinecolor': palette.border,
-    'scene.xaxis.color': palette.muted,
-    'scene.yaxis.gridcolor': palette.border,
-    'scene.yaxis.zerolinecolor': palette.border,
-    'scene.yaxis.color': palette.muted,
-    'scene.zaxis.gridcolor': palette.border,
-    'scene.zaxis.zerolinecolor': palette.border,
-    'scene.zaxis.color': palette.muted,
-    'scene.bgcolor': 'rgba(0,0,0,0)',
   };
 }
 
@@ -450,7 +474,7 @@ export function createPlotlyAdapter(rendererProvider: PlotlyRendererProvider): R
 let plotlyRendererPromise: Promise<PlotlyRenderer> | null = null;
 
 function loadPlotlyRenderer(): Promise<PlotlyRenderer> {
-  plotlyRendererPromise ??= import('plotly.js-dist-min').then((module) => {
+  plotlyRendererPromise ??= import('plotly.js-basic-dist-min').then((module) => {
     const candidate = (module as { default?: unknown }).default ?? module;
     return candidate as PlotlyRenderer;
   });

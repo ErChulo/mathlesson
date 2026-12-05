@@ -39,9 +39,14 @@ describe('App shell', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Renderers' }));
 
     expect(await screen.findByRole('heading', { name: 'Renderer container boundary' })).toBeInTheDocument();
-    await waitFor(() => {
-      expect(container.querySelector('[data-source-id="phase-2-katex-demo-display"] .katex-display')).toBeInTheDocument();
-    });
+    // KaTeX loads through import() since gate G6; the first cold import (code + CSS transform) can
+    // take over a second in a busy vitest worker, so wait longer than waitFor's 1 s default.
+    await waitFor(
+      () => {
+        expect(container.querySelector('[data-source-id="phase-2-katex-demo-display"] .katex-display')).toBeInTheDocument();
+      },
+      { timeout: 5_000 },
+    );
   });
 
   it('persists theme and layout under the React storage keys', () => {

@@ -92,7 +92,7 @@ describe('bundle budget (G6)', () => {
     expect(checkBudget({ chunks: goodChunks(), offline, budget })).toEqual([]);
   });
 
-  it.each(HEAVY_RENDERER_PACKAGES.map((name: string) => [name]))('fails when %s is in the initial load', (name) => {
+  it.each(HEAVY_RENDERER_PACKAGES)('fails when %s is in the initial load', (name: string) => {
     const chunks = goodChunks();
     chunks[0].packages.push(name);
     expect(checkBudget({ chunks, offline, budget }).join('\n')).toContain(`${name} is in the initial load`);
