@@ -68,17 +68,33 @@ for (const target of targetIds) {
     test('N1: every renderer container has paint containment', async ({ page }) => {
       await openApp(page, target);
       const blocks = ['.katex-block', '.mermaid-block', '.svg-block', '.media-block', '.plotly-block'];
-      const seen = new Map<string, string>();
-      for (const section of ['Renderers', 'Plotly']) {
+      const seen: Record<string, string> = {};
+      const sections = [
+        ['Renderers', 'Renderer container boundary'],
+        ['Plotly', 'Base Plotly chart boundary'],
+      ] as const;
+      for (const [section, heading] of sections) {
         await openSection(page, section);
+        // Wait for the new section, so no block from the previous one is read while it unmounts.
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
         await expect(page.locator('[data-renderer-adapter]').first()).toBeAttached();
-        for (const selector of blocks) {
-          const block = page.locator(selector).first();
-          if (await block.count()) seen.set(selector, await block.evaluate((element) => getComputedStyle(element).contain));
-        }
+        // One evaluate reads every container at once: nothing can unmount between a count and a read.
+        Object.assign(
+          seen,
+          await page.evaluate(
+            (selectors) =>
+              Object.fromEntries(
+                selectors.flatMap((selector) => {
+                  const element = document.querySelector(selector);
+                  return element ? [[selector, getComputedStyle(element).contain]] : [];
+                }),
+              ),
+            blocks,
+          ),
+        );
       }
-      expect([...seen.keys()].sort()).toEqual([...blocks].sort());
-      for (const [selector, contain] of seen) expect(contain, selector).toMatch(/\bpaint\b|\bcontent\b|\bstrict\b/);
+      expect(Object.keys(seen).sort()).toEqual([...blocks].sort());
+      for (const [selector, contain] of Object.entries(seen)) expect(contain, selector).toMatch(/\bpaint\b|\bcontent\b|\bstrict\b/);
     });
   });
 }
