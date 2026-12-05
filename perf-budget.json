@@ -12,25 +12,25 @@
       },
       "plotly": {
         "maxBytes": 1096704,
-        "maxGzipBytes": 379904
+        "maxGzipBytes": 380928
       },
       "mermaidCore": {
         "maxBytes": 686080,
-        "maxGzipBytes": 165888
+        "maxGzipBytes": 166912
       },
       "other": {
         "maxBytes": 722944,
-        "maxGzipBytes": 161792
+        "maxGzipBytes": 162816
       }
     },
     "initialGzipBytes": 93184
   },
   "offline": {
     "totalBytes": 6512640,
-    "totalGzipBytes": 2443264
+    "totalGzipBytes": 2448384
   },
   "runtime": {
-    "firstHeadingMedianMs": 3000
+    "firstHeadingMedianMs": 1900
   },
   "log": [
     {
@@ -130,6 +130,41 @@
       "from": null,
       "to": 3000,
       "reason": "Provisional: local build + 5%, before CI numbers (G6 commit b). Replaced from CI in commit c."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "web.chunks.plotly.maxGzipBytes",
+      "from": 379904,
+      "to": 380928,
+      "reason": "From CI run 47478824845 (commit 0fbdd2e; check node 22 and 26 identical, bundle-sizes): measured + 5%, rounded up to the next KiB. Runtime: 3 x slowest CI median (T2 622 ms), rounded up to 100 ms."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "web.chunks.mermaidCore.maxGzipBytes",
+      "from": 165888,
+      "to": 166912,
+      "reason": "From CI run 47478824845 (commit 0fbdd2e; check node 22 and 26 identical, bundle-sizes): measured + 5%, rounded up to the next KiB. Runtime: 3 x slowest CI median (T2 622 ms), rounded up to 100 ms."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "web.chunks.other.maxGzipBytes",
+      "from": 161792,
+      "to": 162816,
+      "reason": "From CI run 47478824845 (commit 0fbdd2e; check node 22 and 26 identical, bundle-sizes): measured + 5%, rounded up to the next KiB. Runtime: 3 x slowest CI median (T2 622 ms), rounded up to 100 ms."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "offline.totalGzipBytes",
+      "from": 2443264,
+      "to": 2448384,
+      "reason": "From CI run 47478824845 (commit 0fbdd2e; check node 22 and 26 identical, bundle-sizes): measured + 5%, rounded up to the next KiB. Runtime: 3 x slowest CI median (T2 622 ms), rounded up to 100 ms."
+    },
+    {
+      "date": "2026-12-04",
+      "key": "runtime.firstHeadingMedianMs",
+      "from": 3000,
+      "to": 1900,
+      "reason": "From CI run 47478824845 (commit 0fbdd2e; check node 22 and 26 identical, bundle-sizes): measured + 5%, rounded up to the next KiB. Runtime: 3 x slowest CI median (T2 622 ms), rounded up to 100 ms."
     }
   ]
 }
