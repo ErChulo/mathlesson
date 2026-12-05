@@ -39,8 +39,9 @@ function cssLoadsResources(css: string): boolean {
 const POSITIONING_PROPERTY = /^(?:position|inset(?:-[a-z]+)*|top|right|bottom|left|z-index)$/;
 
 /**
- * Split a style attribute into declarations: on ';' outside quotes and parentheses,
- * with comments dropped. Backslash escapes never reach here (cssLoadsResources).
+ * Split a style attribute into declarations: on ';' outside quotes and parentheses.
+ * Comments, line breaks (withoutPositioning) and backslash escapes (cssLoadsResources)
+ * never reach here.
  */
 function splitDeclarations(css: string): string[] {
   const declarations: string[] = [];
@@ -52,9 +53,6 @@ function splitDeclarations(css: string): string[] {
     if (quote) {
       current += char;
       if (char === quote) quote = '';
-    } else if (char === '/' && css[i + 1] === '*') {
-      const end = css.indexOf('*/', i + 2);
-      i = end === -1 ? css.length : end + 1;
     } else if (char === '"' || char === "'") {
       quote = char;
       current += char;
@@ -87,6 +85,9 @@ const CSS_LINE_BREAK = /[\n\r\f]/;
  * '' when the whole attribute must go.
  */
 function withoutPositioning(css: string): string | null {
+  // A comment can split a property name from its ':' where the split cannot see it
+  // (inside a fake quote, PR #24 review round 2). Lesson SVG needs no comments in style.
+  if (css.includes('/*')) return '';
   if (CSS_LINE_BREAK.test(css)) return '';
   const declarations = splitDeclarations(css);
   const kept = declarations.filter((declaration) => !POSITIONING_PROPERTY.test(declaration.split(':', 1)[0].trim().toLowerCase()));

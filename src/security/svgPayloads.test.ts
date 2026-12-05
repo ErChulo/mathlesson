@@ -90,12 +90,18 @@ describe('N1 positioning styles', () => {
     expect(style).toContain('background:red');
   });
 
-  it('strips them in every case and spelling, and after comments', () => {
+  it('strips them in every case and spelling', () => {
     const svg = mountLessonSvg(
-      '<svg viewBox="0 0 1 1" style="POSITION : Fixed; /*x*/top:0;Left:0;inset-inline:0;z-index:9;fill:red;stroke:blue"><rect/></svg>',
+      '<svg viewBox="0 0 1 1" style="POSITION : Fixed; top:0;Left:0;inset-inline:0;z-index:9;fill:red;stroke:blue"><rect/></svg>',
     ).querySelector('svg');
 
     expect(svg).toHaveAttribute('style', 'fill:red;stroke:blue');
+  });
+
+  it('fails closed: drops the whole style when it contains a comment', () => {
+    const svg = mountLessonSvg('<svg viewBox="0 0 1 1" style="fill:red;/*x*/stroke:blue"><rect/></svg>').querySelector('svg');
+
+    expect(svg).not.toHaveAttribute('style');
   });
 
   it('fails closed: drops the whole style when positioning text survives the split, even inside quotes', () => {
