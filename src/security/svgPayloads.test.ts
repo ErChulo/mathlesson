@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import type { RendererContext } from '../renderers/core/types';
 import { createMermaidAdapter, createMermaidConfig } from '../renderers/mermaid/mermaidAdapter';
 import { svgAdapter } from '../renderers/svg/svgAdapter';
-import { s1Payloads } from './__fixtures__/svgPayloads';
+import { sanitizeSvgMarkup } from './sanitizeSvg';
+import { n1Payloads, s1Payloads } from './__fixtures__/svgPayloads';
 
 const context: RendererContext = {
   lessonId: 'l',
@@ -66,6 +67,71 @@ describe('S1 payloads through the SVG adapter', () => {
 
   it('S1-4 removes style elements', () => {
     expect(mountLessonSvg(s1Payloads.styleElement).querySelector('style')).toBeNull();
+  });
+});
+
+/** The positioning test from the PR #24 review: matches anywhere, inside quotes too. */
+const positioningAnywhere = /(?:^|[^\w-])(?:position|inset(?:-[a-z]+)*|top|right|bottom|left|z-index)\s*:/i;
+
+describe('N1 positioning styles', () => {
+  it.each(Object.entries(n1Payloads))('N1 corpus %s: no positioning text survives in the style attribute', (_name, payload) => {
+    const style = mountLessonSvg(payload).querySelector('svg')?.getAttribute('style') ?? '';
+
+    expect(style).not.toMatch(positioningAnywhere);
+    expect(style).not.toMatch(/[\n\r\f]/);
+    expect(style).not.toContain('/*');
+  });
+
+  it('strips position, inset, offsets and z-index from lesson SVG and keeps other declarations', () => {
+    const svg = mountLessonSvg(n1Payloads.fixedOverlay).querySelector('svg');
+    const style = svg?.getAttribute('style') ?? '';
+
+    expect(style).not.toMatch(/position|inset|z-index|(^|;)\s*(top|right|bottom|left)\s*:/i);
+    expect(style).toContain('background:red');
+  });
+
+  it('strips them in every case and spelling', () => {
+    const svg = mountLessonSvg(
+      '<svg viewBox="0 0 1 1" style="POSITION : Fixed; top:0;Left:0;inset-inline:0;z-index:9;fill:red;stroke:blue"><rect/></svg>',
+    ).querySelector('svg');
+
+    expect(svg).toHaveAttribute('style', 'fill:red;stroke:blue');
+  });
+
+  it('fails closed: drops the whole style when it contains a comment', () => {
+    const svg = mountLessonSvg('<svg viewBox="0 0 1 1" style="fill:red;/*x*/stroke:blue"><rect/></svg>').querySelector('svg');
+
+    expect(svg).not.toHaveAttribute('style');
+  });
+
+  it('fails closed: drops the whole style when positioning text survives the split, even inside quotes', () => {
+    const quoted = mountLessonSvg('<svg viewBox="0 0 1 1" style="fill:red;font-family:\'a;position:fixed\'"><rect/></svg>');
+
+    expect(quoted.querySelector('svg')).not.toHaveAttribute('style');
+  });
+
+  it('fails closed: drops the whole style when it contains a newline, carriage return or form feed', () => {
+    // Through sanitizeSvgMarkup directly (the Mermaid path): the SVG adapter's XML parse
+    // already rejects a form feed, and turns a literal newline into a space.
+    for (const breakChar of ['\n', '\r', '\f']) {
+      const host = document.createElement('div');
+      host.innerHTML = sanitizeSvgMarkup(`<svg viewBox="0 0 1 1" style="fill:red;stroke:${breakChar}blue"><rect/></svg>`);
+
+      expect(host.querySelector('svg'), JSON.stringify(breakChar)).not.toHaveAttribute('style');
+    }
+  });
+
+  it('strips them from Mermaid output too', async () => {
+    const container = await mountMermaidOutput('<svg id="m" style="position:absolute;top:0;max-width:100px"><rect/></svg>');
+
+    expect(container.querySelector('svg')?.getAttribute('style')).toBe('max-width:100px');
+  });
+
+  it('removes the attribute when only positioning was set, and leaves other styles untouched', () => {
+    const only = mountLessonSvg('<svg viewBox="0 0 1 1" style="position:fixed;z-index:1"><rect style="fill:red; stroke:blue"/></svg>');
+
+    expect(only.querySelector('svg')).not.toHaveAttribute('style');
+    expect(only.querySelector('rect')).toHaveAttribute('style', 'fill:red; stroke:blue');
   });
 });
 

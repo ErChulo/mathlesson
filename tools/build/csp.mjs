@@ -58,6 +58,19 @@ export function cspHeader(target, options) {
   return serializeCsp(cspDirectives(target, options));
 }
 
+/**
+ * Every response header of the web target: vercel.json must send exactly these, and
+ * `vite preview` (the T1 target of the e2e tests, gate G4) sends them too.
+ * @returns {Record<string, string>}
+ */
+export function webResponseHeaders() {
+  return {
+    'Content-Security-Policy': cspHeader('web'),
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'no-referrer',
+  };
+}
+
 /** @param {string} csp */
 export function parseCsp(csp) {
   return csp

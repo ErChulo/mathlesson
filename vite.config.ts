@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { defineConfig } from 'vitest/config';
+import { webResponseHeaders } from './tools/build/csp.mjs';
 import { cspPlugin } from './tools/build/csp-plugin.mjs';
 
 // Two delivery targets from one source tree (ADR-0012), each with its CSP (ADR-0015).
@@ -14,21 +15,24 @@ export default defineConfig(({ mode }) => {
     build: offline
       ? { outDir: 'dist-offline', manifest: false, chunkSizeWarningLimit: 16 * 1024 }
       : { outDir: 'dist', manifest: true },
+    // vite preview serves T1 in the e2e tests (gate G4) with the vercel.json headers.
+    preview: { headers: webResponseHeaders() },
     test: {
       css: true,
       environment: 'jsdom',
       setupFiles: 'src/test/setup.ts',
+      include: ['src/**/*.test.{ts,tsx}'],
       coverage: {
         provider: 'v8',
         include: ['src/**/*.{ts,tsx}'],
         exclude: ['src/test/**', 'src/**/*.test.{ts,tsx}', 'src/main.tsx', 'src/**/*.d.ts'],
         reporter: ['text', 'text-summary', 'json-summary'],
-        // Floors = Math.floor of coverage measured on 2026-12-04 (Node 22 and 26 identical:
-        // statements 90.18, branches 71.45, functions 87.58, lines 90.18). Raise only; never lower.
+        // Floors = Math.floor of coverage measured on 2026-12-04, gate G4 (Node 22 and 26 identical:
+        // statements 90.61, branches 73.4, functions 88.05, lines 90.61). Raise only; never lower.
         thresholds: {
           statements: 90,
-          branches: 71,
-          functions: 87,
+          branches: 73,
+          functions: 88,
           lines: 90,
         },
       },
