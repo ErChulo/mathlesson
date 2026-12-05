@@ -25,6 +25,10 @@ CI (`.github/workflows/ci.yml`) runs on every pull request and every push to `ma
 
 See `docs/release/ci-and-branch-protection.md` for local reproduction and the branch protection settings for `main`.
 
+## Releases
+
+See [CHANGELOG.md](CHANGELOG.md) and [the release process](docs/release/release-process.md).
+
 ## License
 
 MIT. See `LICENSE` and `docs/architecture/adr/adr-0014-license-mit.md`. `.agents/` contains third-party skills under their own licenses.
