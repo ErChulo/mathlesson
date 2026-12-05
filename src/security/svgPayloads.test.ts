@@ -179,7 +179,7 @@ describe('lesson SVG resource and reference policy', () => {
 
 describe('S2 and E2: Mermaid output', () => {
   it.each(['dark', 'light'] as const)('uses strict security level and locks style config (%s)', (theme) => {
-    const config = createMermaidConfig(theme);
+    const config = createMermaidConfig(theme, testPaletteA);
 
     expect(config.securityLevel).toBe('strict');
     expect(config.htmlLabels).toBe(false);

@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   createPlotlyAdapter,
@@ -89,7 +89,7 @@ describe('PlotlyBlock theme (gate G5)', () => {
     document.documentElement.removeAttribute('data-theme');
   });
 
-  it('a theme toggle relayouts the mounted chart with the token palette of the new theme', async () => {
+  it('a theme toggle re-renders the chart with the token palette of the new theme', async () => {
     vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(640);
     const renderer = createFakeRenderer();
     const adapter = createPlotlyAdapter(renderer);
@@ -101,15 +101,16 @@ describe('PlotlyBlock theme (gate G5)', () => {
     const firstLayout = vi.mocked(renderer.newPlot).mock.calls[0][2] as { font: { color: string }; xaxis: { gridcolor: string } };
     expect(firstLayout.font.color).toBe(tokenPalettes.dark.text);
     expect(firstLayout.xaxis.gridcolor).toBe(tokenPalettes.dark.border);
+    // Let the mount promise settle, as it has long before a person can toggle the theme.
+    await act(async () => undefined);
 
     document.documentElement.dataset.theme = 'light';
     rerender(<PlotlyBlock adapter={adapter} layoutKey="expanded:false" lessonId="demo" sectionId="plotly-renderer" source={source} theme="light" />);
 
-    await waitFor(() =>
-      expect(renderer.relayout).toHaveBeenLastCalledWith(
-        expect.anything(),
-        expect.objectContaining({ 'font.color': tokenPalettes.light.text, 'xaxis.gridcolor': tokenPalettes.light.border }),
-      ),
-    );
+    // A theme change re-creates the chart (the unmount effect depends on theme).
+    await waitFor(() => expect(renderer.newPlot).toHaveBeenCalledTimes(2));
+    const nextLayout = vi.mocked(renderer.newPlot).mock.calls[1][2] as { font: { color: string }; xaxis: { gridcolor: string } };
+    expect(nextLayout.font.color).toBe(tokenPalettes.light.text);
+    expect(nextLayout.xaxis.gridcolor).toBe(tokenPalettes.light.border);
   });
 });

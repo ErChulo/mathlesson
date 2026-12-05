@@ -9,59 +9,79 @@
  */
 
 :root {
+  /* Primitive scales. Components use the semantic tokens below, which point here. */
+  --space-05: 0.125rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 3rem;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+
   /* Type */
   --font-family-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-size-label: 0.72rem;
-  --font-size-caption-sm: 0.75rem;
-  --font-size-chip: 0.78rem;
-  --font-size-note: 0.9rem;
-  --font-size-caption: 0.95rem;
-  --font-size-body: clamp(1rem, 2vw, 1.12rem);
-  --font-size-display: clamp(2rem, 7vw, 4.8rem);
+  --font-size-label: var(--font-size-xs);
+  --font-size-caption-sm: var(--font-size-xs);
+  --font-size-chip: var(--font-size-xs);
+  --font-size-note: var(--font-size-sm);
+  --font-size-caption: var(--font-size-sm);
+  --font-size-body: clamp(var(--font-size-md), 2vw, var(--font-size-lg));
+  /* U9: one line for a short heading at desktop widths. */
+  --font-size-display: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
   --font-weight-bold: 700;
   --font-weight-heavy: 800;
-  --line-height-display: 0.95;
+  --line-height-display: 1.1;
   --line-height-body: 1.7;
   --letter-spacing-label: 0.08em;
-  --letter-spacing-display: -0.05em;
+  --letter-spacing-display: -0.02em;
 
-  /* Spacing */
-  --space-hairline: 0.1rem;
-  --space-eyebrow: 0.2rem;
-  --space-stack-xs: 0.35rem;
-  --space-chip-y: 0.42rem;
-  --space-chip-x: 0.7rem;
-  --space-stack-sm: 0.45rem;
-  --space-inline-sm: 0.5rem;
-  --space-control-y: 0.55rem;
-  --space-field-y: 0.65rem;
-  --space-collapsed-x: 0.65rem;
-  --space-field-x: 0.75rem;
-  --space-stack-md: 0.75rem;
-  --space-logo-gap: 0.8rem;
-  --space-menu-top: 0.8rem;
-  --space-eyebrow-bottom: 0.8rem;
-  --space-control-x: 0.85rem;
-  --space-inset: 1rem;
-  --space-block: 1.2rem;
-  --space-sidebar: 1.25rem;
-  --space-heading-bottom: 1.25rem;
-  --space-topbar-x: 1.35rem;
-  --space-logo-bottom: 1.4rem;
-  --space-card: clamp(1.4rem, 4vw, 3rem);
-  --space-section: 2rem;
-  --space-topbar-menu: 5.2rem;
+  /* Spacing (semantic) */
+  --space-hairline: var(--space-05);
+  --space-eyebrow: var(--space-1);
+  --space-stack-xs: var(--space-1);
+  --space-chip-y: var(--space-1);
+  --space-chip-x: var(--space-3);
+  --space-stack-sm: var(--space-2);
+  --space-inline-sm: var(--space-2);
+  --space-control-y: var(--space-2);
+  --space-field-y: var(--space-3);
+  --space-collapsed-x: var(--space-3);
+  --space-field-x: var(--space-3);
+  --space-stack-md: var(--space-3);
+  --space-logo-gap: var(--space-3);
+  --space-menu-top: var(--space-3);
+  --space-eyebrow-bottom: var(--space-3);
+  --space-control-x: var(--space-4);
+  --space-inset: var(--space-4);
+  --space-block: var(--space-5);
+  --space-sidebar: var(--space-5);
+  --space-heading-bottom: var(--space-5);
+  --space-topbar-x: var(--space-6);
+  --space-topbar-y-mobile: var(--space-3);
+  --space-logo-bottom: var(--space-6);
+  --space-card: clamp(var(--space-6), 4vw, var(--space-8));
+  --space-section: var(--space-7);
+  /* Clears the fixed mobile menu button: its left offset plus its width. */
+  --space-topbar-menu: 6.25rem;
+  --space-segment: var(--space-05);
 
   /* Radius */
-  --radius-sm: 0.85rem;
+  --radius-sm: 0.75rem;
   --radius-md: 1rem;
-  --radius-lg: 1.4rem;
+  --radius-lg: 1.5rem;
   --radius-pill: 999px;
 
   /* Motion */
   --motion-duration-base: 180ms;
+  --motion-duration-instant: 0s;
   --motion-easing-standard: ease;
-  --motion-duration-reduced: 0.01ms;
+  --motion-iterations-reduced: 1;
 
   /* Stacking */
   --z-topbar: 10;
@@ -79,24 +99,29 @@
   --layout-card-min-height: 22rem;
   --layout-plot-min: 18rem;
   --layout-media-min-height: 12rem;
-  --layout-logo: 2.6rem;
-  --layout-display-measure: 11ch;
+  --layout-logo: 2.5rem;
+  --layout-display-measure: 24ch;
   --layout-text-measure: 68ch;
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
+}
+
+/* prefers-reduced-motion: every duration token becomes 0. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-base: 0s;
+  }
 }
 
 :root,
 :root[data-theme='dark'] {
   color-scheme: dark;
   --color-bg: #0d1117;
-  --color-bg-soft: #111827;
-  --color-bg-glow: #67e8f92e;
   --color-surface: #161b22;
   --color-surface-raised: #1f2937;
-  --color-surface-sidebar: #161b22eb;
-  --color-surface-topbar: #0d1117c7;
-  --color-surface-card: #161b22f0;
+  --color-surface-sidebar: #161b22;
+  --color-surface-topbar: #0d1117;
+  --color-surface-card: #161b22;
   --color-surface-math: #253847;
   --color-surface-diagram: #233443;
   --color-surface-block: #233341;
@@ -119,18 +144,16 @@
 :root[data-theme='light'] {
   color-scheme: light;
   --color-bg: #f4f7fb;
-  --color-bg-soft: #e9eef7;
-  --color-bg-glow: #0369a12e;
   --color-surface: #ffffff;
   --color-surface-raised: #edf3fb;
-  --color-surface-sidebar: #ffffffeb;
-  --color-surface-topbar: #f4f7fbc7;
-  --color-surface-card: #fffffff0;
+  --color-surface-sidebar: #ffffff;
+  --color-surface-topbar: #f4f7fb;
+  --color-surface-card: #ffffff;
   --color-surface-math: #dae8f4;
   --color-surface-diagram: #dfebf6;
   --color-surface-block: #e1ecf6;
   --color-surface-media: #8c8c8c;
-  --color-surface-active: #c3daeb;
+  --color-surface-active: #e0f2fe;
   --color-border: #cfd9e8;
   --color-border-accent: #5f9bc1;
   --color-border-warning: #b89e78;
@@ -138,8 +161,8 @@
   --color-text-muted: #5b6472;
   --color-accent: #0369a1;
   --color-accent-strong: #075985;
-  --color-on-accent: #001018;
-  --color-warning: #a16207;
+  --color-on-accent: #ffffff;
+  --color-warning: #92400e;
   --color-focus-ring: #0369a159;
   --color-backdrop: #0000008c;
   --shadow-lg: 0 22px 70px #0f172a24;

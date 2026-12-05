@@ -144,7 +144,7 @@ describe('plotlyAdapter', () => {
     const container = document.createElement('div');
     const instance = await adapter.mount({ source: plotlySource, container, context: createContext() });
 
-    adapter.resize?.({ instance, container, context: createContext([], { theme: 'light' }) });
+    adapter.resize?.({ instance, container, context: createContext([], { theme: 'light', palette: testPaletteB }) });
 
     expect(renderer.relayout).toHaveBeenCalledWith(container, createPlotlyThemeRelayout(testPaletteB));
     expect(renderer.Plots.resize).toHaveBeenCalledWith(container);

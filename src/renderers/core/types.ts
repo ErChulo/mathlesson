@@ -23,6 +23,15 @@ export type AdapterValidation<TSource> =
   | { ok: true; source: TSource; diagnostics: AdapterDiagnostic[] }
   | { ok: false; fallbackSource: unknown; diagnostics: AdapterDiagnostic[] };
 
+/** Design-token values a renderer needs, read from src/styles/tokens.css (src/design/tokens.ts). */
+export type RendererPalette = {
+  text: string;
+  muted: string;
+  border: string;
+  surface: string;
+  fontFamily: string;
+};
+
 export type RendererContext = {
   lessonId: string;
   sectionId: string;
@@ -30,6 +39,7 @@ export type RendererContext = {
   rendererId: string;
   phase: RendererPhase;
   theme: 'light' | 'dark';
+  palette: RendererPalette;
   reducedMotion: boolean;
   isMobile: boolean;
   isVisible: boolean;

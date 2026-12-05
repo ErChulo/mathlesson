@@ -16,9 +16,8 @@ body,
 
 body {
   margin: 0;
-  background:
-    radial-gradient(circle at top left, var(--color-bg-glow), transparent 28rem),
-    linear-gradient(135deg, var(--color-bg), var(--color-bg-soft));
+  /* A solid surface, so text contrast is computable (gate G5; it was a gradient). */
+  background: var(--color-bg);
   color: var(--color-text);
 }
 
@@ -34,6 +33,7 @@ button {
   color: var(--color-text);
   cursor: pointer;
   padding: var(--space-control-y) var(--space-control-x);
+  white-space: nowrap;
 }
 
 button:hover,
@@ -42,6 +42,19 @@ select:focus-visible {
   border-color: var(--color-accent);
   outline: var(--focus-ring-width) solid var(--color-focus-ring);
   outline-offset: var(--focus-ring-offset);
+}
+
+/* U7: toggle buttons show their state with aria-pressed: color, border and weight. */
+.toggle[aria-pressed='true'] {
+  background: var(--color-surface-active);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  font-weight: var(--font-weight-bold);
+}
+
+.segmented {
+  display: inline-flex;
+  gap: var(--space-segment);
 }
 
 .app-shell {
@@ -109,7 +122,7 @@ select:focus-visible {
 
 .logo-mark {
   align-items: center;
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-strong));
+  background: var(--color-accent);
   border-radius: var(--radius-md);
   color: var(--color-on-accent);
   display: inline-flex;
@@ -265,6 +278,15 @@ select:focus-visible {
   color: var(--color-text);
   margin-top: var(--space-section);
   padding: var(--space-inset);
+}
+
+.katex-block,
+.mermaid-block,
+.svg-block,
+.media-block,
+.plotly-block {
+  /* N1 (ADR-0015): lesson and renderer output cannot paint outside its block. */
+  contain: paint;
 }
 
 .katex-block {
@@ -441,12 +463,23 @@ select:focus-visible {
     position: fixed;
     top: 0;
     transform: translateX(-105%);
-    transition: transform var(--motion-duration-base) var(--motion-easing-standard);
+    /* U5: once closed, the drawer is hidden too, so its controls are not tab stops. */
+    transition:
+      transform var(--motion-duration-base) var(--motion-easing-standard),
+      visibility var(--motion-duration-instant) linear var(--motion-duration-base);
+    visibility: hidden;
     width: var(--layout-drawer);
+  }
+
+  /* The menu button is inert while the drawer is open; do not leave it over the drawer. */
+  .mobile-sidebar-open .mobile-menu-button {
+    visibility: hidden;
   }
 
   .mobile-sidebar-open .sidebar {
     transform: translateX(0);
+    transition: transform var(--motion-duration-base) var(--motion-easing-standard);
+    visibility: visible;
   }
 
   .sidebar-collapsed .sidebar-logo span:last-child,
@@ -469,15 +502,26 @@ select:focus-visible {
     z-index: var(--z-backdrop);
   }
 
+  /* U4: one row on mobile: menu button, breadcrumb, theme toggle. */
   .topbar {
-    align-items: flex-start;
-    flex-direction: column;
-    padding-left: var(--space-topbar-menu);
+    align-items: center;
+    padding: var(--space-topbar-y-mobile) var(--space-inset) var(--space-topbar-y-mobile) var(--space-topbar-menu);
     position: static;
   }
 
+  .topbar .eyebrow,
+  .topbar .status-chip,
+  .topbar .layout-control {
+    /* Layout controls have no effect on mobile; the chip and eyebrow cost a row each. */
+    display: none;
+  }
+
+  .breadcrumb {
+    font-size: var(--font-size-note);
+  }
+
   .topbar-actions {
-    justify-content: flex-start;
+    flex-wrap: nowrap;
   }
 
   .content {
@@ -489,7 +533,9 @@ select:focus-visible {
   *,
   *::before,
   *::after {
+    animation-duration: var(--motion-duration-instant) !important;
+    animation-iteration-count: var(--motion-iterations-reduced) !important;
     scroll-behavior: auto !important;
-    transition-duration: var(--motion-duration-reduced) !important;
+    transition-duration: var(--motion-duration-instant) !important;
   }
 }
