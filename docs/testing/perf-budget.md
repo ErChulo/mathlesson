@@ -23,6 +23,17 @@ The CSP is unchanged: `tools/build/csp.mjs` and `vercel.json` have no diff. The 
 
 What G6 does **not** reduce: Mermaid (about 2.5 MB of T2 in lazy diagram chunks) and the three KaTeX font formats inlined in T2. Each needs its own decision.
 
+## T2 Size After Gate G7b (Third-Party Notices)
+
+The notices ([ADR-0014](../architecture/adr/adr-0014-license-mit.md)) are 167,061 bytes of text inside T2. Measured by `npm run bundle:report`:
+
+| | Before G7b | After G7b | Limit |
+| --- | ---: | ---: | ---: |
+| T2 `dist-offline/index.html` | 6,201,655 B | 6,368,893 B | 6,512,640 B |
+| T2 gzip | 2,276.5 KiB | 2,295.3 KiB | 2,391 KiB |
+
+No limit changed, so `perf-budget.json` has no new log entry. The headroom left on `offline.totalBytes` is 143,747 B (2.2%). T1 chunks are unchanged: the T1 notices are a separate file that the app never loads.
+
 ## The Budget File
 
 `perf-budget.json`, at the repository root, holds every limit:
@@ -109,7 +120,7 @@ The limit is 1,900 ms: 3 × 622, rounded up. T2 is slower because the browser pa
 | `perf-budget.json` | Limits and their log |
 | `tools/analysis/bundle-budget.mjs` | Budget rules (pure functions) |
 | `tools/analysis/report-renderer-bundles.mjs` | `npm run bundle:report`: measures, prints, fails |
-| `tools/build/chunk-map-plugin.mjs` | Writes `dist/.vite/chunks.json` |
+| `tools/build/chunk-map-plugin.mjs` | Writes `dist/.vite/chunks.json` (also read by the notices step) |
 | `src/perf/bundleBudget.test.ts` | Tests for the rules and the log, and the audit ceilings |
 | `src/renderers/plotly/plotlyBundleSupport.test.ts` | Lessons use only what the Plotly bundle has (ADR-0017) |
 | `e2e/perf.e2e.ts` | Runtime check |

@@ -4,6 +4,7 @@ import { defineConfig } from 'vitest/config';
 import { webResponseHeaders } from './tools/build/csp.mjs';
 import { chunkMapPlugin } from './tools/build/chunk-map-plugin.mjs';
 import { cspPlugin } from './tools/build/csp-plugin.mjs';
+import { noticesPlugin } from './tools/build/notices-plugin.mjs';
 
 // Two delivery targets from one source tree (ADR-0012), each with its CSP (ADR-0015).
 //   vite build                 -> web target, dist/, CSP sent by vercel.json
@@ -12,7 +13,10 @@ export default defineConfig(({ mode }) => {
   const offline = mode === 'offline';
 
   return {
-    plugins: offline ? [react(), viteSingleFile(), cspPlugin('offline')] : [react(), chunkMapPlugin(), cspPlugin('web')],
+    // noticesPlugin: third-party license notices in both targets (ADR-0014).
+    plugins: offline
+      ? [react(), viteSingleFile(), noticesPlugin('offline'), cspPlugin('offline')]
+      : [react(), chunkMapPlugin(), noticesPlugin('web'), cspPlugin('web')],
     build: offline
       ? { outDir: 'dist-offline', manifest: false, chunkSizeWarningLimit: 16 * 1024 }
       : { outDir: 'dist', manifest: true },

@@ -45,6 +45,10 @@ for (const target of targetIds) {
     if (target === 'T2') {
       test('N6: T2 from file:// makes 0 network requests during the smoke flow', async ({ page, guard }) => {
         await openApp(page, target);
+        // G7b: the third-party notices travel inside the file, inert and unrendered.
+        const notices = page.locator('template#third-party-notices');
+        await expect(notices).toBeHidden();
+        expect(await notices.evaluate((node: HTMLTemplateElement) => node.content.textContent)).toContain('THIRD-PARTY NOTICES');
         await openNavigation(page);
         await page.getByRole('navigation', { name: 'Lesson sections' }).getByRole('button', { name: 'Renderers' }).click();
         await expect(page.locator('.katex').first()).toBeVisible();

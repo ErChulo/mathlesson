@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **G4:** Playwright tests in Chromium and WebKit, desktop and mobile, on both targets: smoke, axe, payload and screenshot checks.
 - **G5:** design tokens (ADR-0016), a token lint, and dark and light themes that follow `prefers-color-scheme`.
 - **G6:** size and runtime budgets in `perf-budget.json`, enforced by `npm run bundle:report` and an e2e check.
+- **G7b:** third-party license notices in both builds (ADR-0014): `dist/THIRD-PARTY-NOTICES.txt`, the same text inside the offline file, and `npm run notices:check`.
 
 ### Changed
 
@@ -30,7 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Known issues
 
-- **Release blocker:** the builds do not ship third-party license notices, which ADR-0014 requires before the first release. Do not tag until this is fixed.
+- **Notices coverage:** the Plotly dependency list can be larger than what the basic bundle uses, and it does not include transitive dependencies. Other code vendored inside package dist files is not covered. `color-normalize` has a borrowed license text. See [ADR-0014](docs/architecture/adr/adr-0014-license-mit.md).
 - **N4:** `vitest` and `tinypool` have open advisories. They are development dependencies and are not part of builds. See [dependency-advisories.md](docs/release/dependency-advisories.md).
 - **N7:** the CSP blocks the Vercel preview toolbar.
 - **N9:** there is no cross-tab sync.
