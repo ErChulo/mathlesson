@@ -24,7 +24,7 @@ function fail(lines) {
 const missing = Object.entries(paths).filter(([, path]) => !existsSync(path));
 if (missing.length) fail(missing.map(([, path]) => `Missing ${path.slice(root.length + 1)}. Run npm run build first.`));
 
-const sizes = (buffer) => ({ bytes: buffer.byteLength, gzipBytes: gzipSync(buffer, { level: 9 }).byteLength });
+const sizes = (buffer) => ({ bytes: buffer.byteLength, gzipBytes: gzipSync(buffer).byteLength });
 const budget = JSON.parse(readFileSync(paths.budget, 'utf8'));
 const chunks = JSON.parse(readFileSync(paths.chunks, 'utf8')).map((chunk) => ({
   ...chunk,
