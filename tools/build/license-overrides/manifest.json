@@ -1,0 +1,38 @@
+{
+  "packages": {
+    "fastdom@1.0.12": {
+      "files": [
+        {
+          "file": "packages/fastdom@1.0.12.txt",
+          "sha256": "50c0de64f5cd5e39859b43f7eca7f5843fb3c3d5ac7e34a453e27419ad51e08c",
+          "source": "readme-section",
+          "url": "https://registry.npmjs.org/fastdom/-/fastdom-1.0.12.tgz"
+        }
+      ]
+    },
+    "khroma@2.1.0": {
+      "license": "MIT"
+    }
+  },
+  "fonts": {
+    "katex@0.16.47": {
+      "name": "KaTeX fonts",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "fonts/katex-fonts-copyright.txt",
+          "sha256": "6c952d2000651775a3cf65a98e6764c67a18cf7a818b091b1d0aa2ead62e5f32",
+          "source": "font-name-table",
+          "url": "https://registry.npmjs.org/katex/-/katex-0.16.47.tgz"
+        },
+        {
+          "file": "fonts/OFL-1.1.txt",
+          "sha256": "1d361a8f8e8ce6e68457dcd93fb56e162e6baa3bbb7e7573a290d44399f6b57e",
+          "source": "web-page",
+          "url": "https://openfontlicense.org/documents/OFL.txt",
+          "retrieved": "2026-12-05"
+        }
+      ]
+    }
+  }
+}
