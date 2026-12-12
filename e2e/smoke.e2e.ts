@@ -35,7 +35,8 @@ for (const target of targetIds) {
         await page.locator('#lesson-select').selectOption(lesson);
         // A switch is a transition: the old page stays up until the new one is ready. Wait for
         // the new one, or the checks below read the old page and then lose it.
-        await expect(page.locator('.breadcrumb')).toContainText((await page.locator('#lesson-select option:checked').textContent())!);
+        // The title is read by value: until then the select can still show the previous lesson.
+        await expect(page.locator('.breadcrumb')).toContainText((await page.locator(`#lesson-select option[value="${lesson}"]`).textContent())!);
         const buttons = page.getByRole('navigation', { name: 'Lesson sections' }).getByRole('button');
         for (let index = 0; index < (await buttons.count()); index += 1) {
           await openNavigation(page);
