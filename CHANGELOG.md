@@ -13,12 +13,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Lesson loader for `mathlesson.lesson.v1` (`src/lessons/`, gate M1): defaults, block classification with an `html-fallback` for unknown markup, unknown properties kept, and the four built-in lessons as data.
 - Lesson player (gate M2): the app shows the built-in lessons with section navigation, visited and done marks, notes, a table of contents, typeset math, Mermaid diagrams, the built-in charts and tables, and per-lesson memory under new `mlr_` keys. Lesson HTML is sanitized before it is shown (`src/security/sanitizeLesson.test.ts`). Answer checking, geometry boards and interactive explorations are not available yet; the page says so where they would be. There is no quiz panel yet, and lesson audio is not played.
 
+- Answer checker (gate M3, `src/quiz/`, ADR-0019). No screen uses it yet (gate M5).
+
 ### Removed
 
 - The placeholder lessons of the migration shell.
 
 ### Fixed
 
+- The answer checker no longer treats `\frac{1}{23}` and `\frac{12}{3}` as the same answer, as v4.9.22 does. Test: `src/quiz/grade.test.ts`.
 - Three built-in quiz strings lost their LaTeX delimiters in v4.9.22 (the demo "Euler's identity" stem and feedback, and one annuity stem). Test: `src/lessons/builtin.test.ts`.
 
 ## [0.2.0-rc.1] - 2026-12-05
