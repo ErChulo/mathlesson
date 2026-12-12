@@ -1,0 +1,51 @@
+
+  <h1>Diagrams &amp; Interactive Geometry</h1>
+  <p class="quiz-meta">Demo &mdash; Mermaid &middot; JSXGraph</p>
+  <hr>
+
+  <h2>Mermaid.js &mdash; Text-to-Diagram</h2>
+  <p>Write diagrams in plain text inside a <code>&lt;pre class="mermaid"&gt;</code> block.
+  Rendered automatically when the section is displayed.</p>
+
+  <div class="mermaid-wrap">
+    <div class="mermaid-label">Flowchart &mdash; Bayesian Updating Loop</div>
+    <pre class="mermaid" data-mermaid-fallback="bayes-loop">
+flowchart TD
+    A[Prior distribution] --> C[Bayes rule]
+    B[Likelihood function] --> C
+    C[Posterior distribution] --> D[Prediction]
+    D -->|Next observation| A
+    </pre>
+  </div>
+
+  <div class="mermaid-wrap">
+    <div class="mermaid-label">Sequence Diagram &mdash; PBGC Case Lifecycle</div>
+    <pre class="mermaid" data-mermaid-fallback="pbgc-sequence">
+sequenceDiagram
+    participant S as Sponsor
+    participant PBGC
+    participant T as Trustee
+    S->>PBGC: Notice of termination
+    PBGC->>PBGC: Actuarial valuation
+    PBGC->>S: Determination letter
+    S->>T: Transfer assets
+    T->>PBGC: Asset inventory
+    PBGC->>T: Benefit payment schedule
+    </pre>
+  </div>
+
+  <h2>JSXGraph &mdash; Interactive Mathematical Geometry</h2>
+  <p>Drag the blue points &mdash; all dependent objects update in real time.</p>
+
+  <div class="jsx-wrap" data-jsx="circle-theorem"
+    data-title="Circle Theorem &mdash; inscribed angle over a diameter is always 90&deg;"
+    data-init="circleTheoremBoard"
+    style="height:360px;">
+  </div>
+
+  <div class="jsx-wrap" data-jsx="derivative-explorer"
+    data-title="Derivative Explorer &mdash; drag the point, watch the tangent"
+    data-init="derivativeBoard"
+    style="height:340px;">
+  </div>
+

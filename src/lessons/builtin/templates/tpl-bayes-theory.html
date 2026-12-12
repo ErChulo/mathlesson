@@ -1,0 +1,31 @@
+
+  <h1>Bayes' Rule</h1>
+  <p class="quiz-meta">Bayesian Inference · §2 of 4</p>
+  <hr>
+  <h2>The Four Terms</h2>
+  <table>
+    <thead><tr><th>Term</th><th>Name</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td>\(\mathbf{P}(\theta)\)</td><td><strong>Prior</strong></td><td>Belief before seeing data</td></tr>
+      <tr><td>\(\mathbf{P}(x\mid\theta)\)</td><td><strong>Likelihood</strong></td><td>How probable is \(x\) if \(\theta\) is true?</td></tr>
+      <tr><td>\(\mathbf{P}(x)\)</td><td><strong>Marginal likelihood</strong></td><td>Normalizing constant</td></tr>
+      <tr><td>\(\mathbf{P}(\theta\mid x)\)</td><td><strong>Posterior</strong></td><td>Updated belief after data</td></tr>
+    </tbody>
+  </table>
+  <p>The shorthand most practitioners use:</p>
+  <div class="math-display">\[ \text{Posterior} \;\propto\; \text{Likelihood} \times \text{Prior} \]</div>
+
+  <h2>Worked Example — Medical Testing</h2>
+  <p>A disease affects 1% of the population. A test has sensitivity 99% and specificity 95%. You test positive. What is \(\mathbf{P}(\text{disease} \mid \text{positive})\)?</p>
+  <div class="callout ex">
+    <div class="callout-tag">Calculation</div>
+    <p style="margin:.4rem 0;">\(\mathbf{P}(T) = 0.99\times0.01 + 0.05\times0.99 = 0.0594\)</p>
+    \[ \mathbf{P}(D\mid T) = \frac{0.99\times0.01}{0.0594} \approx \mathbf{16.7\%} \]
+  </div>
+  <p>Despite a 99% sensitive test, the <strong>low prevalence</strong> dominates — the posterior is only 16.7%. This is the <em>base rate fallacy</em>.</p>
+
+  <div class="callout thm">
+    <div class="callout-tag">Theorem — Law of Total Probability</div>
+    For a partition \(\{B_i\}\) of the sample space:
+    \[ \mathbf{P}(A) = \sum_i \mathbf{P}(A \mid B_i)\,\mathbf{P}(B_i) \]
+  </div>

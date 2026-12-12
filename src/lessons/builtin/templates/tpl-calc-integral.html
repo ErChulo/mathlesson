@@ -1,0 +1,20 @@
+
+  <h1>The Definite Integral</h1>
+  <p class="quiz-meta">Integral Calculus · §1 of 4</p>
+  <hr>
+  <p>Approximate the area under \(y=f(x)\) on \([a,b]\) with \(n\) rectangles:</p>
+  <div class="math-display">\[ S_n = \sum_{k=1}^{n} f(x_k^*)\,\Delta x, \qquad \Delta x = \frac{b-a}{n} \]</div>
+  <p>As \(n\to\infty\) the approximation becomes exact:</p>
+  <div class="math-display">\[ \int_a^b f(x)\,dx = \lim_{n\to\infty} S_n \]</div>
+
+  <div class="plot">
+    <div class="plot-label">Riemann sum approximation of \(\int_0^\pi \sin x\,dx\)</div>
+    <div data-plot="riemann-plot" style="height:280px;"></div>
+  </div>
+
+  <div class="callout def">
+    <div class="callout-tag">Note — Signed Area</div>
+    The integral measures <strong>signed area</strong>: regions where \(f(x)<0\) contribute negatively.
+    \[\int_0^{2\pi}\sin(x)\,dx = 0\]
+    Positive and negative areas cancel exactly.
+  </div>

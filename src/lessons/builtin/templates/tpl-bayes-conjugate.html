@@ -1,0 +1,35 @@
+
+  <h1>Conjugate Priors</h1>
+  <p class="quiz-meta">Bayesian Inference · §3 of 4</p>
+  <hr>
+  <div class="callout def">
+    <div class="callout-tag">Definition</div>
+    A prior \(\mathbf{P}(\theta)\) is <strong>conjugate</strong> to a likelihood \(\mathbf{P}(x\mid\theta)\) if the posterior belongs to the same distributional family as the prior.
+  </div>
+
+  <h2>Beta–Binomial Conjugacy</h2>
+  <p>If \(X\mid p \sim \text{Binomial}(n,p)\) and \(p \sim \text{Beta}(\alpha,\beta)\), then:</p>
+  <div class="math-display">
+    \[ p \mid X=k \;\sim\; \text{Beta}(\alpha + k,\; \beta + n - k) \]
+  </div>
+  <p>The hyperparameters update additively: successes add to \(\alpha\), failures to \(\beta\).</p>
+
+  <h2>Example — Estimating a Coin's Bias</h2>
+  <p>Start with \(\text{Beta}(1,1)\) (uniform — complete ignorance). Observe 7 heads in 10 flips:</p>
+  \[ p \mid \text{data} \;\sim\; \text{Beta}(8,\,4), \qquad \hat{p} = \tfrac{8}{12} = \tfrac{2}{3} \]
+
+  <div class="plot">
+    <div class="plot-label">Prior · Likelihood · Posterior — Beta–Binomial</div>
+    <div data-plot="beta-plot" style="height:280px;"></div>
+  </div>
+
+  <h2>Common Conjugate Pairs</h2>
+  <table>
+    <thead><tr><th>Likelihood</th><th>Prior</th><th>Posterior</th></tr></thead>
+    <tbody>
+      <tr><td>Binomial</td><td>Beta</td><td>Beta</td></tr>
+      <tr><td>Poisson</td><td>Gamma</td><td>Gamma</td></tr>
+      <tr><td>Normal (known \(\sigma\))</td><td>Normal</td><td>Normal</td></tr>
+      <tr><td>Multinomial</td><td>Dirichlet</td><td>Dirichlet</td></tr>
+    </tbody>
+  </table>

@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Feature migration (lesson player, MathLive, quiz, import and export) is now in scope, as gates M1 to M7 after G7b.
 
+### Added
+
+- Lesson loader for `mathlesson.lesson.v1` (`src/lessons/`, gate M1): defaults, block classification with an `html-fallback` for unknown markup, unknown properties kept, and the four built-in lessons as data. The app does not show them yet (gate M2).
+
+### Fixed
+
+- Three built-in quiz strings lost their LaTeX delimiters in v4.9.22 (the demo "Euler's identity" stem and feedback, and one annuity stem). Test: `src/lessons/builtin.test.ts`.
+
 ## [0.2.0-rc.1] - 2026-12-05
 
 ### Added

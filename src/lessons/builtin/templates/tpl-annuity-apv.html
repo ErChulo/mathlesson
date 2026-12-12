@@ -1,0 +1,22 @@
+
+  <h1>Actuarial Present Values</h1>
+  <p class="quiz-meta">Actuarial Mathematics · §2 of 4</p>
+  <hr>
+  <h2>Whole Life Annuity-Due</h2>
+  <p>Pays \(\$1\) at the beginning of each year the annuitant is alive:</p>
+  <div class="math-display">\[ \ddot{a}_x = \sum_{t=0}^{\infty} v^t\,{}_tp_x \]</div>
+  <p>Via the insurance–annuity duality:</p>
+  <div class="math-display">\[ \ddot{a}_x = \frac{1 - A_x}{d} \]</div>
+  <p>where \(d = iv/(1+i)\) is the annual effective discount rate.</p>
+
+  <div class="callout thm">
+    <div class="callout-tag">Theorem — Annuity-Due Recursion</div>
+    \[ \ddot{a}_x = 1 + v\,p_x\,\ddot{a}_{x+1} \]
+    The first payment of \(\$1\) is certain (paid now). With probability \(p_x\), the annuitant survives to \(x+1\), at which point the remaining APV is \(\ddot{a}_{x+1}\), discounted one period.
+  </div>
+
+  <h2>Commutation Functions</h2>
+  <div class="math-display">
+    \[ D_x = v^x l_x \qquad N_x = \sum_{t=x}^{\infty} D_t \]
+    \[ \ddot{a}_x = \frac{N_x}{D_x} \qquad \ddot{a}_{x:\overline{n}|} = \frac{N_x - N_{x+n}}{D_x} \]
+  </div>
