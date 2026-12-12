@@ -5,7 +5,14 @@ import type { AdapterValidation, RendererAdapter, RendererContext } from '../cor
 
 const MATHLIVE_ADAPTER_ID = 'mathlive' as const;
 
-export type MathLiveSource = { sourceId: string; label: string; kind: 'math' | 'text' };
+export type MathLiveSource = {
+  sourceId: string;
+  label: string;
+  kind: 'math' | 'text';
+  /** A saved answer to start from (LaTeX for math). */
+  value?: string;
+  onInput?(value: string): void;
+};
 
 /** The part of a math-field element the adapter uses. */
 export type MathFieldElement = HTMLElement & { getValue(format?: string): string; readOnly: boolean };
@@ -106,6 +113,8 @@ export function createMathLiveAdapter(load: () => Promise<MathLiveRuntime>) {
     const fallback = () => {
       const input = textInput(source);
       container.replaceChildren(input);
+      input.value = source.value ?? '';
+      input.addEventListener('input', () => source.onInput?.(input.value));
       return textInstance(input);
     };
     if (source.kind === 'text') return fallback();
@@ -130,6 +139,10 @@ export function createMathLiveAdapter(load: () => Promise<MathLiveRuntime>) {
     field.setAttribute('aria-label', source.label);
     field.className = 'answer-input';
     container.replaceChildren(field);
+    // math-field takes its value once it is in the document.
+    const editable = field as MathFieldElement & { value: string };
+    if (source.value) editable.value = source.value;
+    field.addEventListener('input', () => source.onInput?.(field.getValue('latex')));
     return mathInstance(field, runtime);
   }
 

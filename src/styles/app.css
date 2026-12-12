@@ -704,3 +704,56 @@ select:focus-visible {
 .exercise-result.empty {
   color: var(--color-warning);
 }
+
+.question {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin: var(--space-block) 0;
+  min-width: 0;
+  padding: var(--space-inset);
+}
+
+.question.correct {
+  border-color: var(--color-accent);
+}
+
+.question.incorrect,
+.question.missing {
+  border-color: var(--color-warning);
+}
+
+.question-type {
+  font-size: var(--font-size-caption);
+}
+
+.question-option {
+  align-items: center;
+  display: flex;
+  gap: var(--space-inline-sm);
+  padding: var(--space-control-y) 0;
+}
+
+.question-result {
+  margin-top: var(--space-stack-md);
+}
+
+.quiz-score {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-inline-sm);
+}
+
+.quiz-score strong {
+  font-size: var(--font-size-display);
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-inline-sm);
+}
+
+.quiz-badge {
+  margin-left: auto;
+}

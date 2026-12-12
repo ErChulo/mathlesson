@@ -1,4 +1,4 @@
-import { startTransition, useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { lazy, startTransition, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { LessonContent } from '../components/lesson/LessonContent';
 import { mobileMediaQuery } from '../design/breakpoints';
 import { useMediaQuery } from '../hooks/useMediaQuery';
@@ -19,9 +19,14 @@ import { advancedPanels, type AdvancedPanel } from './advancedPanels';
 import { builtinLessons } from '../lessons/builtin';
 import { builtinFigures, type LessonFigures } from '../lessons/builtin/figures';
 import type { Lesson, LessonSection } from '../lessons/types';
+import { emptyQuizState, isQuizState, type QuizState } from '../quiz/quizState';
 
 const firstLessonKey = Object.keys(builtinLessons)[0];
 const TOC_ID = 'toc';
+const QUIZ_ID = 'quiz';
+// The quiz and its grading load when first opened (gate G6).
+const QuizPanel = lazy(() => import('../components/quiz/QuizPanel'));
+const QuizBadge = lazy(() => import('../components/quiz/QuizBadge'));
 const noFigures: LessonFigures = {};
 
 function isKnownLessonKey(value: unknown): value is string {
@@ -29,7 +34,7 @@ function isKnownLessonKey(value: unknown): value is string {
 }
 
 function isPanelId(lesson: Lesson, value: unknown): value is string {
-  return value === TOC_ID || lesson.sections.some((s) => s.id === value) || advancedPanels.some((panel) => panel.id === value);
+  return value === TOC_ID || value === QUIZ_ID || lesson.sections.some((s) => s.id === value) || advancedPanels.some((panel) => panel.id === value);
 }
 
 const sidebarModes: Array<{ mode: SidebarMode; label: string }> = [
@@ -61,6 +66,7 @@ export function App() {
   const [visited, setVisited] = usePersistentJsonState<string[]>(storageKeys.visited(lessonKey), [], isStringArray);
   const [done, setDone] = usePersistentJsonState<string[]>(storageKeys.done(lessonKey), [], isStringArray);
   const [notes, setNotes] = usePersistentJsonState<Record<string, string>>(storageKeys.notes(lessonKey), {}, isStringRecord);
+  const [quiz, setQuiz] = usePersistentJsonState<QuizState>(storageKeys.quiz(lessonKey), emptyQuizState, isQuizState);
   // U6: a stored theme is the user's explicit choice. Without one, the theme follows the OS.
   const [storedTheme, setStoredTheme] = usePersistentJsonState<ThemeName | null>(storageKeys.theme, null, isStoredTheme);
   const systemLight = useMediaQuery(lightSchemeQuery);
@@ -85,9 +91,10 @@ export function App() {
 
   const activeAdvancedPanel = advancedPanels.find((panel) => panel.id === activePanelId);
   const showToc = activePanelId === TOC_ID;
+  const showQuiz = activePanelId === QUIZ_ID;
   const activeSection =
-    activeAdvancedPanel || showToc ? undefined : (lesson.sections.find((section) => section.id === activePanelId) ?? lesson.sections[0]);
-  const activeLabel = activeSection?.label ?? activeAdvancedPanel?.label ?? 'Table of contents';
+    activeAdvancedPanel || showToc || showQuiz ? undefined : (lesson.sections.find((section) => section.id === activePanelId) ?? lesson.sections[0]);
+  const activeLabel = activeSection?.label ?? activeAdvancedPanel?.label ?? (showQuiz ? 'Quiz' : 'Table of contents');
   const activeSectionId = activeSection?.id;
   const doneCount = lesson.sections.filter((section) => done.includes(section.id)).length;
   const advancedOpen = advancedOpenRaw === '1';
@@ -247,6 +254,16 @@ export function App() {
         <button className={showToc ? 'nav-item active' : 'nav-item'} type="button" onClick={() => activatePanel(TOC_ID)}>
           Table of contents
         </button>
+        {lesson.quiz.length ? (
+          <button className={showQuiz ? 'nav-item active' : 'nav-item'} type="button" onClick={() => activatePanel(QUIZ_ID)}>
+            <span>Quiz</span>
+            {quiz.submitted ? (
+              <Suspense fallback={null}>
+                <QuizBadge lesson={lesson} state={quiz} />
+              </Suspense>
+            ) : null}
+          </button>
+        ) : null}
 
         <div className="nav-separator" />
 
@@ -339,6 +356,18 @@ export function App() {
                 />
               </div>
             </>
+          ) : showQuiz ? (
+            <Suspense fallback={null}>
+              <QuizPanel
+                key={lessonKey}
+                lessonId={lessonKey}
+                lesson={lesson}
+                state={quiz}
+                onChange={setQuiz}
+                theme={theme}
+                layoutKey={`${layout.sidebar}:${layout.wide}`}
+              />
+            </Suspense>
           ) : activeAdvancedPanel ? (
             <AdvancedPanelCard panel={activeAdvancedPanel} />
           ) : (

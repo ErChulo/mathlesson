@@ -1,0 +1,94 @@
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createMemoryStorage } from '../test/storage';
+import { App } from './App';
+import { storageKeys } from './storageKeys';
+
+let storage: Storage;
+beforeAll(async () => {
+  await Promise.all([import('../renderers/katex/katexRuntime'), import('../components/quiz/QuizPanel')]);
+}, 60_000);
+beforeEach(() => {
+  storage = createMemoryStorage();
+  vi.stubGlobal('localStorage', storage);
+});
+afterEach(() => vi.unstubAllGlobals());
+
+const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const question = (n: number) => screen.getByRole('group', { name: `Question ${n} of 5` });
+const radio = (n: number, name: RegExp | string) => within(question(n)).getByRole('radio', { name });
+
+async function openQuiz() {
+  click(/^Quiz/);
+  await screen.findByRole('heading', { level: 1, name: 'Framework Demo quiz' });
+}
+
+async function answerAll() {
+  fireEvent.click(radio(1, 'Plotly.js'));
+  fireEvent.click(radio(2, 'True'));
+  fireEvent.click(radio(3, 'False'));
+  fireEvent.input(await within(question(4)).findByLabelText('Your answer'), { target: { value: '0' } });
+  fireEvent.change(within(question(5)).getByLabelText('Your response'), { target: { value: 'readable' } });
+}
+
+describe('quiz', () => {
+  it('submits, scores and locks the answers', async () => {
+    render(<App />);
+    await openQuiz();
+    await answerAll();
+
+    click('Submit quiz');
+
+    expect(screen.getByRole('status', { name: 'Quiz score' })).toHaveTextContent('100%');
+    expect(screen.getByText('4/4 auto-graded · Excellent')).toBeInTheDocument();
+    expect(radio(1, 'Plotly.js')).toBeDisabled();
+    await waitFor(() => expect(screen.getByRole('button', { name: /^Quiz/ })).toHaveAccessibleName(/100%/));
+  });
+
+  it('shows what was expected and the hint after a wrong math answer', async () => {
+    render(<App />);
+    await openQuiz();
+    fireEvent.input(await within(question(4)).findByLabelText('Your answer'), { target: { value: '1' } });
+    expect(screen.queryByText(/famous results/)).not.toBeInTheDocument();
+
+    click('Submit quiz');
+
+    expect(within(question(4)).getByText('Incorrect')).toBeInTheDocument();
+    expect(question(4)).toHaveTextContent('Expected:');
+    expect(question(4)).toHaveTextContent('This is one of the most famous results');
+    expect(within(question(1)).getByText('No answer')).toBeInTheDocument();
+  });
+
+  it('keeps answers and the result across a reload, per lesson', async () => {
+    const { unmount } = render(<App />);
+    await openQuiz();
+    await answerAll();
+    click('Submit quiz');
+    unmount();
+
+    render(<App />);
+    expect(await screen.findByRole('status', { name: 'Quiz score' })).toHaveTextContent('100%');
+    expect(radio(1, 'Plotly.js')).toBeChecked();
+    expect(await within(question(4)).findByLabelText('Your answer')).toHaveValue('0');
+    expect(JSON.parse(storage.getItem(storageKeys.quiz('demo'))!).submitted).toBe(true);
+
+    fireEvent.change(screen.getByLabelText('Lesson'), { target: { value: 'bayes' } });
+    click(/^Quiz/);
+    await screen.findByRole('heading', { level: 1, name: 'Bayesian Inference quiz' });
+    expect(screen.queryByRole('status', { name: 'Quiz score' })).not.toBeInTheDocument();
+  });
+
+  it('reset clears the answers and the score', async () => {
+    render(<App />);
+    await openQuiz();
+    await answerAll();
+    click('Submit quiz');
+
+    click('Reset quiz');
+
+    expect(screen.queryByRole('status', { name: 'Quiz score' })).not.toBeInTheDocument();
+    expect(radio(1, 'Plotly.js')).not.toBeChecked();
+    expect(within(question(5)).getByLabelText('Your response')).toHaveValue('');
+    await waitFor(() => expect(within(question(4)).getByLabelText('Your answer')).toHaveValue(''));
+  });
+});

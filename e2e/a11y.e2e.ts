@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, openApp, targetIds, test } from './support/fixtures';
+import { expect, openApp, openNavigation, targetIds, test } from './support/fixtures';
 
 type Finding = { id: string; impact?: string | null; nodes: Array<{ target: unknown[] }> };
 
@@ -69,4 +69,18 @@ for (const target of targetIds) {
       expect(recolored, 'math in a color other than the text around it').toEqual([]);
     });
   }
+}
+
+for (const target of targetIds) {
+  test(`axe ${target}: 0 serious and 0 critical violations on a submitted quiz`, async ({ page }) => {
+    await openApp(page, target);
+    await openNavigation(page);
+    await page.getByRole('button', { name: /^Quiz/ }).click();
+    await expect(page.locator('math-field')).toBeVisible();
+    await page.getByRole('button', { name: 'Submit quiz' }).click();
+    await expect(page.getByRole('status', { name: 'Quiz score' })).toBeVisible();
+
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(results.violations.filter(blockingImpact).map(summary), 'serious/critical violations').toEqual([]);
+  });
 }
