@@ -13,7 +13,7 @@ Workflow: `.github/workflows/ci.yml`. Triggers: every `pull_request`, and `push`
 | `audit (runtime deps)` | from `.nvmrc` | `npm audit --omit=dev --audit-level=high` |
 | `e2e` | the Node in the Playwright image | `npm ci`, `npm run build`, `npm run test:e2e` in `mcr.microsoft.com/playwright:v1.65.2-noble` (pinned by digest). Gate G4; see [e2e.md](../testing/e2e.md). |
 
-`npm run check` = typecheck → safety guard → `vitest run --coverage` (fails below the floor) → build → bundle budget report.
+`npm run check` = typecheck → safety guard → build → notices check → `vitest run --coverage` (fails below the floor) → bundle budget report. The build runs before the tests because the CSP tests inspect `dist` and `dist-offline`.
 
 Notes:
 
@@ -78,6 +78,8 @@ gh api repos/ErChulo/mathlesson/rules/branches/main \
 gh api repos/ErChulo/mathlesson/rulesets --jq '.[] | {name, enforcement, bypass: .bypass_actors}'
 ```
 
-Expected: rules `deletion`, `non_fast_forward`, `pull_request`, `required_status_checks` with the 3 contexts; enforcement `active`; empty bypass list.
+Expected: rules `deletion`, `non_fast_forward`, `pull_request`, `required_status_checks` with the 4 contexts; enforcement `active`; empty bypass list.
+
+Verified 2026-12-11 with the commands above: the four rules, the 4 contexts (`check (node 22)`, `check (node 26)`, `audit (runtime deps)`, `e2e`), enforcement `active`, no bypass actors. The red-PR refusal itself has not been exercised.
 
 Proof that a red PR cannot merge: open a draft PR with one failing assertion, wait for `check (node 22)` to fail, then `gh pr merge <n> --merge` must be refused. Close the PR and delete its branch.
