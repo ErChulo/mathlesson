@@ -257,6 +257,17 @@ for (const target of targetIds) {
       await expect(result.locator('.katex').first()).toBeVisible();
     });
 
+    test('statistics: a table and a plot, under the content security policy', async ({ page }) => {
+      await openApp(page, target);
+      await openNavigation(page);
+      await page.getByRole('button', { name: 'Advanced panels' }).click();
+      await openNavigation(page);
+      await page.getByRole('button', { name: 'Statistics' }).click();
+      await page.getByRole('button', { name: 'Run', exact: true }).click();
+      await expect(page.getByRole('row', { name: 'median 5' })).toBeVisible();
+      await expect(page.locator('.plotly-frame .bars path').first()).toBeAttached();
+    });
+
     test('theme toggle switches and persists', async ({ page }) => {
       await openApp(page, target);
       const html = page.locator('html');

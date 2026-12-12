@@ -921,3 +921,9 @@ body .ML__keyboard .ml-frac-key .ML__latex {
   white-space: pre-wrap;
   word-break: break-word;
 }
+
+.tool-table th,
+.tool-table td {
+  padding: var(--space-stack-sm);
+  text-align: left;
+}

@@ -404,7 +404,7 @@ export function App() {
             </Suspense>
           ) : activeAdvancedPanel ? (
             <Suspense fallback={null}>
-              <AdvancedPanelCard panel={activeAdvancedPanel} />
+              <AdvancedPanelCard panel={activeAdvancedPanel} theme={theme} layoutKey={`${layout.sidebar}:${layout.wide}`} />
             </Suspense>
           ) : (
             <Suspense fallback={null}>
