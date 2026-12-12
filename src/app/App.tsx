@@ -266,9 +266,9 @@ export function App() {
             imported={imported}
             onChange={(next, show) => {
               setImported(next);
-              // Not selectLesson: it does not know the new lesson until the next render.
+              // Not selectLesson: it does not know the new lesson until the next render, and it closes
+              // the phone menu, which holds the import result.
               setLessonKey(show ?? firstLessonKey);
-              setMobileSidebarOpen(false);
             }}
           />
         </Suspense>
