@@ -2,18 +2,20 @@
 // same family names, so they come with its stylesheet and are not shipped twice (ADR-0020).
 import 'katex/dist/katex.min.css';
 import { MathfieldElement } from 'mathlive';
+import { createKeyboardFit } from './keyboardFit';
+import { keyboardLayouts } from './keyboardLayouts';
 import type { MathFieldElement, MathLiveRuntime } from './mathliveAdapter';
 
 MathfieldElement.fontsDirectory = null;
 MathfieldElement.soundsDirectory = null;
 
-type VirtualKeyboard = EventTarget & { show(): void; hide(): void; boundingRect: DOMRect };
+type VirtualKeyboard = EventTarget & { show(): void; hide(): void; boundingRect: DOMRect; layouts: unknown };
 const keyboard = () => (window as unknown as { mathVirtualKeyboard: VirtualKeyboard }).mathVirtualKeyboard;
 
-// Room below the page while the keyboard is up, so it does not cover the Check button.
-keyboard().addEventListener('geometrychange', () => {
-  document.documentElement.style.setProperty('--keyboard-inset', `${keyboard().boundingRect.height}px`);
-});
+keyboard().layouts = keyboardLayouts;
+
+const fit = createKeyboardFit();
+keyboard().addEventListener('geometrychange', () => fit(keyboard().boundingRect.height));
 
 export const runtime: MathLiveRuntime = {
   createField: () => new MathfieldElement() as unknown as MathFieldElement,

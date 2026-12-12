@@ -192,6 +192,64 @@ for (const target of targetIds) {
       expect(await shape()).not.toBe(start);
     });
 
+    // The phone keyboard: a fraction key that looks like one, keys on screen, the field in sight.
+    for (const [shape, width, height] of [['upright', 390, 664], ['narrow', 320, 568], ['sideways', 750, 340], ['small sideways', 568, 320]] as const) {
+      test(`math keyboard on a phone, ${shape}`, async ({ page, isMobile }, testInfo) => {
+        test.skip(!isMobile, 'phone layout');
+        await page.setViewportSize({ width, height });
+        await openApp(page, target);
+        const field = page.locator('math-field').first();
+        await field.scrollIntoViewIfNeeded();
+        await field.click();
+        await expect(field).toBeFocused();
+
+        const fraction = page.locator('.ML__keyboard .ml-frac-key');
+        await expect(fraction.locator('.ML__mfrac').first()).toBeVisible();
+        const plate = page.locator('.ML__keyboard .MLK__plate');
+        // The keyboard slides in; measure once it has stopped.
+        await expect.poll(() => plate.evaluate((el) => Math.round(el.getBoundingClientRect().bottom))).toBeLessThanOrEqual(height + 1);
+        const outside = await page.locator('.ML__keyboard .MLK__keycap:visible').evaluateAll((keys) =>
+          keys.filter((key) => {
+            const box = key.getBoundingClientRect();
+            return box.left < -1 || box.right > innerWidth + 1 || box.bottom > innerHeight + 1;
+          }).length,
+        );
+        expect(outside, 'keys off the screen').toBe(0);
+        // What is drawn on a key (icon, fraction bar, box) stays inside the key.
+        const clipped = await page.locator('.ML__keyboard .MLK__rows:visible .MLK__row > div').evaluateAll((keys) =>
+          keys.flatMap((key) => {
+            const box = key.getBoundingClientRect();
+            const spills = [...key.querySelectorAll(':scope > svg, .ML__box-placeholder, .ML__frac-line')].some((part) => {
+              const drawn = part.getBoundingClientRect();
+              return drawn.height > 0 && (drawn.top < box.top - 1 || drawn.bottom > box.bottom + 1);
+            });
+            return box.height && spills ? [key.getAttribute('aria-label') ?? key.className] : [];
+          }),
+        );
+        expect(clipped, 'keys that cut off their symbol').toEqual([]);
+        await expect.poll(() => field.evaluate((el) => el.getBoundingClientRect().bottom - document.querySelector('.ML__keyboard .MLK__plate')!.getBoundingClientRect().top)).toBeLessThanOrEqual(1);
+        const backspace = page.locator('.ML__keyboard .MLK__rows:visible .action.right > svg').first();
+        const room = await backspace.evaluate((icon) => {
+          const drawn = icon.getBoundingClientRect();
+          return icon.parentElement!.getBoundingClientRect().right - drawn.right;
+        });
+        expect(room, 'space beside the backspace icon').toBeGreaterThanOrEqual(8);
+        if (height < width) await expect(page.getByRole('button', { name: 'Open navigation menu' })).toBeHidden();
+        await page.screenshot({ path: testInfo.outputPath(`keyboard-${target}-${width}x${height}.png`) });
+
+        await fraction.click();
+        await expect.poll(() => field.evaluate((el) => (el as unknown as { value: string }).value)).toContain('\\frac');
+
+        const tip = page.getByText('Turn your phone sideways');
+        if (height > width) {
+          await expect(tip).toBeVisible();
+          await page.getByRole('button', { name: 'Dismiss' }).click();
+          await expect(page.locator('.ML__keyboard.is-visible')).toHaveCount(1);
+        }
+        await expect(tip).toBeHidden();
+      });
+    }
+
     test('theme toggle switches and persists', async ({ page }) => {
       await openApp(page, target);
       const html = page.locator('html');
