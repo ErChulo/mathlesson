@@ -898,3 +898,26 @@ body .ML__keyboard .ml-frac-key .ML__latex {
     visibility: hidden;
   }
 }
+
+/* Calculator and statistics forms. */
+.tool-form {
+  display: grid;
+  gap: var(--space-stack-sm);
+}
+
+.tool-form label {
+  display: grid;
+  gap: var(--space-stack-sm);
+}
+
+.tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-stack-sm);
+}
+
+.tool-result pre {
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

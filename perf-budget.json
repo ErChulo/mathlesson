@@ -29,13 +29,17 @@
       "jsxgraph": {
         "maxBytes": 1045504,
         "maxGzipBytes": 272384
+      },
+      "nerdamer": {
+        "maxBytes": 635904,
+        "maxGzipBytes": 190464
       }
     },
     "initialGzipBytes": 93184
   },
   "offline": {
-    "totalBytes": 9433088,
-    "totalGzipBytes": 3123200
+    "totalBytes": 10166272,
+    "totalGzipBytes": 3338240
   },
   "runtime": {
     "firstHeadingMedianMs": 1900
@@ -229,6 +233,34 @@
       "from": 2725888,
       "to": 3123200,
       "reason": "M6, ADR-0021: JSXGraph 1.14.4, build + 5%, rounded up to the next KiB. CI agrees, except that it would allow 1 KiB more for offline.totalBytes; not raised."
+    },
+    {
+      "date": "2026-12-12",
+      "key": "web.chunks.nerdamer.maxBytes",
+      "from": null,
+      "to": 635904,
+      "reason": "L5, ADR-0023: Nerdamer 2.1.0 for the calculator, build + 5%, rounded up to the next KiB."
+    },
+    {
+      "date": "2026-12-12",
+      "key": "web.chunks.nerdamer.maxGzipBytes",
+      "from": null,
+      "to": 190464,
+      "reason": "L5, ADR-0023: Nerdamer 2.1.0 for the calculator, build + 5%, rounded up to the next KiB."
+    },
+    {
+      "date": "2026-12-12",
+      "key": "offline.totalBytes",
+      "from": 9433088,
+      "to": 10166272,
+      "reason": "L5, ADR-0023: Nerdamer 2.1.0 for the calculator, build + 5%, rounded up to the next KiB."
+    },
+    {
+      "date": "2026-12-12",
+      "key": "offline.totalGzipBytes",
+      "from": 3123200,
+      "to": 3338240,
+      "reason": "L5, ADR-0023: Nerdamer 2.1.0 for the calculator, build + 5%, rounded up to the next KiB."
     }
   ]
 }

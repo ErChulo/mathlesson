@@ -1,0 +1,36 @@
+import nerdamer from 'nerdamer';
+import { describe, expect, it } from 'vitest';
+import { calculate, type Operation } from './calculate';
+
+const run = (operation: Operation, input: string, substitutions = '') =>
+  calculate(nerdamer, { operation, input, variable: 'x', substitutions });
+
+describe('calculator (v4.9.22 operations)', () => {
+  it.each([
+    ['simplify', '(x^2 + 2*x + 1)/(x + 1)', '1+x'],
+    ['expand', '(x+1)^2', '1+2*x+x^2'],
+    ['differentiate', 'x^3', '3*x^2'],
+    ['integrate', '2*x', 'x^2'],
+    ['evaluate', 'sqrt(16) + 1', '5'],
+  ] as const)('%s %s', (operation, input, result) => {
+    expect(run(operation, input).raw).toBe(result);
+  });
+
+  it('factors and solves, including an equation', () => {
+    expect(run('factor', 'x^2 - 5*x + 6').raw).toContain('(-2+x)');
+    expect(run('solve', 'x^2 - 5*x + 6 = 0').raw).toMatch(/^\{(3, 2|2, 3)\}$/);
+  });
+
+  it('applies substitutions, and renders LaTeX', () => {
+    expect(run('evaluate', 'x^2 + y', 'x=3, y=1/2').raw).toBe('9.5');
+    expect(run('differentiate', 'x^2').latex).toContain('x');
+  });
+
+  it('passes LaTeX through untouched for a preview', () => {
+    expect(run('latex', '\\frac{a}{b}').latex).toBe('\\frac{a}{b}');
+  });
+
+  it.each(['', '((', 'x'.repeat(600)])('explains input it cannot use: %j', (input) => {
+    expect(() => run('simplify', input)).toThrow(/./);
+  });
+});

@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- The calculator: evaluate, simplify, expand, factor, differentiate, integrate, solve and LaTeX preview (ADR-0023).
 - Quiz results: "Review answers" and "Back to score".
 - Lesson videos get controls and inline playback, and say which file failed to load.
 - "Clear saved data" deletes this app's data from the browser, after asking.
