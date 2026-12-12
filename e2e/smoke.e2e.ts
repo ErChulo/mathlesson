@@ -5,26 +5,47 @@ for (const target of targetIds) {
     test('the app mounts on the default screen', async ({ page }) => {
       await openApp(page, target);
 
-      await expect(page.getByRole('heading', { level: 1, name: 'Framework Demo shell' })).toBeVisible();
-      await expect(page.locator('.breadcrumb')).toContainText('Introduction');
+      await expect(page.getByRole('heading', { level: 1, name: 'Framework Demo' })).toBeVisible();
+      await expect(page.locator('.breadcrumb')).toContainText('Overview & Math');
     });
 
     test('section switch and lesson switch', async ({ page }) => {
       await openApp(page, target);
 
       await openNavigation(page);
-      await page.getByRole('navigation', { name: 'Lesson sections' }).getByRole('button', { name: 'Quiz' }).click();
-      await expect(page.locator('.breadcrumb')).toContainText('Quiz');
+      await page.getByRole('navigation', { name: 'Lesson sections' }).getByRole('button', { name: /Arquero Table/ }).click();
+      await expect(page.locator('.breadcrumb')).toContainText('Arquero Table');
 
       await openNavigation(page);
-      await page.locator('#lesson-select').selectOption('audit');
-      await expect(page.locator('.breadcrumb')).toContainText('Phase 0 Audit');
-      await expect(page.getByRole('heading', { level: 1, name: 'Phase 0 audit placeholder' })).toBeVisible();
+      await page.locator('#lesson-select').selectOption('bayes');
+      await expect(page.locator('.breadcrumb')).toContainText('Bayesian Inference');
+      await expect(page.getByRole('heading', { level: 1, name: 'Introduction' })).toBeVisible();
 
       // B1 in a real browser: the Demo lesson remembers its section.
       await openNavigation(page);
       await page.locator('#lesson-select').selectOption('demo');
-      await expect(page.locator('.breadcrumb')).toContainText('Quiz');
+      await expect(page.locator('.breadcrumb')).toContainText('Arquero Table');
+    });
+
+    // Every built-in section under the real CSP: the guard fails on any violation or page error.
+    test('every built-in section renders', async ({ page }) => {
+      await openApp(page, target);
+      for (const lesson of ['demo', 'bayes', 'annuity', 'calculus']) {
+        await openNavigation(page);
+        await page.locator('#lesson-select').selectOption(lesson);
+        const buttons = page.getByRole('navigation', { name: 'Lesson sections' }).getByRole('button');
+        for (let index = 0; index < (await buttons.count()); index += 1) {
+          await openNavigation(page);
+          await buttons.nth(index).click();
+          await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+          const content = page.locator('.lesson-content');
+          await expect.poll(() => content.evaluate((node) => /\\\(|\\\[|\$\$/.test(
+            [...node.querySelectorAll('p, .callout, .math-display')].filter((el) => !el.querySelector('code, pre')).map((el) => el.textContent).join(' '),
+          )), { message: `${lesson} section ${index + 1}: math left untypeset` }).toBe(false);
+          for (const plot of await content.locator('.plotly-block').all()) await expect(plot.locator('.main-svg').first()).toBeVisible();
+          await expect(content.locator('.renderer-diagnostic')).toHaveCount(0);
+        }
+      }
     });
 
     test('theme toggle switches and persists', async ({ page }) => {
@@ -49,12 +70,12 @@ for (const target of targetIds) {
         const notices = page.locator('template#third-party-notices');
         await expect(notices).toBeHidden();
         expect(await notices.evaluate((node: HTMLTemplateElement) => node.content.textContent)).toContain('THIRD-PARTY NOTICES');
-        await openNavigation(page);
-        await page.getByRole('navigation', { name: 'Lesson sections' }).getByRole('button', { name: 'Renderers' }).click();
         await expect(page.locator('.katex').first()).toBeVisible();
+        await openNavigation(page);
+        await page.getByRole('navigation', { name: 'Lesson sections' }).getByRole('button', { name: /Diagrams/ }).click();
         await expect(page.locator('.mermaid-block svg').first()).toBeVisible();
         await openNavigation(page);
-        await page.getByRole('navigation', { name: 'Lesson sections' }).getByRole('button', { name: 'Plotly' }).click();
+        await page.getByRole('navigation', { name: 'Lesson sections' }).getByRole('button', { name: /Plotly Chart/ }).click();
         await expect(page.locator('.main-svg').first()).toBeVisible();
         await page.getByRole('button', { name: 'Dark theme' }).click();
         await page.waitForTimeout(500);

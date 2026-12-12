@@ -23,6 +23,8 @@ for (const target of targetIds) {
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       await page.evaluate(() => document.fonts.ready);
 
+      await expect(page.locator('.lesson-content .katex').first()).toBeVisible();
+
       const results = await new AxeBuilder({ page }).analyze();
       await testInfo.attach(`axe-results-${theme}.json`, {
         body: JSON.stringify({ violations: results.violations, incomplete: results.incomplete }, null, 2),
@@ -30,7 +32,41 @@ for (const target of targetIds) {
       });
 
       expect(results.violations.filter(blockingImpact).map(summary), 'serious/critical violations').toEqual([]);
-      expect(results.incomplete.filter(blockingImpact).map(summary), 'serious/critical incomplete results').toEqual([]);
+      // axe cannot judge the contrast of typeset math: one- or two-character glyphs, math
+      // alphanumerics, and boxes stacked on each other. Those nodes are dropped from "incomplete"
+      // only, and the assertion below holds them to the color of the text around them.
+      const incomplete = [];
+      for (const finding of results.incomplete.filter(blockingImpact)) {
+        if (finding.id !== 'color-contrast') {
+          incomplete.push(summary(finding));
+          continue;
+        }
+        const nodes = [];
+        for (const node of finding.nodes) {
+          const reasons = node.any.map((check) => (check.data as { messageKey?: string } | null)?.messageKey ?? '');
+          const unjudgeable = reasons.every((reason) => ['shortTextContent', 'nonBmp', 'bgOverlap'].includes(reason));
+          const isMath = await page
+            .locator(String(node.target[0]))
+            .first()
+            .evaluate((element) => Boolean(element.closest('.katex') ?? element.querySelector('.katex')));
+          if (!(unjudgeable && isMath)) nodes.push(node);
+        }
+        if (nodes.length) incomplete.push(summary({ ...finding, nodes }));
+      }
+      expect(incomplete, 'serious/critical incomplete results').toEqual([]);
+
+      const recolored = await page
+        .locator('.lesson-content .katex')
+        .evaluateAll((elements) =>
+          elements
+            .filter((element) =>
+              [element, ...element.querySelectorAll('*')].some(
+                (part) => getComputedStyle(part).color !== getComputedStyle(element.parentElement!).color,
+              ),
+            )
+            .map((element) => element.textContent),
+        );
+      expect(recolored, 'math in a color other than the text around it').toEqual([]);
     });
   }
 }

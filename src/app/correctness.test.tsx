@@ -6,7 +6,7 @@ import { createMemoryStorage } from '../test/storage';
 import { storageKeys } from './storageKeys';
 
 const demoSection = storageKeys.section('demo');
-const auditSection = storageKeys.section('audit');
+const bayesSection = storageKeys.section('bayes');
 
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
 const selectLesson = (value: string) => fireEvent.change(screen.getByLabelText('Lesson'), { target: { value } });
@@ -25,41 +25,41 @@ afterEach(() => {
 describe('B1: per-lesson section memory', () => {
   it('keeps the Demo section across a switch to Audit and back', () => {
     render(<App />);
-    click('Quiz');
+    click(/Arquero Table/);
 
-    selectLesson('audit');
+    selectLesson('bayes');
     selectLesson('demo');
 
-    expect(heading()).toBe('Quiz panel boundary');
-    expect(window.localStorage.getItem(demoSection)).toBe('"quiz-placeholder"');
+    expect(heading()).toBe('Data Table');
+    expect(window.localStorage.getItem(demoSection)).toBe('"demo-table"');
   });
 
   it('shows the stored Audit section after a switch from Demo, and keeps both', () => {
-    window.localStorage.setItem(auditSection, '"phase-plan"');
+    window.localStorage.setItem(bayesSection, '"bayes-conjugate"');
     render(<App />);
-    click('Quiz');
+    click(/Arquero Table/);
 
-    selectLesson('audit');
-    expect(heading()).toBe('Phased migration guardrails');
+    selectLesson('bayes');
+    expect(heading()).toBe('Conjugate Priors');
     selectLesson('demo');
 
-    expect(heading()).toBe('Quiz panel boundary');
-    expect(window.localStorage.getItem(demoSection)).toBe('"quiz-placeholder"');
-    expect(window.localStorage.getItem(auditSection)).toBe('"phase-plan"');
+    expect(heading()).toBe('Data Table');
+    expect(window.localStorage.getItem(demoSection)).toBe('"demo-table"');
+    expect(window.localStorage.getItem(bayesSection)).toBe('"bayes-conjugate"');
   });
 
   it('handles a section change and a lesson switch in one batch', () => {
-    window.localStorage.setItem(auditSection, '"phase-plan"');
+    window.localStorage.setItem(bayesSection, '"bayes-conjugate"');
     render(<App />);
 
     act(() => {
-      click('Quiz');
-      selectLesson('audit');
+      click(/Arquero Table/);
+      selectLesson('bayes');
     });
 
-    expect(window.localStorage.getItem(demoSection)).toBe('"quiz-placeholder"');
-    expect(window.localStorage.getItem(auditSection)).toBe('"phase-plan"');
-    expect(heading()).toBe('Phased migration guardrails');
+    expect(window.localStorage.getItem(demoSection)).toBe('"demo-table"');
+    expect(window.localStorage.getItem(bayesSection)).toBe('"bayes-conjugate"');
+    expect(heading()).toBe('Conjugate Priors');
   });
 });
 
@@ -72,7 +72,9 @@ describe('B2: storage writes', () => {
         <App />
       </StrictMode>,
     );
-    expect(setItem).not.toHaveBeenCalled();
+    // Showing the first section marks it visited, once. Nothing else is written on mount.
+    expect(writes(storageKeys.visited('demo'))).toBe(1);
+    expect(setItem).toHaveBeenCalledTimes(1);
 
     click(/Wide content/);
     expect(writes(storageKeys.layout)).toBe(1);
@@ -80,10 +82,11 @@ describe('B2: storage writes', () => {
     click('Advanced panels');
     expect(writes(storageKeys.advancedNavOpen)).toBe(1);
 
-    selectLesson('audit');
+    selectLesson('bayes');
     expect(writes(storageKeys.lesson)).toBe(1);
-    expect(writes(auditSection)).toBe(0);
-    expect(setItem).toHaveBeenCalledTimes(3);
+    expect(writes(bayesSection)).toBe(0);
+    expect(writes(storageKeys.visited('bayes'))).toBe(1);
+    expect(setItem).toHaveBeenCalledTimes(5);
   });
 });
 
@@ -91,7 +94,7 @@ describe('B3: storage reads', () => {
   it('does not read storage again on unrelated renders', () => {
     const getItem = vi.spyOn(storage, 'getItem');
     render(<App />);
-    selectLesson('audit');
+    selectLesson('bayes');
     getItem.mockClear();
 
     click('Dark theme');

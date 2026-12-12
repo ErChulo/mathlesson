@@ -18,11 +18,10 @@ describe('App shell', () => {
     document.documentElement.removeAttribute('data-motion');
   });
 
-  it('renders the shell without mounting deferred learner and export code', () => {
+  it('renders the shell around the first built-in section', () => {
     render(<App />);
 
-    expect(screen.getByRole('heading', { name: 'Framework Demo shell' })).toBeInTheDocument();
-    expect(screen.getByText(/Phase 2 mounts only approved adapter slices here/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Framework Demo' })).toBeInTheDocument();
     expect(screen.getByText(/v4.9.22 baseline preserved/i)).toBeInTheDocument();
   });
 
@@ -41,20 +40,15 @@ describe('App shell', () => {
     expect(group).toContainElement(screen.getByRole('button', { name: 'Dark theme' }));
   });
 
-  it('mounts the KaTeX adapter in the renderer placeholder panel', async () => {
+  it('mounts the Mermaid adapter for a lesson diagram', async () => {
     const { container } = render(<App />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Renderers' }));
+    fireEvent.click(screen.getByRole('button', { name: /Diagrams/ }));
 
-    expect(await screen.findByRole('heading', { name: 'Renderer container boundary' })).toBeInTheDocument();
-    // The import is warm (beforeAll), but the mount still waits a microtask chain; allow for a busy worker.
-    await waitFor(
-      () => {
-        expect(container.querySelector('[data-source-id="phase-2-katex-demo-display"] .katex-display')).toBeInTheDocument();
-      },
-      { timeout: 5_000 },
-    );
-  });
+    await waitFor(() => expect(container.querySelectorAll('.lesson-content [data-renderer-adapter="mermaid"]').length).toBeGreaterThan(0), {
+      timeout: 10_000,
+    });
+  }, 20_000);
 
   it('persists theme and layout under the React storage keys', () => {
     render(<App />);
@@ -70,14 +64,14 @@ describe('App shell', () => {
   it('switches lessons and stores active panel per lesson', () => {
     render(<App />);
 
-    fireEvent.change(screen.getByLabelText('Lesson'), { target: { value: 'audit' } });
+    fireEvent.change(screen.getByLabelText('Lesson'), { target: { value: 'bayes' } });
 
-    expect(screen.getByRole('heading', { name: 'Phase 0 audit placeholder' })).toBeInTheDocument();
-    expect(window.localStorage.getItem(storageKeys.lesson)).toBe('"audit"');
-    expect(window.localStorage.getItem(storageKeys.section('audit'))).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Introduction' })).toBeInTheDocument();
+    expect(window.localStorage.getItem(storageKeys.lesson)).toBe('"bayes"');
+    expect(window.localStorage.getItem(storageKeys.section('bayes'))).toBeNull();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Phase Plan' }));
-    expect(window.localStorage.getItem(storageKeys.section('audit'))).toBe('"phase-plan"');
+    fireEvent.click(screen.getByRole('button', { name: /Conjugate/ }));
+    expect(window.localStorage.getItem(storageKeys.section('bayes'))).toBe('"bayes-conjugate"');
   });
 
   it('persists advanced nav disclosure as a raw value', () => {

@@ -86,3 +86,11 @@ export function writeRawValue(storage: StorageLike | undefined, key: string, val
     // Preserve the forgiving persistence behavior observed in the baseline.
   }
 }
+
+export function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === 'string');
+}
+
+export function isStringRecord(value: unknown): value is Record<string, string> {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value) && Object.values(value as object).every((item) => typeof item === 'string');
+}
