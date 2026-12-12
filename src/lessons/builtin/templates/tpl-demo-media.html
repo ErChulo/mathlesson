@@ -1,0 +1,39 @@
+
+  <h1>Audio &amp; Video</h1>
+  <p class="quiz-meta">Demo · §4 — Media slots</p>
+  <hr>
+
+  <h2>Audio — Generated Placeholder</h2>
+  <p>The clip below is synthesized in the browser using the <strong>Web Audio API</strong> — no file needed. In a real lesson, set <code>audio.src</code> to any <code>.mp3</code> path and it plays from the top-bar player.</p>
+
+  <div class="callout def">
+    <div class="callout-tag">Placeholder Audio — 440 Hz tone, 3 seconds</div>
+    <div style="display:flex;align-items:center;gap:1rem;margin-top:.6rem;">
+      <button id="demo-audio-play" class="btn btn-primary" style="min-width:90px;">▶ Play</button>
+      <div style="flex:1;">
+        <div style="height:4px;background:var(--border);border-radius:2px;overflow:hidden;">
+          <div id="demo-audio-bar" style="height:100%;width:0%;background:var(--accent);transition:width .1s linear;"></div>
+        </div>
+        <div style="font-size:.7rem;color:var(--muted);margin-top:.3rem;" id="demo-audio-time">0.0 / 3.0 s</div>
+      </div>
+      <button id="demo-audio-stop" class="btn btn-ghost">■ Stop</button>
+    </div>
+  </div>
+
+  <h2>Video — Canvas Animation Placeholder</h2>
+  <p>The animation below is drawn live on a <strong>Canvas</strong> element — a stand-in for a Manim CE render. In a real lesson, replace it with a <code>&lt;video src="scene.mp4"&gt;</code> tag.</p>
+
+  <div class="manim-slot">
+    <div class="manim-header">canvas-placeholder — Animated Demo (live canvas)</div>
+    <canvas id="demo-canvas" width="800" height="200" style="width:100%;display:block;background:#000;"></canvas>
+  </div>
+
+  <div class="callout ex">
+    <div class="callout-tag">Replacing with a real Manim CE video</div>
+    <ol style="margin:.4rem 0 0 1.2rem;line-height:2;font-size:.9rem;">
+      <li>Write your <code>Scene</code> class in Python with Manim CE</li>
+      <li>Run <code>manim -qh scene.py MyScene</code> → produces <code>MyScene.mp4</code></li>
+      <li>Place it next to this HTML file</li>
+      <li>Replace the <code>&lt;canvas&gt;</code> tag with <code>&lt;video controls src="MyScene.mp4"&gt;&lt;/video&gt;</code></li>
+    </ol>
+  </div>

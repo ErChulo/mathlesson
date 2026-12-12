@@ -1,0 +1,20 @@
+
+  <h1>Integration Techniques</h1>
+  <p class="quiz-meta">Integral Calculus · §3 of 4</p>
+  <hr>
+  <h2>Substitution</h2>
+  <p>Let \(u=g(x)\), \(du=g'(x)\,dx\):</p>
+  <div class="math-display">\[ \int f(g(x))\,g'(x)\,dx = \int f(u)\,du \]</div>
+  <div class="callout ex">
+    <div class="callout-tag">Example</div>
+    \(\displaystyle\int_0^1 2x\,e^{x^2}\,dx\) — let \(u=x^2\), \(du=2x\,dx\):
+    \[ = \int_0^1 e^u\,du = \Big[e^u\Big]_0^1 = e-1 \approx 1.718 \]
+  </div>
+
+  <h2>Integration by Parts</h2>
+  <div class="math-display">\[ \int u\,dv = uv - \int v\,du \]</div>
+  <div class="callout ex">
+    <div class="callout-tag">Example</div>
+    \(\displaystyle\int xe^x\,dx\): let \(u=x\), \(dv=e^x dx\):
+    \[ = xe^x - \int e^x\,dx = e^x(x-1)+C \]
+  </div>

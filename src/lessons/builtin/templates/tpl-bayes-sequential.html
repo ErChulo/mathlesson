@@ -1,0 +1,22 @@
+
+  <h1>Sequential Updating</h1>
+  <p class="quiz-meta">Bayesian Inference · §4 of 4</p>
+  <hr>
+  <p>The posterior from one update becomes the prior for the next. Data can be incorporated one observation at a time.</p>
+  <div class="callout ex">
+    <div class="callout-tag">Example — Sequential Coin Flips from Beta(1,1)</div>
+    <table style="margin:.5rem 0;">
+      <thead><tr><th>Flip</th><th>Result</th><th>Updated Prior</th><th>Posterior Mean</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>H</td><td>Beta(2,1)</td><td>0.667</td></tr>
+        <tr><td>2</td><td>T</td><td>Beta(2,2)</td><td>0.500</td></tr>
+        <tr><td>3</td><td>H</td><td>Beta(3,2)</td><td>0.600</td></tr>
+        <tr><td>4</td><td>H</td><td>Beta(4,2)</td><td>0.667</td></tr>
+        <tr><td>5</td><td>H</td><td>Beta(5,2)</td><td>0.714</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="plot">
+    <div class="plot-label">Posterior Beta(5,2) — after 4H 1T</div>
+    <div data-plot="sequential-plot" style="height:240px;"></div>
+  </div>

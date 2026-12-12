@@ -1,0 +1,17 @@
+
+  <h1>Mortality Tables</h1>
+  <p class="quiz-meta">Actuarial Mathematics · §3 of 4</p>
+  <hr>
+  <p>A mortality table gives \(q_x\) — the probability of death between ages \(x\) and \(x+1\). The survival function:</p>
+  <div class="math-display">\[ {}_tp_x = \prod_{k=0}^{t-1}(1-q_{x+k}) \]</div>
+
+  <div id="mortality-table-wrap"></div>
+
+  <div class="plot">
+    <div class="plot-label">Illustrative \(q_x\) — Makeham-type mortality</div>
+    <div data-plot="qx-plot" style="height:260px;"></div>
+  </div>
+
+  <h2>Makeham's Law</h2>
+  <div class="math-display">\[ \mu_x = A + Bc^x \]</div>
+  <p>\(A\) captures accidental mortality; \(Bc^x\) captures senescent mortality.</p>

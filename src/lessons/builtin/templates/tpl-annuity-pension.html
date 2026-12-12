@@ -1,0 +1,22 @@
+
+  <h1>Pension Benefit Valuation</h1>
+  <p class="quiz-meta">Actuarial Mathematics · §4 of 4</p>
+  <hr>
+  <h2>The Standard Formula</h2>
+  <p>For a DB plan paying \(B\) per year commencing at Normal Retirement Age (NRA):</p>
+  <div class="math-display">\[ PV_x = B \cdot v^{NRA-x} \cdot {}_{NRA-x}p_x \cdot \ddot{a}_{NRA} \]</div>
+
+  <div class="callout ex">
+    <div class="callout-tag">Example — PBGC Valuation</div>
+    Participant age 55, benefit \(B=\$24{,}000\) per year, \(i=5\%\), \(\ddot{a}_{65}=12.40\), \({}_{10}p_{55}=0.872\):
+    \[ PV_{55} = 24{,}000 \times (1.05)^{-10} \times 0.872 \times 12.40 \approx \$159{,}400 \]
+  </div>
+
+  <h2>Early Retirement Reduction</h2>
+  <div class="math-display">
+    \[ r(x) = \begin{cases} 1 & x \geq 65 \\ 1 - 0.05(65-x) & 55 \leq x < 65 \end{cases} \]
+  </div>
+  <p>Reduced benefit \(B' = B \cdot r(x)\) is then valued at the early retirement date.</p>
+
+  <h2>IRC §415(b) Limit</h2>
+  <p>The maximum annual benefit from a qualified DB plan is limited by IRC §415(b). For 2024 the dollar limit is <strong>\(\$275{,}000\)</strong>, subject to actuarial adjustment for age and payment form.</p>

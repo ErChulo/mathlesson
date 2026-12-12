@@ -1,0 +1,20 @@
+
+  <h1>Applications</h1>
+  <p class="quiz-meta">Integral Calculus · §4 of 4</p>
+  <hr>
+  <h2>Area Between Curves</h2>
+  <div class="math-display">\[ A = \int_a^b \left[f(x)-g(x)\right]dx, \qquad f(x)\geq g(x) \]</div>
+
+  <h2>Probability — Normal Distribution</h2>
+  <div class="math-display">\[ \mathbf{P}(a\leq Z\leq b) = \int_a^b \frac{1}{\sqrt{2\pi}}e^{-x^2/2}\,dx \]</div>
+  <p>No closed-form antiderivative exists — computed via the error function \(\text{erf}\) or numerical methods.</p>
+
+  <h2>Actuarial — Continuous Annuity</h2>
+  <div class="math-display">\[ \bar{a}_x = \int_0^\infty e^{-\delta t}\,{}_tp_x\,dt \]</div>
+  <p>where \(\delta=\ln(1+i)\) is the force of interest. The continuous analogue of the discrete annuity-due \(\ddot{a}_x = \sum_{t=0}^\infty v^t\,{}_tp_x\).</p>
+
+  <div class="callout def">
+    <div class="callout-tag">Definition — Force of Interest</div>
+    \[ \delta = \lim_{m\to\infty}i^{(m)} = \ln(1+i) \]
+    Under constant force: \(e^{-\delta t}=v^t\).
+  </div>

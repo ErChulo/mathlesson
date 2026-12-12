@@ -1,0 +1,22 @@
+
+  <h1>Data Table</h1>
+  <p class="quiz-meta">Demo · §3 — Arquero</p>
+  <hr>
+  <p><strong>Arquero</strong> is an in-browser data wrangling library (similar to pandas). The table below is computed at runtime: group-by, aggregate, and format — all client-side, no server needed.</p>
+
+  <div id="demo-table-wrap"></div>
+
+  <h2>How it Works</h2>
+  <p>Define a function in the lesson's <code>tables</code> object that returns an HTML string (built from an Arquero table):</p>
+  <div class="math-display" style="border-left-color:var(--gold);">
+    <div class="math-label" style="color:var(--gold);">lesson config snippet</div>
+    <pre style="margin:0;font-family:var(--mono);font-size:.8rem;color:var(--text);">tables: {
+  "my-table-wrap": () => {
+    const tbl = aq.from(rawData)
+      .groupby("category")
+      .rollup({ mean: d => aq.op.mean(d.value) });
+    return renderAqTable(tbl);
+  }
+}</pre>
+  </div>
+  <p>In your template, place a div with the matching id: <code>&lt;div id="my-table-wrap"&gt;&lt;/div&gt;</code>.</p>

@@ -1,0 +1,24 @@
+
+  <h1>Interactive Chart</h1>
+  <p class="quiz-meta">Demo · §2 — Plotly.js</p>
+  <hr>
+  <p>The chart below is rendered by <strong>Plotly.js</strong>. It is interactive: hover for values, click legend items to toggle series, zoom with scroll or drag. The data was generated in JavaScript — in a real lesson you would supply your own arrays or compute them with Arquero.</p>
+
+  <div class="plot">
+    <div class="plot-label">Monthly Temperature — Two Cities (°F, illustrative)</div>
+    <div data-plot="demo-chart" style="height:320px;"></div>
+  </div>
+
+  <p>Charts are defined in the lesson's <code>plots</code> object and injected lazily — Plotly only runs once the div is visible, preventing the "No DOM element" error.</p>
+
+  <h2>How to Add a Chart</h2>
+  <p>In your <code>&lt;template&gt;</code>: add a div with a <code>data-plot</code> id. In the lesson config:</p>
+  <div class="math-display" style="border-left-color:var(--gold);">
+    <div class="math-label" style="color:var(--gold);">lesson config snippet</div>
+    <pre style="margin:0;font-family:var(--mono);font-size:.8rem;color:var(--text);">plots: {
+  "demo-chart": L => Plotly.newPlot(el,
+    [{ x: months, y: cityA, name:"City A", ... }],
+    { ...L }
+  )
+}</pre>
+  </div>

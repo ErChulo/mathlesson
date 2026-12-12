@@ -1,0 +1,21 @@
+
+  <h1>Introduction</h1>
+  <p class="quiz-meta">Bayesian Inference · §1 of 4</p>
+  <hr>
+  <p>Bayesian inference is a method of statistical reasoning that combines <strong>prior knowledge</strong> with <strong>observed evidence</strong> to update beliefs about uncertain quantities.</p>
+  <p>Unlike classical (frequentist) statistics, Bayesian methods treat probability as a measure of <em>degree of belief</em>, not just long-run frequency. The result is the <strong>posterior distribution</strong> — a complete probabilistic description of what we know after seeing data.</p>
+
+  <h2>The Core Formula</h2>
+  <div class="math-display">
+    <div class="math-label">Bayes' Rule</div>
+    \[ \mathbf{P}(\theta \mid x) = \frac{\mathbf{P}(x \mid \theta)\,\mathbf{P}(\theta)}{\mathbf{P}(x)} \]
+  </div>
+  <p>where \(\theta\) is the unknown parameter and \(x\) is observed data. Each term has a name and a role — covered in §2.</p>
+
+  <h2>Why It Matters</h2>
+  <ul style="margin:.4rem 0 1rem 1.4rem;font-size:.92rem;line-height:1.9;">
+    <li>Naturally incorporates domain expertise through the <strong>prior</strong></li>
+    <li>Produces full uncertainty quantification, not just point estimates</li>
+    <li>Applies to small samples where frequentist asymptotics break down</li>
+    <li>Underpins modern machine learning: Gaussian processes, variational inference</li>
+  </ul>

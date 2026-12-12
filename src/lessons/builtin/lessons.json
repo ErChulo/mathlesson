@@ -1,0 +1,285 @@
+{
+  "demo": {
+    "title": "Framework Demo",
+    "audio": {
+      "src": "",
+      "label": "Demo Narration"
+    },
+    "sections": [
+      {
+        "id": "demo-overview",
+        "label": "§1  Overview & Math",
+        "contentId": "tpl-demo-overview"
+      },
+      {
+        "id": "demo-chart",
+        "label": "§2  Plotly Chart",
+        "contentId": "tpl-demo-chart"
+      },
+      {
+        "id": "demo-table",
+        "label": "§3  Arquero Table",
+        "contentId": "tpl-demo-table"
+      },
+      {
+        "id": "demo-media",
+        "label": "§4  Audio & Video",
+        "contentId": "tpl-demo-media"
+      },
+      {
+        "id": "demo-diagrams",
+        "label": "§5  Diagrams & Geometry",
+        "contentId": "tpl-demo-diagrams"
+      }
+    ],
+    "quiz": [
+      {
+        "type": "mc",
+        "stem": "Which library renders the interactive charts in this framework?",
+        "options": [
+          "D3.js",
+          "Chart.js",
+          "Plotly.js",
+          "Highcharts"
+        ],
+        "answer": 2,
+        "feedback": "Plotly.js is used for all charts. It handles interactivity (hover, zoom, pan) out of the box."
+      },
+      {
+        "type": "tf",
+        "richStem": true,
+        "stem": "<p>The mini Plotly widget below is rendered inside a quiz stem.</p>\n        <div class=\"explore-widget\" data-explore=\"2d\"\n          data-title=\"Quiz Stem Sine Widget\"\n          data-params='[{\"id\":\"a\",\"label\":\"Amplitude\",\"min\":0.2,\"max\":2,\"step\":0.1,\"value\":1}]'\n          data-fn=\"(x,p)=>p.a*Math.sin(x)\"\n          data-xrange=\"[-6.283,6.283]\"\n          data-xlabel=\"x\" data-ylabel=\"a sin(x)\"\n          style=\"height:240px;\"></div>\n        <p>The slider controls the amplitude.</p>",
+        "answer": true,
+        "feedback": "The rich quiz stem renderer runs the same Plotly/Explore initialization used by lesson sections."
+      },
+      {
+        "type": "tf",
+        "stem": "Lesson content in this framework is stored inside JavaScript template literals.",
+        "answer": false,
+        "feedback": "Content lives in HTML `<template>` tags so LaTeX can be written with single backslashes — no JS string escaping needed."
+      },
+      {
+        "type": "math",
+        "stem": "Euler's identity: \\(e^{i\\pi} + 1 =\\)",
+        "answer": "0",
+        "numeric": true,
+        "hint": "This is one of the most famous results in mathematics.",
+        "feedback": "\\(e^{i\\pi} = \\cos\\pi + i\\sin\\pi = -1\\), so \\(e^{i\\pi}+1=0\\)."
+      },
+      {
+        "type": "free",
+        "stem": "Describe one advantage of storing lesson content in HTML `<template>` tags rather than JavaScript strings.",
+        "feedback": "Templates are inert HTML — the browser doesn't parse or execute them. LaTeX is written exactly as-is (single backslashes, standard delimiters), KaTeX renders it cleanly, and authors don't need to understand JS string escaping rules."
+      }
+    ]
+  },
+  "bayes": {
+    "title": "Bayesian Inference",
+    "audio": {
+      "src": "",
+      "label": "Narration"
+    },
+    "sections": [
+      {
+        "id": "bayes-intro",
+        "label": "§1  Introduction",
+        "contentId": "tpl-bayes-intro"
+      },
+      {
+        "id": "bayes-theory",
+        "label": "§2  Bayes' Rule",
+        "contentId": "tpl-bayes-theory"
+      },
+      {
+        "id": "bayes-conjugate",
+        "label": "§3  Conjugate Priors",
+        "contentId": "tpl-bayes-conjugate"
+      },
+      {
+        "id": "bayes-sequential",
+        "label": "§4  Sequential Updating",
+        "contentId": "tpl-bayes-sequential"
+      }
+    ],
+    "quiz": [
+      {
+        "type": "mc",
+        "stem": "In Bayes' Rule, \\(\\mathbf{P}(\\theta\\mid x)\\) is called the:",
+        "options": [
+          "Likelihood",
+          "Prior",
+          "Posterior",
+          "Marginal likelihood"
+        ],
+        "answer": 2,
+        "feedback": "The posterior \\(\\mathbf{P}(\\theta\\mid x)\\) is our updated belief after observing data."
+      },
+      {
+        "type": "tf",
+        "stem": "A conjugate prior guarantees the posterior belongs to the same distributional family as the prior.",
+        "answer": true,
+        "feedback": "Correct — conjugacy makes the posterior analytically tractable."
+      },
+      {
+        "type": "math",
+        "stem": "In the Beta–Binomial model with prior \\(\\text{Beta}(1,1)\\) and 7 successes in 10 trials, the posterior mean equals:",
+        "answer": "8/12",
+        "numeric": true,
+        "hint": "Posterior is Beta(1+7, 1+3)=Beta(8,4). Mean of Beta(a,b) is a/(a+b).",
+        "feedback": "Posterior mean \\(= 8/(8+4) = 2/3 \\approx 0.667\\)."
+      },
+      {
+        "type": "math",
+        "stem": "Compute \\(\\mathbf{P}(T)\\) in the medical test example: prevalence 1%, sensitivity 99%, false-positive rate 5%.",
+        "answer": "0.0594",
+        "numeric": true,
+        "hint": "P(T) = 0.99×0.01 + 0.05×0.99",
+        "feedback": "\\(0.0099 + 0.0495 = 0.0594\\)."
+      },
+      {
+        "type": "free",
+        "stem": "Explain why a very accurate test can yield a low posterior probability of disease when the condition is rare.",
+        "feedback": "The low base rate (prior prevalence) dominates. Even a small false-positive rate applied to a large healthy population produces many false positives that swamp the true positives — the base rate fallacy."
+      }
+    ]
+  },
+  "annuity": {
+    "title": "Life Annuities",
+    "audio": {
+      "src": "",
+      "label": "Narration"
+    },
+    "sections": [
+      {
+        "id": "ann-intro",
+        "label": "§1  Introduction",
+        "contentId": "tpl-annuity-intro"
+      },
+      {
+        "id": "ann-apv",
+        "label": "§2  APV Formulas",
+        "contentId": "tpl-annuity-apv"
+      },
+      {
+        "id": "ann-mortality",
+        "label": "§3  Mortality Tables",
+        "contentId": "tpl-annuity-mortality"
+      },
+      {
+        "id": "ann-pension",
+        "label": "§4  Pension Valuation",
+        "contentId": "tpl-annuity-pension"
+      }
+    ],
+    "quiz": [
+      {
+        "type": "mc",
+        "stem": "Which formula correctly relates \\(\\ddot{a}_x\\) to \\(A_x\\)?",
+        "options": [
+          "\\(\\ddot{a}_x=A_x/d\\)",
+          "\\(\\ddot{a}_x=(1-A_x)/d\\)",
+          "\\(\\ddot{a}_x=1-dA_x\\)",
+          "\\(\\ddot{a}_x=A_x\\delta\\)"
+        ],
+        "answer": 1,
+        "feedback": "Annuity–insurance duality: \\(\\ddot{a}_x=(1-A_x)/d\\)."
+      },
+      {
+        "type": "tf",
+        "stem": "\\(N_x=\\sum_{t=x}^{\\infty}D_t\\) and \\(\\ddot{a}_x=N_x/D_x\\).",
+        "answer": true,
+        "feedback": "Correct — commutation functions convert the sum into simple arithmetic."
+      },
+      {
+        "type": "math",
+        "stem": "If \\(v^{10}\\cdot{}_{10}p_{55}=0.535\\) and \\(\\ddot{a}_{65}=12.4\\), compute the APV of \\(\\$1\\) per year deferred to age 65.",
+        "answer": "6.634",
+        "numeric": true,
+        "hint": "APV = 0.535 × 12.4",
+        "feedback": "\\(0.535\\times12.4=6.634\\)."
+      },
+      {
+        "type": "math",
+        "stem": "Using the recursion with \\(\\ddot{a}_{66}=11.8\\), \\(p_{65}=0.98\\), \\(i=5\\%\\), compute \\(\\ddot{a}_{65}\\).",
+        "answer": "12.00952",
+        "numeric": true,
+        "hint": "ä₆₅ = 1 + (0.98/1.05)×11.8",
+        "feedback": "\\(1+(0.98/1.05)\\times11.8\\approx12.010\\)."
+      },
+      {
+        "type": "free",
+        "stem": "Explain why a lower interest rate assumption produces a higher pension liability and describe the practical consequence for a plan sponsor.",
+        "feedback": "Lower discount rates increase the present value \\(v^t=(1+i)^{-t}\\) of each future payment. For a plan sponsor, this inflates the reported liability, increases required contributions, and may trigger ERISA funding notices."
+      }
+    ]
+  },
+  "calculus": {
+    "title": "Integral Calculus",
+    "audio": {
+      "src": "",
+      "label": "Narration"
+    },
+    "sections": [
+      {
+        "id": "calc-integral",
+        "label": "§1  Definite Integral",
+        "contentId": "tpl-calc-integral"
+      },
+      {
+        "id": "calc-ftc",
+        "label": "§2  FTC",
+        "contentId": "tpl-calc-ftc"
+      },
+      {
+        "id": "calc-techniques",
+        "label": "§3  Techniques",
+        "contentId": "tpl-calc-techniques"
+      },
+      {
+        "id": "calc-applications",
+        "label": "§4  Applications",
+        "contentId": "tpl-calc-applications"
+      }
+    ],
+    "quiz": [
+      {
+        "type": "mc",
+        "stem": "FTC Part II states \\(\\int_a^b f(x)\\,dx\\) equals:",
+        "options": [
+          "\\(f(b)-f(a)\\)",
+          "\\(F(a)-F(b)\\)",
+          "\\(F(b)-F(a)\\) where \\(F'=f\\)",
+          "\\(\\lim\\sum f(x_k)\\Delta x\\)"
+        ],
+        "answer": 2,
+        "feedback": "\\(\\int_a^b f=F(b)-F(a)\\) for any antiderivative \\(F\\)."
+      },
+      {
+        "type": "tf",
+        "stem": "\\(\\int_0^{2\\pi}\\sin(x)\\,dx=0\\) because positive and negative areas cancel.",
+        "answer": true,
+        "feedback": "\\([-\\cos x]_0^{2\\pi}=-1+1=0\\). Correct."
+      },
+      {
+        "type": "math",
+        "stem": "Evaluate \\(\\displaystyle\\int_0^1 x^3\\,dx\\).",
+        "answer": "\\frac{1}{4}",
+        "hint": "Power rule: \\(\\int x^n dx = x^{n+1}/(n+1)\\).",
+        "feedback": "\\(\\left[x^4/4\\right]_0^1=1/4\\)."
+      },
+      {
+        "type": "math",
+        "stem": "Evaluate \\(\\displaystyle\\int_0^1 2x\\,e^{x^2}\\,dx\\). Give answer to 3 decimal places.",
+        "answer": "1.718",
+        "numeric": true,
+        "hint": "Let u=x², du=2x dx → ∫₀¹eᵘdu.",
+        "feedback": "\\(e-1\\approx1.718\\)."
+      },
+      {
+        "type": "free",
+        "stem": "Explain why the Fundamental Theorem of Calculus is considered remarkable — connect the geometric idea of area to the algebraic idea of antiderivatives.",
+        "feedback": "The FTC reveals that two apparently unrelated operations — computing areas (a limiting sum) and finding rates of change (differentiation) — are inverses. It converts an infinite summation into evaluating a function at two points."
+      }
+    ]
+  }
+}
