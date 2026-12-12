@@ -1,6 +1,7 @@
 import { lazy, startTransition, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useMemo, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { LessonContent } from '../components/lesson/LessonContent';
 import { mobileMediaQuery } from '../design/breakpoints';
+import { useArrowNavigation } from '../hooks/useArrowNavigation';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { usePersistentJsonState, usePersistentRawState } from '../hooks/usePersistentState';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -104,6 +105,11 @@ export function App() {
   const activeSectionId = activeSection?.id;
   const doneCount = lesson.sections.filter((section) => done.includes(section.id)).length;
   const advancedOpen = advancedOpenRaw === '1';
+
+  useArrowNavigation((by) => {
+    const next = lesson.sections[lesson.sections.findIndex((section) => section.id === activeSectionId) + by];
+    if (activeSectionId && next) activatePanel(next.id);
+  });
 
   // A layout effect: the theme is on <html> before the first paint, and before renderer
   // effects read the tokens (src/design/tokens.ts).

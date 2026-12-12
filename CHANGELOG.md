@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0-rc.1] - 2026-12-12
+
+Release candidate for testing. Not at parity with v4.9.22: see [the parity record](docs/testing/parity-results-v0.3.0-rc.1.md).
+
 ### Changed
 
 - Feature migration (lesson player, MathLive, quiz, import and export) is now in scope, as gates M1 to M7 after G7b.
@@ -22,6 +26,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The two geometry boards of the demo lesson (gate M6, JSXGraph, ADR-0021). Inline board code in a lesson is not run.
 
 - Lesson import and JSON export (gate M7): several files at once, duplicates skipped, bad files reported, imported lessons kept in this browser and removable. Lesson code is never run. Lessons imported into v4.9.22 are not carried over (ADR-0018); export them there and import the files here.
+
+- Left and right arrow keys move between sections. Up and down are left to scroll the page, unlike v4.9.22.
 
 ### Removed
 

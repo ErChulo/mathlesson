@@ -115,3 +115,36 @@ describe('lesson player', () => {
     expect(screen.getByRole('cell', { name: '89.5' })).toBeInTheDocument();
   });
 });
+
+describe('arrow keys (v4.9.22 NAV-003)', () => {
+  const current = () => screen.getByRole('navigation', { name: 'Lesson sections' }).querySelector('[aria-current]')?.textContent ?? '';
+  const press = (key: string, target: Element = document.body, init: Record<string, unknown> = {}) => fireEvent.keyDown(target, { key, ...init });
+
+  it('moves to the next and previous section, stopping at the ends', () => {
+    render(<App />);
+
+    press('ArrowLeft');
+    expect(current()).toContain('Overview');
+    press('ArrowRight');
+    expect(current()).toContain('Plotly');
+    press('ArrowLeft');
+    expect(current()).toContain('Overview');
+  });
+
+  it('leaves the keys alone while typing, with a modifier, or for scrolling', () => {
+    render(<App />);
+    const scroller = document.createElement('div');
+    scroller.tabIndex = 0;
+    document.body.append(scroller);
+
+    press('ArrowRight', screen.getByLabelText('My notes'));
+    press('ArrowRight', screen.getByLabelText('Lesson'));
+    press('ArrowRight', scroller);
+    press('ArrowRight', document.body, { altKey: true });
+    // Unlike v4.9.22, up and down keep scrolling the page.
+    expect(press('ArrowDown')).toBe(true);
+
+    expect(current()).toContain('Overview');
+    scroller.remove();
+  });
+});
