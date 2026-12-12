@@ -91,6 +91,9 @@
   --z-backdrop: 15;
   --z-sidebar: 20;
   --z-menu: 40;
+  /* Above MathLive's keyboard, which uses 105. */
+  --z-keyboard-tip: 110;
+
 
   /* Layout */
   --layout-sidebar: 280px;
@@ -169,4 +172,22 @@
   --color-focus-ring: #0369a159;
   --color-backdrop: #0000008c;
   --shadow-lg: 0 22px 70px #0f172a24;
+}
+
+/*
+ * The math keyboard on phones: tighter than MathLive's defaults, but tall enough for a fraction.
+ * MathLive reads these from <body>.
+ */
+@media (max-width: 780px), (hover: none) and (pointer: coarse) {
+  body {
+    --keycap-height: 36px;
+    --keycap-font-size: 15px;
+    --keycap-gap: 3px;
+    --keyboard-toolbar-font-size: 13px;
+    --keyboard-padding-horizontal: 5px;
+    --keyboard-padding-top: 5px;
+    --keyboard-padding-bottom: max(14px, env(safe-area-inset-bottom));
+    --keyboard-row-padding-left: 5px;
+    --keyboard-row-padding-right: 5px;
+  }
 }

@@ -19,7 +19,7 @@ body {
   /* A solid surface, so text contrast is computable (gate G5; it was a gradient). */
   background: var(--color-bg);
   color: var(--color-text);
-  padding-bottom: var(--keyboard-inset);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) var(--keyboard-inset) env(safe-area-inset-left);
 }
 
 button,
@@ -873,4 +873,51 @@ select:focus-visible {
 
 .surface-scale {
   font-size: var(--font-size-caption);
+}
+
+.rotate-hint {
+  display: none;
+}
+
+/* Keep the field being typed in clear of the top bar and the keyboard when it is scrolled to. */
+math-field {
+  scroll-margin-block: var(--space-block) calc(var(--keyboard-inset) + var(--space-block));
+}
+
+@media (max-width: 780px) and (orientation: portrait) {
+  .rotate-hint:not([hidden]) {
+    align-items: center;
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    display: flex;
+    font-size: var(--font-size-caption);
+    gap: var(--space-stack-sm);
+    justify-content: space-between;
+    left: var(--space-inset);
+    padding: var(--space-inset);
+    position: fixed;
+    right: var(--space-inset);
+    top: max(var(--space-inset), env(safe-area-inset-top));
+    z-index: var(--z-keyboard-tip);
+  }
+}
+
+/* Under the app's border-box rule MathLive's padding squeezes its icon keys and cuts the icons. */
+body .ML__keyboard .MLK__row > .action {
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+/* The fraction is two boxes tall: set a little smaller so it sits inside its key. */
+body .ML__keyboard .ml-frac-key .ML__latex {
+  font-size: var(--font-size-caption);
+}
+
+/* On a phone held sideways the floating Menu button would lie over the field being typed in. */
+@media (max-width: 780px) and (max-height: 500px) {
+  :root[data-keyboard='open'] .mobile-menu-button {
+    visibility: hidden;
+  }
 }

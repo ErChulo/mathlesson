@@ -61,6 +61,15 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run test:e2e
+      # WebKit runs only here, so a person can look at its phone keyboard.
+      - name: Upload keyboard screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: keyboard-screenshots
+          path: test-results/**/keyboard-*.png
+          retention-days: 14
+          if-no-files-found: ignore
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

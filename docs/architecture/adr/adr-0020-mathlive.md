@@ -20,3 +20,15 @@ The keyboard rules of v4.9.22 have unit tests and browser tests on Chromium and 
 ## Known
 
 The offline file logs `Can't use relative paths to specify assets location` to the console once. MathLive looks for its own script URL, which an inline script does not have. It needs that URL only for its fonts and sounds, which are both off.
+
+## Phone keyboard (2026-12-12)
+
+The keyboard was unusable on a phone: MathLive's fraction key is labelled "÷", its arrow and backspace icons were cut off under the app's `border-box` rule, and the answer field could end up behind the keyboard.
+
+- A first tab of templates, with a fraction key drawn as a fraction, comes before the four v4.9.22 tabs.
+- Phones get tighter key sizes and padding (`tokens.css`), and the icon keys lose their padding.
+- The field being typed in is scrolled above the keyboard. Sideways, the floating Menu button is hidden meanwhile.
+- A phone held upright shows v4.9.22's tip to turn it sideways, which can be dismissed.
+
+Browser tests cover these at four phone sizes on Chromium and WebKit. They have not been checked on a real iPhone.
+
