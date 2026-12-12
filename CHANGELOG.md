@@ -2,6 +2,12 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Gate numbers refer to section 6 of [the 2026-12-04 audit](docs/audit/2026-12-04-software-audit.md). GB (build targets and CSP) was added between G0 and G1.
 
+## [Unreleased]
+
+### Changed
+
+- Feature migration (lesson player, MathLive, quiz, import and export) is now in scope, as gates M1 to M7 after G7b.
+
 ## [0.2.0-rc.1] - 2026-12-05
 
 ### Added
