@@ -8,10 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - The math keyboard on phones: a fraction key that looks like one, arrow and backspace icons no longer cut off, and the answer field stays above the keyboard.
 
-### Added
-
-- A tip to turn an upright phone sideways while the math keyboard is open.
-
 ## [0.3.0-rc.2] - 2026-12-12
 
 Second release candidate for testing. Still not at parity with v4.9.22: see [the parity record](docs/testing/parity-results-v0.3.0-rc.1.md), including the additions at its end.

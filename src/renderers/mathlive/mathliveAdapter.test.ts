@@ -134,17 +134,3 @@ describe('MathLive adapter', () => {
     expect(adapter.validate(source).ok).toBe(true);
   });
 });
-
-describe('mathlive adapter: the rotate tip', () => {
-  it('leaves the keyboard open when the tip is pressed', async () => {
-    const { field, keyboard } = await mount();
-    const tip = document.createElement('div');
-    tip.className = 'rotate-hint';
-    document.body.append(tip);
-
-    field.dispatchEvent(new Event('pointerdown', { bubbles: true }));
-    tip.dispatchEvent(new Event('pointerdown', { bubbles: true }));
-
-    expect(keyboard.hide).not.toHaveBeenCalled();
-  });
-});

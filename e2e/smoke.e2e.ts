@@ -240,13 +240,7 @@ for (const target of targetIds) {
         await fraction.click();
         await expect.poll(() => field.evaluate((el) => (el as unknown as { value: string }).value)).toContain('\\frac');
 
-        const tip = page.getByText('Turn your phone sideways');
-        if (height > width) {
-          await expect(tip).toBeVisible();
-          await page.getByRole('button', { name: 'Dismiss' }).click();
-          await expect(page.locator('.ML__keyboard.is-visible')).toHaveCount(1);
-        }
-        await expect(tip).toBeHidden();
+        await expect(page.getByText('Turn your phone sideways')).toHaveCount(0);
       });
     }
 
