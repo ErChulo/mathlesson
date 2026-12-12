@@ -6,7 +6,7 @@ Confirmed by the user on 2026-12-12: migrate everything. One gate is one branch 
 | --- | --- | --- | --- |
 | L4 | Quiz review buttons, video blocks, clear saved data | QUIZ-004, RND-007, PER-002 | Done |
 | L5 | Calculator panel | | Done; inserting results comes with M8a |
-| L6 | Statistics panel and statistics blocks | RND-008 | |
+| L6 | Statistics panel and statistics blocks | RND-008 | Done; inserting results comes with M8a |
 | M8a | Lesson editor: create, edit, save, delete, preview, sections and quiz questions | AUTH-001, AUTH-002 | |
 | M8b | Insert toolbar and block editing (workspace and structured workbench) | AUTH-007, AUTH-008 | |
 | M8c | Authoring guide, prompt library, lesson planner and diagnostics | AUTH-009 | |

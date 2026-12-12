@@ -10,6 +10,7 @@ export type Slot =
   | { kind: 'demo-audio' }
   | { kind: 'explore'; attributes: Record<string, string> }
   | { kind: 'demo-canvas' }
+  | { kind: 'statistics'; config: string }
   | { kind: 'figure'; figure: 'plots' | 'tables'; name: string }
   | { kind: 'exercise'; exercise: QuizQuestion }
   | { kind: 'board'; board: BoardName; title: string; height: number }
@@ -52,6 +53,7 @@ export function prepareSection(content: string, figuresKey: string): PreparedSec
   };
 
   replace('pre.mermaid', (element) => ({ kind: 'mermaid', source: element.textContent?.trim() ?? '' }));
+  replace('.stat-block[data-stat-type]', (element) => ({ kind: 'statistics', config: element.getAttribute('data-stat-config') ?? '{}' }));
   replace('[data-plot]', (element) => {
     const name = element.getAttribute('data-plot') ?? '';
     return figures?.plots.includes(name) ? { kind: 'figure', figure: 'plots', name } : titled('Chart', element);

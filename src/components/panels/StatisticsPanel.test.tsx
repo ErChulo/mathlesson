@@ -1,0 +1,40 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import StatisticsPanel from './StatisticsPanel';
+
+vi.mock('../renderers/PlotlyBlock', () => ({ PlotlyBlock: () => <div data-testid="plot" /> }));
+
+const choose = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
+const run = () => fireEvent.click(screen.getByRole('button', { name: 'Run' }));
+
+describe('statistics panel', () => {
+  it('shows a result table and a plot', () => {
+    render(<StatisticsPanel theme="light" layoutKey="a" />);
+    run();
+
+    expect(screen.getByRole('row', { name: 'median 5' })).toBeInTheDocument();
+    expect(screen.getByTestId('plot')).toBeInTheDocument();
+  });
+
+  it('offers the defaults of the chosen distribution, without overwriting what was typed', () => {
+    render(<StatisticsPanel theme="light" layoutKey="a" />);
+    choose('Distribution', 'gamma');
+    expect(screen.getByLabelText('Parameters')).toHaveValue('shape=2, scale=1, x=3, p=0.95, n=1000, seed=123');
+
+    choose('Parameters', 'shape=9');
+    choose('Operation', 'distribution');
+    expect(screen.getByLabelText('Parameters')).toHaveValue('shape=9');
+  });
+
+  it('loads an example and says what went wrong', () => {
+    render(<StatisticsPanel theme="light" layoutKey="a" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Life table example' }));
+    run();
+    expect(screen.getByRole('columnheader', { name: 'lx' })).toBeInTheDocument();
+
+    choose('Data', '');
+    run();
+    expect(screen.getByRole('status')).toHaveTextContent('Enter qx values.');
+    expect(screen.queryByRole('table')).toBeNull();
+  });
+});

@@ -17,6 +17,8 @@ const DemoAudio = lazy(() => import('./DemoAudio'));
 const DemoCanvas = lazy(() => import('./DemoCanvas'));
 
 const Exploration = lazy(() => import('./Exploration'));
+// Loaded only for lessons with statistics blocks.
+const StatisticsBlock = lazy(() => import('./StatisticsBlock'));
 
 type LessonContentProps = {
   content: string;
@@ -97,6 +99,9 @@ function SlotView({
   }
   if (slot.kind === 'explore') {
     return <Exploration attributes={slot.attributes} sourceId={`explore-${lessonId}-${sectionId}-${index}`} lessonId={lessonId} sectionId={sectionId} theme={theme} layoutKey={layoutKey} />;
+  }
+  if (slot.kind === 'statistics') {
+    return <StatisticsBlock config={slot.config} sourceId={`statistics-${lessonId}-${sectionId}-${index}`} lessonId={lessonId} sectionId={sectionId} theme={theme} layoutKey={layoutKey} />;
   }
   if (slot.kind === 'demo-audio') return <DemoAudio />;
   if (slot.kind === 'demo-canvas') return <DemoCanvas theme={theme} />;
