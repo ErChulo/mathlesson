@@ -175,28 +175,28 @@
       "key": "web.chunks.mathlive.maxBytes",
       "from": null,
       "to": 861184,
-      "reason": "Provisional (M4, ADR-0020): MathLive 0.111.4, local build + 5%, rounded up to the next KiB; to be replaced from CI."
+      "reason": "Provisional (M4, ADR-0020): MathLive 0.111.4, build + 5%, rounded up to the next KiB; CI measured the same result."
     },
     {
       "date": "2026-12-12",
       "key": "web.chunks.mathlive.maxGzipBytes",
       "from": null,
       "to": 239616,
-      "reason": "Provisional (M4, ADR-0020): MathLive 0.111.4, local build + 5%, rounded up to the next KiB; to be replaced from CI."
+      "reason": "Provisional (M4, ADR-0020): MathLive 0.111.4, build + 5%, rounded up to the next KiB; CI measured the same result."
     },
     {
       "date": "2026-12-12",
       "key": "offline.totalBytes",
       "from": 6512640,
       "to": 7595008,
-      "reason": "Provisional (M4, ADR-0020): MathLive 0.111.4, local build + 5%, rounded up to the next KiB; to be replaced from CI."
+      "reason": "Provisional (M4, ADR-0020): MathLive 0.111.4, build + 5%, rounded up to the next KiB; CI measured the same result."
     },
     {
       "date": "2026-12-12",
       "key": "offline.totalGzipBytes",
       "from": 2448384,
       "to": 2725888,
-      "reason": "Provisional (M4, ADR-0020): MathLive 0.111.4, local build + 5%, rounded up to the next KiB; to be replaced from CI."
+      "reason": "Provisional (M4, ADR-0020): MathLive 0.111.4, build + 5%, rounded up to the next KiB; CI measured the same result."
     }
   ]
 }
