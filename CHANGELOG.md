@@ -10,7 +10,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- Lesson loader for `mathlesson.lesson.v1` (`src/lessons/`, gate M1): defaults, block classification with an `html-fallback` for unknown markup, unknown properties kept, and the four built-in lessons as data. The app does not show them yet (gate M2).
+- Lesson loader for `mathlesson.lesson.v1` (`src/lessons/`, gate M1): defaults, block classification with an `html-fallback` for unknown markup, unknown properties kept, and the four built-in lessons as data.
+- Lesson player (gate M2): the app shows the built-in lessons with section navigation, visited and done marks, notes, a table of contents, typeset math, Mermaid diagrams, the built-in charts and tables, and per-lesson memory under new `mlr_` keys. Lesson HTML is sanitized before it is shown (`src/security/sanitizeLesson.test.ts`). Quiz, answer checking, geometry boards and interactive explorations are not available yet; the page says so where they would be.
+
+### Removed
+
+- The placeholder lessons of the migration shell.
 
 ### Fixed
 

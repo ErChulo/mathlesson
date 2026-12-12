@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'vitest';
+import { builtinLessons } from '../../lessons/builtin';
+import { builtinFigures } from '../../lessons/builtin/figures';
+import { prepareSection, type Slot } from './prepareSection';
+
+const prepare = (content: string, lessonKey = 'demo') => prepareSection(content, builtinFigures[lessonKey] ?? {});
+const kinds = (slots: Slot[]) => slots.map((slot) => slot.kind);
+
+describe('prepareSection', () => {
+  it('puts a slot where each Mermaid source, built-in plot and built-in table goes', () => {
+    const { fragment, slots } = prepare(
+      '<div class="mermaid-wrap"><div class="mermaid-label">L</div><pre class="mermaid">flowchart LR\n A--&gt;B</pre></div><div data-plot="demo-chart"></div><div id="demo-table-wrap"></div>',
+    );
+
+    expect(kinds(slots)).toEqual(['mermaid', 'plot', 'table']);
+    expect(slots[0]).toMatchObject({ source: 'flowchart LR\n A-->B' });
+    expect(fragment.querySelectorAll('[data-ml-slot]')).toHaveLength(3);
+    expect(fragment.querySelector('.mermaid-label')?.textContent).toBe('L');
+  });
+
+  it('names what is not supported yet, and keeps an exercise prompt', () => {
+    const { fragment, slots } = prepare(
+      '<div data-explore="2d" data-title="Sine"></div><div class="jsx-wrap" data-title="Circle"></div><div class="exercise-widget" data-answer="x"><div class="exercise-prompt">Compute</div><button>Check</button></div><div data-plot="unknown-plot"></div>',
+    );
+
+    expect(kinds(slots)).toEqual(['unsupported', 'unsupported', 'unsupported', 'unsupported']);
+    // In page order.
+    const inPage = [...fragment.querySelectorAll('[data-ml-slot]')].map((host) => slots[Number(host.getAttribute('data-ml-slot'))]);
+    expect(inPage.map((slot) => (slot.kind === 'unsupported' ? slot.label : ''))).toEqual([
+      'Interactive exploration: Sine',
+      'Geometry board: Circle',
+      'Answer checking for this exercise',
+      'Chart',
+    ]);
+    expect(fragment.querySelector('.exercise-prompt')?.textContent).toBe('Compute');
+    expect(fragment.querySelector('button')).toBeNull();
+  });
+
+  it('ignores slot markers written by the lesson', () => {
+    const { fragment, slots } = prepare('<div data-ml-slot="0">x</div>');
+
+    expect(slots).toEqual([]);
+    expect(fragment.querySelector('[data-ml-slot]')).toBeNull();
+  });
+
+  it('every built-in data-plot and table id has a figure', () => {
+    for (const [key, lesson] of Object.entries(builtinLessons)) {
+      for (const section of lesson.sections) {
+        const labels = prepare(section.content, key).slots.flatMap((slot) => (slot.kind === 'unsupported' ? [slot.label] : []));
+        expect(labels, `${key}/${section.id}`).not.toContain('Chart');
+        const tables = section.content.match(/id="[a-z-]+-table-wrap"/g) ?? [];
+        expect(prepare(section.content, key).slots.filter((s) => s.kind === 'table')).toHaveLength(
+          tables.filter((id) => !id.includes('my-table')).length,
+        );
+      }
+    }
+  });
+});

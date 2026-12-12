@@ -19,7 +19,16 @@ export default defineConfig(({ mode }) => {
       : [react(), chunkMapPlugin(), noticesPlugin('web'), cspPlugin('web')],
     build: offline
       ? { outDir: 'dist-offline', manifest: false, chunkSizeWarningLimit: 16 * 1024 }
-      : { outDir: 'dist', manifest: true },
+      : {
+          outDir: 'dist',
+          manifest: true,
+          // One KaTeX chunk: lesson math (with auto-render) and Mermaid share it (perf-budget.json).
+          rollupOptions: {
+            output: {
+              manualChunks: (id: string) => (/node_modules\/katex\/|renderers\/katex\/katexRuntime/.test(id) ? 'katex' : undefined),
+            },
+          },
+        },
     // vite preview serves T1 in the e2e tests (gate G4) with the vercel.json headers.
     preview: { headers: webResponseHeaders() },
     test: {

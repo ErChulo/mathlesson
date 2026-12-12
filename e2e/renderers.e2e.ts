@@ -2,16 +2,16 @@ import { hexToRgb, readToken } from './support/colors';
 import { expect, openApp, openNavigation, targetIds, test } from './support/fixtures';
 import type { Page } from '@playwright/test';
 
-async function openSection(page: Page, name: string) {
+async function openSection(page: Page, name: RegExp) {
   await openNavigation(page);
-  await page.getByRole('navigation', { name: 'Lesson sections' }).getByRole('button', { name, exact: true }).click();
+  await page.getByRole('navigation', { name: 'Lesson sections' }).getByRole('button', { name }).click();
 }
 
 for (const target of targetIds) {
   test.describe(`renderers ${target}`, () => {
     test('U2: every Mermaid node label fits inside its node shape', async ({ page }) => {
       await openApp(page, target);
-      await openSection(page, 'Renderers');
+      await openSection(page, /Diagrams/);
       await expect(page.locator('.mermaid-block svg g.node').first()).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
 
@@ -29,7 +29,7 @@ for (const target of targetIds) {
 
     test('U3: the Plotly title is inside the plot and the grid uses the border token', async ({ page }) => {
       await openApp(page, target);
-      await openSection(page, 'Plotly');
+      await openSection(page, /Plotly Chart/);
       const plot = page.locator('.plotly-block .main-svg').first();
       await expect(plot).toBeVisible();
       await expect(page.locator('.plotly-block .gtitle')).toHaveCount(1);
@@ -51,7 +51,7 @@ for (const target of targetIds) {
 
     test('3a: Plotly text takes the text token in dark, and again after a toggle to light', async ({ page }) => {
       await openApp(page, target);
-      await openSection(page, 'Plotly');
+      await openSection(page, /Plotly Chart/);
       const title = page.locator('.plotly-block .gtitle');
       await expect(title).toHaveCount(1);
 
@@ -67,17 +67,15 @@ for (const target of targetIds) {
 
     test('N1: every renderer container has paint containment', async ({ page }) => {
       await openApp(page, target);
-      const blocks = ['.katex-block', '.mermaid-block', '.svg-block', '.media-block', '.plotly-block'];
+      const blocks = ['.lesson-content', '.mermaid-block', '.plotly-block'];
       const seen: Record<string, string> = {};
       const sections = [
-        ['Renderers', 'Renderer container boundary'],
-        ['Plotly', 'Base Plotly chart boundary'],
+        [/Diagrams/, '.mermaid-block'],
+        [/Plotly Chart/, '.plotly-block'],
       ] as const;
-      for (const [section, heading] of sections) {
+      for (const [section, block] of sections) {
         await openSection(page, section);
-        // Wait for the new section, so no block from the previous one is read while it unmounts.
-        await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
-        await expect(page.locator('[data-renderer-adapter]').first()).toBeAttached();
+        await expect(page.locator(block).first()).toBeAttached();
         // One evaluate reads every container at once: nothing can unmount between a count and a read.
         Object.assign(
           seen,

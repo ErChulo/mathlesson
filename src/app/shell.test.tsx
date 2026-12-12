@@ -162,7 +162,7 @@ describe('U5: the mobile drawer moves, traps and returns focus', () => {
 
   it('returns focus to the menu button after choosing a section', () => {
     openDrawer();
-    fireEvent.click(screen.getByRole('button', { name: 'Quiz' }));
+    fireEvent.click(screen.getByRole('button', { name: /Arquero Table/ }));
     expect(document.activeElement).toBe(menuButton());
     expect(screen.getByRole('main')).not.toHaveAttribute('inert');
   });

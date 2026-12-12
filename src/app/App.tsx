@@ -1,9 +1,5 @@
 import { startTransition, useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
-import { KaTeXBlock } from '../components/renderers/KaTeXBlock';
-import { MediaBlock } from '../components/renderers/MediaBlock';
-import { MermaidBlock } from '../components/renderers/MermaidBlock';
-import { PlotlyBlock } from '../components/renderers/PlotlyBlock';
-import { SvgBlock } from '../components/renderers/SvgBlock';
+import { LessonContent } from '../components/lesson/LessonContent';
 import { mobileMediaQuery } from '../design/breakpoints';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { usePersistentJsonState, usePersistentRawState } from '../hooks/usePersistentState';
@@ -12,20 +8,29 @@ import {
   defaultLayoutState,
   isLayoutState,
   isStoredTheme,
+  isStringArray,
+  isStringRecord,
   type LayoutState,
   type SidebarMode,
   type ThemeName,
 } from './persistence';
 import { storageKeys } from './storageKeys';
-import {
-  advancedPanels,
-  firstLessonKey,
-  getLessonByKey,
-  isKnownLessonKey,
-  isPanelIdForLesson,
-  type AdvancedPanel,
-  type ShellSection,
-} from './phaseOneData';
+import { advancedPanels, type AdvancedPanel } from './advancedPanels';
+import { builtinLessons } from '../lessons/builtin';
+import { builtinFigures, type LessonFigures } from '../lessons/builtin/figures';
+import type { Lesson, LessonSection } from '../lessons/types';
+
+const firstLessonKey = Object.keys(builtinLessons)[0];
+const TOC_ID = 'toc';
+const noFigures: LessonFigures = {};
+
+function isKnownLessonKey(value: unknown): value is string {
+  return typeof value === 'string' && Object.hasOwn(builtinLessons, value);
+}
+
+function isPanelId(lesson: Lesson, value: unknown): value is string {
+  return value === TOC_ID || lesson.sections.some((s) => s.id === value) || advancedPanels.some((panel) => panel.id === value);
+}
 
 const sidebarModes: Array<{ mode: SidebarMode; label: string }> = [
   { mode: 'expanded', label: 'Expanded' },
@@ -33,7 +38,7 @@ const sidebarModes: Array<{ mode: SidebarMode; label: string }> = [
   { mode: 'hidden', label: 'Hidden' },
 ];
 const lightSchemeQuery = '(prefers-color-scheme: light)';
-const focusableSelector = 'button:not([disabled]), select:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
+const focusableSelector = 'button:not([disabled]), select:not([disabled]), input:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
 
 function focusablesIn(container: HTMLElement | null): HTMLElement[] {
   return container ? [...container.querySelectorAll<HTMLElement>(focusableSelector)] : [];
@@ -46,13 +51,16 @@ function isAdvancedOpenValue(value: string): boolean {
 
 export function App() {
   const [lessonKey, setLessonKey] = usePersistentJsonState(storageKeys.lesson, firstLessonKey, isKnownLessonKey);
-  const lesson = getLessonByKey(lessonKey);
-  const isLessonPanelId = useCallback((value: unknown): value is string => isPanelIdForLesson(lesson, value), [lesson]);
+  const lesson = builtinLessons[lessonKey] ?? builtinLessons[firstLessonKey];
+  const isLessonPanelId = useCallback((value: unknown): value is string => isPanelId(lesson, value), [lesson]);
   const [activePanelId, setActivePanelId] = usePersistentJsonState(
-    storageKeys.section(lesson.key),
+    storageKeys.section(lessonKey),
     lesson.sections[0].id,
     isLessonPanelId,
   );
+  const [visited, setVisited] = usePersistentJsonState<string[]>(storageKeys.visited(lessonKey), [], isStringArray);
+  const [done, setDone] = usePersistentJsonState<string[]>(storageKeys.done(lessonKey), [], isStringArray);
+  const [notes, setNotes] = usePersistentJsonState<Record<string, string>>(storageKeys.notes(lessonKey), {}, isStringRecord);
   // U6: a stored theme is the user's explicit choice. Without one, the theme follows the OS.
   const [storedTheme, setStoredTheme] = usePersistentJsonState<ThemeName | null>(storageKeys.theme, null, isStoredTheme);
   const systemLight = useMediaQuery(lightSchemeQuery);
@@ -75,9 +83,13 @@ export function App() {
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const drawerWasOpen = useRef(false);
 
-  const activeSection = lesson.sections.find((section) => section.id === activePanelId);
   const activeAdvancedPanel = advancedPanels.find((panel) => panel.id === activePanelId);
-  const activePanel = activeSection ?? activeAdvancedPanel ?? lesson.sections[0];
+  const showToc = activePanelId === TOC_ID;
+  const activeSection =
+    activeAdvancedPanel || showToc ? undefined : (lesson.sections.find((section) => section.id === activePanelId) ?? lesson.sections[0]);
+  const activeLabel = activeSection?.label ?? activeAdvancedPanel?.label ?? 'Table of contents';
+  const activeSectionId = activeSection?.id;
+  const doneCount = lesson.sections.filter((section) => done.includes(section.id)).length;
   const advancedOpen = advancedOpenRaw === '1';
 
   // A layout effect: the theme is on <html> before the first paint, and before renderer
@@ -90,11 +102,12 @@ export function App() {
     document.documentElement.dataset.motion = reducedMotion ? 'reduced' : 'full';
   }, [reducedMotion]);
 
+  // As in v4.9.22, showing a section marks it visited.
   useEffect(() => {
-    if (!isPanelIdForLesson(lesson, activePanelId)) {
-      setActivePanelId(lesson.sections[0].id);
+    if (activeSectionId && !visited.includes(activeSectionId)) {
+      setVisited((current) => (current.includes(activeSectionId) ? current : [...current, activeSectionId]));
     }
-  }, [activePanelId, lesson, setActivePanelId]);
+  }, [activeSectionId, setVisited, visited]);
 
   useEffect(() => {
     if (!mobileSidebarOpen) return undefined;
@@ -165,6 +178,14 @@ export function App() {
     setAdvancedOpenRaw(advancedOpen ? '0' : '1');
   }
 
+  function toggleDone(sectionId: string) {
+    setDone((current) => (current.includes(sectionId) ? current.filter((id) => id !== sectionId) : [...current, sectionId]));
+  }
+
+  function writeNote(sectionId: string, text: string) {
+    setNotes((current) => ({ ...current, [sectionId]: text }));
+  }
+
   const appClassName = [
     'app-shell',
     `sidebar-${layout.sidebar}`,
@@ -198,7 +219,7 @@ export function App() {
           <span className="logo-mark">ML</span>
           <span>
             <strong>MathLesson</strong>
-            <small>React migration shell</small>
+            <small>Lesson player</small>
           </span>
         </div>
 
@@ -207,26 +228,23 @@ export function App() {
         </label>
         <select
           id="lesson-select"
-          value={lesson.key}
+          value={lessonKey}
           onChange={(event) => selectLesson(event.target.value)}
         >
-          <option value="demo">Framework Demo</option>
-          <option value="audit">Phase 0 Audit</option>
+          {Object.entries(builtinLessons).map(([key, { title }]) => (
+            <option key={key} value={key}>
+              {title}
+            </option>
+          ))}
         </select>
 
-        <nav className="nav-group" aria-label="Lesson sections">
-          <div className="nav-group-title">Sections</div>
-          {lesson.sections.map((section) => (
-            <button
-              key={section.id}
-              className={section.id === activePanelId ? 'nav-item active' : 'nav-item'}
-              type="button"
-              onClick={() => activatePanel(section.id)}
-            >
-              <span>{section.label}</span>
-            </button>
-          ))}
-        </nav>
+        <SectionNav sections={lesson.sections} activeId={activePanelId} visited={visited} done={done} onSelect={activatePanel} />
+        <p className="progress-label">
+          {doneCount} of {lesson.sections.length} sections done
+        </p>
+        <button className={showToc ? 'nav-item active' : 'nav-item'} type="button" onClick={() => activatePanel(TOC_ID)}>
+          Table of contents
+        </button>
 
         <div className="nav-separator" />
 
@@ -260,11 +278,11 @@ export function App() {
 
       <header className="topbar" inert={drawerOpen}>
         <div>
-          <p className="eyebrow">Phase 1 shell</p>
+          <p className="eyebrow">Lesson</p>
           <div className="breadcrumb">
             <span>{lesson.title}</span>
             <span>/</span>
-            <span>{activePanel.label}</span>
+            <span>{activeLabel}</span>
           </div>
         </div>
         <div className="topbar-actions" role="group" aria-label="Shell controls">
@@ -291,11 +309,38 @@ export function App() {
       </header>
 
       <main className="content" id="content" tabIndex={-1} inert={drawerOpen}>
-        <section className="panel-card" aria-labelledby="panel-heading">
-          {'heading' in activePanel ? (
-            <LessonPanel lessonId={lesson.key} layoutKey={`${layout.sidebar}:${layout.wide}`} section={activePanel} theme={theme} />
+        <section className="panel-card" aria-label={activeLabel}>
+          {activeSection ? (
+            <>
+              <LessonContent
+                key={`${lessonKey}:${activeSection.id}`}
+                content={activeSection.content}
+                figures={builtinFigures[lessonKey] ?? noFigures}
+                lessonId={lessonKey}
+                sectionId={activeSection.id}
+                theme={theme}
+                layoutKey={`${layout.sidebar}:${layout.wide}`}
+              />
+              <div className="section-footer">
+                <button type="button" className="toggle" aria-pressed={done.includes(activeSection.id)} onClick={() => toggleDone(activeSection.id)}>
+                  {done.includes(activeSection.id) ? 'Done' : 'Mark as done'}
+                </button>
+                <label className="field-label" htmlFor="section-notes">
+                  My notes
+                </label>
+                <textarea
+                  id="section-notes"
+                  className="section-notes"
+                  rows={4}
+                  value={notes[activeSection.id] ?? ''}
+                  onChange={(event) => writeNote(activeSection.id, event.target.value)}
+                />
+              </div>
+            </>
+          ) : activeAdvancedPanel ? (
+            <AdvancedPanelCard panel={activeAdvancedPanel} />
           ) : (
-            <AdvancedPanelCard panel={activePanel} />
+            <TableOfContents title={lesson.title} sections={lesson.sections} visited={visited} done={done} notes={notes} onSelect={activatePanel} />
           )}
         </section>
       </main>
@@ -303,43 +348,80 @@ export function App() {
   );
 }
 
-function LessonPanel({
-  layoutKey,
-  lessonId,
-  section,
-  theme,
+function SectionNav({
+  sections,
+  activeId,
+  visited,
+  done,
+  onSelect,
 }: {
-  layoutKey: string;
-  lessonId: string;
-  section: ShellSection;
-  theme: ThemeName;
+  sections: LessonSection[];
+  activeId: string;
+  visited: string[];
+  done: string[];
+  onSelect: (id: string) => void;
+}) {
+  return (
+    <nav className="nav-group" aria-label="Lesson sections">
+      <div className="nav-group-title">Sections</div>
+      {sections.map((section) => {
+        const status = done.includes(section.id) ? 'done' : visited.includes(section.id) ? 'visited' : '';
+        return (
+          <button
+            key={section.id}
+            className={section.id === activeId ? 'nav-item active' : 'nav-item'}
+            type="button"
+            aria-current={section.id === activeId ? 'page' : undefined}
+            onClick={() => onSelect(section.id)}
+          >
+            <span>{section.label}</span>
+            {status ? (
+              <>
+                <span className={`section-mark ${status}`} aria-hidden="true">
+                  {status === 'done' ? '✓' : '•'}
+                </span>
+                <span className="visually-hidden">, {status}</span>
+              </>
+            ) : null}
+          </button>
+        );
+      })}
+    </nav>
+  );
+}
+
+function TableOfContents({
+  title,
+  sections,
+  visited,
+  done,
+  notes,
+  onSelect,
+}: {
+  title: string;
+  sections: LessonSection[];
+  visited: string[];
+  done: string[];
+  notes: Record<string, string>;
+  onSelect: (id: string) => void;
 }) {
   return (
     <>
-      <p className="panel-eyebrow">{section.eyebrow}</p>
-      <h1 id="panel-heading">{section.heading}</h1>
-      {section.body.map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
-      ))}
-      {section.mathBlocks?.map((source) => (
-        <KaTeXBlock key={source.sourceId} lessonId={lessonId} sectionId={section.id} source={source} />
-      ))}
-      {section.mermaidBlocks?.map((source) => (
-        <MermaidBlock key={source.sourceId} lessonId={lessonId} sectionId={section.id} source={source} theme={theme} />
-      ))}
-      {section.svgBlocks?.map((source) => (
-        <SvgBlock key={source.sourceId} lessonId={lessonId} sectionId={section.id} source={source} />
-      ))}
-      {section.mediaBlocks?.map((source) => (
-        <MediaBlock key={source.sourceId} lessonId={lessonId} sectionId={section.id} source={source} />
-      ))}
-      {section.plotlyBlocks?.map((source) => (
-        <PlotlyBlock key={source.sourceId} layoutKey={layoutKey} lessonId={lessonId} sectionId={section.id} source={source} theme={theme} />
-      ))}
-      <div className="phase-boundary" role="note">
-        Phase 2 mounts only approved adapter slices here. Quiz, authoring, import/export, MathLive, and other renderer
-        behavior remains in the preserved baseline until its migration phase.
-      </div>
+      <p className="panel-eyebrow">Table of contents</p>
+      <h1>{title}</h1>
+      <ol className="toc-list" aria-label={`Sections in ${title}`}>
+        {sections.map((section) => (
+          <li key={section.id}>
+            <button type="button" className="nav-item" onClick={() => onSelect(section.id)}>
+              <span>{section.label}</span>
+              <span className="toc-status">
+                {done.includes(section.id) ? 'Done' : visited.includes(section.id) ? 'Visited' : 'Not started'}
+                {notes[section.id]?.trim() ? ' · Has notes' : ''}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
     </>
   );
 }
@@ -348,11 +430,8 @@ function AdvancedPanelCard({ panel }: { panel: AdvancedPanel }) {
   return (
     <>
       <p className="panel-eyebrow">{panel.status}</p>
-      <h1 id="panel-heading">{panel.label}</h1>
+      <h1>{panel.label}</h1>
       <p>{panel.summary}</p>
-      <div className="phase-boundary" role="note">
-        This destination exists so Phase 1 can validate navigation and layout without mounting deferred feature code.
-      </div>
     </>
   );
 }

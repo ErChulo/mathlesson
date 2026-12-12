@@ -444,6 +444,28 @@ select:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* U4: one header row, however long the lesson and section names are. */
+  .topbar > div:first-child {
+    min-width: 0;
+  }
+
+  .breadcrumb {
+    flex-wrap: nowrap;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  /* The section name matters more than the lesson name, which the drawer shows. */
+  .breadcrumb > span:not(:last-child) {
+    display: none;
+  }
+
+  .breadcrumb > span:last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .mobile-menu-button {
     display: inline-flex;
     left: var(--space-inset);
@@ -538,4 +560,114 @@ select:focus-visible {
     scroll-behavior: auto !important;
     transition-duration: var(--motion-duration-instant) !important;
   }
+}
+
+/* Lesson content (gate M2). N1: lesson HTML cannot paint outside its box. */
+.lesson-content {
+  contain: paint;
+  overflow-wrap: anywhere;
+}
+
+.lesson-content .callout,
+.lesson-content .plot,
+.lesson-content .mermaid-wrap {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin: var(--space-block) 0;
+  padding: var(--space-inset);
+}
+
+.lesson-content .callout-tag,
+.lesson-content .plot-label,
+.lesson-content .mermaid-label {
+  color: var(--color-accent);
+  font-weight: var(--font-weight-bold);
+}
+
+.lesson-content .katex-display,
+.lesson-content pre {
+  overflow-x: auto;
+}
+
+.lesson-content .table-scroll {
+  overflow-x: auto;
+}
+
+.lesson-content table {
+  border-collapse: collapse;
+}
+
+.lesson-content th,
+.lesson-content td {
+  border: 1px solid var(--color-border);
+  padding: var(--space-control-y) var(--space-control-x);
+  text-align: left;
+}
+
+.lesson-content img,
+.lesson-content video {
+  max-width: 100%;
+}
+
+.lesson-content a {
+  color: var(--color-accent);
+}
+
+.unsupported-block {
+  border: 1px dashed var(--color-border-accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-inset);
+}
+
+.section-footer {
+  display: grid;
+  gap: var(--space-stack-md);
+  justify-items: start;
+  margin-top: var(--space-section);
+}
+
+.section-notes {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font: inherit;
+  padding: var(--space-field-y) var(--space-field-x);
+  resize: vertical;
+  width: 100%;
+}
+
+.section-mark {
+  margin-left: var(--space-inline-sm);
+}
+
+.progress-label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.sidebar-collapsed .progress-label {
+  display: none;
+}
+
+.toc-list {
+  display: grid;
+  gap: var(--space-stack-sm);
+  list-style: none;
+  padding: 0;
+}
+
+.toc-status {
+  color: var(--color-text-muted);
+  margin-left: auto;
+  padding-left: var(--space-inline-sm);
+}
+
+.visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }

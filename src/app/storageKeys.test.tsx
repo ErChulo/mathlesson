@@ -9,8 +9,8 @@ describe('E1: React storage keys', () => {
   it('uses only mlr_ keys and never reads or writes the legacy ml_ keys', () => {
     const storage = createMemoryStorage();
     const legacy = {
-      ml_lesson: '"audit"',
-      ml_section_demo: '"quiz-placeholder"',
+      ml_lesson: '"bayes"',
+      ml_section_demo: '"demo-table"',
       ml_theme_v1: '"light"',
       ml_workspace_layout_v1: '{"sidebar":"hidden","wide":true}',
       ml_advanced_nav_open: '1',
@@ -22,16 +22,21 @@ describe('E1: React storage keys', () => {
 
     render(<App />);
     const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
-    click('Quiz');
+    click(/Arquero Table/);
+    fireEvent.change(screen.getByLabelText('My notes'), { target: { value: 'n' } });
+    click('Mark as done');
     click('Dark theme');
     click('Collapsed');
     click('Advanced panels');
-    fireEvent.change(screen.getByLabelText('Lesson'), { target: { value: 'audit' } });
+    fireEvent.change(screen.getByLabelText('Lesson'), { target: { value: 'bayes' } });
 
     const used = [...getItem.mock.calls, ...setItem.mock.calls].map(([key]) => key);
     expect(used.filter((key) => !key.startsWith('mlr_'))).toEqual([]);
     expect(new Set(setItem.mock.calls.map(([key]) => key))).toEqual(
-      new Set(['mlr_lesson', 'mlr_section_demo', 'mlr_theme_v1', 'mlr_workspace_layout_v1', 'mlr_advanced_nav_open']),
+      new Set([
+        'mlr_lesson', 'mlr_section_demo', 'mlr_theme_v1', 'mlr_workspace_layout_v1', 'mlr_advanced_nav_open',
+        'mlr_visited_demo', 'mlr_done_demo', 'mlr_notes_demo', 'mlr_visited_bayes',
+      ]),
     );
     Object.entries(legacy).forEach(([key, value]) => expect(storage.getItem(key)).toBe(value));
   });
