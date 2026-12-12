@@ -63,9 +63,9 @@ The browser tests run on Chromium and WebKit, including an emulated iPhone, in C
 2. A side-by-side session with the legacy file for quiz feedback, accepted answers and board behavior.
 3. Open `dist-offline/index.html` from a phone or a school computer and time the first screen.
 
-## Added after this release candidate
+## Added in v0.3.0-rc.2
 
-The tables above describe v0.3.0-rc.1 as tagged. Since then, on main:
+The tables above describe v0.3.0-rc.1 as tagged. v0.3.0-rc.2 adds:
 
 | Feature | Test | Still not there |
 | --- | --- | --- |
