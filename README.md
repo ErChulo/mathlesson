@@ -8,11 +8,13 @@ Phase 0 preserves the MathLesson v4.9.22 baseline and documents the React migrat
 
 The preserved baseline is under `legacy/mathlesson-v4.9.22/`. Derived static analysis is under `analysis/` and must not be imported by future production code.
 
-## React Shell
+## The App
 
-Phase 1 starts the Vite/React shell without migrating lesson behavior. See `docs/migration/phase-1-shell.md`.
+A React lesson player: the built-in lessons with math, diagrams, charts and geometry boards, a quiz with answer checking, a math keyboard, and lesson import and JSON export. It builds as a web app and as a single offline HTML file.
 
-Run `npm run check` to typecheck, test, and build the shell.
+It is not at parity with v4.9.22. What is missing is listed in the [parity record](docs/testing/parity-results-v0.3.0-rc.1.md). Authoring, print, and student and Reveal export are not migrated.
+
+Run `npm run check` to typecheck, build, test and check the bundle budgets.
 
 ## Node And CI
 

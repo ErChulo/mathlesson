@@ -4,6 +4,8 @@ Status: checklist prepared during Phase 0. No item is claimed as passed until a 
 
 Evidence basis: `legacy/mathlesson-v4.9.22/README.md`, `legacy/mathlesson-v4.9.22/START_HERE.md`, `legacy/mathlesson-v4.9.22/read.txt`, `legacy/mathlesson-v4.9.22/next-shit.txt`, and the Phase 0 audit inventories under `docs/audit/`.
 
+Latest record of what is covered and missing: [v0.3.0-rc.1](../parity-results-v0.3.0-rc.1.md). It is not a run of this checklist.
+
 ## Test Record
 
 | Field | Value |
