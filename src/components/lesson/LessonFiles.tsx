@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { storageKeys, storagePrefix } from '../../app/storageKeys';
 import type { ImportedLesson } from '../../lessons/importedLessons';
+import { canStore, newLessonKey, removeLessonState } from '../../lessons/savedLessons';
 import type { Lesson } from '../../lessons/types';
 
 type LessonFilesProps = {
@@ -9,28 +10,6 @@ type LessonFilesProps = {
   imported: ImportedLesson[];
   onChange: (imported: ImportedLesson[], show?: string) => void;
 };
-
-const newKey = () => `user_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
-
-/** Whether the list fits in browser storage. The app writes it again as state; that write is silent. */
-function canStore(imported: ImportedLesson[]): boolean {
-  try {
-    window.localStorage.setItem(storageKeys.imported, JSON.stringify(imported));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function removeLessonState(key: string) {
-  try {
-    for (const name of [storageKeys.section, storageKeys.visited, storageKeys.done, storageKeys.notes, storageKeys.quiz]) {
-      window.localStorage.removeItem(name(key));
-    }
-  } catch {
-    // Storage is unavailable: there is nothing to remove.
-  }
-}
 
 /** v4.9.22's "Clear all data": progress, notes, answers, imported lessons and preferences. */
 function clearSavedData() {
@@ -56,7 +35,7 @@ export default function LessonFiles({ lessonKey, lesson, imported, onChange }: L
   async function importSelected(files: File[]) {
     if (!files.length) return;
     const { added, duplicates, errors } = await (await tools()).importFiles(files, imported.map((entry) => entry.lesson));
-    const entries = added.map((one) => ({ key: newKey(), lesson: one }));
+    const entries = added.map((one) => ({ key: newLessonKey(), lesson: one }));
     const next = [...imported, ...entries];
     const summary = [
       added.length ? `${added.length} imported` : '',

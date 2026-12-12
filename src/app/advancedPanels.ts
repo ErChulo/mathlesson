@@ -5,6 +5,6 @@ export type AdvancedPanel = { id: string; label: string };
 export const advancedPanels: AdvancedPanel[] = [
   { id: 'calculator', label: 'Calculator' },
   { id: 'statistics', label: 'Statistics' },
-  { id: 'author-workspace', label: 'Author Workspace' },
+  { id: 'editor', label: 'Lesson editor' },
   { id: 'print-export', label: 'Print and Exports' },
 ];
