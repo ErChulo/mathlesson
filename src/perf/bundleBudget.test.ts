@@ -47,6 +47,7 @@ const budget = {
       mermaidCore: limit(700 * KiB, 170 * KiB),
       mathlive: limit(850 * KiB, 240 * KiB),
       jsxgraph: limit(1100 * KiB, 300 * KiB),
+      nerdamer: limit(800 * KiB, 220 * KiB),
       other: limit(700 * KiB, 160 * KiB),
     },
     initialGzipBytes: 110 * KiB,
@@ -64,6 +65,7 @@ const goodChunks = (): Chunk[] => [
   chunk({ file: 'flow.js', name: 'flowDiagram', packages: ['mermaid'] }),
   chunk({ file: 'mathlive.js', name: 'mathliveRuntime', packages: ['mathlive'], bytes: 800 * KiB, gzipBytes: 220 * KiB }),
   chunk({ file: 'jsxgraph.js', name: 'jsxgraphRuntime', packages: ['jsxgraph'], bytes: 1000 * KiB, gzipBytes: 260 * KiB }),
+  chunk({ file: 'nerdamer.js', name: 'bundle', packages: ['nerdamer'], bytes: 700 * KiB, gzipBytes: 200 * KiB }),
 ];
 
 const offline = { bytes: 5000 * KiB, gzipBytes: 2000 * KiB };
@@ -81,8 +83,8 @@ describe('bundle budget (G6)', () => {
   });
 
   it('classifies chunks by the heavy package they hold', () => {
-    const [entry, shared, katex, plotly, mermaid, flow, mathlive, jsxgraph] = goodChunks();
-    expect([entry, shared, katex, plotly, mermaid, flow, mathlive, jsxgraph].map(classifyChunk)).toEqual([
+    const [entry, shared, katex, plotly, mermaid, flow, mathlive, jsxgraph, nerdamer] = goodChunks();
+    expect([entry, shared, katex, plotly, mermaid, flow, mathlive, jsxgraph, nerdamer].map(classifyChunk)).toEqual([
       'entry',
       'other',
       'katex',
@@ -91,6 +93,7 @@ describe('bundle budget (G6)', () => {
       'other',
       'mathlive',
       'jsxgraph',
+      'nerdamer',
     ]);
   });
 

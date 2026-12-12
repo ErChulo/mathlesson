@@ -244,6 +244,19 @@ for (const target of targetIds) {
       });
     }
 
+    test('calculator: differentiates and typesets, under the content security policy', async ({ page }) => {
+      await openApp(page, target);
+      await openNavigation(page);
+      await page.getByRole('button', { name: 'Advanced panels' }).click();
+      await openNavigation(page);
+      await page.getByRole('button', { name: 'Calculator' }).click();
+      await page.getByRole('button', { name: 'Derivative example' }).click();
+      await page.getByRole('button', { name: 'Run' }).click();
+      const result = page.getByRole('status', { name: 'Result' });
+      await expect(result.locator('pre')).toContainText('cos(x)');
+      await expect(result.locator('.katex').first()).toBeVisible();
+    });
+
     test('theme toggle switches and persists', async ({ page }) => {
       await openApp(page, target);
       const html = page.locator('html');

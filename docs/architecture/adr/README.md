@@ -36,3 +36,4 @@ These ADRs capture proposed Phase 0 decisions for the MathLesson React migration
 | [ADR-0020](adr-0020-mathlive.md) | Accepted | Bundle MathLive, load it on demand with KaTeX's fonts; offline file grows by about 0.8 MiB |
 | [ADR-0021](adr-0021-jsxgraph.md) | Accepted | Bundle JSXGraph, load it on demand, draw named boards only; offline file grows by about 1.5 MiB |
 | [ADR-0022](adr-0022-explorations.md) | Accepted | Explorations parse their formula and never run it; the 3D surface is SVG, with no new dependency |
+| [ADR-0023](adr-0023-calculator.md) | Accepted | The calculator uses Nerdamer 2.1.0, loaded on demand; no math.js |
