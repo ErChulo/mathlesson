@@ -5,6 +5,8 @@ import { expect, openApp, test } from './support/fixtures';
 test('main screen matches the baseline (T1)', async ({ page }) => {
   await openApp(page, 'T1');
   await expect(page.locator('.lesson-content .katex').first()).toBeVisible();
+  // The sidebar's lesson buttons load after the first paint (on a phone the drawer hides them).
+  await expect(page.locator('.lesson-files button').first()).toBeAttached();
   await page.evaluate(() => document.fonts.ready);
 
   await expect(page).toHaveScreenshot('main.png', { fullPage: false });
