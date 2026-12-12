@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- The demo lesson's tone player, and playback of a lesson's narration (`audio.src`: a `data:` URL or a file next to the app). Narration from another site is not loaded.
+
 ## [0.3.0-rc.1] - 2026-12-12
 
 Release candidate for testing. Not at parity with v4.9.22: see [the parity record](docs/testing/parity-results-v0.3.0-rc.1.md).

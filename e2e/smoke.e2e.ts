@@ -139,6 +139,16 @@ for (const target of targetIds) {
       await expect(page.locator('.js-plotly-plot')).toBeVisible();
     });
 
+    test('demo audio plays and reports its progress', async ({ page }) => {
+      await openApp(page, target);
+      await openNavigation(page);
+      await page.getByRole('button', { name: /Audio & Video/ }).click();
+      await page.getByRole('button', { name: 'Play', exact: true }).click();
+      await expect.poll(() => page.getByRole('progressbar', { name: 'Audio progress' }).getAttribute('value')).not.toBe('0');
+      await page.getByRole('button', { name: 'Stop' }).click();
+      await expect(page.getByText('0.0 / 3.0 s')).toBeVisible();
+    });
+
     test('theme toggle switches and persists', async ({ page }) => {
       await openApp(page, target);
       const html = page.locator('html');

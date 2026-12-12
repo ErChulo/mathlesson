@@ -7,6 +7,7 @@ import { sanitizeLessonHtml } from '../../security/sanitizeLesson';
 
 export type Slot =
   | { kind: 'mermaid'; source: string }
+  | { kind: 'demo-audio' }
   | { kind: 'figure'; figure: 'plots' | 'tables'; name: string }
   | { kind: 'exercise'; exercise: QuizQuestion }
   | { kind: 'board'; board: BoardName; title: string; height: number }
@@ -63,7 +64,8 @@ export function prepareSection(content: string, figuresKey: string): PreparedSec
     return { kind: 'board', board, title: element.getAttribute('data-title') ?? '', height };
   });
   replace('canvas', () => ({ kind: 'unsupported', label: 'Canvas animation' }));
-  replace('[id="demo-audio-play"]', () => ({ kind: 'unsupported', label: 'Audio player' }));
+  // The demo lesson's player is its button's whole row; the app draws it.
+  body.querySelectorAll('[id="demo-audio-play"]').forEach((button) => button.parentElement?.replaceWith(placeholder({ kind: 'demo-audio' })));
 
   // An exercise keeps its prompt; the app draws the answer controls from its data attributes.
   body.querySelectorAll('.exercise-widget').forEach((widget) => {

@@ -31,6 +31,7 @@ const TableOfContents = lazy(() => import('../components/lesson/TableOfContents'
 const QuizPanel = lazy(() => import('../components/quiz/QuizPanel'));
 const QuizBadge = lazy(() => import('../components/quiz/QuizBadge'));
 const LessonFiles = lazy(() => import('../components/lesson/LessonFiles'));
+const Narration = lazy(() => import('../components/lesson/Narration'));
 const noImports: ImportedLesson[] = [];
 
 function isPanelId(lesson: Lesson, value: unknown): value is string {
@@ -355,6 +356,12 @@ export function App() {
       </header>
 
       <main className="content" id="content" tabIndex={-1} inert={drawerOpen}>
+        {/* Above the panel, so it keeps playing from one section to the next. */}
+        {lesson.audio.src ? (
+          <Suspense fallback={null}>
+            <Narration key={lessonKey} src={lesson.audio.src} label={lesson.audio.label} />
+          </Suspense>
+        ) : null}
         <section className="panel-card" aria-label={activeLabel}>
           {activeSection ? (
             <>

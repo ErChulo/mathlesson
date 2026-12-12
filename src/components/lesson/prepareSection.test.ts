@@ -83,3 +83,16 @@ describe('geometry boards', () => {
     expect(slotsOf(html)).toEqual([{ kind: 'unsupported', label: 'Geometry board: T' }]);
   });
 });
+
+describe('demo audio', () => {
+  it('replaces the whole player of the demo lesson, not only its Play button', () => {
+    const { fragment, slots } = prepareSection(
+      '<div class="callout"><div class="player"><button id="demo-audio-play">Play</button><div id="demo-audio-bar"></div><button id="demo-audio-stop">Stop</button></div></div>',
+      'demo',
+    );
+
+    expect(slots).toEqual([{ kind: 'demo-audio' }]);
+    expect(fragment.querySelector('.player')).toBeNull();
+    expect(fragment.querySelector('.callout [data-ml-slot]')).not.toBeNull();
+  });
+});
