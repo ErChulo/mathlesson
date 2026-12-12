@@ -1,4 +1,4 @@
-import { lazy, startTransition, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { lazy, startTransition, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useMemo, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { LessonContent } from '../components/lesson/LessonContent';
 import { mobileMediaQuery } from '../design/breakpoints';
 import { useMediaQuery } from '../hooks/useMediaQuery';
@@ -17,7 +17,7 @@ import {
 import { storageKeys } from './storageKeys';
 import { advancedPanels, type AdvancedPanel } from './advancedPanels';
 import { builtinLessons } from '../lessons/builtin';
-import { builtinFigures, type LessonFigures } from '../lessons/builtin/figures';
+import { isImportedList, type ImportedLesson } from '../lessons/importedLessons';
 import type { Lesson, LessonSection } from '../lessons/types';
 import { emptyQuizState, isQuizState, type QuizState } from '../quiz/quizState';
 
@@ -25,14 +25,12 @@ const firstLessonKey = Object.keys(builtinLessons)[0];
 const TOC_ID = 'toc';
 const QUIZ_ID = 'quiz';
 // The quiz and its grading load when first opened (gate G6).
+const AdvancedPanelCard = lazy(() => import('../components/lesson/AdvancedPanelCard'));
 const TableOfContents = lazy(() => import('../components/lesson/TableOfContents'));
 const QuizPanel = lazy(() => import('../components/quiz/QuizPanel'));
 const QuizBadge = lazy(() => import('../components/quiz/QuizBadge'));
-const noFigures: LessonFigures = {};
-
-function isKnownLessonKey(value: unknown): value is string {
-  return typeof value === 'string' && Object.hasOwn(builtinLessons, value);
-}
+const LessonFiles = lazy(() => import('../components/lesson/LessonFiles'));
+const noImports: ImportedLesson[] = [];
 
 function isPanelId(lesson: Lesson, value: unknown): value is string {
   return value === TOC_ID || value === QUIZ_ID || lesson.sections.some((s) => s.id === value) || advancedPanels.some((panel) => panel.id === value);
@@ -56,8 +54,15 @@ function isAdvancedOpenValue(value: string): boolean {
 
 
 export function App() {
-  const [lessonKey, setLessonKey] = usePersistentJsonState(storageKeys.lesson, firstLessonKey, isKnownLessonKey);
-  const lesson = builtinLessons[lessonKey] ?? builtinLessons[firstLessonKey];
+  const [imported, setImported] = usePersistentJsonState(storageKeys.imported, noImports, isImportedList);
+  const lessons = useMemo(() => ({ ...builtinLessons, ...Object.fromEntries(imported.map((entry) => [entry.key, entry.lesson])) }), [imported]);
+  const isKnownLessonKey = useCallback((value: unknown): value is string => typeof value === 'string' && Object.hasOwn(lessons, value), [lessons]);
+  const [selectedKey, setLessonKey] = usePersistentJsonState(storageKeys.lesson, firstLessonKey, isKnownLessonKey);
+  // A removed lesson leaves its key selected until something else is chosen.
+  const lessonKey = isKnownLessonKey(selectedKey) ? selectedKey : firstLessonKey;
+  const lesson = lessons[lessonKey];
+  // An exported built-in lesson says whose charts and tables it uses.
+  const figuresKey = Object.hasOwn(builtinLessons, lessonKey) ? lessonKey : String(lesson.figuresFrom ?? '');
   const isLessonPanelId = useCallback((value: unknown): value is string => isPanelId(lesson, value), [lesson]);
   const [activePanelId, setActivePanelId] = usePersistentJsonState(
     storageKeys.section(lessonKey),
@@ -241,12 +246,25 @@ export function App() {
           value={lessonKey}
           onChange={(event) => selectLesson(event.target.value)}
         >
-          {Object.entries(builtinLessons).map(([key, { title }]) => (
+          {Object.entries(lessons).map(([key, { title }]) => (
             <option key={key} value={key}>
               {title}
             </option>
           ))}
         </select>
+        <Suspense fallback={null}>
+          <LessonFiles
+            lessonKey={lessonKey}
+            lesson={lesson}
+            imported={imported}
+            onChange={(next, show) => {
+              setImported(next);
+              // Not selectLesson: it does not know the new lesson until the next render.
+              setLessonKey(show ?? firstLessonKey);
+              setMobileSidebarOpen(false);
+            }}
+          />
+        </Suspense>
 
         <SectionNav sections={lesson.sections} activeId={activePanelId} visited={visited} done={done} onSelect={activatePanel} />
         <p className="progress-label">
@@ -337,7 +355,7 @@ export function App() {
               <LessonContent
                 key={`${lessonKey}:${activeSection.id}`}
                 content={activeSection.content}
-                figures={builtinFigures[lessonKey] ?? noFigures}
+                figuresKey={figuresKey}
                 lessonId={lessonKey}
                 sectionId={activeSection.id}
                 theme={theme}
@@ -372,7 +390,9 @@ export function App() {
               />
             </Suspense>
           ) : activeAdvancedPanel ? (
-            <AdvancedPanelCard panel={activeAdvancedPanel} />
+            <Suspense fallback={null}>
+              <AdvancedPanelCard panel={activeAdvancedPanel} />
+            </Suspense>
           ) : (
             <Suspense fallback={null}>
               <TableOfContents title={lesson.title} sections={lesson.sections} visited={visited} done={done} notes={notes} onSelect={activatePanel} />
@@ -423,15 +443,5 @@ function SectionNav({
         );
       })}
     </nav>
-  );
-}
-
-function AdvancedPanelCard({ panel }: { panel: AdvancedPanel }) {
-  return (
-    <>
-      <p className="panel-eyebrow">{panel.status}</p>
-      <h1>{panel.label}</h1>
-      <p>{panel.summary}</p>
-    </>
   );
 }

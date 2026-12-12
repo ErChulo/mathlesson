@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { findUnsupportedPlotlyFeatures } from '../../renderers/plotly/plotlyAdapter';
+import { figureNames } from './figureNames';
 import { builtinFigures } from './figures';
 
 const plots = Object.values(builtinFigures).flatMap((figures) => Object.values(figures.plots ?? {}));
@@ -29,5 +30,13 @@ describe('built-in figures (the legacy plot and table functions, as data)', () =
     expect(rows[0]).toEqual(['55', '0.0068', '0.9932', '1.0000']);
     expect(rows[1][3]).toBe('0.9932');
     expect(column(rows, 0).at(-1)).toBe('65');
+  });
+});
+
+describe('figure names', () => {
+  it('lists exactly the figures there are', () => {
+    const names = Object.entries(builtinFigures).map(([key, { plots, tables }]) => [key, { plots: Object.keys(plots ?? {}), tables: Object.keys(tables ?? {}) }]);
+
+    expect(figureNames).toEqual(Object.fromEntries(names));
   });
 });

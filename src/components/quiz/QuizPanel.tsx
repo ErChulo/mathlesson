@@ -25,7 +25,6 @@ const STATUS_LABELS: Record<ItemStatus, string> = {
 };
 // As v4.9.22 decides whether a stem is markup or text.
 const RICH_STEM = /<\s*(div|section|article|figure|table|thead|tbody|tr|td|th|pre|svg|video|canvas|p|h[1-6]|ul|ol|li|blockquote|hr|span)\b/i;
-const noFigures = {};
 
 const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
@@ -130,10 +129,10 @@ function Question({
       <legend>
         Question {index + 1} of {total}
       </legend>
-      <p className="question-type">{TYPE_LABELS[question.type ?? ''] ?? 'Question'}</p>
+      <p className="question-type">{Object.hasOwn(TYPE_LABELS, question.type ?? '') ? TYPE_LABELS[question.type!] : 'Question'}</p>
       <LessonContent
         content={stemHtml(question)}
-        figures={noFigures}
+        figuresKey=""
         lessonId={lessonId}
         sectionId={`quiz-${index}`}
         theme={theme}

@@ -1,12 +1,11 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import type { LessonFigures } from '../../lessons/builtin/figures';
 import { prepareSection, type Slot } from './prepareSection';
 import { focusScrollers } from './scrollFocus';
 
 // Loaded when a section needs them, so their adapters stay out of the initial chunk (gate G6).
 const MermaidBlock = lazy(() => import('../renderers/MermaidBlock').then((m) => ({ default: m.MermaidBlock })));
-const PlotlyBlock = lazy(() => import('../renderers/PlotlyBlock').then((m) => ({ default: m.PlotlyBlock })));
+const FigureBlock = lazy(() => import('./FigureBlock'));
 
 const ExerciseBlock = lazy(() => import('./ExerciseBlock').then((m) => ({ default: m.ExerciseBlock })));
 
@@ -14,7 +13,8 @@ const GeometryBlock = lazy(() => import('./GeometryBlock').then((m) => ({ defaul
 
 type LessonContentProps = {
   content: string;
-  figures: LessonFigures;
+  /** The built-in lesson whose charts and tables the content may use. */
+  figuresKey: string;
   lessonId: string;
   sectionId: string;
   theme: 'light' | 'dark';
@@ -22,8 +22,8 @@ type LessonContentProps = {
 };
 
 /** Mount with a key per lesson and section: the DOM below is owned here, not by React. */
-export function LessonContent({ content, figures, ...context }: LessonContentProps) {
-  const prepared = useMemo(() => prepareSection(content, figures), [content, figures]);
+export function LessonContent({ content, figuresKey, ...context }: LessonContentProps) {
+  const prepared = useMemo(() => prepareSection(content, figuresKey), [content, figuresKey]);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [hosts, setHosts] = useState<Element[]>([]);
 
@@ -63,7 +63,7 @@ export function LessonContent({ content, figures, ...context }: LessonContentPro
         return slot
           ? createPortal(
               <Suspense fallback={null}>
-                <SlotView slot={slot} index={index} {...context} />
+                <SlotView slot={slot} index={index} figuresKey={figuresKey} {...context} />
               </Suspense>,
               host,
               String(index),
@@ -81,46 +81,20 @@ function SlotView({
   sectionId,
   theme,
   layoutKey,
-}: { slot: Slot; index: number } & Omit<LessonContentProps, 'content' | 'figures'>) {
+  figuresKey,
+}: { slot: Slot; index: number } & Omit<LessonContentProps, 'content'>) {
   if (slot.kind === 'mermaid') {
     const id = `mermaid-${lessonId}-${sectionId}-${index}`;
     return <MermaidBlock lessonId={lessonId} sectionId={sectionId} theme={theme} source={{ sourceId: id, diagramId: id, source: slot.source }} />;
   }
-  if (slot.kind === 'plot') {
-    return <PlotlyBlock layoutKey={layoutKey} lessonId={lessonId} sectionId={sectionId} source={slot.source} theme={theme} />;
+  if (slot.kind === 'figure') {
+    return <FigureBlock figuresKey={figuresKey} figure={slot.figure} name={slot.name} lessonId={lessonId} sectionId={sectionId} theme={theme} layoutKey={layoutKey} />;
   }
   if (slot.kind === 'board') {
     return <GeometryBlock {...slot} sourceId={`board-${lessonId}-${sectionId}-${index}`} lessonId={lessonId} sectionId={sectionId} theme={theme} />;
   }
   if (slot.kind === 'exercise') {
     return <ExerciseBlock exercise={slot.exercise} sourceId={`exercise-${lessonId}-${sectionId}-${index}`} lessonId={lessonId} sectionId={sectionId} />;
-  }
-  if (slot.kind === 'table') {
-    return (
-      <div className="table-scroll">
-        <table>
-          {slot.table.caption ? <caption>{slot.table.caption}</caption> : null}
-          <thead>
-            <tr>
-              {slot.table.columns.map((column) => (
-                <th key={column} scope="col">
-                  {column}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {slot.table.rows.map((row) => (
-              <tr key={row[0]}>
-                {row.map((cell, i) => (
-                  <td key={slot.table.columns[i]}>{cell}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    );
   }
   return (
     <p className="unsupported-block" role="note">

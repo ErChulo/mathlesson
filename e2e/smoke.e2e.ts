@@ -121,6 +121,24 @@ for (const target of targetIds) {
       await expect(readout).not.toContainText('x = 1.00');
     });
 
+    test('import and export: a lesson file round-trips', async ({ page }, testInfo) => {
+      await openApp(page, target);
+      await openNavigation(page);
+      const download = page.waitForEvent('download');
+      await page.getByRole('button', { name: 'Export lesson' }).click();
+      const exported = testInfo.outputPath('demo.json');
+      await (await download).saveAs(exported);
+
+      await page.getByLabel('Lesson files to import').setInputFiles(exported);
+      await expect(page.getByRole('status', { name: 'Import result' })).toContainText('1 imported');
+      await page.reload();
+      await openNavigation(page);
+      await expect(page.getByLabel('Lesson', { exact: true })).toHaveValue(/^user_/);
+      await page.getByRole('button', { name: /Plotly Chart/ }).click();
+      // An imported built-in lesson keeps its charts.
+      await expect(page.locator('.js-plotly-plot')).toBeVisible();
+    });
+
     test('theme toggle switches and persists', async ({ page }) => {
       await openApp(page, target);
       const html = page.locator('html');

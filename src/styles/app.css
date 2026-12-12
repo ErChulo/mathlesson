@@ -775,3 +775,20 @@ select:focus-visible {
   position: relative;
   width: 100%;
 }
+
+.lesson-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-stack-sm);
+  margin-top: var(--space-stack-sm);
+}
+
+.import-result {
+  font-size: var(--font-size-caption);
+  overflow-wrap: anywhere;
+  width: 100%;
+}
+
+.import-result:empty {
+  display: none;
+}

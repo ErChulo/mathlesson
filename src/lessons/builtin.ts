@@ -5,7 +5,7 @@ import type { Lesson } from './types';
 
 const files = import.meta.glob<string>('./builtin/templates/*.html', { query: '?raw', import: 'default', eager: true });
 
-const templates = Object.fromEntries(
+export const templates: Record<string, string> = Object.fromEntries(
   Object.entries(files).map(([path, html]) => [path.slice(path.lastIndexOf('/') + 1, -'.html'.length), html]),
 );
 
