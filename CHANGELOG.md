@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0-rc.2] - 2026-12-12
+
+Second release candidate for testing. Still not at parity with v4.9.22: see [the parity record](docs/testing/parity-results-v0.3.0-rc.1.md), including the additions at its end.
+
 ### Added
 
 - Interactive explorations: 2D curves with sliders, and a rotatable 3D surface drawn as SVG (ADR-0022). A lesson's formula is read as math, never run; formulas using other JavaScript are reported as unavailable.
