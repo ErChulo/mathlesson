@@ -68,6 +68,30 @@ for (const target of targetIds) {
       await expect(keyboard).toHaveCount(0);
     });
 
+    test('quiz: answer, submit, and keep the result across a reload', async ({ page }) => {
+      await openApp(page, target);
+      await openNavigation(page);
+      await page.getByRole('button', { name: /^Quiz/ }).click();
+      const question = (n: number) => page.getByRole('group', { name: `Question ${n} of 5` });
+
+      await question(1).getByRole('radio', { name: 'Plotly.js' }).check();
+      await question(2).getByRole('radio', { name: 'True' }).check();
+      await question(3).getByRole('radio', { name: 'False' }).check();
+      const field = question(4).locator('math-field');
+      await field.click();
+      await expect(field).toBeFocused();
+      await page.keyboard.type('0', { delay: 50 });
+      await question(5).getByRole('textbox', { name: 'Your response' }).click();
+      await page.keyboard.type('readable');
+      await page.getByRole('button', { name: 'Submit quiz' }).click();
+
+      const score = page.getByRole('status', { name: 'Quiz score' });
+      await expect(score).toContainText('100%');
+      await page.reload();
+      await expect(score).toContainText('100%');
+      await expect(question(5).getByRole('textbox', { name: 'Your response' })).toHaveValue('readable');
+    });
+
     test('theme toggle switches and persists', async ({ page }) => {
       await openApp(page, target);
       const html = page.locator('html');

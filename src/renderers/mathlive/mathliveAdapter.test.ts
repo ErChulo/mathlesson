@@ -113,6 +113,20 @@ describe('MathLive adapter', () => {
     expect(loads).toBe(0);
   });
 
+  it('starts with a saved value and reports what is typed', async () => {
+    const adapter = createMathLiveAdapter(() => Promise.resolve(createFakeMathLive().runtime));
+    const container = document.createElement('div');
+    const typed: string[] = [];
+
+    await adapter.mount({ source: { ...source, value: 'x^2', onInput: (value) => typed.push(value) }, container, context });
+    const field = container.firstElementChild as HTMLInputElement;
+    expect(field.value).toBe('x^2');
+    field.value = 'x^3';
+    field.dispatchEvent(new Event('input'));
+
+    expect(typed).toEqual(['x^3']);
+  });
+
   it('validates its source', () => {
     const adapter = createMathLiveAdapter(() => Promise.resolve(createFakeMathLive().runtime));
 
