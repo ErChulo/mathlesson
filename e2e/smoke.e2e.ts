@@ -58,7 +58,10 @@ for (const target of targetIds) {
 
       await field.click();
       await expect(keyboard).toHaveCount(1);
-      await page.keyboard.type('1+x');
+      // Keys sent before the field has focus are lost, which a slow runner showed.
+      await expect(field).toBeFocused();
+      await page.keyboard.type('1+x', { delay: 50 });
+      await expect.poll(() => field.evaluate((el) => (el as unknown as { getValue(format: string): string }).getValue('latex'))).toBe('1+x');
       await exercise.getByRole('button', { name: 'Check' }).click();
 
       await expect(exercise.locator('.exercise-result')).toHaveText('✓ Correct!');
