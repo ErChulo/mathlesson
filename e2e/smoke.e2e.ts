@@ -48,6 +48,23 @@ for (const target of targetIds) {
       }
     });
 
+    test('inline exercise: the keyboard opens on a press only, and an answer is graded', async ({ page }) => {
+      await openApp(page, target);
+      const exercise = page.locator('.exercise-widget').nth(1);
+      const field = exercise.locator('math-field');
+      await expect(field).toBeVisible();
+      const keyboard = page.locator('.ML__keyboard.is-visible');
+      await expect(keyboard).toHaveCount(0);
+
+      await field.click();
+      await expect(keyboard).toHaveCount(1);
+      await page.keyboard.type('1+x');
+      await exercise.getByRole('button', { name: 'Check' }).click();
+
+      await expect(exercise.locator('.exercise-result')).toHaveText('✓ Correct!');
+      await expect(keyboard).toHaveCount(0);
+    });
+
     test('theme toggle switches and persists', async ({ page }) => {
       await openApp(page, target);
       const html = page.locator('html');

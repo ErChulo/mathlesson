@@ -18,22 +18,28 @@ describe('prepareSection', () => {
     expect(fragment.querySelector('.mermaid-label')?.textContent).toBe('L');
   });
 
-  it('names what is not supported yet, and keeps an exercise prompt', () => {
+  it('names what is not supported yet', () => {
     const { fragment, slots } = prepare(
-      '<div data-explore="2d" data-title="Sine"></div><div class="jsx-wrap" data-title="Circle"></div><div class="exercise-widget" data-answer="x"><div class="exercise-prompt">Compute</div><button>Check</button></div><div data-plot="unknown-plot"></div>',
+      '<div data-explore="2d" data-title="Sine"></div><div class="jsx-wrap" data-title="Circle"></div><div data-plot="unknown-plot"></div>',
     );
 
-    expect(kinds(slots)).toEqual(['unsupported', 'unsupported', 'unsupported', 'unsupported']);
     // In page order.
     const inPage = [...fragment.querySelectorAll('[data-ml-slot]')].map((host) => slots[Number(host.getAttribute('data-ml-slot'))]);
     expect(inPage.map((slot) => (slot.kind === 'unsupported' ? slot.label : ''))).toEqual([
       'Interactive exploration: Sine',
       'Geometry board: Circle',
-      'Answer checking for this exercise',
       'Chart',
     ]);
+  });
+
+  it('turns an exercise into a slot with its answer data, keeping the prompt', () => {
+    const { fragment, slots } = prepare(
+      '<div class="exercise-widget" data-answer="x" data-alt-answers="y" data-hint="h"><div class="exercise-prompt">Compute</div><math-field></math-field><button>Check</button></div>',
+    );
+
+    expect(slots).toEqual([{ kind: 'exercise', exercise: { type: 'math', answer: 'x', altAnswers: 'y', hint: 'h' } }]);
     expect(fragment.querySelector('.exercise-prompt')?.textContent).toBe('Compute');
-    expect(fragment.querySelector('button')).toBeNull();
+    expect(fragment.querySelector('button, math-field')).toBeNull();
   });
 
   it('ignores slot markers written by the lesson', () => {

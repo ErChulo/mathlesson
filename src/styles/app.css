@@ -19,6 +19,7 @@ body {
   /* A solid surface, so text contrast is computable (gate G5; it was a gradient). */
   background: var(--color-bg);
   color: var(--color-text);
+  padding-bottom: var(--keyboard-inset);
 }
 
 button,
@@ -670,4 +671,36 @@ select:focus-visible {
   position: absolute;
   white-space: nowrap;
   width: 1px;
+}
+
+.exercise-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-inline-sm);
+  margin-top: var(--space-stack-md);
+}
+
+.answer-host {
+  flex: 1;
+  min-width: 0;
+}
+
+.answer-input {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  display: block;
+  font: inherit;
+  padding: var(--space-control-y) var(--space-field-x);
+  width: 100%;
+}
+
+.exercise-result.correct {
+  color: var(--color-accent);
+}
+
+.exercise-result.wrong,
+.exercise-result.empty {
+  color: var(--color-warning);
 }

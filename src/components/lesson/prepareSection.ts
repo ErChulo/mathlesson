@@ -1,6 +1,7 @@
 // Splits a section into sanitized HTML and the parts the app renders itself ("slots"). The slots
 // are read from an inert document before sanitizing, then the whole document is sanitized.
 import type { LessonFigures, LessonTable } from '../../lessons/builtin/figures';
+import type { QuizQuestion } from '../../lessons/types';
 import type { PlotlySource } from '../../renderers/plotly/plotlyAdapter';
 import { sanitizeLessonHtml } from '../../security/sanitizeLesson';
 
@@ -8,11 +9,19 @@ export type Slot =
   | { kind: 'mermaid'; source: string }
   | { kind: 'plot'; source: PlotlySource }
   | { kind: 'table'; table: LessonTable }
+  | { kind: 'exercise'; exercise: QuizQuestion }
   | { kind: 'unsupported'; label: string };
 
 export type PreparedSection = { fragment: DocumentFragment; slots: Slot[] };
 
 const SLOT = 'data-ml-slot';
+const EXERCISE_ATTRIBUTES = [
+  ['answer', 'answer'],
+  ['altAnswers', 'alt-answers'],
+  ['answerRegex', 'answer-regex'],
+  ['answerRegexFlags', 'answer-regex-flags'],
+  ['hint', 'hint'],
+] as const;
 
 export function prepareSection(content: string, figures: LessonFigures): PreparedSection {
   const document = new DOMParser().parseFromString(`<body>${content}`, 'text/html');
@@ -52,10 +61,23 @@ export function prepareSection(content: string, figures: LessonFigures): Prepare
   replace('canvas', () => ({ kind: 'unsupported', label: 'Canvas animation' }));
   replace('[id="demo-audio-play"]', () => ({ kind: 'unsupported', label: 'Audio player' }));
 
-  // An exercise keeps its prompt; only the answer controls are missing (gate M5).
+  // An exercise keeps its prompt; the app draws the answer controls from its data attributes.
   body.querySelectorAll('.exercise-widget').forEach((widget) => {
-    widget.querySelectorAll('.exercise-input-row, .exercise-result, .exercise-hint').forEach((part) => part.remove());
-    widget.append(placeholder({ kind: 'unsupported', label: 'Answer checking for this exercise' }));
+    widget.querySelectorAll('.exercise-input-row, .exercise-result, .exercise-hint, math-field, input, textarea, button').forEach((part) => part.remove());
+    const data = (name: string) => widget.getAttribute(`data-${name}`);
+    const exercise: QuizQuestion = { type: data('type') ?? 'math' };
+    for (const [key, name] of EXERCISE_ATTRIBUTES) {
+      const value = data(name);
+      if (value !== null) exercise[key] = value;
+    }
+    const prompt = data('prompt');
+    if (prompt && !widget.querySelector('.exercise-prompt')) {
+      const element = document.createElement('div');
+      element.setAttribute('class', 'exercise-prompt');
+      element.textContent = prompt;
+      widget.prepend(element);
+    }
+    widget.append(placeholder({ kind: 'exercise', exercise }));
   });
 
   // Wide tables scroll in a wrapper, so the table keeps its table semantics.

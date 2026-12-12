@@ -8,6 +8,8 @@ import { focusScrollers } from './scrollFocus';
 const MermaidBlock = lazy(() => import('../renderers/MermaidBlock').then((m) => ({ default: m.MermaidBlock })));
 const PlotlyBlock = lazy(() => import('../renderers/PlotlyBlock').then((m) => ({ default: m.PlotlyBlock })));
 
+const ExerciseBlock = lazy(() => import('./ExerciseBlock').then((m) => ({ default: m.ExerciseBlock })));
+
 type LessonContentProps = {
   content: string;
   figures: LessonFigures;
@@ -84,6 +86,9 @@ function SlotView({
   }
   if (slot.kind === 'plot') {
     return <PlotlyBlock layoutKey={layoutKey} lessonId={lessonId} sectionId={sectionId} source={slot.source} theme={theme} />;
+  }
+  if (slot.kind === 'exercise') {
+    return <ExerciseBlock exercise={slot.exercise} sourceId={`exercise-${lessonId}-${sectionId}-${index}`} lessonId={lessonId} sectionId={sectionId} />;
   }
   if (slot.kind === 'table') {
     return (

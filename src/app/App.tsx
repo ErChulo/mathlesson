@@ -96,6 +96,8 @@ export function App() {
   // effects read the tokens (src/design/tokens.ts).
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
+    // MathLive's keyboard and fields read the theme from <body>.
+    document.body.setAttribute('theme', theme);
   }, [theme]);
 
   useEffect(() => {

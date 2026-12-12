@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach } from 'vitest';
@@ -17,3 +18,6 @@ const tokenStyle = document.createElement('style');
 tokenStyle.dataset.testTokens = '';
 tokenStyle.textContent = tokens;
 document.head.append(tokenStyle);
+
+// jsdom cannot run MathLive; the adapter gets a stand-in (src/test/fakeMathLive.ts).
+vi.mock('../renderers/mathlive/mathliveRuntime', async () => ({ runtime: (await import('./fakeMathLive')).createFakeMathLive().runtime }));

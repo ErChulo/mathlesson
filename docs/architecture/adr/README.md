@@ -33,3 +33,4 @@ These ADRs capture proposed Phase 0 decisions for the MathLesson React migration
 | [ADR-0017](adr-0017-plotly-partial-bundle.md) | Accepted | Ship `plotly.js-basic-dist-min` (scatter, bar, pie); lessons may use only what it draws; 3D needs a new ADR |
 | [ADR-0018](adr-0018-legacy-storage-not-imported.md) | Accepted | The React app does not import v4.9.22 `ml_*` storage |
 | [ADR-0019](adr-0019-answer-checker.md) | Accepted | A small answer checker instead of a computer algebra system; no complex numbers, matrices or sets |
+| [ADR-0020](adr-0020-mathlive.md) | Accepted | Bundle MathLive, load it on demand with KaTeX's fonts; offline file grows by about 0.8 MiB |
