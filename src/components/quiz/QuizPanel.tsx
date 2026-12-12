@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Lesson, QuizQuestion } from '../../lessons/types';
 import { gradeQuiz, type Answer, type ItemResult, type ItemStatus } from '../../quiz/gradeQuiz';
 import type { QuizState } from '../../quiz/quizState';
@@ -41,6 +41,8 @@ function stemHtml(question: QuizQuestion): string {
 export default function QuizPanel({ lessonId, lesson, state, onChange, theme, layoutKey }: QuizPanelProps) {
   const [attempt, setAttempt] = useState(0);
   const result = state.submitted ? gradeQuiz(lesson.quiz, state.answers) : null;
+  const scoreRef = useRef<HTMLDivElement | null>(null);
+  const questionsRef = useRef<HTMLDivElement | null>(null);
 
   const answer = (index: number, value: Answer) =>
     onChange((current) => (current.submitted ? current : { ...current, answers: { ...current.answers, [index]: value } }));
@@ -50,28 +52,38 @@ export default function QuizPanel({ lessonId, lesson, state, onChange, theme, la
       <p className="panel-eyebrow">Quiz</p>
       <h1>{lesson.title} quiz</h1>
       {result ? (
-        <div role="status" aria-label="Quiz score" className="quiz-score">
+        <div ref={scoreRef} role="status" aria-label="Quiz score" className="quiz-score">
           <strong>{result.pct}%</strong>
           <span>
             {result.correct}/{result.gradeable} auto-graded · {result.grade}
           </span>
+          <button type="button" onClick={() => questionsRef.current?.firstElementChild?.scrollIntoView({ block: 'start' })}>
+            Review answers
+          </button>
         </div>
       ) : null}
-      {lesson.quiz.map((question, index) => (
-        <Question
-          key={`${attempt}:${index}`}
-          question={question}
-          index={index}
-          total={lesson.quiz.length}
-          value={state.answers[index]}
-          item={result?.items[index]}
-          onAnswer={(value) => answer(index, value)}
-          lessonId={lessonId}
-          theme={theme}
-          layoutKey={layoutKey}
-        />
-      ))}
+      <div ref={questionsRef}>
+        {lesson.quiz.map((question, index) => (
+          <Question
+            key={`${attempt}:${index}`}
+            question={question}
+            index={index}
+            total={lesson.quiz.length}
+            value={state.answers[index]}
+            item={result?.items[index]}
+            onAnswer={(value) => answer(index, value)}
+            lessonId={lessonId}
+            theme={theme}
+            layoutKey={layoutKey}
+          />
+        ))}
+      </div>
       <div className="quiz-actions">
+        {state.submitted ? (
+          <button type="button" onClick={() => scoreRef.current?.scrollIntoView({ block: 'center' })}>
+            Back to score
+          </button>
+        ) : null}
         {state.submitted ? null : (
           <button type="button" onClick={() => onChange((current) => ({ ...current, submitted: true }))}>
             Submit quiz

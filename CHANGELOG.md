@@ -4,6 +4,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Quiz results: "Review answers" and "Back to score".
+- Lesson videos get controls and inline playback, and say which file failed to load.
+- "Clear saved data" deletes this app's data from the browser, after asking.
+
 ### Fixed
 
 - The math keyboard on phones: a fraction key that looks like one, arrow and backspace icons no longer cut off, and the answer field stays above the keyboard.

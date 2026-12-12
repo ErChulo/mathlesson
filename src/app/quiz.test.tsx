@@ -92,3 +92,21 @@ describe('quiz', () => {
     await waitFor(() => expect(within(question(4)).getByLabelText('Your answer')).toHaveValue(''));
   });
 });
+
+describe('quiz review (QUIZ-004)', () => {
+  it('jumps to the answers and back to the score after submitting', async () => {
+    const scrolled: Element[] = [];
+    Element.prototype.scrollIntoView = function scrollIntoView(this: Element) {
+      scrolled.push(this);
+    };
+    render(<App />);
+    await openQuiz();
+    expect(screen.queryByRole('button', { name: 'Review answers' })).not.toBeInTheDocument();
+    click('Submit quiz');
+
+    click('Review answers');
+    expect(scrolled.at(-1)).toBe(question(1));
+    click('Back to score');
+    expect(scrolled.at(-1)).toBe(screen.getByRole('status', { name: 'Quiz score' }));
+  });
+});

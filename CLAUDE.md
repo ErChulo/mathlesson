@@ -3,8 +3,9 @@
 React migration of legacy v4.9.22. Platform RC (gates G0–G7b, section 6 of
 `docs/audit/2026-12-04-software-audit.md`) is done and tagged v0.2.0-rc.1. The
 current goal is learner-complete feature migration, gates M1–M7: lesson schema,
-lesson player, answer checker, MathLive, quiz, JSXGraph, import/export. Authoring,
-print, and student/Reveal export (M8+) need separate confirmation.
+lesson player, answer checker, MathLive, quiz, JSXGraph, import/export. The user confirmed
+authoring, print, and student/Reveal export (M8+) on 2026-12-12: everything is migrated, in
+the order in `docs/migration/remaining-features.md`.
 
 ## Hard rules
 
