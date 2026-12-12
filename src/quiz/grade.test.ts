@@ -1,0 +1,104 @@
+import { describe, expect, it } from 'vitest';
+import { builtinLessons } from '../lessons/builtin';
+import { equivalent } from './equivalent';
+import { gradeExercise, gradeFree, gradeMath, mcAnswerIndex, tfAnswer } from './grade';
+
+describe('equivalent: the same value or function', () => {
+  it.each([
+    ['1/4', '\\frac{1}{4}'],
+    ['0.25', '\\frac14'],
+    ['\\dfrac{2}{8}', '\\frac{1}{4}'],
+    ['8/12', '\\frac{2}{3}'],
+    ['\\frac{n(n+1)}{2}', '(n^2+n)/2'],
+    ['n(n+1)\\cdot\\frac{1}{2}', '\\frac{n(n+1)}{2}'],
+    ['1+x', 'x+1'],
+    ['\\frac{x^2-1}{x-1}', 'x+1'],
+    ['\\left(x+1\\right)^{2}', 'x^2+2x+1'],
+    ['e^{2x}', '\\exp(2x)'],
+    ['\\sqrt{8}', '2\\sqrt{2}'],
+    ['\\sqrt[3]{27}', '3'],
+    ['\\sin^2(x)+\\cos^2 x', '1'],
+    ['\\ln(e^{3})', '3'],
+    ['|x|', '\\sqrt{x^2}'],
+    ['2\\pi r', 'r\\times 2\\times\\pi'],
+    ['5!', '120'],
+    ['-x^2', '-(x^2)'],
+    ['2^{-1}', '0.5'],
+    ['xy', 'yx'],
+  ])('%s = %s', (a, b) => expect(equivalent(a, b)).toBe(true));
+
+  it.each([
+    ['1/4', '1/5'],
+    ['\\frac{1}{23}', '\\frac{12}{3}'],
+    ['x^{12}', 'x^1 2'],
+    ['\\sqrt{x^2}', 'x'],
+    ['x+1', 'x-1'],
+    ['\\ln(x^2)', '2\\ln x'],
+    ['n(n+1)', '\\frac{n(n+1)}{2}'],
+    ['-2^2', '4'],
+    ['x', 'y'],
+    ['', '0'],
+    ['1+', '1'],
+    ['\\unknown{1}', '1'],
+    ['0.667', '\\frac{2}{3}'],
+  ])('%s ≠ %s', (a, b) => expect(equivalent(a, b)).toBe(false));
+
+  it('runs no code and gives up on oversized or deeply nested input', () => {
+    expect(equivalent('constructor', '1')).toBe(false);
+    expect(equivalent('('.repeat(5000) + '1' + ')'.repeat(5000), '1')).toBe(false);
+    expect(equivalent('9^{9^{9^9}}', '1')).toBe(false);
+  });
+});
+
+describe('gradeMath (legacy gradeMath)', () => {
+  const answers = Object.values(builtinLessons).flatMap((lesson) => lesson.quiz.filter((q) => q.type === 'math'));
+
+  it('accepts the stated answer of every built-in math question', () => {
+    expect(answers).toHaveLength(7);
+    for (const q of answers) expect(gradeMath(String(q.answer), q), String(q.answer)).toBe(true);
+  });
+
+  it('uses 1e-4 tolerance only for numeric questions', () => {
+    expect(gradeMath('0.66667', { answer: '8/12', numeric: true })).toBe(true);
+    expect(gradeMath('0.66667', { answer: '8/12' })).toBe(false);
+    expect(gradeMath('e-1', { answer: '1.718', numeric: true })).toBe(false);
+  });
+
+  it('accepts alternative answers and answer patterns', () => {
+    expect(gradeMath('2', { answer: '1', altAnswers: ['2'] })).toBe(true);
+    expect(gradeMath('3', { answer: '1', altAnswers: '2 || 3' })).toBe(true);
+    expect(gradeMath('\\text{yes}', { answerRegex: '^yes$' })).toBe(true);
+    expect(gradeMath('1', { answerRegex: '([' , answer: '2' })).toBe(false);
+  });
+
+  it('accepts any of the forms a math field reports', () => {
+    expect(gradeMath(['\\mystery', 'x+1'], { answer: '1+x' })).toBe(true);
+  });
+});
+
+describe('gradeFree and gradeExercise', () => {
+  it('compares words as text, not as products of letters', () => {
+    expect(gradeFree('  boundary ', { answer: 'boundary' })).toBe(true);
+    expect(gradeFree('dnuobary', { answer: 'boundary' })).toBe(false);
+    expect(gradeFree('the  mean', { answer: 'the mean' })).toBe(true);
+    expect(gradeFree('', { answer: '' })).toBe(false);
+    expect(gradeFree('Boundary.', { answerRegex: '^[Bb]oundary\\.?$' })).toBe(true);
+  });
+
+  it('grades the two built-in inline exercises', () => {
+    expect(gradeExercise('\\frac{n^2+n}{2}', { answer: '\\frac{n(n+1)}{2}' })).toBe(true);
+    expect(gradeExercise('1+x', { answer: 'x+1' })).toBe(true);
+    expect(gradeExercise('x', { answer: 'x+1' })).toBe(false);
+  });
+});
+
+describe('choice answers (legacy mlMCAnswerIndex and mlBoolAnswer)', () => {
+  const options = ['Apple', 'Pear', 'Fig'];
+  it.each([[2, 2], ['1', 1], ['c', 2], ['pear', 1], ['kiwi', undefined], [7, undefined]])('mc answer %j is option %j', (answer, index) => {
+    expect(mcAnswerIndex({ options, answer })).toBe(index);
+  });
+
+  it.each([[true, true], ['False', false], ['yes', true], ['0', false], ['maybe', undefined]])('tf answer %j is %j', (answer, value) => {
+    expect(tfAnswer({ answer })).toBe(value);
+  });
+});
