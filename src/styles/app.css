@@ -837,3 +837,40 @@ select:focus-visible {
   border-radius: var(--radius-sm);
   width: 100%;
 }
+
+.exploration {
+  margin: var(--space-block) 0;
+}
+
+.exploration-slider {
+  display: grid;
+  margin-top: var(--space-stack-sm);
+}
+
+.exploration-slider input {
+  accent-color: var(--color-accent);
+  width: 100%;
+}
+
+.surface {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: grab;
+  /* A drag turns the surface; it must not scroll the page. */
+  touch-action: none;
+}
+
+.surface svg {
+  display: block;
+  max-height: 24rem;
+  width: 100%;
+}
+
+.surface polygon {
+  stroke: var(--color-border);
+  stroke-width: 0.004;
+}
+
+.surface-scale {
+  font-size: var(--font-size-caption);
+}

@@ -8,6 +8,7 @@ import { sanitizeLessonHtml } from '../../security/sanitizeLesson';
 export type Slot =
   | { kind: 'mermaid'; source: string }
   | { kind: 'demo-audio' }
+  | { kind: 'explore'; attributes: Record<string, string> }
   | { kind: 'demo-canvas' }
   | { kind: 'figure'; figure: 'plots' | 'tables'; name: string }
   | { kind: 'exercise'; exercise: QuizQuestion }
@@ -56,7 +57,11 @@ export function prepareSection(content: string, figuresKey: string): PreparedSec
     return figures?.plots.includes(name) ? { kind: 'figure', figure: 'plots', name } : titled('Chart', element);
   });
   replace('div[id]', (element) => (figures?.tables.includes(element.id) ? { kind: 'figure', figure: 'tables', name: element.id } : null));
-  replace('[data-explore]', (element) => titled('Interactive exploration', element));
+  replace('[data-explore]', (element) => {
+    if (!/^[23]d$/.test(element.getAttribute('data-explore') ?? '')) return titled('Interactive exploration', element);
+    const attributes = Object.fromEntries([...element.attributes].flatMap((a) => (a.name.startsWith('data-') ? [[a.name, a.value]] : [])));
+    return { kind: 'explore', attributes };
+  });
   replace('.jsx-wrap, .jxgbox', (element) => {
     const board = element.getAttribute('data-init');
     // Inline code took precedence in v4.9.22. It is never run, so the board cannot be drawn.

@@ -1,6 +1,8 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { n1Payloads, s1Payloads } from '../security/__fixtures__/svgPayloads';
+import { mobileMediaQuery } from '../design/breakpoints';
+import { installMatchMedia } from '../test/matchMedia';
 import { createMemoryStorage } from '../test/storage';
 import { App } from './App';
 import { storageKeys } from './storageKeys';
@@ -42,6 +44,17 @@ describe('import and export', () => {
     render(<App />);
     expect(await heading()).toBeInTheDocument();
     expect(within(lessonSelect()).getByRole('option', { name: 'My Lesson' })).toBeInTheDocument();
+  });
+
+  it('keeps the phone menu open, so the result of an import can be read', async () => {
+    installMatchMedia({ [mobileMediaQuery]: true });
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
+    await importFiles(file('mine.json', mine));
+    await heading();
+
+    expect(screen.getByRole('complementary', { name: 'Lesson navigation' })).not.toHaveAttribute('inert');
+    expect(status()).toHaveTextContent('1 imported');
   });
 
   it('skips duplicates and reports bad files, importing the rest', async () => {

@@ -114,3 +114,9 @@ describe('PlotlyBlock theme (gate G5)', () => {
     expect(nextLayout.xaxis.gridcolor).toBe(tokenPalettes.light.border);
   });
 });
+
+it('names the chart on an element that may have a name (axe aria-prohibited-attr)', () => {
+  const { container } = render(<PlotlyBlock source={{ sourceId: 'n', plotId: 'n', title: 'Named', data: [{ x: [1], y: [1], type: 'scatter' }] }} lessonId="l" sectionId="s" theme="dark" layoutKey="k" />);
+
+  expect(container.querySelector('.plotly-frame')).toHaveAttribute('role', 'group');
+});

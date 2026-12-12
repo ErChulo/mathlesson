@@ -24,6 +24,8 @@ for (const target of targetIds) {
       await page.evaluate(() => document.fonts.ready);
 
       await expect(page.locator('.lesson-content .katex').first()).toBeVisible();
+      // The demo's curve loads lazily; scan it, not a screen that is still filling in.
+      await expect(page.locator('.lesson-content .js-plotly-plot .xtick').first()).toBeVisible();
 
       const results = await new AxeBuilder({ page }).analyze();
       await testInfo.attach(`axe-results-${theme}.json`, {
@@ -35,6 +37,8 @@ for (const target of targetIds) {
       // axe cannot judge the contrast of typeset math: one- or two-character glyphs, math
       // alphanumerics, and boxes stacked on each other. Those nodes are dropped from "incomplete"
       // only, and the assertion below holds them to the color of the text around them.
+      // Nor can it judge chart labels, which lie between Plotly's stacked SVG layers: they are
+      // dropped the same way, and the contrast of every label is measured below.
       const incomplete = [];
       for (const finding of results.incomplete.filter(blockingImpact)) {
         if (finding.id !== 'color-contrast') {
@@ -45,11 +49,11 @@ for (const target of targetIds) {
         for (const node of finding.nodes) {
           const reasons = node.any.map((check) => (check.data as { messageKey?: string } | null)?.messageKey ?? '');
           const unjudgeable = reasons.every((reason) => ['shortTextContent', 'nonBmp', 'bgOverlap'].includes(reason));
-          const isMath = await page
+          const judgedBelow = await page
             .locator(String(node.target[0]))
             .first()
-            .evaluate((element) => Boolean(element.closest('.katex') ?? element.querySelector('.katex')));
-          if (!(unjudgeable && isMath)) nodes.push(node);
+            .evaluate((element) => Boolean(element.closest('.katex, .js-plotly-plot') ?? element.querySelector('.katex')));
+          if (!(unjudgeable && judgedBelow)) nodes.push(node);
         }
         if (nodes.length) incomplete.push(summary({ ...finding, nodes }));
       }
@@ -67,6 +71,23 @@ for (const target of targetIds) {
             .map((element) => element.textContent),
         );
       expect(recolored, 'math in a color other than the text around it').toEqual([]);
+
+      const faint = await page.locator('.js-plotly-plot text').evaluateAll((labels) => {
+        const channels = (color: string) => (color.match(/[\d.]+/g) ?? []).map(Number);
+        const luminance = (color: string) =>
+          channels(color)
+            .slice(0, 3)
+            .map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4))
+            .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+        return labels.flatMap((label) => {
+          let behind: Element | null = label.closest('.js-plotly-plot');
+          while (behind && channels(getComputedStyle(behind).backgroundColor)[3] === 0) behind = behind.parentElement;
+          const [low, high] = [getComputedStyle(label).fill, getComputedStyle(behind ?? document.body).backgroundColor].map(luminance).sort((a, b) => a - b);
+          const ratio = (high + 0.05) / (low + 0.05);
+          return ratio >= 4.5 ? [] : [`${label.textContent}: ${ratio.toFixed(2)}`];
+        });
+      });
+      expect(faint, 'chart labels under 4.5:1').toEqual([]);
     });
   }
 }

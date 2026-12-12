@@ -105,7 +105,7 @@ export function PlotlyBlock({ source, lessonId, sectionId, theme, layoutKey, ada
 
   return (
     <figure className="plotly-block" data-source-id={source.sourceId}>
-      <div ref={containerRef} className="plotly-frame" aria-label={source.title || 'Interactive Plotly chart'} />
+      <div ref={containerRef} className="plotly-frame" role="group" aria-label={source.title || 'Interactive Plotly chart'} />
       {diagnostics.length ? (
         <figcaption className="renderer-diagnostic" role="status">
           {diagnostics[0].message}

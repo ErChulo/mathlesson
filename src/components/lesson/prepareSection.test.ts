@@ -23,7 +23,7 @@ describe('prepareSection', () => {
 
   it('names what is not supported yet', () => {
     const { fragment, slots } = prepare(
-      '<div data-explore="2d" data-title="Sine"></div><div class="jsx-wrap" data-title="Circle"></div><div data-plot="unknown-plot"></div>',
+      '<div class="explore-widget" data-explore="9d" data-title="Sine"></div><div class="jsx-wrap" data-title="Circle"></div><div data-plot="unknown-plot"></div>',
     );
 
     // In page order.
@@ -101,5 +101,13 @@ describe('demo canvas', () => {
   it('draws the demo lesson canvas, and no other canvas', () => {
     expect(prepareSection('<canvas id="demo-canvas"></canvas>', 'demo').slots).toEqual([{ kind: 'demo-canvas' }]);
     expect(prepareSection('<canvas id="mine"></canvas>', '').slots).toEqual([{ kind: 'unsupported', label: 'Canvas animation' }]);
+  });
+});
+
+describe('explorations', () => {
+  it('hands a 2D or 3D widget to the app with its data attributes', () => {
+    const { slots } = prepareSection('<div class="explore-widget" data-explore="3d" data-fn="(x,y,p) => x" style="height:320px"></div>', '');
+
+    expect(slots).toEqual([{ kind: 'explore', attributes: { 'data-explore': '3d', 'data-fn': '(x,y,p) => x' } }]);
   });
 });

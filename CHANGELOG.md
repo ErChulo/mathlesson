@@ -6,8 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Interactive explorations: 2D curves with sliders, and a rotatable 3D surface drawn as SVG (ADR-0022). A lesson's formula is read as math, never run; formulas using other JavaScript are reported as unavailable.
 - The demo lesson's canvas animation, with a pause button. It starts still when reduced motion is set.
 - The demo lesson's tone player, and playback of a lesson's narration (`audio.src`: a `data:` URL or a file next to the app). Narration from another site is not loaded.
+
+### Fixed
+
+- On a phone the menu stays open after an import, so the result and any errors can be read.
 
 ## [0.3.0-rc.1] - 2026-12-12
 
@@ -20,7 +25,7 @@ Release candidate for testing. Not at parity with v4.9.22: see [the parity recor
 ### Added
 
 - Lesson loader for `mathlesson.lesson.v1` (`src/lessons/`, gate M1): defaults, block classification with an `html-fallback` for unknown markup, unknown properties kept, and the four built-in lessons as data.
-- Lesson player (gate M2): the app shows the built-in lessons with section navigation, visited and done marks, notes, a table of contents, typeset math, Mermaid diagrams, the built-in charts and tables, and per-lesson memory under new `mlr_` keys. Lesson HTML is sanitized before it is shown (`src/security/sanitizeLesson.test.ts`). Interactive explorations are not available yet; the page says so where they would be. Lesson audio is not played.
+- Lesson player (gate M2): the app shows the built-in lessons with section navigation, visited and done marks, notes, a table of contents, typeset math, Mermaid diagrams, the built-in charts and tables, and per-lesson memory under new `mlr_` keys. Lesson HTML is sanitized before it is shown (`src/security/sanitizeLesson.test.ts`). 
 
 - Answer checker (gate M3, `src/quiz/`, ADR-0019). 
 
