@@ -28,7 +28,7 @@ The keyboard was unusable on a phone: MathLive's fraction key is labelled "÷", 
 - A first tab of templates, with a fraction key drawn as a fraction, comes before the four v4.9.22 tabs.
 - Phones get tighter key sizes and padding (`tokens.css`), and the icon keys lose their padding.
 - The field being typed in is scrolled above the keyboard. Sideways, the floating Menu button is hidden meanwhile.
-- A phone held upright shows v4.9.22's tip to turn it sideways, which can be dismissed.
+- v4.9.22's tip to turn the phone sideways is not carried over: the keyboard works upright.
 
 Browser tests cover these at four phone sizes on Chromium and WebKit. They have not been checked on a real iPhone.
 

@@ -31,8 +31,7 @@ export type MathLiveInstance = {
   destroy(): void;
 };
 
-// Presses here are part of using the keyboard: they do not close it.
-const KEYBOARD = '.ML__keyboard, math-virtual-keyboard, .rotate-hint';
+const KEYBOARD = '.ML__keyboard, math-virtual-keyboard';
 
 function textInput(source: MathLiveSource): HTMLInputElement {
   const input = document.createElement('input');

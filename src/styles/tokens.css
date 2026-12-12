@@ -91,8 +91,6 @@
   --z-backdrop: 15;
   --z-sidebar: 20;
   --z-menu: 40;
-  /* Above MathLive's keyboard, which uses 105. */
-  --z-keyboard-tip: 110;
 
 
   /* Layout */

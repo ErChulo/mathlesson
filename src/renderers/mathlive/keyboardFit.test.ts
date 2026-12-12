@@ -6,8 +6,6 @@ afterEach(() => {
   document.documentElement.removeAttribute('style');
 });
 
-const hint = () => document.querySelector<HTMLElement>('.rotate-hint');
-
 describe('fitting the page to the math keyboard', () => {
   it('reserves room for the keyboard and scrolls the field into view', () => {
     const field = document.createElement('math-field');
@@ -42,19 +40,9 @@ describe('fitting the page to the math keyboard', () => {
     expect(field.scrollIntoView).toHaveBeenCalledWith({ block: 'nearest' });
   });
 
-  it('shows the rotate tip while the keyboard is up, until it is dismissed', () => {
-    const fit = createKeyboardFit();
-    fit(218);
-    expect(hint()).toHaveTextContent('Turn your phone sideways');
-    expect(hint()!.hidden).toBe(false);
-    fit(0);
-    expect(hint()!.hidden).toBe(true);
+  it('adds nothing to the page: the keyboard works upright, so there is no notice', () => {
+    createKeyboardFit()(218);
 
-    fit(218);
-    hint()!.querySelector('button')!.click();
-    expect(hint()!.hidden).toBe(true);
-    fit(0);
-    fit(218);
-    expect(hint()!.hidden).toBe(true);
+    expect(document.body).toBeEmptyDOMElement();
   });
 });
