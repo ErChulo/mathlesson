@@ -775,3 +775,28 @@ select:focus-visible {
   position: relative;
   width: 100%;
 }
+
+.lesson-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-stack-sm);
+  margin: var(--space-stack-sm) 0 var(--space-inset);
+}
+
+/* Two to a row in the sidebar. */
+.lesson-files button {
+  flex: 1;
+  font-size: var(--font-size-caption);
+  padding-inline: var(--space-inline-sm);
+  white-space: nowrap;
+}
+
+.import-result {
+  font-size: var(--font-size-caption);
+  overflow-wrap: anywhere;
+  width: 100%;
+}
+
+.import-result:empty {
+  display: none;
+}

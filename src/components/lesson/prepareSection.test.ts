@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { builtinLessons } from '../../lessons/builtin';
-import { builtinFigures } from '../../lessons/builtin/figures';
 import { prepareSection, type Slot } from './prepareSection';
 
-const prepare = (content: string, lessonKey = 'demo') => prepareSection(content, builtinFigures[lessonKey] ?? {});
+const prepare = (content: string, lessonKey = 'demo') => prepareSection(content, lessonKey);
 const kinds = (slots: Slot[]) => slots.map((slot) => slot.kind);
 
 describe('prepareSection', () => {
@@ -12,8 +11,12 @@ describe('prepareSection', () => {
       '<div class="mermaid-wrap"><div class="mermaid-label">L</div><pre class="mermaid">flowchart LR\n A--&gt;B</pre></div><div data-plot="demo-chart"></div><div id="demo-table-wrap"></div>',
     );
 
-    expect(kinds(slots)).toEqual(['mermaid', 'plot', 'table']);
+    expect(kinds(slots)).toEqual(['mermaid', 'figure', 'figure']);
     expect(slots[0]).toMatchObject({ source: 'flowchart LR\n A-->B' });
+    expect(slots.slice(1)).toEqual([
+      { kind: 'figure', figure: 'plots', name: 'demo-chart' },
+      { kind: 'figure', figure: 'tables', name: 'demo-table-wrap' },
+    ]);
     expect(fragment.querySelectorAll('[data-ml-slot]')).toHaveLength(3);
     expect(fragment.querySelector('.mermaid-label')?.textContent).toBe('L');
   });
@@ -55,7 +58,7 @@ describe('prepareSection', () => {
         const labels = prepare(section.content, key).slots.flatMap((slot) => (slot.kind === 'unsupported' ? [slot.label] : []));
         expect(labels, `${key}/${section.id}`).not.toContain('Chart');
         const tables = section.content.match(/id="[a-z-]+-table-wrap"/g) ?? [];
-        expect(prepare(section.content, key).slots.filter((s) => s.kind === 'table')).toHaveLength(
+        expect(prepare(section.content, key).slots.filter((s) => s.kind === 'figure' && s.figure === 'tables')).toHaveLength(
           tables.filter((id) => !id.includes('my-table')).length,
         );
       }
@@ -64,7 +67,7 @@ describe('prepareSection', () => {
 });
 
 describe('geometry boards', () => {
-  const slotsOf = (html: string) => prepareSection(html, {}).slots;
+  const slotsOf = (html: string) => prepareSection(html, '').slots;
 
   it('draws a named app board', () => {
     expect(slotsOf('<div class="jsx-wrap" data-init="derivativeBoard" data-title="Tangent" style="height:340px;"></div>')).toEqual([

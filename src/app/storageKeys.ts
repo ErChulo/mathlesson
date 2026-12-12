@@ -7,6 +7,7 @@ export const storageKeys = {
   done: (lessonKey: string) => `mlr_done_${lessonKey}`,
   notes: (lessonKey: string) => `mlr_notes_${lessonKey}`,
   quiz: (lessonKey: string) => `mlr_quiz_${lessonKey}`,
+  imported: 'mlr_imported',
   theme: 'mlr_theme_v1',
   layout: 'mlr_workspace_layout_v1',
   advancedNavOpen: 'mlr_advanced_nav_open',

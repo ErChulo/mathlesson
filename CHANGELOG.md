@@ -21,6 +21,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - The two geometry boards of the demo lesson (gate M6, JSXGraph, ADR-0021). Inline board code in a lesson is not run.
 
+- Lesson import and JSON export (gate M7): several files at once, duplicates skipped, bad files reported, imported lessons kept in this browser and removable. Lesson code is never run. Lessons imported into v4.9.22 are not carried over (ADR-0018); export them there and import the files here.
+
 ### Removed
 
 - The placeholder lessons of the migration shell.

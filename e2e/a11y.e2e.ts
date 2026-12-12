@@ -76,7 +76,8 @@ for (const target of targetIds) {
     await openApp(page, target);
     await openNavigation(page);
     await page.getByRole('button', { name: /^Quiz/ }).click();
-    await expect(page.locator('math-field')).toBeVisible();
+    // The previous page, with its own math fields, stays until the quiz has loaded.
+    await expect(page.getByRole('group', { name: 'Question 4 of 5' }).locator('math-field')).toBeVisible();
     await page.getByRole('button', { name: 'Submit quiz' }).click();
     await expect(page.getByRole('status', { name: 'Quiz score' })).toBeVisible();
 

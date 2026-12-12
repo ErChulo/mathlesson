@@ -1,0 +1,99 @@
+// Reading and writing lesson files (v4.9.22 editorImport and buildLessonExportPayload). A file is
+// untrusted data: nothing in it is run, and its HTML is sanitized where it is shown.
+import { advancedPanels } from '../app/advancedPanels';
+import { templates } from './builtin';
+import { normalizeLesson } from './normalizeLesson';
+import type { Lesson } from './types';
+
+/** Above this a lesson would not fit in browser storage anyway. */
+const MAX_CHARACTERS = 5_000_000;
+/** The app's own panel ids (App.tsx, advancedPanels.ts). */
+const RESERVED = new Set(['toc', 'quiz', ...advancedPanels.map((panel) => panel.id as string)]);
+
+export function parseImport(text: string, filename: string): { lesson: Lesson; diagnostics: string[] } {
+  try {
+    if (text.length > MAX_CHARACTERS) throw new Error('The file is too large.');
+    const { lesson, diagnostics } = normalizeLesson(JSON.parse(text), templates);
+    return { lesson: { ...lesson, sections: safeSections(lesson) }, diagnostics };
+  } catch (cause) {
+    throw new Error(`${filename}: ${cause instanceof Error ? cause.message : String(cause)}`, { cause });
+  }
+}
+
+/** Section ids reach element ids, CSS selectors and panel names, so they are reduced to a safe form. */
+function safeSections({ sections }: Lesson): Lesson['sections'] {
+  if (!sections.length) return [{ id: 's-empty', label: '§1', content: '<p>This lesson has no sections.</p>' }];
+  const used = new Set<string>();
+  return sections.map((section) => {
+    let base = section.id.replace(/[^A-Za-z0-9_-]+/g, '-');
+    // Safe ids are kept, so a lesson keeps them through export and import.
+    if (!/^[A-Za-z]/.test(base) || RESERVED.has(base)) base = `s-${base}`;
+    let id = base;
+    for (let suffix = 2; used.has(id); suffix += 1) id = `${base}-${suffix}`;
+    used.add(id);
+    return { ...section, id };
+  });
+}
+
+/** What v4.9.22 compared to tell whether a lesson was already imported. */
+export function lessonFingerprint({ title, sections, quiz }: Lesson): string {
+  return JSON.stringify([
+    title,
+    sections.map((section) => [section.label, String(section.title ?? ''), section.content.slice(0, 400)]),
+    quiz.map((question) => [question.type ?? '', String(question.stem ?? question.stemHtml ?? '').slice(0, 200)]),
+  ]);
+}
+
+export function exportPayload(lesson: Lesson, { key, builtIn }: { key: string; builtIn: boolean }) {
+  return {
+    ...lesson,
+    exportedFrom: 'mathlesson-react',
+    source: builtIn ? 'built-in' : 'imported',
+    lessonKey: key,
+    // Built-in charts and tables are app data, not lesson data: the file names whose they are.
+    ...(builtIn ? { figuresFrom: key } : {}),
+  };
+}
+
+export const exportFilename = (title: string) => `${(title || 'lesson').replace(/[^a-z0-9]/gi, '_')}.json`;
+
+export function downloadLesson(lesson: Lesson, origin: { key: string; builtIn: boolean }) {
+  const blob = new Blob([JSON.stringify(exportPayload(lesson, origin), null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = exportFilename(lesson.title);
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+function readText(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error(`${file.name}: could not be read.`));
+    reader.readAsText(file);
+  });
+}
+
+export type ImportOutcome = { added: Lesson[]; duplicates: number; errors: string[] };
+
+/** Reads the files in order; a bad one does not stop the others. */
+export async function importFiles(files: File[], existing: Lesson[]): Promise<ImportOutcome> {
+  const seen = new Set(existing.map(lessonFingerprint));
+  const outcome: ImportOutcome = { added: [], duplicates: 0, errors: [] };
+  for (const file of files) {
+    try {
+      const { lesson } = parseImport(await readText(file), file.name);
+      const fingerprint = lessonFingerprint(lesson);
+      if (seen.has(fingerprint)) outcome.duplicates += 1;
+      else {
+        seen.add(fingerprint);
+        outcome.added.push(lesson);
+      }
+    } catch (cause) {
+      outcome.errors.push((cause as Error).message);
+    }
+  }
+  return outcome;
+}

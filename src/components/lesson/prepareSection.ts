@@ -1,15 +1,13 @@
 // Splits a section into sanitized HTML and the parts the app renders itself ("slots"). The slots
 // are read from an inert document before sanitizing, then the whole document is sanitized.
-import type { LessonFigures, LessonTable } from '../../lessons/builtin/figures';
+import { figureNames } from '../../lessons/builtin/figureNames';
 import type { QuizQuestion } from '../../lessons/types';
 import { isBoardName, type BoardName } from '../../renderers/jsxgraph/boardNames';
-import type { PlotlySource } from '../../renderers/plotly/plotlyAdapter';
 import { sanitizeLessonHtml } from '../../security/sanitizeLesson';
 
 export type Slot =
   | { kind: 'mermaid'; source: string }
-  | { kind: 'plot'; source: PlotlySource }
-  | { kind: 'table'; table: LessonTable }
+  | { kind: 'figure'; figure: 'plots' | 'tables'; name: string }
   | { kind: 'exercise'; exercise: QuizQuestion }
   | { kind: 'board'; board: BoardName; title: string; height: number }
   | { kind: 'unsupported'; label: string };
@@ -25,7 +23,8 @@ const EXERCISE_ATTRIBUTES = [
   ['hint', 'hint'],
 ] as const;
 
-export function prepareSection(content: string, figures: LessonFigures): PreparedSection {
+export function prepareSection(content: string, figuresKey: string): PreparedSection {
+  const figures = Object.hasOwn(figureNames, figuresKey) ? figureNames[figuresKey] : undefined;
   const document = new DOMParser().parseFromString(`<body>${content}`, 'text/html');
   const { body } = document;
   const slots: Slot[] = [];
@@ -51,13 +50,10 @@ export function prepareSection(content: string, figures: LessonFigures): Prepare
 
   replace('pre.mermaid', (element) => ({ kind: 'mermaid', source: element.textContent?.trim() ?? '' }));
   replace('[data-plot]', (element) => {
-    const key = element.getAttribute('data-plot') ?? '';
-    const source = figures.plots && Object.hasOwn(figures.plots, key) ? figures.plots[key] : undefined;
-    return source ? { kind: 'plot', source } : titled('Chart', element);
+    const name = element.getAttribute('data-plot') ?? '';
+    return figures?.plots.includes(name) ? { kind: 'figure', figure: 'plots', name } : titled('Chart', element);
   });
-  replace('div[id]', (element) =>
-    figures.tables && Object.hasOwn(figures.tables, element.id) ? { kind: 'table', table: figures.tables[element.id] } : null,
-  );
+  replace('div[id]', (element) => (figures?.tables.includes(element.id) ? { kind: 'figure', figure: 'tables', name: element.id } : null));
   replace('[data-explore]', (element) => titled('Interactive exploration', element));
   replace('.jsx-wrap, .jxgbox', (element) => {
     const board = element.getAttribute('data-init');
