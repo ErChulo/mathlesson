@@ -21,3 +21,8 @@ document.head.append(tokenStyle);
 
 // jsdom cannot run MathLive; the adapter gets a stand-in (src/test/fakeMathLive.ts).
 vi.mock('../renderers/mathlive/mathliveRuntime', async () => ({ runtime: (await import('./fakeMathLive')).createFakeMathLive().runtime }));
+
+// Real boards are covered by the browser tests; jsdom has no layout to draw them in.
+vi.mock('../renderers/jsxgraph/jsxgraphRuntime', () => ({
+  runtime: { initBoard: () => ({ create: () => ({}), resizeContainer() {}, suspendUpdate() {}, unsuspendUpdate() {} }), freeBoard() {} },
+}));

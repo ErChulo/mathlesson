@@ -757,3 +757,21 @@ select:focus-visible {
 .quiz-badge {
   margin-left: auto;
 }
+
+.geometry-board {
+  margin: var(--space-block) 0;
+}
+
+.geometry-frame {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* No border or padding here: JSXGraph sets this element's size. */
+.jxgbox {
+  background: var(--color-surface);
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}

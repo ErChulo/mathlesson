@@ -25,6 +25,7 @@ const firstLessonKey = Object.keys(builtinLessons)[0];
 const TOC_ID = 'toc';
 const QUIZ_ID = 'quiz';
 // The quiz and its grading load when first opened (gate G6).
+const TableOfContents = lazy(() => import('../components/lesson/TableOfContents'));
 const QuizPanel = lazy(() => import('../components/quiz/QuizPanel'));
 const QuizBadge = lazy(() => import('../components/quiz/QuizBadge'));
 const noFigures: LessonFigures = {};
@@ -373,7 +374,9 @@ export function App() {
           ) : activeAdvancedPanel ? (
             <AdvancedPanelCard panel={activeAdvancedPanel} />
           ) : (
-            <TableOfContents title={lesson.title} sections={lesson.sections} visited={visited} done={done} notes={notes} onSelect={activatePanel} />
+            <Suspense fallback={null}>
+              <TableOfContents title={lesson.title} sections={lesson.sections} visited={visited} done={done} notes={notes} onSelect={activatePanel} />
+            </Suspense>
           )}
         </section>
       </main>
@@ -420,42 +423,6 @@ function SectionNav({
         );
       })}
     </nav>
-  );
-}
-
-function TableOfContents({
-  title,
-  sections,
-  visited,
-  done,
-  notes,
-  onSelect,
-}: {
-  title: string;
-  sections: LessonSection[];
-  visited: string[];
-  done: string[];
-  notes: Record<string, string>;
-  onSelect: (id: string) => void;
-}) {
-  return (
-    <>
-      <p className="panel-eyebrow">Table of contents</p>
-      <h1>{title}</h1>
-      <ol className="toc-list" aria-label={`Sections in ${title}`}>
-        {sections.map((section) => (
-          <li key={section.id}>
-            <button type="button" className="nav-item" onClick={() => onSelect(section.id)}>
-              <span>{section.label}</span>
-              <span className="toc-status">
-                {done.includes(section.id) ? 'Done' : visited.includes(section.id) ? 'Visited' : 'Not started'}
-                {notes[section.id]?.trim() ? ' · Has notes' : ''}
-              </span>
-            </button>
-          </li>
-        ))}
-      </ol>
-    </>
   );
 }
 

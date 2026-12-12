@@ -92,6 +92,35 @@ for (const target of targetIds) {
       await expect(question(5).getByRole('textbox', { name: 'Your response' })).toHaveValue('readable');
     });
 
+    test('geometry boards draw, follow a narrow window and move a point', async ({ page }) => {
+      await openApp(page, target);
+      await openNavigation(page);
+      await page.getByRole('button', { name: /Diagrams & Geometry/ }).click();
+      const tangent = page.getByRole('figure', { name: /Derivative Explorer/ }).locator('.jxgbox');
+      await expect(tangent.locator('svg')).toBeVisible();
+      const readout = tangent.locator('svg text').filter({ hasText: 'f(x) =' }).first();
+      await expect(readout).toContainText('x = 1.00');
+      // The board keeps its height: resizing it must not feed back into what is measured.
+      await page.waitForTimeout(1000);
+      expect((await tangent.boundingBox())!.height).toBeGreaterThan(300);
+      await tangent.scrollIntoViewIfNeeded();
+
+      const size = page.viewportSize()!;
+      await page.setViewportSize({ width: size.height, height: size.width });
+      const box = (await tangent.boundingBox())!;
+      await expect.poll(async () => (await tangent.locator('svg').boundingBox())!.width).toBeLessThanOrEqual(box.width + 1);
+
+      // P starts at (1, f(1) = 0.1) on a board from -5 to 5.
+      await tangent.scrollIntoViewIfNeeded();
+      const at = (await tangent.boundingBox())!;
+      const start = { x: at.x + at.width * 0.6, y: at.y + at.height * 0.49 };
+      await page.mouse.move(start.x, start.y);
+      await page.mouse.down();
+      await page.mouse.move(start.x + at.width * 0.2, start.y, { steps: 8 });
+      await page.mouse.up();
+      await expect(readout).not.toContainText('x = 1.00');
+    });
+
     test('theme toggle switches and persists', async ({ page }) => {
       await openApp(page, target);
       const html = page.locator('html');

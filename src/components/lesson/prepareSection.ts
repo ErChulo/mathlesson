@@ -2,6 +2,7 @@
 // are read from an inert document before sanitizing, then the whole document is sanitized.
 import type { LessonFigures, LessonTable } from '../../lessons/builtin/figures';
 import type { QuizQuestion } from '../../lessons/types';
+import { isBoardName, type BoardName } from '../../renderers/jsxgraph/boardNames';
 import type { PlotlySource } from '../../renderers/plotly/plotlyAdapter';
 import { sanitizeLessonHtml } from '../../security/sanitizeLesson';
 
@@ -10,6 +11,7 @@ export type Slot =
   | { kind: 'plot'; source: PlotlySource }
   | { kind: 'table'; table: LessonTable }
   | { kind: 'exercise'; exercise: QuizQuestion }
+  | { kind: 'board'; board: BoardName; title: string; height: number }
   | { kind: 'unsupported'; label: string };
 
 export type PreparedSection = { fragment: DocumentFragment; slots: Slot[] };
@@ -57,7 +59,13 @@ export function prepareSection(content: string, figures: LessonFigures): Prepare
     figures.tables && Object.hasOwn(figures.tables, element.id) ? { kind: 'table', table: figures.tables[element.id] } : null,
   );
   replace('[data-explore]', (element) => titled('Interactive exploration', element));
-  replace('.jsx-wrap, .jxgbox', (element) => titled('Geometry board', element));
+  replace('.jsx-wrap, .jxgbox', (element) => {
+    const board = element.getAttribute('data-init');
+    // Inline code took precedence in v4.9.22. It is never run, so the board cannot be drawn.
+    if (!isBoardName(board) || element.querySelector('script')) return titled('Geometry board', element);
+    const height = Number.parseInt((element as HTMLElement).style.height, 10) || 360;
+    return { kind: 'board', board, title: element.getAttribute('data-title') ?? '', height };
+  });
   replace('canvas', () => ({ kind: 'unsupported', label: 'Canvas animation' }));
   replace('[id="demo-audio-play"]', () => ({ kind: 'unsupported', label: 'Audio player' }));
 

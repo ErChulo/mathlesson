@@ -16,3 +16,7 @@ The budget grows: a new `mathlive` lazy chunk (800 KiB, 222 KiB gzip), and the o
 ## Not proven
 
 The keyboard rules of v4.9.22 have unit tests and browser tests on Chromium and WebKit. Nothing has run on a real iPhone, so MathLive parity is not claimed (ADR-0013). Checklist: `docs/testing/manual-checklists/mathlesson-v4.9.22-parity.md`, ML-001 to ML-009.
+
+## Known
+
+The offline file logs `Can't use relative paths to specify assets location` to the console once. MathLive looks for its own script URL, which an inline script does not have. It needs that URL only for its fonts and sounds, which are both off.

@@ -34,3 +34,4 @@ These ADRs capture proposed Phase 0 decisions for the MathLesson React migration
 | [ADR-0018](adr-0018-legacy-storage-not-imported.md) | Accepted | The React app does not import v4.9.22 `ml_*` storage |
 | [ADR-0019](adr-0019-answer-checker.md) | Accepted | A small answer checker instead of a computer algebra system; no complex numbers, matrices or sets |
 | [ADR-0020](adr-0020-mathlive.md) | Accepted | Bundle MathLive, load it on demand with KaTeX's fonts; offline file grows by about 0.8 MiB |
+| [ADR-0021](adr-0021-jsxgraph.md) | Accepted | Bundle JSXGraph, load it on demand, draw named boards only; offline file grows by about 1.5 MiB |

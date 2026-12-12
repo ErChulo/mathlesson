@@ -78,7 +78,7 @@ describe('lesson player', () => {
     expect(stored(storageKeys.notes('demo'))).toEqual({ 'demo-overview': 'remember this' });
   });
 
-  it('lists every section with its status in the table of contents, and opens one', () => {
+  it('lists every section with its status in the table of contents, and opens one', async () => {
     render(<App />);
     click('Mark as done');
     fireEvent.change(screen.getByLabelText('My notes'), { target: { value: 'n' } });
@@ -86,7 +86,7 @@ describe('lesson player', () => {
 
     click('Table of contents');
 
-    const items = within(screen.getByRole('list', { name: 'Sections in Framework Demo' })).getAllByRole('button');
+    const items = within(await screen.findByRole('list', { name: 'Sections in Framework Demo' })).getAllByRole('button');
     expect(items).toHaveLength(5);
     expect(items[0]).toHaveTextContent('Done');
     expect(items[0]).toHaveTextContent('Has notes');
