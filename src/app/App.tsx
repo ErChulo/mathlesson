@@ -251,19 +251,21 @@ export function App() {
         <p className="progress-label">
           {doneCount} of {lesson.sections.length} sections done
         </p>
-        <button className={showToc ? 'nav-item active' : 'nav-item'} type="button" onClick={() => activatePanel(TOC_ID)}>
-          Table of contents
-        </button>
-        {lesson.quiz.length ? (
-          <button className={showQuiz ? 'nav-item active' : 'nav-item'} type="button" onClick={() => activatePanel(QUIZ_ID)}>
-            <span>Quiz</span>
-            {quiz.submitted ? (
-              <Suspense fallback={null}>
-                <QuizBadge lesson={lesson} state={quiz} />
-              </Suspense>
-            ) : null}
+        <div className="nav-group">
+          <button className={showToc ? 'nav-item active' : 'nav-item'} type="button" onClick={() => activatePanel(TOC_ID)}>
+            Table of contents
           </button>
-        ) : null}
+          {lesson.quiz.length ? (
+            <button className={showQuiz ? 'nav-item active' : 'nav-item'} type="button" onClick={() => activatePanel(QUIZ_ID)}>
+              <span>Quiz</span>
+              {quiz.submitted ? (
+                <Suspense fallback={null}>
+                  <QuizBadge lesson={lesson} state={quiz} />
+                </Suspense>
+              ) : null}
+            </button>
+          ) : null}
+        </div>
 
         <div className="nav-separator" />
 
