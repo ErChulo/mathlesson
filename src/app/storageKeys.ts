@@ -1,5 +1,8 @@
 // The only place for browser storage key names (enforced by tools/analysis/verify-safety-policy.mjs).
 // mlr_ keeps the React shell apart from the legacy ml_* keys on a shared origin (audit E1).
+/** Every key below starts with this, so all saved data can be found. */
+export const storagePrefix = 'mlr_';
+
 export const storageKeys = {
   lesson: 'mlr_lesson',
   section: (lessonKey: string) => `mlr_section_${lessonKey}`,

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { storageKeys } from '../../app/storageKeys';
+import { storageKeys, storagePrefix } from '../../app/storageKeys';
 import type { ImportedLesson } from '../../lessons/importedLessons';
 import type { Lesson } from '../../lessons/types';
 
@@ -30,6 +30,19 @@ function removeLessonState(key: string) {
   } catch {
     // Storage is unavailable: there is nothing to remove.
   }
+}
+
+/** v4.9.22's "Clear all data": progress, notes, answers, imported lessons and preferences. */
+function clearSavedData() {
+  if (!window.confirm('Delete all saved data on this device: progress, notes, quiz answers, imported lessons and settings?')) return;
+  try {
+    Array.from({ length: window.localStorage.length }, (_, i) => window.localStorage.key(i)!)
+      .filter((key) => key.startsWith(storagePrefix))
+      .forEach((key) => window.localStorage.removeItem(key));
+  } catch {
+    // Storage is unavailable: there is nothing to delete.
+  }
+  window.location.reload();
 }
 
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
@@ -91,6 +104,9 @@ export default function LessonFiles({ lessonKey, lesson, imported, onChange }: L
           Remove lesson
         </button>
       ) : null}
+      <button type="button" onClick={clearSavedData}>
+        Clear saved data
+      </button>
       <div role="status" aria-label="Import result" className="import-result">
         {report?.summary}
         {report?.errors.map((error) => (

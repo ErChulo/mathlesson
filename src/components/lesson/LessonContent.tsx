@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState }
 import { createPortal } from 'react-dom';
 import { prepareSection, type Slot } from './prepareSection';
 import { focusScrollers } from './scrollFocus';
+import { prepareVideos } from './videoBlocks';
 
 // Loaded when a section needs them, so their adapters stay out of the initial chunk (gate G6).
 const MermaidBlock = lazy(() => import('../renderers/MermaidBlock').then((m) => ({ default: m.MermaidBlock })));
@@ -36,6 +37,7 @@ export function LessonContent({ content, figuresKey, ...context }: LessonContent
   useLayoutEffect(() => {
     const container = containerRef.current!;
     container.replaceChildren(prepared.fragment.cloneNode(true));
+    prepareVideos(container);
     setHosts([...container.querySelectorAll('[data-ml-slot]')]);
   }, [prepared]);
 
