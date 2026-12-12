@@ -77,6 +77,9 @@
   --radius-lg: 1.5rem;
   --radius-pill: 999px;
 
+  /* Height of the on-screen math keyboard; its runtime sets it while the keyboard is up. */
+  --keyboard-inset: 0px;
+
   /* Motion */
   --motion-duration-base: 180ms;
   --motion-duration-instant: 0s;

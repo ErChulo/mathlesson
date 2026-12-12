@@ -1,0 +1,147 @@
+// The answer field (MathLive), behind the adapter contract (ADR-0009). Keyboard behaviour follows
+// v4.9.22: it opens only on a press in the field and closes on a press anywhere else.
+import { createAdapterDiagnostic } from '../core/diagnostics';
+import type { AdapterValidation, RendererAdapter, RendererContext } from '../core/types';
+
+const MATHLIVE_ADAPTER_ID = 'mathlive' as const;
+
+export type MathLiveSource = { sourceId: string; label: string; kind: 'math' | 'text' };
+
+/** The part of a math-field element the adapter uses. */
+export type MathFieldElement = HTMLElement & { getValue(format?: string): string; readOnly: boolean };
+
+export type MathLiveRuntime = {
+  createField(): MathFieldElement;
+  keyboard: { show(): void; hide(): void };
+};
+
+export type MathLiveInstance = {
+  adapterId: 'mathlive';
+  /** Every form of the answer the field can report; empty when nothing was entered. */
+  values(): string[];
+  lock(): void;
+  dismiss(): void;
+  destroy(): void;
+};
+
+const KEYBOARD = '.ML__keyboard, math-virtual-keyboard';
+
+function textInput(source: MathLiveSource): HTMLInputElement {
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.autocomplete = 'off';
+  input.spellcheck = false;
+  input.setAttribute('autocapitalize', 'none');
+  input.setAttribute('aria-label', source.label);
+  input.className = 'answer-input';
+  return input;
+}
+
+function textInstance(input: HTMLInputElement): MathLiveInstance {
+  return {
+    adapterId: MATHLIVE_ADAPTER_ID,
+    values: () => [input.value.trim()].filter(Boolean),
+    lock: () => {
+      input.readOnly = true;
+    },
+    dismiss: () => input.blur(),
+    destroy: () => input.remove(),
+  };
+}
+
+function mathInstance(field: MathFieldElement, runtime: MathLiveRuntime): MathLiveInstance {
+  let opened = false;
+
+  const dismiss = () => {
+    if (!opened) return;
+    opened = false;
+    runtime.keyboard.hide();
+    field.blur();
+  };
+  const onPress = (event: Event) => {
+    const path = event.composedPath();
+    if (path.includes(field)) {
+      opened = true;
+      runtime.keyboard.show();
+    } else if (!path.some((target) => target instanceof Element && target.matches(KEYBOARD))) dismiss();
+  };
+  const onKey = (event: KeyboardEvent) => {
+    if (event.key === 'Tab' || event.key === 'Escape') dismiss();
+  };
+  document.addEventListener('pointerdown', onPress, true);
+  field.addEventListener('keydown', onKey);
+
+  return {
+    adapterId: MATHLIVE_ADAPTER_ID,
+    values: () => [...new Set([field.getValue('latex'), field.getValue('ascii-math')].map((v) => (v ?? '').trim()).filter(Boolean))],
+    lock: () => {
+      field.readOnly = true;
+    },
+    dismiss,
+    destroy: () => {
+      dismiss();
+      document.removeEventListener('pointerdown', onPress, true);
+      field.removeEventListener('keydown', onKey);
+      field.remove();
+    },
+  };
+}
+
+function validate(source: unknown): AdapterValidation<MathLiveSource> {
+  const candidate = source as Partial<MathLiveSource> | null;
+  if (candidate && typeof candidate.sourceId === 'string' && typeof candidate.label === 'string' && (candidate.kind === 'math' || candidate.kind === 'text')) {
+    return { ok: true, source: candidate as MathLiveSource, diagnostics: [] };
+  }
+  const diagnostic = createAdapterDiagnostic({
+    severity: 'error',
+    rendererId: MATHLIVE_ADAPTER_ID,
+    code: 'mathlive-invalid-source',
+    message: 'An answer field needs a sourceId, a label and a kind.',
+  });
+  return { ok: false, fallbackSource: source, diagnostics: [diagnostic] };
+}
+
+export function createMathLiveAdapter(load: () => Promise<MathLiveRuntime>) {
+  async function mount({ source, container, context }: { source: MathLiveSource; container: HTMLElement; context: RendererContext }) {
+    const fallback = () => {
+      const input = textInput(source);
+      container.replaceChildren(input);
+      return textInstance(input);
+    };
+    if (source.kind === 'text') return fallback();
+
+    let runtime: MathLiveRuntime;
+    try {
+      runtime = await load();
+    } catch (cause) {
+      context.reportDiagnostic(
+        createAdapterDiagnostic({
+          severity: 'warning',
+          rendererId: MATHLIVE_ADAPTER_ID,
+          code: 'mathlive-load-error',
+          message: 'The math keyboard could not load. Type the answer as text.',
+          cause,
+        }),
+      );
+      return fallback();
+    }
+    const field = runtime.createField();
+    field.setAttribute('math-virtual-keyboard-policy', 'manual');
+    field.setAttribute('aria-label', source.label);
+    field.className = 'answer-input';
+    container.replaceChildren(field);
+    return mathInstance(field, runtime);
+  }
+
+  return {
+    id: MATHLIVE_ADAPTER_ID,
+    displayName: 'MathLive',
+    validate,
+    mount,
+    unmount({ instance }: { instance: MathLiveInstance; container: HTMLElement; context: RendererContext }) {
+      instance.destroy();
+    },
+  } satisfies RendererAdapter<MathLiveSource, MathLiveInstance>;
+}
+
+export const mathliveAdapter = createMathLiveAdapter(async () => (await import('./mathliveRuntime')).runtime);

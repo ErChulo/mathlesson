@@ -45,6 +45,7 @@ const budget = {
       plotly: limit(1100 * KiB, 400 * KiB),
       katex: limit(300 * KiB, 80 * KiB),
       mermaidCore: limit(700 * KiB, 170 * KiB),
+      mathlive: limit(850 * KiB, 240 * KiB),
       other: limit(700 * KiB, 160 * KiB),
     },
     initialGzipBytes: 110 * KiB,
@@ -60,6 +61,7 @@ const goodChunks = (): Chunk[] => [
   chunk({ file: 'plotly.js', name: 'plotly-basic.min', packages: ['plotly.js-basic-dist-min'], bytes: 1000 * KiB, gzipBytes: 330 * KiB }),
   chunk({ file: 'mermaid.core.js', name: 'mermaid.core', packages: ['mermaid', 'dompurify'], dynamicImports: ['flow.js'], bytes: 640 * KiB, gzipBytes: 155 * KiB }),
   chunk({ file: 'flow.js', name: 'flowDiagram', packages: ['mermaid'] }),
+  chunk({ file: 'mathlive.js', name: 'mathliveRuntime', packages: ['mathlive'], bytes: 800 * KiB, gzipBytes: 220 * KiB }),
 ];
 
 const offline = { bytes: 5000 * KiB, gzipBytes: 2000 * KiB };
@@ -77,14 +79,15 @@ describe('bundle budget (G6)', () => {
   });
 
   it('classifies chunks by the heavy package they hold', () => {
-    const [entry, shared, katex, plotly, mermaid, flow] = goodChunks();
-    expect([entry, shared, katex, plotly, mermaid, flow].map(classifyChunk)).toEqual([
+    const [entry, shared, katex, plotly, mermaid, flow, mathlive] = goodChunks();
+    expect([entry, shared, katex, plotly, mermaid, flow, mathlive].map(classifyChunk)).toEqual([
       'entry',
       'other',
       'katex',
       'plotly',
       'mermaidCore',
       'other',
+      'mathlive',
     ]);
   });
 

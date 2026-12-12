@@ -3,10 +3,10 @@
 // tests these rules with small fixtures.
 
 /** Renderer packages that must never be in the initial load of T1. */
-export const HEAVY_RENDERER_PACKAGES = ['katex', 'mermaid', 'plotly.js-basic-dist-min'];
+export const HEAVY_RENDERER_PACKAGES = ['katex', 'mermaid', 'plotly.js-basic-dist-min', 'mathlive'];
 
 /** Named chunk budgets that must each match exactly one lazy chunk. */
-const NAMED_LAZY = { katex: 'katex', plotly: 'plotly.js-basic-dist-min', mermaidCore: 'mermaid' };
+const NAMED_LAZY = { katex: 'katex', plotly: 'plotly.js-basic-dist-min', mermaidCore: 'mermaid', mathlive: 'mathlive' };
 
 const KiB = 1024;
 const fmt = (bytes) => `${(bytes / KiB).toFixed(1)} KiB`;
@@ -35,6 +35,8 @@ export function initialChunks(chunks) {
 export function classifyChunk(chunk) {
   if (chunk.isEntry) return 'entry';
   if (chunk.packages.includes(NAMED_LAZY.plotly)) return 'plotly';
+  // Before katex: the MathLive chunk also imports KaTeX's stylesheet.
+  if (chunk.packages.includes(NAMED_LAZY.mathlive)) return 'mathlive';
   if (chunk.packages.includes(NAMED_LAZY.katex)) return 'katex';
   if (chunk.name === 'mermaid.core' && chunk.packages.includes(NAMED_LAZY.mermaidCore)) return 'mermaidCore';
   return 'other';
