@@ -11,6 +11,8 @@ const ExerciseBlock = lazy(() => import('./ExerciseBlock').then((m) => ({ defaul
 
 const GeometryBlock = lazy(() => import('./GeometryBlock').then((m) => ({ default: m.GeometryBlock })));
 
+const DemoAudio = lazy(() => import('./DemoAudio'));
+
 type LessonContentProps = {
   content: string;
   /** The built-in lesson whose charts and tables the content may use. */
@@ -87,6 +89,7 @@ function SlotView({
     const id = `mermaid-${lessonId}-${sectionId}-${index}`;
     return <MermaidBlock lessonId={lessonId} sectionId={sectionId} theme={theme} source={{ sourceId: id, diagramId: id, source: slot.source }} />;
   }
+  if (slot.kind === 'demo-audio') return <DemoAudio />;
   if (slot.kind === 'figure') {
     return <FigureBlock figuresKey={figuresKey} figure={slot.figure} name={slot.name} lessonId={lessonId} sectionId={sectionId} theme={theme} layoutKey={layoutKey} />;
   }

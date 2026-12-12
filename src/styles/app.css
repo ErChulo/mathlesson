@@ -800,3 +800,28 @@ select:focus-visible {
 .import-result:empty {
   display: none;
 }
+
+.demo-audio,
+.narration {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-inline-sm);
+  margin-block: var(--space-stack-md);
+}
+
+.demo-audio-progress {
+  display: grid;
+  flex: 1;
+  font-size: var(--font-size-caption);
+}
+
+.demo-audio-progress progress {
+  accent-color: var(--color-accent);
+  width: 100%;
+}
+
+.narration audio {
+  flex: 1;
+  min-width: 0;
+}

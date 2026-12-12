@@ -131,3 +131,13 @@ describe('import and export', () => {
     expect((window as unknown as { __pwned?: number }).__pwned).toBeUndefined();
   });
 });
+
+describe('narration', () => {
+  it('plays the audio of an imported lesson', async () => {
+    render(<App />);
+    await importFiles(file('spoken.json', { ...mine, audio: { src: 'data:audio/wav;base64,UklGRg==', label: 'Spoken intro' } }));
+    await heading();
+
+    expect(await screen.findByLabelText('Spoken intro')).toHaveAttribute('controls');
+  });
+});
