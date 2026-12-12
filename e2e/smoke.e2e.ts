@@ -33,10 +33,15 @@ for (const target of targetIds) {
       for (const lesson of ['demo', 'bayes', 'annuity', 'calculus']) {
         await openNavigation(page);
         await page.locator('#lesson-select').selectOption(lesson);
+        // A switch is a transition: the old page stays up until the new one is ready. Wait for
+        // the new one, or the checks below read the old page and then lose it.
+        await expect(page.locator('.breadcrumb')).toContainText((await page.locator('#lesson-select option:checked').textContent())!);
         const buttons = page.getByRole('navigation', { name: 'Lesson sections' }).getByRole('button');
         for (let index = 0; index < (await buttons.count()); index += 1) {
           await openNavigation(page);
           await buttons.nth(index).click();
+          // Not by role: on a phone the menu has closed, and its buttons are out of the role tree.
+          await expect(page.locator('[aria-label="Lesson sections"] button').nth(index)).toHaveAttribute('aria-current', 'page');
           await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
           const content = page.locator('.lesson-content');
           await expect.poll(() => content.evaluate((node) => /\\\(|\\\[|\$\$/.test(
