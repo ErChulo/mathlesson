@@ -62,3 +62,15 @@ The browser tests run on Chromium and WebKit, including an emulated iPhone, in C
 1. ML-001 to ML-009 and MOB-001 to MOB-003 on a real iPhone, portrait and landscape.
 2. A side-by-side session with the legacy file for quiz feedback, accepted answers and board behavior.
 3. Open `dist-offline/index.html` from a phone or a school computer and time the first screen.
+
+## Added after this release candidate
+
+The tables above describe v0.3.0-rc.1 as tagged. Since then, on main:
+
+| Feature | Test | Still not there |
+| --- | --- | --- |
+| Demo tone player and lesson narration | `DemoAudio.test.tsx`, `Narration.test.tsx` | Narration from another site is not loaded |
+| Demo canvas animation | `DemoCanvas.test.tsx` | |
+| Interactive explorations (2D curve, 3D surface) | `exploration.test.ts`, `Exploration.test.tsx`, `smoke.e2e.ts` | Surface zoom, hover values, contours and numbered axes; lesson formulas using other JavaScript (ADR-0022) |
+
+No video playback, and nothing here was checked on a real phone.

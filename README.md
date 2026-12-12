@@ -12,7 +12,7 @@ The preserved baseline is under `legacy/mathlesson-v4.9.22/`. Derived static ana
 
 A React lesson player: the built-in lessons with math, diagrams, charts and geometry boards, a quiz with answer checking, a math keyboard, and lesson import and JSON export. It builds as a web app and as a single offline HTML file.
 
-It is not at parity with v4.9.22. What is missing is listed in the [parity record](docs/testing/parity-results-v0.3.0-rc.1.md). Authoring, print, and student and Reveal export are not migrated.
+It is not at parity with v4.9.22. What is missing is listed in the [parity record](docs/testing/parity-results-v0.3.0-rc.1.md), with what was added since noted at its end. Authoring, print, and student and Reveal export are not migrated.
 
 Run `npm run check` to typecheck, build, test and check the bundle budgets.
 

@@ -164,6 +164,28 @@ for (const target of targetIds) {
       expect(await frame()).toBe(paused);
     });
 
+    test('explorations: a slider redraws the curve, and the surface rotates', async ({ page }) => {
+      await openApp(page, target);
+      const curve = page.getByRole('figure', { name: /Sine wave/ });
+      await expect(curve.locator('.js-plotly-plot')).toBeVisible();
+      // Plotly rescales the axis, so the drawn path can stay the same: read the values it was given.
+      const peak = () => curve.locator('.js-plotly-plot').evaluate((el) => Math.max(...(el as unknown as { data: Array<{ y: number[] }> }).data[0].y));
+      expect(await peak()).toBeCloseTo(1, 1);
+      await curve.getByRole('slider', { name: /Amplitude/ }).fill('3');
+      await expect.poll(peak).toBeCloseTo(3, 1);
+
+      const surface = page.getByRole('group', { name: /3D surface.*rotate/ });
+      await surface.scrollIntoViewIfNeeded();
+      const shape = () => surface.locator('polygon').first().getAttribute('points');
+      const start = await shape();
+      const box = (await surface.boundingBox())!;
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2 + 10, { steps: 4 });
+      await page.mouse.up();
+      expect(await shape()).not.toBe(start);
+    });
+
     test('theme toggle switches and persists', async ({ page }) => {
       await openApp(page, target);
       const html = page.locator('html');

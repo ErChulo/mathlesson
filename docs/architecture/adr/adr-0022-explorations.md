@@ -1,0 +1,18 @@
+# ADR-0022: Explorations read formulas, and draw their own 3D surface
+
+Date: 2026-12-12. Status: accepted.
+
+## Decision
+
+- `data-fn` is translated from an arrow function into the math that the answer parser reads (ADR-0019) and parsed. It is never executed. Arithmetic, powers, the common `Math` functions and `p.name` parameters work. Anything else shows the widget as unavailable.
+- 2D explorations use the shipped Plotly bundle.
+- 3D surfaces are SVG polygons painted back to front, rotated by dragging or with the arrow keys. No dependency is added.
+
+## Alternatives
+
+- Running `data-fn`, as v4.9.22 did: lesson files would run code (ADR-0010), and the content security policy blocks it.
+- A Plotly build with 3D traces: megabytes more in the offline file (ADR-0017), and its WebGL path would need checking against the content security policy.
+
+## What differs from v4.9.22
+
+No zoom, hover values or contour lines on the surface, and no numbered axes: the ranges and the highest value are written under it. A lesson formula that used other JavaScript no longer works.

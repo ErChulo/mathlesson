@@ -35,6 +35,8 @@ export default defineConfig(({ mode }) => {
       css: true,
       environment: 'jsdom',
       setupFiles: 'src/test/setup.ts',
+      // The app tests load lazy chunks; under coverage a long one can pass the 5 s default.
+      testTimeout: 20_000,
       include: ['src/**/*.test.{ts,tsx}'],
       coverage: {
         provider: 'v8',

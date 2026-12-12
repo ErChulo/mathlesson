@@ -15,6 +15,8 @@ const DemoAudio = lazy(() => import('./DemoAudio'));
 
 const DemoCanvas = lazy(() => import('./DemoCanvas'));
 
+const Exploration = lazy(() => import('./Exploration'));
+
 type LessonContentProps = {
   content: string;
   /** The built-in lesson whose charts and tables the content may use. */
@@ -90,6 +92,9 @@ function SlotView({
   if (slot.kind === 'mermaid') {
     const id = `mermaid-${lessonId}-${sectionId}-${index}`;
     return <MermaidBlock lessonId={lessonId} sectionId={sectionId} theme={theme} source={{ sourceId: id, diagramId: id, source: slot.source }} />;
+  }
+  if (slot.kind === 'explore') {
+    return <Exploration attributes={slot.attributes} sourceId={`explore-${lessonId}-${sectionId}-${index}`} lessonId={lessonId} sectionId={sectionId} theme={theme} layoutKey={layoutKey} />;
   }
   if (slot.kind === 'demo-audio') return <DemoAudio />;
   if (slot.kind === 'demo-canvas') return <DemoCanvas theme={theme} />;
