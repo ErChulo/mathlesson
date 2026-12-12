@@ -8,6 +8,7 @@ import { sanitizeLessonHtml } from '../../security/sanitizeLesson';
 export type Slot =
   | { kind: 'mermaid'; source: string }
   | { kind: 'demo-audio' }
+  | { kind: 'demo-canvas' }
   | { kind: 'figure'; figure: 'plots' | 'tables'; name: string }
   | { kind: 'exercise'; exercise: QuizQuestion }
   | { kind: 'board'; board: BoardName; title: string; height: number }
@@ -63,7 +64,8 @@ export function prepareSection(content: string, figuresKey: string): PreparedSec
     const height = Number.parseInt((element as HTMLElement).style.height, 10) || 360;
     return { kind: 'board', board, title: element.getAttribute('data-title') ?? '', height };
   });
-  replace('canvas', () => ({ kind: 'unsupported', label: 'Canvas animation' }));
+  // A canvas is drawn by script, which lessons do not bring: only the demo's is known.
+  replace('canvas', (element) => (element.id === 'demo-canvas' ? { kind: 'demo-canvas' } : { kind: 'unsupported', label: 'Canvas animation' }));
   // The demo lesson's player is its button's whole row; the app draws it.
   body.querySelectorAll('[id="demo-audio-play"]').forEach((button) => button.parentElement?.replaceWith(placeholder({ kind: 'demo-audio' })));
 

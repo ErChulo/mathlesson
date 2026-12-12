@@ -96,3 +96,10 @@ describe('demo audio', () => {
     expect(fragment.querySelector('.callout [data-ml-slot]')).not.toBeNull();
   });
 });
+
+describe('demo canvas', () => {
+  it('draws the demo lesson canvas, and no other canvas', () => {
+    expect(prepareSection('<canvas id="demo-canvas"></canvas>', 'demo').slots).toEqual([{ kind: 'demo-canvas' }]);
+    expect(prepareSection('<canvas id="mine"></canvas>', '').slots).toEqual([{ kind: 'unsupported', label: 'Canvas animation' }]);
+  });
+});

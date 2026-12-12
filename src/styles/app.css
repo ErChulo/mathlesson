@@ -825,3 +825,15 @@ select:focus-visible {
   flex: 1;
   min-width: 0;
 }
+
+.demo-canvas {
+  display: grid;
+  gap: var(--space-stack-sm);
+  justify-items: start;
+  margin-block: var(--space-stack-md);
+}
+
+.demo-canvas canvas {
+  border-radius: var(--radius-sm);
+  width: 100%;
+}

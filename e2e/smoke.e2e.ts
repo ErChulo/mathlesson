@@ -149,6 +149,21 @@ for (const target of targetIds) {
       await expect(page.getByText('0.0 / 3.0 s')).toBeVisible();
     });
 
+    test('demo canvas moves until paused', async ({ page }) => {
+      await openApp(page, target);
+      await openNavigation(page);
+      await page.getByRole('button', { name: /Audio & Video/ }).click();
+      const canvas = page.getByRole('img', { name: /two moving waves/ });
+      const frame = () => canvas.evaluate((element) => (element as HTMLCanvasElement).toDataURL());
+      const first = await frame();
+      await expect.poll(frame).not.toBe(first);
+
+      await page.getByRole('button', { name: 'Pause animation' }).click();
+      const paused = await frame();
+      await page.waitForTimeout(200);
+      expect(await frame()).toBe(paused);
+    });
+
     test('theme toggle switches and persists', async ({ page }) => {
       await openApp(page, target);
       const html = page.locator('html');
