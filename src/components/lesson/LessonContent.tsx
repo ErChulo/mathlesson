@@ -10,6 +10,8 @@ const PlotlyBlock = lazy(() => import('../renderers/PlotlyBlock').then((m) => ({
 
 const ExerciseBlock = lazy(() => import('./ExerciseBlock').then((m) => ({ default: m.ExerciseBlock })));
 
+const GeometryBlock = lazy(() => import('./GeometryBlock').then((m) => ({ default: m.GeometryBlock })));
+
 type LessonContentProps = {
   content: string;
   figures: LessonFigures;
@@ -86,6 +88,9 @@ function SlotView({
   }
   if (slot.kind === 'plot') {
     return <PlotlyBlock layoutKey={layoutKey} lessonId={lessonId} sectionId={sectionId} source={slot.source} theme={theme} />;
+  }
+  if (slot.kind === 'board') {
+    return <GeometryBlock {...slot} sourceId={`board-${lessonId}-${sectionId}-${index}`} lessonId={lessonId} sectionId={sectionId} theme={theme} />;
   }
   if (slot.kind === 'exercise') {
     return <ExerciseBlock exercise={slot.exercise} sourceId={`exercise-${lessonId}-${sectionId}-${index}`} lessonId={lessonId} sectionId={sectionId} />;

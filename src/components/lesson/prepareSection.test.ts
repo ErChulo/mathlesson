@@ -62,3 +62,21 @@ describe('prepareSection', () => {
     }
   });
 });
+
+describe('geometry boards', () => {
+  const slotsOf = (html: string) => prepareSection(html, {}).slots;
+
+  it('draws a named app board', () => {
+    expect(slotsOf('<div class="jsx-wrap" data-init="derivativeBoard" data-title="Tangent" style="height:340px;"></div>')).toEqual([
+      { kind: 'board', board: 'derivativeBoard', title: 'Tangent', height: 340 },
+    ]);
+  });
+
+  it.each([
+    ['an unknown initializer', '<div class="jsx-wrap" data-init="mine" data-title="T"></div>'],
+    ['an inherited name', '<div class="jsx-wrap" data-init="constructor" data-title="T"></div>'],
+    ['inline code, which v4.9.22 ran', '<div class="jsx-wrap" data-init="derivativeBoard" data-title="T"><script type="text/jsxgraph">alert(1)</script></div>'],
+  ])('does not draw %s', (_, html) => {
+    expect(slotsOf(html)).toEqual([{ kind: 'unsupported', label: 'Geometry board: T' }]);
+  });
+});

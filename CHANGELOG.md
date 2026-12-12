@@ -11,13 +11,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Lesson loader for `mathlesson.lesson.v1` (`src/lessons/`, gate M1): defaults, block classification with an `html-fallback` for unknown markup, unknown properties kept, and the four built-in lessons as data.
-- Lesson player (gate M2): the app shows the built-in lessons with section navigation, visited and done marks, notes, a table of contents, typeset math, Mermaid diagrams, the built-in charts and tables, and per-lesson memory under new `mlr_` keys. Lesson HTML is sanitized before it is shown (`src/security/sanitizeLesson.test.ts`). Geometry boards and interactive explorations are not available yet; the page says so where they would be. Lesson audio is not played.
+- Lesson player (gate M2): the app shows the built-in lessons with section navigation, visited and done marks, notes, a table of contents, typeset math, Mermaid diagrams, the built-in charts and tables, and per-lesson memory under new `mlr_` keys. Lesson HTML is sanitized before it is shown (`src/security/sanitizeLesson.test.ts`). Interactive explorations are not available yet; the page says so where they would be. Lesson audio is not played.
 
 - Answer checker (gate M3, `src/quiz/`, ADR-0019). 
 
 - Math answer field and on-screen keyboard (gate M4, MathLive, ADR-0020), and the two inline exercises of the demo lesson, graded by the M3 checker. Not tried on a real iPhone.
 
 - Quiz (gate M5): multiple choice, true or false, math and free response, with feedback, hints, score and reset. Answers are saved per lesson under `mlr_quiz_` keys, including math answers, which v4.9.22 did not save.
+
+- The two geometry boards of the demo lesson (gate M6, JSXGraph, ADR-0021). Inline board code in a lesson is not run.
 
 ### Removed
 

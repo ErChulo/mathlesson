@@ -25,13 +25,17 @@
       "mathlive": {
         "maxBytes": 861184,
         "maxGzipBytes": 239616
+      },
+      "jsxgraph": {
+        "maxBytes": 1045504,
+        "maxGzipBytes": 272384
       }
     },
     "initialGzipBytes": 93184
   },
   "offline": {
-    "totalBytes": 7595008,
-    "totalGzipBytes": 2725888
+    "totalBytes": 9433088,
+    "totalGzipBytes": 3123200
   },
   "runtime": {
     "firstHeadingMedianMs": 1900
@@ -197,6 +201,34 @@
       "from": 2448384,
       "to": 2725888,
       "reason": "Provisional (M4, ADR-0020): MathLive 0.111.4, build + 5%, rounded up to the next KiB; CI measured the same result."
+    },
+    {
+      "date": "2026-12-12",
+      "key": "web.chunks.jsxgraph.maxBytes",
+      "from": null,
+      "to": 1045504,
+      "reason": "Provisional (M6, ADR-0021): JSXGraph 1.14.4, local build + 5%, rounded up to the next KiB; to be replaced from CI."
+    },
+    {
+      "date": "2026-12-12",
+      "key": "web.chunks.jsxgraph.maxGzipBytes",
+      "from": null,
+      "to": 272384,
+      "reason": "Provisional (M6, ADR-0021): JSXGraph 1.14.4, local build + 5%, rounded up to the next KiB; to be replaced from CI."
+    },
+    {
+      "date": "2026-12-12",
+      "key": "offline.totalBytes",
+      "from": 7595008,
+      "to": 9433088,
+      "reason": "Provisional (M6, ADR-0021): JSXGraph 1.14.4, local build + 5%, rounded up to the next KiB; to be replaced from CI."
+    },
+    {
+      "date": "2026-12-12",
+      "key": "offline.totalGzipBytes",
+      "from": 2725888,
+      "to": 3123200,
+      "reason": "Provisional (M6, ADR-0021): JSXGraph 1.14.4, local build + 5%, rounded up to the next KiB; to be replaced from CI."
     }
   ]
 }
