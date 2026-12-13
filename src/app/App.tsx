@@ -18,6 +18,7 @@ import {
 } from './persistence';
 import { storageKeys } from './storageKeys';
 import { advancedPanels, type AdvancedPanel } from './advancedPanels';
+import { studentLessons } from './student';
 import { builtinLessons } from '../lessons/builtin';
 import { isImportedList, type ImportedLesson } from '../lessons/importedLessons';
 import type { Lesson, LessonSection } from '../lessons/types';
@@ -58,11 +59,15 @@ function isAdvancedOpenValue(value: string): boolean {
 
 export function App() {
   const [imported, setImported] = usePersistentJsonState(storageKeys.imported, noImports, isImportedList);
-  const lessons = useMemo(() => ({ ...builtinLessons, ...Object.fromEntries(imported.map((entry) => [entry.key, entry.lesson])) }), [imported]);
+  const [student] = useState(studentLessons);
+  const lessons = useMemo(
+    () => student ?? { ...builtinLessons, ...Object.fromEntries(imported.map((entry) => [entry.key, entry.lesson])) },
+    [imported, student],
+  );
   const isKnownLessonKey = useCallback((value: unknown): value is string => typeof value === 'string' && Object.hasOwn(lessons, value), [lessons]);
   const [selectedKey, setLessonKey] = usePersistentJsonState(storageKeys.lesson, firstLessonKey, isKnownLessonKey);
   // A removed lesson leaves its key selected until something else is chosen.
-  const lessonKey = isKnownLessonKey(selectedKey) ? selectedKey : firstLessonKey;
+  const lessonKey = isKnownLessonKey(selectedKey) ? selectedKey : Object.keys(lessons)[0];
   const lesson = lessons[lessonKey];
   // An exported built-in lesson says whose charts and tables it uses.
   const figuresKey = Object.hasOwn(builtinLessons, lessonKey) ? lessonKey : String(lesson.figuresFrom ?? '');
@@ -256,33 +261,37 @@ export function App() {
           </span>
         </div>
 
-        <label className="field-label" htmlFor="lesson-select">
-          Lesson
-        </label>
-        <select
-          id="lesson-select"
-          value={lessonKey}
-          onChange={(event) => selectLesson(event.target.value)}
-        >
-          {Object.entries(lessons).map(([key, { title }]) => (
-            <option key={key} value={key}>
-              {title}
-            </option>
-          ))}
-        </select>
-        <Suspense fallback={null}>
-          <LessonFiles
-            lessonKey={lessonKey}
-            lesson={lesson}
-            imported={imported}
-            onChange={(next, show) => {
-              setImported(next);
-              // Not selectLesson: it does not know the new lesson until the next render, and it closes
-              // the phone menu, which holds the import result.
-              setLessonKey(show ?? firstLessonKey);
-            }}
-          />
-        </Suspense>
+        {student ? null : (
+          <>
+            <label className="field-label" htmlFor="lesson-select">
+              Lesson
+            </label>
+            <select
+              id="lesson-select"
+              value={lessonKey}
+              onChange={(event) => selectLesson(event.target.value)}
+            >
+              {Object.entries(lessons).map(([key, { title }]) => (
+                <option key={key} value={key}>
+                  {title}
+                </option>
+              ))}
+            </select>
+            <Suspense fallback={null}>
+              <LessonFiles
+                lessonKey={lessonKey}
+                lesson={lesson}
+                imported={imported}
+                onChange={(next, show) => {
+                  setImported(next);
+                  // Not selectLesson: it does not know the new lesson until the next render, and it closes
+                  // the phone menu, which holds the import result.
+                  setLessonKey(show ?? firstLessonKey);
+                }}
+              />
+            </Suspense>
+          </>
+        )}
 
         <SectionNav sections={lesson.sections} activeId={activePanelId} visited={visited} done={done} onSelect={activatePanel} />
         <p className="progress-label">
@@ -304,25 +313,29 @@ export function App() {
           ) : null}
         </div>
 
-        <div className="nav-separator" />
+        {student ? null : (
+          <>
+            <div className="nav-separator" />
 
-        <button className="nav-disclosure" type="button" onClick={toggleAdvancedOpen} aria-expanded={advancedOpen}>
-          Advanced panels
-        </button>
-        {advancedOpen ? (
-          <nav className="nav-group" aria-label="Advanced panels">
-            {advancedPanels.map((panel) => (
-              <button
-                key={panel.id}
-                className={panel.id === activePanelId ? 'nav-item active' : 'nav-item'}
-                type="button"
-                onClick={() => activatePanel(panel.id)}
-              >
-                <span>{panel.label}</span>
-              </button>
-            ))}
-          </nav>
-        ) : null}
+            <button className="nav-disclosure" type="button" onClick={toggleAdvancedOpen} aria-expanded={advancedOpen}>
+              Advanced panels
+            </button>
+            {advancedOpen ? (
+              <nav className="nav-group" aria-label="Advanced panels">
+                {advancedPanels.map((panel) => (
+                  <button
+                    key={panel.id}
+                    className={panel.id === activePanelId ? 'nav-item active' : 'nav-item'}
+                    type="button"
+                    onClick={() => activatePanel(panel.id)}
+                  >
+                    <span>{panel.label}</span>
+                  </button>
+                ))}
+              </nav>
+            ) : null}
+          </>
+        )}
       </aside>
 
       {mobileSidebarOpen ? (

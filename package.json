@@ -11,7 +11,7 @@
     "dev": "vite",
     "build": "tsc -p tsconfig.json && npm run build:web && npm run build:offline",
     "build:web": "vite build",
-    "build:offline": "vite build --mode offline",
+    "build:offline": "vite build --mode offline && node tools/build/offline-app.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.e2e.json --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",

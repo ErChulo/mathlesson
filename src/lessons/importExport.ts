@@ -55,16 +55,20 @@ export function exportPayload(lesson: Lesson, { key, builtIn }: { key: string; b
   };
 }
 
-export const exportFilename = (title: string) => `${(title || 'lesson').replace(/[^a-z0-9]/gi, '_')}.json`;
+export const filenameStem = (title: string) => (title || 'lesson').replace(/[^a-z0-9]/gi, '_');
+export const exportFilename = (title: string) => `${filenameStem(title)}.json`;
 
-export function downloadLesson(lesson: Lesson, origin: { key: string; builtIn: boolean }) {
-  const blob = new Blob([JSON.stringify(exportPayload(lesson, origin), null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
+export function downloadFile(content: string, type: string, name: string) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = exportFilename(lesson.title);
+  link.download = name;
   link.click();
   URL.revokeObjectURL(url);
+}
+
+export function downloadLesson(lesson: Lesson, origin: { key: string; builtIn: boolean }) {
+  downloadFile(JSON.stringify(exportPayload(lesson, origin), null, 2), 'application/json', exportFilename(lesson.title));
 }
 
 function readText(file: File): Promise<string> {

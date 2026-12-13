@@ -11,7 +11,7 @@ Confirmed by the user on 2026-12-12: migrate everything. One gate is one branch 
 | M8b | Insert toolbar and block editing (workspace and structured workbench) | AUTH-007, AUTH-008 | Done |
 | M8c | Authoring guide, prompt library, lesson planner and diagnostics | AUTH-009 | Done |
 | M9 | Print and print/PDF planner | EXP-006 | Done |
-| M10 | Student standalone export | EXP-003, EXP-004 | |
+| M10 | Student standalone export | EXP-003, EXP-004 | Done |
 | M11 | Reveal export and planner | EXP-005 | |
 
 ## Decided not to carry over
