@@ -50,13 +50,22 @@ Status: **Present**, **Different** (there, but not the same way), **Missing** (n
 | Editor window: reset and maximize | The editor is a page, not a window |
 | Authoring prompt v1.5 | Prompt v1.6 |
 
+### Still different
+
+- Placement and naming: narration player above the section, not a top-bar pill; "Menu" and "Import lesson"; "Edit whole section" and "Edit by block"; the editor is a page, not a window with reset and maximize.
+- Plans are built as soon as a panel opens, so there is no "Scan Active Lesson".
+- One slide per quiz question, not one slide for all.
+- The lesson generator prompt is v1.6: v1.5 asks for lesson JavaScript, which does not run.
+- A block record is applied to the section at once; there is no separate "Rebuild Section HTML".
+- The usage statistics leave out typed text and file names.
+
 ## Dropped
 
 | Legacy control | Decision |
 | --- | --- |
 | Rotate-your-phone hint and "Dismiss" | `remaining-features.md` |
-| Stress Test Runner: copy and clear log | `remaining-features.md` |
-| Development assets: roadmap copy, download, preview | `remaining-features.md` (the prompt is in the Authoring guide) |
+| Stress Test Runner: copy and clear log | `remaining-features.md`. **Added after all, after v0.4.0-rc.4** |
+| Development assets: roadmap copy, download, preview | `remaining-features.md` (the prompt is in the Authoring guide). **Added after all, after v0.4.0-rc.4** |
 | Insert "Arquero" table | ADR-0010: lesson JavaScript does not run |
 
 ## Present

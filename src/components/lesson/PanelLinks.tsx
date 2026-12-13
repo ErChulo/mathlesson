@@ -4,6 +4,7 @@ const LINKS: Record<string, string[]> = {
   editor: ['planner', 'print-export', 'guide'],
   planner: ['editor', 'print-export'],
   guide: ['editor'],
+  'dev-assets': ['guide'],
   'print-export': ['editor', 'planner', 'guide'],
 };
 

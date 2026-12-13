@@ -19,8 +19,9 @@ Confirmed by the user on 2026-12-12: migrate everything. One gate is one branch 
 | Legacy feature | Why |
 | --- | --- |
 | Rotate-your-phone hint (MOB-004) | The user asked for it only if the math keyboard could not work upright. It can. |
-| Stress Test Runner, development assets | Tools for developing the old file; automated tests replace them. |
 | Running lesson JavaScript | ADR-0010. |
+
+The Stress Test Runner and development assets were first left out, then added on 2026-12-13 at the user's request.
 
 Lesson export is JSON (AUTH-003 to AUTH-006, EXP-001, EXP-002: done).
 

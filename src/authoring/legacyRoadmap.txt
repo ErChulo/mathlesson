@@ -1,0 +1,30 @@
+# MathLesson Roadmap — v4.9.16 JSXGraph Mobile Layout Hotfix
+
+## Current status
+- Current app version: `mathlesson.v4.9.22.html`.
+- Baseline: `mathlesson.v4.9.11.html`.
+- Scope: narrow JSXGraph layout recovery after the cellphone/mobile dimension pass.
+
+## v4.9.16 scope
+
+- Keep `v4.9.11` contextual mobile LaTeX input behavior intact.
+- Keep Mermaid autostart prevention intact.
+- Add JSXGraph mobile layout hardening for `.jsx-wrap`, `.jsx-board-wrap`, and `.jxgbox`.
+- Measure JSXGraph boards from the parent wrapper first instead of the stale internal board rectangle.
+- Use mobile-safe finite board heights in narrow/touch layouts.
+- Reflow active JSXGraph boards after resize, orientation change, visual viewport changes, panel navigation, and ResizeObserver events.
+- Apply the same defensive layout behavior to student exports.
+
+## v4.9.0 scope
+- Integrate CodeMirror for section HTML/LaTeX and code-block editing.
+- Make the Lesson Editor behave like a full authoring workspace instead of a cramped modal.
+- Make the selected lesson and selected section visually explicit.
+- Improve table/code editing readability.
+- Add visible duplicate-import notices.
+- Improve Mermaid large-diagram readability with scroll/pan behavior instead of destructive shrink-to-fit behavior.
+- Clarify that mixed portrait/landscape PDF output is browser-limited and should be handled by explicit print passes.
+
+## Deferred
+- Vite migration remains deferred.
+- PowerPoint export remains deferred.
+- Further CodeMirror specialization, linting, formatting, and multi-file project authoring can follow after this version is tested.
