@@ -48,14 +48,15 @@ Status: **Present**, **Different** (there, but not the same way), **Missing** (n
 | Export diagnostics pop-up, and a diagnostics slide in the deck | "Slide plan by section" and "Print advice by section"; nothing added to the deck. **Added: list after a download, and the slide, after v0.4.0-rc.4** |
 | All quiz questions on one slide | One slide per question |
 | Editor window: reset and maximize | The editor is a page, not a window |
-| Authoring prompt v1.5 | Prompt v1.6 |
+| Authoring prompt v1.5 | Prompt v1.7 |
 
 ### Still different
 
 - Placement and naming: narration player above the section, not a top-bar pill; "Menu" and "Import lesson"; "Edit whole section" and "Edit by block"; the editor is a page, not a window with reset and maximize.
 - Plans are built as soon as a panel opens, so there is no "Scan Active Lesson".
 - One slide per quiz question, not one slide for all.
-- The lesson generator prompt is v1.6: v1.5 asks for lesson JavaScript, which does not run.
+- The lesson generator prompt is v1.7: v1.5 asks for lesson JavaScript, which does not run.
+- Arquero table scripts support the verbs listed in ADR-0031, not the whole Arquero library.
 - A block record is applied to the section at once; there is no separate "Rebuild Section HTML".
 - The usage statistics leave out typed text and file names.
 
@@ -66,7 +67,6 @@ Status: **Present**, **Different** (there, but not the same way), **Missing** (n
 | Rotate-your-phone hint and "Dismiss" | `remaining-features.md` |
 | Stress Test Runner: copy and clear log | `remaining-features.md`. **Added after all, after v0.4.0-rc.4** |
 | Development assets: roadmap copy, download, preview | `remaining-features.md` (the prompt is in the Authoring guide). **Added after all, after v0.4.0-rc.4** |
-| Insert "Arquero" table | ADR-0010: lesson JavaScript does not run |
 
 ## Present
 
@@ -78,7 +78,7 @@ Status: **Present**, **Different** (there, but not the same way), **Missing** (n
 | Calculator | Input, operation, variable, substitutions, run, clear, five examples, four insert buttons |
 | Statistics | Operation, distribution, parameters, data, run, clear, five examples, insert statistics block, insert result callout |
 | Editor | Title, pick a lesson, new, save, preview, delete; add, move and delete sections and questions; question type, stem, options, correct answer, numeric, hint, feedback; narration address and label |
-| Editor inserts | Seven callouts, display math, five grids, 2D and 3D plot, exercise, Mermaid, JSXGraph, video, statistics (from the Statistics panel), page break, slide break, keep together, allow split, graph page, landscape, SVG |
+| Editor inserts | Seven callouts, Arquero table, display math, five grids, 2D and 3D plot, exercise, Mermaid, JSXGraph, video, statistics (from the Statistics panel), page break, slide break, keep together, allow split, graph page, landscape, SVG |
 | Files | Import lesson, export lesson and export draft, delete imported lesson, clear saved data |
 | Print and export | Print preset (portrait, landscape, compact), print, advice by section, student copy, slide deck, slide plan |
 | Guide and planner | Copy and download the prompt, open the full prompt, lesson plan by section |

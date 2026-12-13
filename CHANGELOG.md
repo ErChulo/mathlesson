@@ -4,6 +4,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Arquero tables: `text/arquero` blocks and a lesson's `tables` functions are drawn in the player, student copy, slides and print view. The app reads the script and computes the table itself, so no lesson code runs ([ADR-0031](docs/architecture/adr/adr-0031-table-scripts.md)).
+- "Arquero table" in the editor's Insert list, with editing, validation and an example among the code blocks.
+- Lesson generator prompt v1.7 describes the Arquero block.
+
+### Changed
+
+- The demo lesson's table shows two decimals and the old caption, as v4.9.22 does.
+- Tables keep words and numbers whole and use smaller text on a phone.
+
 ## [0.4.0-rc.5] - 2026-12-13
 
 Seventh release candidate for testing. The controls that the [control inventory](docs/migration/control-inventory.md) found missing have been added; that document lists what is still different. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.

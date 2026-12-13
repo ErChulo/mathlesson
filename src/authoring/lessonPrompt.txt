@@ -1,14 +1,14 @@
-TITLE: MathLesson JSON Lesson Generator Prompt — v1.6
+TITLE: MathLesson JSON Lesson Generator Prompt — v1.7
 
 PROMPT VERSION CONTROL
-- Prompt artifact: prompt-for-JSON-lesson-v1.6.txt
-- Prompt version: v1.6
-- Status: v1.6 prompt update for an app that runs no lesson JavaScript
+- Prompt artifact: prompt-for-JSON-lesson-v1.7.txt
+- Prompt version: v1.7
+- Status: v1.7 prompt update for an app that runs no lesson JavaScript
 - Intended app baseline: mathlesson.v4.9.22 or later compatible builds
 - Future changes should increment the prompt version, for example v1.3, v1.4, v2.0.
 
-VERSION v1.6 CHANGE NOTES
-- Lessons run no JavaScript. Do not write plot functions, scripts or event handlers. Interactive plots are exploration widgets (pattern 8).
+VERSION v1.7 CHANGE NOTES
+- Lessons run no JavaScript. Do not write plot functions, scripts or event handlers. Interactive plots are exploration widgets (pattern 8). The one script-like block is the Arquero table (pattern 9), which the app reads and computes itself.
 
 VERSION v1.5 CHANGE NOTES
 - For inline exercise widgets, use `data-answer` for the canonical expected answer and `data-alt-answers` for mathematically equivalent alternatives when likely student answers differ by sign convention, algebraic form, or wording. Separate alternatives with `||`.
@@ -200,7 +200,7 @@ Output exactly one valid JSON object with this top-level structure:
 Top-level requirements:
 - `sections` must contain the full lesson body.
 - `quiz` must contain the formal final assessment.
-- Do not include `plots`, scripts or event handlers: this app runs no lesson JavaScript.
+- Do not include `plots`, event handlers or any script but an Arquero table block (pattern 9): this app runs no lesson JavaScript.
 - `lessonKey` must be lowercase, URL-safe, and unique enough.
 - Every section `id` must be lowercase, URL-safe, and unique.
 - Every `content` value must be one JSON string.
@@ -301,6 +301,22 @@ Exploration rules:
 - `data-fn` is one arithmetic expression: `(x,p) => ...`, or `(x,y,p) => ...` with `data-explore="3d"` and `data-yrange`.
 - Use only numbers, + - * / **, `Math.` functions (sin, cos, tan, asin, acos, atan, exp, sqrt, log, log10, PI, E) and `p.` followed by a parameter id.
 - Use at most 8 parameters.
+
+9. Tables computed from data (Arquero):
+<div class="aq-wrap" data-aq-title="Average by group">
+  <script type="text/arquero">
+const raw = [{group:"A", value:10}, {group:"A", value:14}, {group:"B", value:20}];
+const tbl = aq.from(raw)
+  .groupby("group")
+  .rollup({ avg_value: d => aq.op.mean(d.value) })
+  .orderby("group");
+return renderAqTable(tbl, "Average by group");
+  </script>
+</div>
+Arquero rules:
+- The app reads the code and computes the table. It does not run it, so only this subset works: aq.from, aq.table, filter, derive, select, rename, groupby, ungroup, rollup, orderby, aq.desc, slice, count, dedupe, join, join_left, aq.op aggregates, Math, loops and list methods.
+- End with return renderAqTable(tbl, "Title").
+- Inside the JSON string, escape the quotes and line breaks.
 
 ============================================================
 HINTS, FEEDBACK, AND RENDERED MATH POLICY

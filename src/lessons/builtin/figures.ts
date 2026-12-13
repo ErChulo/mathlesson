@@ -108,9 +108,10 @@ function examTable(): LessonTable {
     const group = raw.filter((r) => r.dept === dept);
     const scores = group.map((r) => r.score);
     const total = (values: number[]) => values.reduce((a, b) => a + b, 0);
-    return [dept, total(group.map((r) => r.students)), total(scores) / scores.length, Math.max(...scores)].map(String);
+    const figures = [total(group.map((r) => r.students)), total(scores) / scores.length, Math.max(...scores)];
+    return [dept, ...figures.map((figure) => figure.toFixed(2))];
   });
-  return { caption: 'Exam Results by Department — group-by', columns: ['dept', 'n', 'avg_score', 'max_score'], rows };
+  return { caption: 'Exam Results by Department — Arquero Group-by', columns: ['dept', 'n', 'avg_score', 'max_score'], rows };
 }
 
 function mortalityTable(): LessonTable {

@@ -51,6 +51,7 @@ export default function DeckPage({ lesson }: { lesson: Lesson }) {
                   <LessonContent
                     content={html}
                     figuresKey={String(lesson.figuresFrom ?? '')}
+                    tables={lesson.tables}
                     lessonId="deck"
                     sectionId={`slide-${i}`}
                     theme="dark"

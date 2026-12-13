@@ -38,8 +38,8 @@
     "initialGzipBytes": 93184
   },
   "offline": {
-    "totalBytes": 10166272,
-    "totalGzipBytes": 3338240
+    "totalBytes": 10734592,
+    "totalGzipBytes": 3499008
   },
   "runtime": {
     "firstHeadingMedianMs": 1900
@@ -261,6 +261,20 @@
       "from": 3123200,
       "to": 3338240,
       "reason": "L5, ADR-0023: Nerdamer 2.1.0 for the calculator, build + 5%, rounded up to the next KiB."
+    },
+    {
+      "date": "2026-12-13",
+      "key": "offline.totalBytes",
+      "from": 10166272,
+      "to": 10734592,
+      "reason": "ADR-0031: acorn 8.19.2 and the table script interpreter, so Arquero blocks work without running lesson code, build + 5%, rounded up to the next KiB."
+    },
+    {
+      "date": "2026-12-13",
+      "key": "offline.totalGzipBytes",
+      "from": 3338240,
+      "to": 3499008,
+      "reason": "ADR-0031: acorn 8.19.2 and the table script interpreter, so Arquero blocks work without running lesson code, build + 5%, rounded up to the next KiB."
     }
   ]
 }

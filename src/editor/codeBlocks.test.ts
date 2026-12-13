@@ -43,14 +43,26 @@ describe('code blocks (v4.9.22 Code Blocks tab)', () => {
     ['plotly', '<div data-explore="2d" data-fn="(x,p) => fetch(x)" data-params="[]"></div>', false],
     ['jsxgraph', '<div class="jxgbox" data-init="circleTheoremBoard"></div>', true],
     ['jsxgraph', '<div class="jxgbox" data-init="mine"></div>', false],
-    ['arquero', '<div class="aq-wrap"></div>', false],
+    ['arquero', 'return renderAqTable(aq.table({x:[1]}))', true],
+    ['arquero', 'const x = 1;', false],
+    ['arquero', 'return fetch("x")', false],
     ['manim', '<div class="manim-slot"></div>', false],
     ['manim', '<div class="manim-slot"><video src="a.mp4"></video></div>', true],
     ['svg', '<svg viewBox="0 0 1 1"></svg>', true],
     ['svg', '', false],
   ])('validates %s %j as %s', (type, code, ok) => expect(validateCode(type, code).ok).toBe(ok));
 
-  it.each<CodeType>(['mermaid', 'plotly', 'jsxgraph', 'manim', 'svg'])('offers an example of %s that validates', (type) => {
+  it.each<CodeType>(['mermaid', 'plotly', 'jsxgraph', 'arquero', 'manim', 'svg'])('offers an example of %s that validates', (type) => {
     expect(validateCode(type, codeExample(type))).toMatchObject({ ok: true });
+  });
+
+  it('edits only the script of an Arquero block', () => {
+    const content = '<div class="aq-wrap" data-aq-title="T"><script type="text/arquero">return 1;</script></div>';
+    const [block] = findCodeBlocks([section(content)]);
+    expect(block.code).toBe('return 1;');
+    const next = replaceBlock(content, block, 'return "<p>a</p>";');
+    expect(findCodeBlocks([section(next)])[0].code).toBe('return "<p>a</p>";');
+    expect(next).toContain('data-aq-title="T"');
+    expect(() => replaceBlock(content, block, 'return "</script><p>out</p>";')).toThrow('</script');
   });
 });

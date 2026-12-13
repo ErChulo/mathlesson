@@ -417,6 +417,7 @@ export function App() {
                 key={`${lessonKey}:${activeSection.id}`}
                 content={activeSection.content}
                 figuresKey={figuresKey}
+                tables={lesson.tables}
                 lessonId={lessonKey}
                 sectionId={activeSection.id}
                 theme={theme}

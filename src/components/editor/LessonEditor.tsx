@@ -238,6 +238,7 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
           key={section.id}
           content={preview}
           figuresKey={String(draft.lesson.figuresFrom ?? '')}
+          tables={draft.lesson.tables}
           lessonId="editor-preview"
           sectionId={section.id}
           theme={theme}

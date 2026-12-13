@@ -4,7 +4,7 @@ import type { Lesson } from '../lessons/types';
 const TOOLS = [
   { label: 'KaTeX', selector: '.math-display, .katex, .katex-display', slides: 'rendered in deck', print: 'avoid-break for displays' },
   { label: 'Plotly / Explore', selector: '[data-plot], .explore-widget', slides: 'dedicated slide recommended', print: 'avoid-break' },
-  { label: 'Arquero', selector: '.aq-wrap, .aq-body', slides: 'not drawn: lessons run no JavaScript', print: 'allow-break for long tables' },
+  { label: 'Arquero', selector: '.aq-wrap, .aq-body', slides: 'split large tables', print: 'allow-break for long tables' },
   { label: 'Mermaid', selector: 'pre.mermaid, .mermaid-wrap', slides: 'dedicated slide recommended', print: 'avoid-break' },
   { label: 'JSXGraph', selector: '.jsx-wrap, .jxgbox', slides: 'dedicated slide recommended', print: 'avoid-break' },
   { label: 'Statistics / Probability', selector: '.stat-block, .stat-plot', slides: 'split dense outputs', print: 'avoid-break' },
