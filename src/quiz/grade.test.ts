@@ -50,6 +50,49 @@ describe('equivalent: the same value or function', () => {
   });
 });
 
+describe('answers v4.9.22 accepted (compared side by side on 2026-12-13)', () => {
+  it.each([
+    ['(1, 2)', '(1,2)'],
+    ['1,2', '(1,2)'],
+    ['(1,4/2)', '(1,2)'],
+    ['\\left(1,2\\right)', '(1,2)'],
+    ['\\lbrace1,2\\rbrace', '\\{1,2\\}'],
+    ['\\{2,1\\}', '\\{1,2\\}'],
+    ['\\left\\lbrack0,1\\right\\rbrack', '[0,1]'],
+    ['2<x', 'x>2'],
+    ['x\\gt2', 'x>2'],
+    ['x\\geq 2', 'x\\ge2'],
+    ['+\\infty', '\\infty'],
+    ['\\imaginaryI', 'i'],
+    ['1\\,000', '10^{3}'],
+    ['1{,}000', '1000'],
+    ['1e3', '10^{3}'],
+    ['50\\%', '\\frac{1}{2}'],
+    ['\\log_{10}10', '1'],
+    ['\\log_2 8', '3'],
+    ['\\log_{2}\\left(8\\right)', '3'],
+    ['\\binom{3}{1}', '3'],
+    ['boundary.', 'boundary'],
+    ['\\text{boundary}', 'boundary'],
+    ['\\mathrm{decreasing}', 'decreasing'],
+  ])('%s is accepted for %s', (input, expected) => expect(equivalent(input, expected)).toBe(true));
+
+  it.each([
+    ['1\\,000', '0'],
+    ['(2,1)', '(1,2)'],
+    ['(0,1)', '[0,1]'],
+    ['1,2', '[1,2]'],
+    ['\\{1,1\\}', '\\{1,2\\}'],
+    ['\\{1\\}', '\\{1,2\\}'],
+    ['x<2', 'x>2'],
+    ['x\\ge2', 'x>2'],
+    ['-\\infty', '\\infty'],
+    ['\\log_2 8', '\\log 8'],
+    ['1 2', '12'],
+    ['2e', '2'],
+  ])('%s is still rejected for %s', (input, expected) => expect(equivalent(input, expected)).toBe(false));
+});
+
 describe('gradeMath (legacy gradeMath)', () => {
   const answers = Object.values(builtinLessons).flatMap((lesson) => lesson.quiz.filter((q) => q.type === 'math'));
 

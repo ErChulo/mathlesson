@@ -85,3 +85,7 @@ No video playback, and nothing here was checked on a real phone.
 | Printing | EXP-006 | unit, `print.e2e.ts` | ADR-0028 |
 | Student copy | EXP-003, EXP-004 | unit, `student.e2e.ts` (Chromium phone emulation, no real iPhone) | ADR-0029 |
 | Slide deck | EXP-005 | unit, `deck.e2e.ts` | ADR-0030 |
+
+## Added after v0.4.0-rc.2: answer checking side by side
+
+`tools/parity/compare-grading.mjs` ran the v4.9.22 checker and the current one on 126 answers (2026-12-13). What still differs is listed in ADR-0019. It covers typed text, not the math keyboard on a device, and not feedback styling.
