@@ -1,0 +1,46 @@
+import { pathToFileURL } from 'node:url';
+import AxeBuilder from '@axe-core/playwright';
+import { expect, openApp, openNavigation, targetIds, test } from './support/fixtures';
+
+for (const target of targetIds) {
+  test(`slide deck ${target}: one offline file whose slides draw as they are shown`, async ({ page, guard, isMobile }, testInfo) => {
+    test.setTimeout(150_000);
+    await openApp(page, target);
+    await openNavigation(page);
+    await page.getByRole('button', { name: 'Advanced panels' }).click();
+    await openNavigation(page);
+    await page.getByRole('button', { name: 'Print and Exports' }).click();
+    const download = page.waitForEvent('download', { timeout: 60_000 });
+    await page.getByRole('button', { name: 'Download slide deck' }).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toBe('Framework_Demo_slides.html');
+    const path = testInfo.outputPath('slides.html');
+    await file.saveAs(path);
+    const before = guard.requests.length;
+    await page.goto(pathToFileURL(path).href);
+
+    const current = page.locator('.reveal .slides > section.present');
+    await expect(current.getByRole('heading', { name: 'Framework Demo' })).toBeVisible();
+    const total = await page.locator('.reveal .slides > section').count();
+    // Readable: the text of a slide stands out from what is behind it.
+    await page.keyboard.press('ArrowRight');
+    await expect(current.getByRole('heading', { name: 'Callout Types' })).toBeVisible();
+    const scan = await new AxeBuilder({ page }).include('.reveal .slides > section.present').withRules(['color-contrast']).analyze();
+    expect(scan.violations.flatMap((violation) => violation.nodes.map((node) => node.failureSummary))).toEqual([]);
+    expect(total).toBeGreaterThan(8);
+    await expect(async () => {
+      await page.keyboard.press('ArrowRight');
+      await expect(current.locator('.js-plotly-plot')).toBeVisible({ timeout: 700 });
+    }).toPass({ timeout: 60_000 });
+    // The chart is drawn at the size of the slide, inside the window.
+    const box = (await current.locator('.js-plotly-plot').boundingBox())!;
+    const width = page.viewportSize()!.width;
+    expect(box.width).toBeGreaterThan(width / 3);
+    expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
+    await testInfo.attach(`slide-${isMobile ? 'phone' : 'desktop'}.png`, { body: await page.screenshot(), contentType: 'image/png' });
+
+    for (let i = 0; i < total; i += 1) await page.keyboard.press('ArrowRight');
+    await expect(current.getByRole('heading', { name: /Question \d/ })).toBeVisible();
+    expect(guard.requests.slice(before).filter((url) => !url.startsWith('data:') && !url.startsWith('blob:') && !url.includes('slides.html'))).toEqual([]);
+  });
+}

@@ -10,7 +10,7 @@ const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;
  * build put in the page is taken; whatever is on screen is left behind. `content` comes before
  * `http-equiv` so the build's CSP check does not read this template as a second policy.
  */
-export function buildStudentPage(app: Document, lesson: Lesson): string {
+export function buildStudentPage(app: Document, lesson: Lesson, dataId = STUDENT_DATA_ID): string {
   const policy = app.querySelector('meta[http-equiv="Content-Security-Policy"]')?.getAttribute('content');
   const script = app.querySelector('script[type="module"]:not([src])')?.textContent;
   const style = app.querySelector('style[rel="stylesheet"]')?.textContent;
@@ -33,7 +33,7 @@ export function buildStudentPage(app: Document, lesson: Lesson): string {
 </head>
 <body>
 <div id="root"></div>
-<script type="application/json" id="${STUDENT_DATA_ID}">${data}</script>
+<script type="application/json" id="${dataId}">${data}</script>
 <template id="third-party-notices">${notices}</template>
 </body>
 </html>

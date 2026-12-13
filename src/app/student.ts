@@ -2,6 +2,8 @@
 import type { Lesson } from '../lessons/types';
 
 export const STUDENT_DATA_ID = 'ml-student-lesson';
+/** A slide deck (deck/DeckPage.tsx) is chosen in main.tsx. */
+export const DECK_DATA_ID = 'ml-deck-lesson';
 
 /** The catalog of a student copy, or null in the app itself. Its own key keeps its progress apart. */
 export function studentLessons(): Record<string, Lesson> | null {

@@ -36,7 +36,8 @@
     "nerdamer": "2.1.0",
     "plotly.js-basic-dist-min": "2.32.0",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "reveal.js": "6.0.2"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

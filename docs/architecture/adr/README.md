@@ -43,3 +43,4 @@ These ADRs capture proposed Phase 0 decisions for the MathLesson React migration
 | [ADR-0027](adr-0027-authoring-help.md) | Accepted | Authoring guide written anew; lesson prompt v1.6; planner with diagnostics |
 | [ADR-0028](adr-0028-printing.md) | Accepted | Printing through a prepared print view of every section; print classes honored |
 | [ADR-0029](adr-0029-student-copy.md) | Accepted | Student copy: the self-contained app with one lesson as inert data |
+| [ADR-0030](adr-0030-slide-deck.md) | Accepted | Slide deck export with bundled reveal.js; one set of slide-break rules |
