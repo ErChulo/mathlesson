@@ -5,6 +5,8 @@ import { Table } from './table';
 import { fitsItems, fitsText, isRecord, Host, Native, TableScriptError, toText, unsupported } from './values';
 
 const native = (call: (args: unknown[]) => unknown) => new Native(call);
+/** How JavaScript orders text when no comparison is given. */
+const byCharacterCode = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 const number = (x: unknown) => (x === undefined ? undefined : Number(x));
 const index = (name: string) => (/^(0|[1-9]\d*)$/.test(name) ? Number(name) : undefined);
 
@@ -52,8 +54,7 @@ function listMethod(run: Interpreter, list: unknown[], name: string): ((args: un
     indexOf: ([item]) => list.indexOf(item),
     reverse: () => list.reverse(),
     fill: ([item, start, end]) => list.fill(item, number(start), number(end)),
-    sort: ([fn]) =>
-      list.sort((a, b) => (fn === undefined ? toText(a).localeCompare(toText(b)) : Number(run.invoke(fn, [a, b])))),
+    sort: ([fn]) => list.sort((a, b) => (fn === undefined ? byCharacterCode(toText(a), toText(b)) : Number(run.invoke(fn, [a, b])))),
   };
   return Object.hasOwn(methods, name) ? methods[name] : undefined;
 }

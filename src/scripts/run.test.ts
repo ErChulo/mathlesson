@@ -230,3 +230,23 @@ describe('what a script can use', () => {
     expect(runTableFunction('function () { return "<p>a</p>"; }')).toBe('<p>a</p>');
   });
 });
+
+// Constructs the interpreter accepts must mean what they mean in JavaScript. Each script here is our
+// own, so the expected value comes from running it.
+describe('the same result as JavaScript', () => {
+  it.each([
+    'const f=[]; for (let i=0;i<3;i++) f.push(() => i); return f.map((g) => g()).join();',
+    'const f=[]; for (let i=0;i<4;i++) { if (i===1) continue; f.push(() => i); } return f.map((g) => g()).join();',
+    'let out=""; for (let i=0;i<6;i++) { if (i===1) i = 3; out += i; } return out;',
+    'const f=[]; for (var i=0;i<3;i++) f.push(() => i); return f.map((g) => g()).join();',
+    'if (true) { var y = 2; } return y;',
+    'for (var i=0;i<3;i++) {} return i;',
+    'var total = 0; for (var x of [1,2]) { var last = x; total += x; } return [total,last,x].join();',
+    'const g = () => { if (true) { var z = 5; } return z; }; return g();',
+    'var a = 1; if (true) { var a = 2; var a; } return a;',
+    'const a=[1,2]; let i=0; a[i++] += 10; return a.join()+":"+i;',
+    'const a=[1,2]; let i=0; a[i++]++; return a.join()+":"+i;',
+    'let x = 1; const f = () => { x = 10; return 2; }; x += f(); return x;',
+    'return ["b","A","a","B"].sort().join();',
+  ])('%s', (code) => expect(evaluateScript(code)).toBe(new Function(code)()));
+});
