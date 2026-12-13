@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Phone menu: opening it no longer puts focus on the lesson dropdown. Reported on an iPhone as the dropdown not responding to taps; not yet confirmed fixed on a device.
+
 ## [0.4.0-rc.3] - 2026-12-13
 
 Fifth release candidate for testing. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged.

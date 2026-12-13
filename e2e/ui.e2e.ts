@@ -83,7 +83,7 @@ for (const target of targetIds) {
       await openApp(page, target);
 
       await menuButton(page).click();
-      await expect(page.getByLabel('Lesson', { exact: true })).toBeFocused();
+      await expect(drawer(page)).toBeFocused();
       await expect(page.getByRole('main')).toHaveAttribute('inert', '');
 
       const stops = await drawer(page).locator('button, select').count();

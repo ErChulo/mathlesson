@@ -151,7 +151,9 @@ export function App() {
   // U5: focus moves into the open drawer and back to the menu button when it closes. This and
   // the focus guard below do not rely on `inert` (Safari < 15.5 ignores it); `inert` is an extra layer.
   useEffect(() => {
-    if (drawerOpen) focusablesIn(sidebarRef.current)[0]?.focus();
+    // The drawer itself, not its first control: that is the lesson <select>, and iOS Safari does not
+    // open the picker of a <select> that a script has focused.
+    if (drawerOpen) sidebarRef.current?.focus();
     else if (drawerWasOpen.current && isMobile) menuButtonRef.current?.focus();
     drawerWasOpen.current = drawerOpen;
   }, [drawerOpen, isMobile]);
@@ -161,7 +163,7 @@ export function App() {
 
     function keepFocusInDrawer(event: FocusEvent) {
       const drawer = sidebarRef.current;
-      if (drawer && event.target instanceof Node && !drawer.contains(event.target)) focusablesIn(drawer)[0]?.focus();
+      if (drawer && event.target instanceof Node && !drawer.contains(event.target)) drawer.focus();
     }
 
     document.addEventListener('focusin', keepFocusInDrawer);
@@ -174,7 +176,7 @@ export function App() {
     if (!items.length) return;
     const first = items[0];
     const last = items[items.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === sidebarRef.current)) {
       event.preventDefault();
       last.focus();
     } else if (!event.shiftKey && document.activeElement === last) {
@@ -250,6 +252,7 @@ export function App() {
         ref={sidebarRef}
         className="sidebar"
         aria-label="Lesson navigation"
+        tabIndex={isMobile ? -1 : undefined}
         inert={isMobile && !mobileSidebarOpen}
         onKeyDown={wrapDrawerFocus}
       >
