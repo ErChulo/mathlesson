@@ -1,7 +1,7 @@
 import { expect, openApp, openNavigation, targetIds, test } from './support/fixtures';
 
 for (const target of targetIds) {
-  test(`print ${target}: every section, no app chrome, each on its own page`, async ({ page, isMobile }, testInfo) => {
+  test(`print ${target}: every section, no app chrome, each on its own page`, async ({ page, isMobile, browserName }, testInfo) => {
     test.skip(isMobile, 'PDF output is checked at desktop size');
     await openApp(page, target);
     await openNavigation(page);
@@ -25,6 +25,8 @@ for (const target of targetIds) {
     });
     expect(tooWide, 'visuals wider than the page').toBe(0);
 
+    // Playwright makes PDFs in Chromium only.
+    if (browserName !== 'chromium') return;
     const pdf = await page.pdf({ preferCSSPageSize: true });
     await testInfo.attach('lesson.pdf', { body: pdf, contentType: 'application/pdf' });
     // Five sections, each starting a page.
