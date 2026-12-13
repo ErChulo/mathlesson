@@ -39,3 +39,16 @@ describe('block splitting (AUTH-007)', () => {
     expect(splitBlocks('')).toEqual([]);
   });
 });
+
+// Typed or pasted HTML is often unfinished. The split runs on each change, so it must not stall.
+describe('an unfinished tag with many attributes', () => {
+  it.each([
+    ['quoted values', `<svg ${'data-a="1" '.repeat(22)}`],
+    ['spaced values', `<div ${'x = "1" '.repeat(22)}`],
+    ['single quotes', `<div ${"x='1' ".repeat(22)}`],
+  ])('splits at once: %s', (_name, content) => {
+    const started = performance.now();
+    expect(splitBlocks(content).join('')).toBe(content);
+    expect(performance.now() - started).toBeLessThan(200);
+  });
+});

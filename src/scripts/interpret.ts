@@ -13,7 +13,23 @@ type Ast = any;
 type Binding = { value: unknown; constant: boolean };
 export class Scope {
   private readonly names = new Map<string, Binding>();
-  constructor(private readonly parent?: Scope) {}
+  /** `ofFunction` marks the scope that `var` declares in. */
+  constructor(
+    private readonly parent?: Scope,
+    private readonly ofFunction = false,
+  ) {}
+  varHome(): Scope {
+    return this.ofFunction || !this.parent ? this : this.parent.varHome();
+  }
+  has(name: string) {
+    return this.names.has(name);
+  }
+  /** The next turn of a `for (let …)` loop: its own variables, starting from this turn's values. */
+  nextTurn(): Scope {
+    const next = new Scope(this.parent);
+    this.names.forEach((binding, name) => next.declare(name, binding.value, binding.constant));
+    return next;
+  }
   declare(name: string, value: unknown, constant = false) {
     this.names.set(name, { value, constant });
   }
@@ -94,7 +110,7 @@ export class Interpreter {
   run(statements: Ast[]): unknown {
     this.running = true;
     try {
-      return this.block(statements, new Scope(this.root))?.value;
+      return this.block(statements, new Scope(this.root, true))?.value;
     } finally {
       this.running = false;
     }
@@ -126,7 +142,7 @@ export class Interpreter {
     if (!(fn instanceof Closure)) throw unsupported('Calling something that is not a function');
     if ((this.depth += 1) > LIMITS.depth) throw new TableScriptError('The calls go too deep.');
     try {
-      const scope = new Scope(fn.scope);
+      const scope = new Scope(fn.scope, true);
       fn.params.forEach((param, i) => this.bind(param, param.type === 'RestElement' ? args.slice(i) : args[i], scope, false));
       if (fn.expression) return this.evaluate(fn.body, scope);
       return this.block(fn.body.body, scope)?.value;
@@ -187,6 +203,16 @@ export class Interpreter {
     }
   }
 
+  private declare(node: Ast, scope: Scope) {
+    const hoisted = node.kind === 'var';
+    const home = hoisted ? scope.varHome() : scope;
+    for (const declaration of node.declarations) {
+      // `var a;` leaves an earlier `a` as it is.
+      if (hoisted && !declaration.init && declaration.id.type === 'Identifier' && home.has(declaration.id.name)) continue;
+      this.bind(declaration.id, declaration.init ? this.evaluate(declaration.init, scope) : undefined, home, node.kind === 'const');
+    }
+  }
+
   private keyOf(property: Ast, scope: Scope): string {
     if (property.computed) return propertyName(this.evaluate(property.key, scope));
     return propertyName(property.key.type === 'Identifier' ? property.key.name : property.key.value);
@@ -207,9 +233,7 @@ export class Interpreter {
     this.charge();
     switch (node.type) {
       case 'VariableDeclaration':
-        for (const declaration of node.declarations) {
-          this.bind(declaration.id, declaration.init ? this.evaluate(declaration.init, scope) : undefined, scope, node.kind === 'const');
-        }
+        this.declare(node, scope);
         return undefined;
       case 'ExpressionStatement':
         this.evaluate(node.expression, scope);
@@ -224,7 +248,8 @@ export class Interpreter {
       }
       case 'ForStatement':
       case 'WhileStatement': {
-        const loop = new Scope(scope);
+        let loop = new Scope(scope);
+        const perTurn = node.init?.type === 'VariableDeclaration' && node.init.kind !== 'var';
         if (node.init) {
           if (node.init.type === 'VariableDeclaration') this.execute(node.init, loop);
           else this.evaluate(node.init, loop);
@@ -234,6 +259,8 @@ export class Interpreter {
           const done = this.execute(node.body, new Scope(loop));
           if (done?.kind === 'return') return done;
           if (done?.kind === 'break') break;
+          // A function made in this turn keeps this turn's variables.
+          if (perTurn) loop = loop.nextTurn();
           if (node.update) this.evaluate(node.update, loop);
         }
         return undefined;
@@ -244,8 +271,9 @@ export class Interpreter {
         for (const item of list) {
           this.charge();
           const turn = new Scope(scope);
-          if (node.left.type === 'VariableDeclaration') this.bind(node.left.declarations[0].id, item, turn, false);
-          else this.assign(node.left, item, turn);
+          if (node.left.type === 'VariableDeclaration') {
+            this.bind(node.left.declarations[0].id, item, node.left.kind === 'var' ? turn.varHome() : turn, false);
+          } else this.reference(node.left, turn).set(item);
           const done = this.execute(node.body, turn);
           if (done?.kind === 'return') return done;
           if (done?.kind === 'break') break;
@@ -264,25 +292,35 @@ export class Interpreter {
     }
   }
 
-  private assign(target: Ast, value: unknown, scope: Scope) {
+  /** A place that can be assigned. Its object and key are evaluated once, as in `a[i++] += 1`. */
+  private reference(target: Ast, scope: Scope): { get: () => unknown; set: (value: unknown) => void } {
     if (target.type === 'Identifier') {
-      const binding = scope.find(target.name);
-      if (!binding || binding.constant) throw unsupported(`Assigning to "${target.name}"`);
-      binding.value = value;
-      return;
+      return {
+        get: () => this.evaluate(target, scope),
+        set: (value) => {
+          const binding = scope.find(target.name);
+          if (!binding || binding.constant) throw unsupported(`Assigning to "${target.name}"`);
+          binding.value = value;
+        },
+      };
     }
     if (target.type !== 'MemberExpression') throw unsupported('This assignment');
     const object = this.evaluate(target.object, scope);
     const key = this.memberKey(target, scope);
-    if (Array.isArray(object)) {
-      const index = Number(key);
-      if (!Number.isInteger(index) || index < 0) throw unsupported(`Setting "${key}" on a list`);
-      fitsItems(index + 1);
-      object[index] = value;
-      return;
-    }
-    if (!isRecord(object)) throw unsupported('Changing this value');
-    object[key] = value;
+    return {
+      get: () => memberOf(this, object, key),
+      set: (value) => {
+        if (Array.isArray(object)) {
+          const index = Number(key);
+          if (!Number.isInteger(index) || index < 0) throw unsupported(`Setting "${key}" on a list`);
+          fitsItems(index + 1);
+          object[index] = value;
+          return;
+        }
+        if (!isRecord(object)) throw unsupported('Changing this value');
+        object[key] = value;
+      },
+    };
   }
 
   private memberKey(node: Ast, scope: Scope): string {
@@ -404,15 +442,19 @@ export class Interpreter {
       case 'ConditionalExpression':
         return this.evaluate(this.evaluate(node.test, scope) ? node.consequent : node.alternate, scope);
       case 'AssignmentExpression': {
-        let value = this.evaluate(node.right, scope);
-        if (node.operator !== '=') value = binary(node.operator.slice(0, -1), this.evaluate(node.left, scope), value);
-        this.assign(node.left, value, scope);
+        const place = this.reference(node.left, scope);
+        const value =
+          node.operator === '='
+            ? this.evaluate(node.right, scope)
+            : binary(node.operator.slice(0, -1), place.get(), this.evaluate(node.right, scope));
+        place.set(value);
         return value;
       }
       case 'UpdateExpression': {
-        const before = Number(primitive(this.evaluate(node.argument, scope)));
+        const place = this.reference(node.argument, scope);
+        const before = Number(primitive(place.get()));
         const after = node.operator === '++' ? before + 1 : before - 1;
-        this.assign(node.argument, after, scope);
+        place.set(after);
         return node.prefix ? after : before;
       }
       case 'SequenceExpression':

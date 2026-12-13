@@ -19,12 +19,15 @@ type Entry<T> = { value: T; changed: boolean };
  * and written from an effect, never from a render or a state updater (B2). The setter keeps
  * its identity for as long as the key does (N8), like React's own setter for one state: `read`
  * may be a new inline function on every render, so it is read through a ref.
+ *
+ * The third function saves at once, under any key. Use it from an event handler when the
+ * component may unmount before the effect runs, or when the key is not the current one.
  */
 function useStoredState<T>(
   key: string,
   read: (key: string) => T,
   write: (key: string, value: T) => void,
-): [T, Dispatch<SetStateAction<T>>] {
+): [T, Dispatch<SetStateAction<T>>, (targetKey: string, value: T) => void] {
   const [entries, setEntries] = useState<ReadonlyMap<string, Entry<T>>>(() => new Map());
   const written = useRef(new WeakSet<Entry<T>>());
   const readRef = useRef(read);
@@ -60,7 +63,15 @@ function useStoredState<T>(
     [key],
   );
 
-  return [entry.value, setStoredValue];
+  const storeNow = useCallback(
+    (targetKey: string, value: T) => {
+      write(targetKey, value);
+      setEntries((current) => new Map(current).set(targetKey, { value, changed: false }));
+    },
+    [write],
+  );
+
+  return [entry.value, setStoredValue, storeNow];
 }
 
 function writeJson<T>(key: string, value: T): void {
@@ -75,7 +86,7 @@ export function usePersistentJsonState<T>(
   key: string,
   fallback: T,
   isValid: (value: unknown) => value is T,
-): [T, Dispatch<SetStateAction<T>>] {
+): [T, Dispatch<SetStateAction<T>>, (targetKey: string, value: T) => void] {
   return useStoredState(key, (target) => readJsonValue(browserStorage(), target, fallback, isValid), writeJson<T>);
 }
 
@@ -84,5 +95,6 @@ export function usePersistentRawState(
   fallback: string,
   isValid: (value: string) => boolean,
 ): [string, Dispatch<SetStateAction<string>>] {
-  return useStoredState(key, (target) => readRawValue(browserStorage(), target, fallback, isValid), writeRaw);
+  const [value, setValue] = useStoredState(key, (target) => readRawValue(browserStorage(), target, fallback, isValid), writeRaw);
+  return [value, setValue];
 }
