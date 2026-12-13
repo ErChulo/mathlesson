@@ -224,14 +224,6 @@ select:focus-visible {
   justify-content: flex-end;
 }
 
-.status-chip {
-  border: 1px solid var(--color-border-warning);
-  border-radius: var(--radius-pill);
-  color: var(--color-warning);
-  font-size: var(--font-size-chip);
-  padding: var(--space-chip-y) var(--space-chip-x);
-}
-
 .content {
   grid-area: content;
   margin: 0 auto;
@@ -533,9 +525,8 @@ select:focus-visible {
   }
 
   .topbar .eyebrow,
-  .topbar .status-chip,
   .topbar .layout-control {
-    /* Layout controls have no effect on mobile; the chip and eyebrow cost a row each. */
+    /* Layout controls have no effect on mobile; the eyebrow costs a row. */
     display: none;
   }
 

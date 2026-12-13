@@ -22,7 +22,7 @@ describe('App shell', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { name: 'Framework Demo' })).toBeInTheDocument();
-    expect(screen.getByText(/v4.9.22 baseline preserved/i)).toBeInTheDocument();
+    expect(screen.queryByText(/baseline preserved/i)).toBeNull();
   });
 
   it('U10: the mobile menu button name contains its visible text (WCAG 2.5.3)', () => {
