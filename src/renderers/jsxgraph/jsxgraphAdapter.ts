@@ -8,7 +8,15 @@ import { BOARDS, type Board, type BoardColors } from './boards';
 const JSXGRAPH_ADAPTER_ID = 'jsxgraph' as const;
 const minimumUsableWidth = 40;
 
-export type BoardSource = { sourceId: string; board: BoardName; title: string; height: number; colors: BoardColors };
+export type BoardSource = {
+  sourceId: string;
+  /** A built-in board, or `draw` for a lesson's own board code (ADR-0032). */
+  board?: BoardName;
+  draw?: (board: Board, colors: BoardColors) => void;
+  title: string;
+  height: number;
+  colors: BoardColors;
+};
 
 export type JsxGraphRuntime = {
   initBoard(container: HTMLElement, colors: BoardColors): Board;
@@ -19,7 +27,7 @@ export type JsxGraphInstance = { adapterId: 'jsxgraph'; destroy(): void };
 
 function validate(source: unknown): AdapterValidation<BoardSource> {
   const candidate = source as Partial<BoardSource> | null;
-  if (candidate && typeof candidate.sourceId === 'string' && isBoardName(candidate.board) && typeof candidate.height === 'number') {
+  if (candidate && typeof candidate.sourceId === 'string' && (isBoardName(candidate.board) || typeof candidate.draw === 'function') && typeof candidate.height === 'number') {
     return { ok: true, source: candidate as BoardSource, diagnostics: [] };
   }
   const diagnostic = createAdapterDiagnostic({
@@ -63,9 +71,22 @@ export function createJsxGraphAdapter(load: () => Promise<JsxGraphRuntime>) {
         return;
       }
       board = runtime.initBoard(container, source.colors);
-      board.suspendUpdate();
-      BOARDS[source.board](board, source.colors);
-      board.unsuspendUpdate();
+      try {
+        board.suspendUpdate();
+        const draw = source.draw ?? BOARDS[source.board!];
+        draw(board, source.colors);
+        board.unsuspendUpdate();
+      } catch (cause) {
+        context.reportDiagnostic(
+          createAdapterDiagnostic({
+            severity: 'error',
+            rendererId: JSXGRAPH_ADAPTER_ID,
+            code: 'jsxgraph-script-error',
+            message: `Geometry board: ${(cause as Error).message}`,
+            cause,
+          }),
+        );
+      }
     };
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(fit);
     observer?.observe(frame);

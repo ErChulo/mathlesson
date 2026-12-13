@@ -22,6 +22,17 @@ const wrapper = (className: string, body: string) => `<div class="${className}">
 export type Snippet = { id: string; label: string; html: string };
 
 /** v4.9.22's example. The app reads and computes it; it is not run (ADR-0031). */
+/** v4.9.22's board with code of its own. */
+export const BOARD_CODE = `const A = board.create('point', [-2, 1], {name:'A'});
+const B = board.create('point', [2, 1], {name:'B'});
+board.create('line', [A, B], {strokeColor:'#5ecbff', strokeWidth:2});`;
+export const BOARD_EXAMPLE = `<div class="jsx-wrap" data-jsx="line-demo" data-title="Line demo" style="height:300px;">
+  <script type="text/jsxgraph">
+${BOARD_CODE}
+  </script>
+</div>
+`;
+
 export const ARQUERO_EXAMPLE = `const raw = [
   {group:"A", value:10},
   {group:"A", value:14},
@@ -84,6 +95,7 @@ export const snippets: Snippet[] = [
   { id: 'arquero', label: 'Arquero table', html: arqueroBlock },
   { id: 'mermaid', label: 'Mermaid diagram', html: '<pre class="mermaid">\nflowchart TD\n    A[Start] --> B{Condition}\n    B -->|Yes| C[Result 1]\n    B -->|No| D[Result 2]\n</pre>\n' },
   { id: 'jsxgraph-circle', label: 'Geometry: circle theorem', html: '<div class="jxgbox" data-init="circleTheoremBoard" data-title="Circle theorem" style="height:360px;"></div>\n' },
+  { id: 'jsxgraph-code', label: 'Geometry: board from code', html: BOARD_EXAMPLE },
   { id: 'jsxgraph-derivative', label: 'Geometry: derivative', html: '<div class="jxgbox" data-init="derivativeBoard" data-title="Derivative" style="height:360px;"></div>\n' },
   {
     id: 'svg',

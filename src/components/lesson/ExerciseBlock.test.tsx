@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { createMathLiveAdapter } from '../../renderers/mathlive/mathliveAdapter';
 import { createFakeMathLive } from '../../test/fakeMathLive';
@@ -10,6 +10,8 @@ const exercise = { answer: 'x+1', hint: 'Factor first.' };
 async function setup() {
   render(<ExerciseBlock adapter={adapter} exercise={exercise} sourceId="e" lessonId="l" sectionId="s" />);
   const field = await screen.findByLabelText('Your answer');
+  // The button stays disabled until the answer field is ready.
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Check' })).toBeEnabled());
   const check = () => fireEvent.click(screen.getByRole('button', { name: 'Check' }));
   const answer = (value: string) => {
     fireEvent.change(field, { target: { value } });

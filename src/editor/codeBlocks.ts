@@ -1,7 +1,8 @@
 // The Code Blocks tab of v4.9.22: the blocks of a lesson that have source of their own, and what can
 // be done with one. Sections are parsed in an inert document; nothing in them runs.
-import { runTableScript } from '../arquero/run';
-import { ARQUERO_EXAMPLE } from './snippets';
+import { checkBoardScript } from '../scripts/board';
+import { runTableScript } from '../scripts/run';
+import { ARQUERO_EXAMPLE, BOARD_CODE } from './snippets';
 import { readExploration } from '../explore/exploration';
 import type { LessonSection } from '../lessons/types';
 import { isBoardName } from '../renderers/jsxgraph/boardNames';
@@ -40,12 +41,13 @@ function nameOf(type: CodeType, node: Element, index: number): string {
 }
 
 const SCRIPT = 'script[type="text/arquero"]';
+const BOARD_SCRIPT = 'script[type="text/jsxgraph"]';
 
-/** A diagram's text and an Arquero block's script are edited on their own; other blocks as HTML. */
+/** A diagram's text and a block's script are edited on their own; other blocks as HTML. */
 function codeOf(type: CodeType, node: Element): string {
   if (type === 'mermaid') return (node.textContent ?? '').trim();
   if (type === 'arquero') return (node.querySelector(SCRIPT)?.textContent ?? '').trim();
-  return node.outerHTML.trim();
+  return (type === 'jsxgraph' ? node.querySelector(BOARD_SCRIPT)?.textContent?.trim() : undefined) || node.outerHTML.trim();
 }
 
 export function findCodeBlocks(sections: LessonSection[]): CodeBlock[] {
@@ -95,6 +97,12 @@ export function replaceBlock(content: string, place: Place, code: string): strin
       script.textContent = `\n${code}\n`;
       return;
     }
+    const script = place.type === 'jsxgraph' ? node.querySelector(BOARD_SCRIPT) : null;
+    if (script && !code.trim().startsWith('<')) {
+      if (/<\/script/i.test(code)) throw new Error('Board code cannot contain "</script".');
+      script.textContent = `\n${code}\n`;
+      return;
+    }
     const replacement = parse(code).firstElementChild;
     if (!replacement) throw new Error('Code must contain one valid HTML element.');
     node.replaceWith(replacement);
@@ -124,12 +132,20 @@ export function validateCode(type: CodeType, code: string): { ok: boolean; messa
       const readable = Boolean(attributes['data-fn']) && readExploration(attributes) !== null;
       return verdict(readable, 'Plotly widget passes basic validation.', 'Plotly widget needs data-explore and a data-fn formula that can be read.');
     }
-    case 'jsxgraph':
-      return verdict(
-        isBoardName(element?.getAttribute('data-init')),
-        'JSXGraph block names a built-in board.',
-        'Only the built-in boards are drawn: data-init="circleTheoremBoard" or "derivativeBoard". Board code is not run.',
-      );
+    case 'jsxgraph': {
+      // A whole element, or the script of one.
+      const html = code.trim().startsWith('<');
+      const script = html ? parse(code).querySelector(BOARD_SCRIPT)?.textContent : code;
+      if (html && !script) {
+        return verdict(isBoardName(element?.getAttribute('data-init')), 'JSXGraph block names a built-in board.', 'JSXGraph block needs a text/jsxgraph script or a built-in board in data-init.');
+      }
+      try {
+        checkBoardScript(script!);
+        return { ok: true, message: 'Board code can be drawn.' };
+      } catch (cause) {
+        return { ok: false, message: (cause as Error).message };
+      }
+    }
     case 'arquero':
       try {
         const returned = runTableScript(code).trim() !== '';
@@ -149,7 +165,7 @@ export function codeExample(type: CodeType): string {
   const examples: Record<CodeType, string> = {
     mermaid: 'flowchart TD\n    A[Start] --> B{Condition}\n    B -->|Yes| C[Result 1]\n    B -->|No| D[Result 2]',
     plotly: `<div class="explore-widget" data-explore="2d"\n  data-title="Quadratic plot"\n  data-params='[{"id":"a","label":"a","min":-3,"max":3,"step":0.1,"value":1}]'\n  data-fn="(x,p) => p.a*x*x"\n  data-xrange="[-3,3]"\n  data-xlabel="x" data-ylabel="y"\n  style="height:260px;">\n</div>`,
-    jsxgraph: '<div class="jxgbox" data-init="circleTheoremBoard" data-title="Circle theorem" style="height:360px;"></div>',
+    jsxgraph: BOARD_CODE,
     arquero: ARQUERO_EXAMPLE,
     manim: '<div class="manim-slot">\n  <div class="manim-header">scene.mp4 — Manim animation</div>\n  <video controls preload="none" src="scene.mp4"></video>\n</div>',
     svg: '<div class="svg-wrap" data-title="Unit square SVG">\n  <svg viewBox="0 0 120 120" width="240" height="240" role="img" aria-label="Unit square">\n    <rect x="20" y="20" width="80" height="80" fill="none" stroke="currentColor" stroke-width="3"/>\n    <text x="60" y="112" text-anchor="middle" fill="currentColor">unit square</text>\n  </svg>\n</div>',
@@ -160,7 +176,7 @@ export function codeExample(type: CodeType): string {
 export const codeHelp: Record<CodeType, string> = {
   mermaid: 'Edit only the diagram body. Valid starts include flowchart TD, stateDiagram-v2, sequenceDiagram, classDiagram and graph LR.',
   plotly: 'Edit the whole explore-widget HTML. It needs data-explore, data-title, data-params, data-fn and ranges.',
-  jsxgraph: 'Name a built-in board in data-init. Board code is not run.',
+  jsxgraph: 'Edit the board code, or a board block that names a built-in board in data-init. The app reads the code and draws the board; it is not run.',
   arquero: 'Write the table with aq and end with return renderAqTable(tbl, "Title"). The app reads and computes it; it is not run.',
   manim: 'Edit the whole block: a manim-slot with a manim-header and a video.',
   svg: 'Edit the whole svg or svg-wrap HTML. A viewBox lets it scale.',

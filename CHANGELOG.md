@@ -4,6 +4,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- A lesson's `plots` functions and `text/jsxgraph` board code are drawn in the player, quiz, student copy, slides and print view. The app reads the code; none of it runs ([ADR-0032](docs/architecture/adr/adr-0032-chart-and-board-code.md)).
+- "Geometry: board from code" in the editor's Insert list; board code can be edited and validated among the code blocks.
+- Lesson generator prompt v1.8 describes chart functions and board code.
+
+### Changed
+
+- On a phone, a chart's legend sits under the plot.
+
 ## [0.4.0-rc.6] - 2026-12-13
 
 Eighth release candidate for testing, and the one to test end to end: it adds Arquero table generation. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.

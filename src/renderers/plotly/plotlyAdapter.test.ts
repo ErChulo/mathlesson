@@ -264,4 +264,13 @@ describe('Plotly theme from design tokens (gate G5)', () => {
     expect(withTitle.margin.t).toBeGreaterThanOrEqual(withTitle.font.size * 3);
     expect(without.margin.t).toBeLessThan(withTitle.margin.t);
   });
+
+  it('puts the legend under the chart on a phone, unless the lesson placed it', () => {
+    const source: PlotlySource = { sourceId: 's', plotId: 'p', data: [{ y: [1] }, { y: [2] }] };
+    const phone = { ...createContext(), isMobile: true };
+
+    expect(createPlotlyLayout(source, phone).legend).toMatchObject({ orientation: 'h' });
+    expect(createPlotlyLayout({ ...source, layout: { legend: { x: 1 } } }, phone).legend).not.toHaveProperty('orientation');
+    expect(createPlotlyLayout(source, createContext()).legend).not.toHaveProperty('orientation');
+  });
 });

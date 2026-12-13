@@ -45,3 +45,4 @@ These ADRs capture proposed Phase 0 decisions for the MathLesson React migration
 | [ADR-0029](adr-0029-student-copy.md) | Accepted | Student copy: the self-contained app with one lesson as inert data |
 | [ADR-0030](adr-0030-slide-deck.md) | Accepted | Slide deck export with bundled reveal.js; one set of slide-break rules |
 | [ADR-0031](adr-0031-table-scripts.md) | Accepted | Arquero table scripts are read and computed by the app, never run |
+| [ADR-0032](adr-0032-chart-and-board-code.md) | Accepted | Lesson chart functions and board code are read and drawn, never run |

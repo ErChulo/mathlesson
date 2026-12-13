@@ -78,9 +78,21 @@ describe('geometry boards', () => {
   it.each([
     ['an unknown initializer', '<div class="jsx-wrap" data-init="mine" data-title="T"></div>'],
     ['an inherited name', '<div class="jsx-wrap" data-init="constructor" data-title="T"></div>'],
-    ['inline code, which v4.9.22 ran', '<div class="jsx-wrap" data-init="derivativeBoard" data-title="T"><script type="text/jsxgraph">alert(1)</script></div>'],
   ])('does not draw %s', (_, html) => {
     expect(slotsOf(html)).toEqual([{ kind: 'unsupported', label: 'Geometry board: T' }]);
+  });
+
+  it('keeps inline board code to be read, ahead of a named board, as v4.9.22 ordered them', () => {
+    const html = '<div class="jsx-wrap" data-jsx="mine" data-init="derivativeBoard" style="height:300px;"><script type="text/jsxgraph">board.create("point", [1, 1]);</script></div>';
+    expect(slotsOf(html)).toEqual([{ kind: 'board', code: 'board.create("point", [1, 1]);', title: 'mine', height: 300 }]);
+  });
+
+  it('keeps a chart the lesson has a function for, and names one it has not', () => {
+    const slots = prepareSection('<div class="plot" data-plot="c"></div><div data-plot="constructor" data-title="T"></div>', '', undefined, { c: '(L, el) => 1' }).slots;
+    expect(slots).toEqual([
+      { kind: 'script-plot', code: '(L, el) => 1', title: '', height: 360 },
+      { kind: 'unsupported', label: 'Chart: T' },
+    ]);
   });
 });
 

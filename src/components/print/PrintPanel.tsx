@@ -129,7 +129,7 @@ export default function PrintPanel({ lessonKey, lesson, figuresKey, theme, print
               <LessonContent
                 content={section.content}
                 figuresKey={figuresKey}
-                tables={lesson.tables}
+                tables={lesson.tables} plots={lesson.plots}
                 lessonId="print"
                 sectionId={section.id}
                 theme="light"

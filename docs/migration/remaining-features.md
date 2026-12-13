@@ -19,7 +19,7 @@ Confirmed by the user on 2026-12-12: migrate everything. One gate is one branch 
 | Legacy feature | Why |
 | --- | --- |
 | Rotate-your-phone hint (MOB-004) | The user asked for it only if the math keyboard could not work upright. It can. |
-| Running lesson JavaScript | ADR-0010. Arquero tables work without it (ADR-0031). |
+| Running lesson JavaScript | ADR-0010. Arquero tables, chart functions and board code work without it (ADR-0031, ADR-0032). |
 
 The Stress Test Runner and development assets were first left out, then added on 2026-12-13 at the user's request.
 
