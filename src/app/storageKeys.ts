@@ -15,4 +15,6 @@ export const storageKeys = {
   theme: 'mlr_theme_v1',
   layout: 'mlr_workspace_layout_v1',
   advancedNavOpen: 'mlr_advanced_nav_open',
+  uxStats: 'mlr_ux_stats',
+  uxMode: 'mlr_ux_stats_mode',
 } as const;

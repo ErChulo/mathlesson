@@ -441,6 +441,7 @@ export function App() {
                 {...{ lessonKey, lesson, figuresKey, imported, theme }}
                 onImportedChange={setImported}
                 onShow={showLesson}
+                onOpen={activatePanel}
                 layoutKey={`${layout.sidebar}:${layout.wide}`}
               />
             </Suspense>

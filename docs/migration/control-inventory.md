@@ -24,9 +24,9 @@ Status: **Present**, **Different** (there, but not the same way), **Missing** (n
 | 8 | "Insert example" into a block | Editor, Code Blocks tab. **Added after v0.4.0-rc.4** |
 | 9 | "Copy" a block's code (it can be selected and copied by hand) | Editor, Code Blocks tab. **Added after v0.4.0-rc.4** |
 | 10 | Progress ring and "N sections read, M completed" summary | Table of contents. **Added after v0.4.0-rc.4** |
-| 11 | UX Stats dashboard: pill button and Shift+T (labelled development-only) | Everywhere |
-| 12 | "Active Tool Adapters" table (labelled diagnostic only) | Reveal planner |
-| 13 | Buttons that jump between the editor, guide and planners (the sidebar reaches each) | Planner and editor panels |
+| 11 | UX Stats dashboard: pill button and Shift+T (labelled development-only) | Everywhere. **Added after v0.4.0-rc.4** |
+| 12 | "Active Tool Adapters" table (labelled diagnostic only) | Reveal planner. **Added after v0.4.0-rc.4** |
+| 13 | Buttons that jump between the editor, guide and planners (the sidebar reaches each) | Planner and editor panels. **Added after v0.4.0-rc.4** |
 
 ## Different
 
