@@ -5,10 +5,10 @@ Confirmed by the user on 2026-12-12: migrate everything. One gate is one branch 
 | Gate | Content | Legacy items | Status |
 | --- | --- | --- | --- |
 | L4 | Quiz review buttons, video blocks, clear saved data | QUIZ-004, RND-007, PER-002 | Done |
-| L5 | Calculator panel | | Done; inserting results comes with M8b |
-| L6 | Statistics panel and statistics blocks | RND-008 | Done; inserting results comes with M8b |
+| L5 | Calculator panel | | Done |
+| L6 | Statistics panel and statistics blocks | RND-008 | Done |
 | M8a | Lesson editor: create, edit, save, delete, preview, sections and quiz questions | AUTH-001, AUTH-002 | Done |
-| M8b | Insert toolbar and block editing (workspace and structured workbench) | AUTH-007, AUTH-008 | |
+| M8b | Insert toolbar and block editing (workspace and structured workbench) | AUTH-007, AUTH-008 | Done |
 | M8c | Authoring guide, prompt library, lesson planner and diagnostics | AUTH-009 | |
 | M9 | Print and print/PDF planner | EXP-006 | |
 | M10 | Student standalone export | EXP-003, EXP-004 | |

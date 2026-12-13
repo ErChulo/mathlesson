@@ -34,7 +34,7 @@ describe('statistics panel', () => {
 
     choose('Data', '');
     run();
-    expect(screen.getByRole('status')).toHaveTextContent('Enter qx values.');
+    expect(screen.getByRole('status', { name: 'Result' })).toHaveTextContent('Enter qx values.');
     expect(screen.queryByRole('table')).toBeNull();
   });
 });

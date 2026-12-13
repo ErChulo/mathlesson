@@ -1,0 +1,122 @@
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createMemoryStorage } from '../test/storage';
+import { App } from './App';
+import { storageKeys } from './storageKeys';
+
+let storage: Storage;
+beforeAll(async () => {
+  await Promise.all([
+    import('../components/lesson/AdvancedPanelCard'),
+    import('../components/editor/LessonEditor'),
+    import('../components/panels/CalculatorPanel'),
+    import('../components/panels/StatisticsPanel'),
+    import('nerdamer'),
+  ]);
+}, 60_000);
+beforeEach(() => {
+  storage = createMemoryStorage();
+  vi.stubGlobal('localStorage', storage);
+});
+afterEach(() => vi.unstubAllGlobals());
+
+const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const type = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
+const content = () => screen.getByLabelText<HTMLTextAreaElement>('Content (HTML and LaTeX)');
+
+async function openPanel(name: string, heading = name) {
+  const toggle = screen.getByRole('button', { name: 'Advanced panels' });
+  if (toggle.getAttribute('aria-expanded') !== 'true') fireEvent.click(toggle);
+  click(name);
+  await screen.findByRole('heading', { level: 1, name: heading });
+}
+
+async function newLesson(html: string) {
+  render(<App />);
+  await openPanel('Lesson editor');
+  click('New lesson');
+  type('Content (HTML and LaTeX)', html);
+}
+
+describe('block editing (AUTH-007)', () => {
+  it('edits, moves, copies and deletes one block, leaving the others as written', async () => {
+    await newLesson('<h2>Top</h2>\n<div   data-odd = "kept">Middle</div>\n<p>End</p>');
+    click('Edit by block');
+    const blocks = screen.getByRole('list', { name: 'Blocks' });
+    expect(within(blocks).getAllByRole('button')).toHaveLength(3);
+
+    fireEvent.click(within(blocks).getByRole('button', { name: /End/ }));
+    type('Block source', '<p>Finish</p>');
+    click('Move block up');
+    click('Duplicate block');
+    click('Edit whole section');
+    expect(content().value).toBe('<h2>Top</h2>\n<p>Finish</p>\n<p>Finish</p>\n<div   data-odd = "kept">Middle</div>\n');
+
+    click('Edit by block');
+    fireEvent.click(within(screen.getByRole('list', { name: 'Blocks' })).getAllByRole('button', { name: /Finish/ })[0]);
+    click('Delete block');
+    click('Edit whole section');
+    expect(content().value).toBe('<h2>Top</h2>\n<p>Finish</p>\n<div   data-odd = "kept">Middle</div>\n');
+  });
+
+  it('inserts a snippet at the cursor', async () => {
+    await newLesson('<p>a</p><p>b</p>');
+    content().setSelectionRange(8, 8);
+    type('Insert', 'callout-thm');
+    click('Insert block');
+
+    expect(content().value).toMatch(/^<p>a<\/p>\n?<div class="callout thm">[\s\S]*<\/div>\n<p>b<\/p>$/);
+  });
+
+  it('builds an exercise from a form, and refuses a function it cannot draw', async () => {
+    await newLesson('');
+    type('Insert', 'exercise');
+    type('Prompt', 'What is 1+1?');
+    type('Answer', '2');
+    click('Insert block');
+    expect(content().value).toContain('data-answer="2"');
+
+    type('Insert', 'explore-2d');
+    type('Function', '(x,p) => fetch(x)');
+    click('Insert block');
+    expect(screen.getByRole('alert')).toHaveTextContent(/function/);
+    expect(content().value).not.toContain('fetch');
+  });
+});
+
+describe('calculator and statistics inserts (AUTH-008)', () => {
+  const draftContent = () => (JSON.parse(storage.getItem(storageKeys.draft)!) as { lesson: { sections: Array<{ content: string }> } }).lesson.sections;
+
+  it('adds a result to the section selected in the editor', async () => {
+    await newLesson('<p>first</p>');
+    click('Add section');
+    type('Content (HTML and LaTeX)', '<p>second</p>');
+
+    await openPanel('Calculator');
+    type('Expression or equation', 'x^3');
+    type('Operation', 'differentiate');
+    click('Run');
+    fireEvent.click(await screen.findByRole('button', { name: 'Insert as display math' }));
+
+    expect(screen.getByRole('status', { name: 'Insertion' })).toHaveTextContent('Added to');
+    expect(draftContent()[1].content).toMatch(/^<p>second<\/p>\n<div class="math-display">[\s\S]*x\^/);
+    expect(draftContent()[0].content).toBe('<p>first</p>');
+
+    await openPanel('Statistics');
+    click('Run');
+    click('Insert statistics block');
+    expect(draftContent()[1].content).toContain('data-stat-type="summary"');
+
+    await openPanel('Lesson editor');
+    expect(content().value).toContain('data-stat-type="summary"');
+  });
+
+  it('says where to go when nothing is open in the editor', async () => {
+    render(<App />);
+    await openPanel('Statistics');
+    click('Run');
+    click('Insert result as a callout');
+
+    expect(screen.getByRole('status', { name: 'Insertion' })).toHaveTextContent('Lesson editor');
+  });
+});

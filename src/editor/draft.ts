@@ -1,8 +1,11 @@
 // The lesson editor's draft and its changes. Pure functions: the editor component holds the state.
 import type { Lesson, LessonSection, QuizQuestion } from '../lessons/types';
 
-/** `key` is the saved lesson the draft belongs to; `saved` is what was last saved, for the change marker. */
-export type Draft = { key: string | null; lesson: Lesson; saved: string };
+/**
+ * `key` is the saved lesson the draft belongs to; `saved` is what was last saved, for the change marker;
+ * `section` is the selected one, which calculator and statistics inserts go to.
+ */
+export type Draft = { key: string | null; lesson: Lesson; saved: string; section?: number };
 
 export const questionTypes: Record<string, string> = { mc: 'Multiple choice', tf: 'True or false', math: 'Math input', free: 'Free response' };
 
@@ -14,6 +17,7 @@ export function isDraft(value: unknown): value is Draft | null {
   const lesson = draft.lesson;
   return (
     typeof draft.saved === 'string' &&
+    (draft.section === undefined || (Number.isInteger(draft.section) && draft.section >= 0)) &&
     (draft.key === null || typeof draft.key === 'string') &&
     typeof lesson?.title === 'string' &&
     typeof lesson.audio === 'object' &&
