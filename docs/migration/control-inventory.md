@@ -32,20 +32,20 @@ Status: **Present**, **Different** (there, but not the same way), **Missing** (n
 
 | Legacy control | In the React app |
 | --- | --- |
-| Print button in the top bar | Advanced panels, Print and Exports |
+| Print button in the top bar | Advanced panels, Print and Exports. **Added: a Print button in the top bar opens the print view, after v0.4.0-rc.4** |
 | Notes section that opens and closes | Always open |
 | Audio pill in the top bar | Narration player above the section |
 | Lesson select, hamburger, quick import | Lesson select, Menu button, "Import lesson" |
-| Quiz "Retake" | "Reset quiz" |
-| Quiz score ring and compact score bar | Percentage and "Back to score" |
-| Arrow up and down change section | Only left and right |
-| Calculator "Substitute values" operation | The substitutions field applies to every operation |
+| Quiz "Retake" | "Reset quiz". **Added, after v0.4.0-rc.4** |
+| Quiz score ring and compact score bar | Percentage and "Back to score". **Added, after v0.4.0-rc.4** |
+| Arrow up and down change section | Only left and right. **Added, after v0.4.0-rc.4** |
+| Calculator "Substitute values" operation | The substitutions field applies to every operation. **Added, after v0.4.0-rc.4** |
 | Editor "Simple Edit" and "Advanced Blocks" | "Edit whole section" and "Edit by block" |
-| Structured builder: block type and title fields, "Add paragraph", "Add math", "Rebuild Section HTML" | "Edit by block" (source, move, duplicate, delete) and the Insert list |
+| Structured builder: block type and title fields, "Add paragraph", "Add math", "Rebuild Section HTML" | "Edit by block" (source, move, duplicate, delete) and the Insert list. **Added: block record fields, "Add paragraph", "Add math", after v0.4.0-rc.4** |
 | Author workspace: load, save draft, preview draft | Lesson editor: pick a lesson, Save, "Save and preview" |
-| Export student copy or deck from the editor, including an unsaved draft | Save first, then Print and Exports |
+| Export student copy or deck from the editor, including an unsaved draft | Save first, then Print and Exports. **Added, after v0.4.0-rc.4** |
 | "Scan Active Lesson" in the three planners | Plans are built without a button |
-| Export diagnostics pop-up, and a diagnostics slide in the deck | "Slide plan by section" and "Print advice by section"; nothing added to the deck |
+| Export diagnostics pop-up, and a diagnostics slide in the deck | "Slide plan by section" and "Print advice by section"; nothing added to the deck. **Added: list after a download, and the slide, after v0.4.0-rc.4** |
 | All quiz questions on one slide | One slide per question |
 | Editor window: reset and maximize | The editor is a page, not a window |
 | Authoring prompt v1.5 | Prompt v1.6 |

@@ -141,10 +141,17 @@ describe('arrow keys (v4.9.22 NAV-003)', () => {
     press('ArrowRight', screen.getByLabelText('Lesson'));
     press('ArrowRight', scroller);
     press('ArrowRight', document.body, { altKey: true });
-    // Unlike v4.9.22, up and down keep scrolling the page.
-    expect(press('ArrowDown')).toBe(true);
+    press('ArrowDown', scroller);
 
     expect(current()).toContain('Overview');
     scroller.remove();
+  });
+
+  it('also moves with down and up, as v4.9.22 did', async () => {
+    render(<App />);
+    expect(press('ArrowDown')).toBe(false);
+    await waitFor(() => expect(current()).not.toContain('Overview'));
+    press('ArrowUp');
+    await waitFor(() => expect(current()).toContain('Overview'));
   });
 });

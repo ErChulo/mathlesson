@@ -33,4 +33,9 @@ describe('calculator (v4.9.22 operations)', () => {
   it.each(['', '((', 'x'.repeat(600)])('explains input it cannot use: %j', (input) => {
     expect(() => run('simplify', input)).toThrow(/./);
   });
+
+  it('substitutes values and leaves the rest symbolic (v4.9.22)', () => {
+    expect(run('substitute', 'a*x^2 + b', 'x=2').raw).toMatch(/4\*a|a\*4/);
+    expect(() => run('substitute', 'x + 1')).toThrow('Enter at least one substitution');
+  });
 });

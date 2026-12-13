@@ -10,6 +10,7 @@ export const operations = [
   { id: 'differentiate', label: 'Differentiate' },
   { id: 'integrate', label: 'Integrate' },
   { id: 'solve', label: 'Solve' },
+  { id: 'substitute', label: 'Substitute values' },
   { id: 'latex', label: 'LaTeX preview' },
 ] as const;
 
@@ -52,6 +53,7 @@ export function calculate(engine: typeof nerdamer, { operation, input, variable,
     solve: `solve(${expression}, ${by})`,
   };
   const values = substitutionsOf(substitutions);
+  if (operation === 'substitute' && !Object.keys(values).length) throw new Error('Enter at least one substitution, such as x=2.');
   // The package types leave out toTeX on several of its result types.
   const output = engine(call[operation] ?? expression, values) as unknown as Expression;
   if (operation === 'evaluate') {

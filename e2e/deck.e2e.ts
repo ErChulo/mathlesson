@@ -43,6 +43,9 @@ for (const target of targetIds) {
     await testInfo.attach(`slide-${isMobile ? 'phone' : 'desktop'}.png`, { body: await page.screenshot(), contentType: 'image/png' });
 
     for (let i = 0; i < total; i += 1) await page.keyboard.press('ArrowRight');
+    // This lesson has layout risks, so the deck ends with them, after the questions (v4.9.22).
+    await expect(current.getByRole('heading', { name: 'Export Diagnostics' })).toBeVisible();
+    await page.keyboard.press('ArrowLeft');
     await expect(current.getByRole('heading', { name: /Question \d/ })).toBeVisible();
     expect(guard.requests.slice(before).filter((url) => !url.startsWith('data:') && !url.startsWith('blob:') && !url.includes('slides.html'))).toEqual([]);
   });

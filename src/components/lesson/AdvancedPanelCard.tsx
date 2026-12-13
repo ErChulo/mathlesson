@@ -10,7 +10,7 @@ const PlannerPanel = lazy(() => import('../authoring/PlannerPanel'));
 const GuidePanel = lazy(() => import('../authoring/GuidePanel'));
 const PrintPanel = lazy(() => import('../print/PrintPanel'));
 
-type Props = { panel: AdvancedPanel; onOpen: (panelId: string) => void } & EditorProps;
+type Props = { panel: AdvancedPanel; onOpen: (panelId: string) => void; printAsked?: boolean; onPrintShown?: () => void } & EditorProps;
 
 export default function AdvancedPanelCard({ onOpen, ...props }: Props) {
   return (

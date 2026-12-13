@@ -110,3 +110,27 @@ describe('quiz review (QUIZ-004)', () => {
     expect(scrolled.at(-1)).toBe(screen.getByRole('status', { name: 'Quiz score' }));
   });
 });
+
+describe('score bar, Retake and Print (v4.9.22)', () => {
+  it('shrinks the score to a bar while reviewing, and retakes from it', async () => {
+    render(<App />);
+    click('Quiz');
+    await screen.findByRole('group', { name: 'Question 1 of 5' });
+    click('Submit quiz');
+    const score = () => screen.getByRole('status', { name: 'Quiz score' });
+    expect(within(score()).getByRole('button', { name: 'Retake' })).toBeInTheDocument();
+    click('Review answers');
+    expect(score()).toHaveClass('compact');
+    expect(score()).toHaveTextContent('Saved score');
+    click('Back to score');
+    expect(score()).not.toHaveClass('compact');
+    click('Retake');
+    expect(screen.queryByRole('status', { name: 'Quiz score' })).toBeNull();
+  });
+
+  it('opens the print view from the top bar', async () => {
+    render(<App />);
+    click('Print lesson');
+    expect(await screen.findByRole('region', { name: 'Print view' }, { timeout: 30_000 })).toBeInTheDocument();
+  }, 60_000);
+});

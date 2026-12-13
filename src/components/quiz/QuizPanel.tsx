@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { questionOptions, stemHtml } from '../../quiz/questionText';
 import type { Lesson, QuizQuestion } from '../../lessons/types';
 import { gradeQuiz, type Answer, type ItemResult, type ItemStatus } from '../../quiz/gradeQuiz';
@@ -28,6 +28,8 @@ const STATUS_LABELS: Record<ItemStatus, string> = {
 };
 export default function QuizPanel({ lessonId, lesson, state, onChange, theme, layoutKey, submitOnEnter }: QuizPanelProps) {
   const [attempt, setAttempt] = useState(0);
+  // While the answers are reviewed the score stays in view as a bar, as in v4.9.22.
+  const [reviewing, setReviewing] = useState(false);
   const result = state.submitted ? gradeQuiz(lesson.quiz, state.answers) : null;
   const scoreRef = useRef<HTMLDivElement | null>(null);
   const questionsRef = useRef<HTMLDivElement | null>(null);
@@ -37,18 +39,37 @@ export default function QuizPanel({ lessonId, lesson, state, onChange, theme, la
 
   const submit = () => onChange((current) => ({ ...current, submitted: true }));
 
+  const reset = () => {
+    onChange(() => ({ answers: {}, submitted: false }));
+    setAttempt((current) => current + 1);
+    setReviewing(false);
+  };
+
   return (
     <>
       <p className="panel-eyebrow">Quiz</p>
       <h1>{lesson.title} quiz</h1>
       {result ? (
-        <div ref={scoreRef} role="status" aria-label="Quiz score" className="quiz-score">
-          <strong>{result.pct}%</strong>
+        <div ref={scoreRef} role="status" aria-label="Quiz score" className={reviewing ? 'quiz-score compact' : 'quiz-score'}>
+          <strong style={{ '--score-pct': `${result.pct}%` } as CSSProperties}>{result.pct}%</strong>
           <span>
-            {result.correct}/{result.gradeable} auto-graded · {result.grade}
+            {reviewing
+              ? `Saved score · ${result.correct} / ${result.gradeable} graded`
+              : `${result.correct}/${result.gradeable} auto-graded · ${result.grade}`}
           </span>
-          <button type="button" onClick={() => questionsRef.current?.firstElementChild?.scrollIntoView({ block: 'start' })}>
-            Review answers
+          {reviewing ? null : (
+            <button
+              type="button"
+              onClick={() => {
+                setReviewing(true);
+                questionsRef.current?.firstElementChild?.scrollIntoView({ block: 'start' });
+              }}
+            >
+              Review answers
+            </button>
+          )}
+          <button type="button" onClick={reset}>
+            Retake
           </button>
         </div>
       ) : null}
@@ -71,7 +92,13 @@ export default function QuizPanel({ lessonId, lesson, state, onChange, theme, la
       </div>
       <div className="quiz-actions">
         {state.submitted ? (
-          <button type="button" onClick={() => scoreRef.current?.scrollIntoView({ block: 'center' })}>
+          <button
+            type="button"
+            onClick={() => {
+              setReviewing(false);
+              scoreRef.current?.scrollIntoView({ block: 'center' });
+            }}
+          >
             Back to score
           </button>
         ) : null}
@@ -80,13 +107,7 @@ export default function QuizPanel({ lessonId, lesson, state, onChange, theme, la
             Submit quiz
           </button>
         )}
-        <button
-          type="button"
-          onClick={() => {
-            onChange(() => ({ answers: {}, submitted: false }));
-            setAttempt((current) => current + 1);
-          }}
-        >
+        <button type="button" onClick={reset}>
           Reset quiz
         </button>
       </div>

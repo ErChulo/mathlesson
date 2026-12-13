@@ -9,6 +9,7 @@ import { downloadLesson, parseImport } from '../../lessons/importExport';
 import { canStore, newLessonKey, removeLessonState } from '../../lessons/savedLessons';
 import type { Lesson, LessonSection } from '../../lessons/types';
 import { LessonContent } from '../lesson/LessonContent';
+import { Exports } from '../print/Exports';
 import { CodeBlocks } from './CodeBlocks';
 import { QuestionEditor } from './QuestionEditor';
 import { SectionContent } from './SectionContent';
@@ -41,6 +42,7 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
   const draft = stored ?? initial;
   const [questionAt, setQuestion] = useState(0);
   const [status, setStatus] = useState('');
+  const [exporting, setExporting] = useState(false);
   const sectionIndex = Math.min(draft.section ?? 0, draft.lesson.sections.length - 1);
   const questionIndex = Math.min(questionAt, draft.lesson.quiz.length - 1);
   const { sections, quiz, title, audio } = draft.lesson;
@@ -165,6 +167,12 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
             Delete lesson
           </button>
         </div>
+        <div className="tool-actions">
+          <button type="button" aria-expanded={exporting} onClick={() => setExporting(!exporting)}>
+            Export student copy or slides
+          </button>
+        </div>
+        {exporting ? <Exports lessonKey={draft.key ?? ''} lesson={draft.lesson} /> : null}
         <p role="status" aria-label="Editor status">
           {status || (dirty ? 'Unsaved changes' : '')}
         </p>

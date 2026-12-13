@@ -1,9 +1,11 @@
 // A section's HTML, edited whole or one top-level block at a time.
 import { useRef, useState } from 'react';
 import { insertAt } from '../../editor/insert';
+import { newBlock } from '../../editor/blockRecord';
 import { moved, replaced, without } from '../../editor/draft';
 import { splitBlocks } from '../../editor/segments';
 import { parseBlocks } from '../../lessons/blocks';
+import { BlockRecordFields } from './BlockRecordFields';
 import { InsertBar } from './InsertBar';
 
 function describe(source: string): string {
@@ -56,6 +58,14 @@ export function SectionContent({ content, onChange }: { content: string; onChang
               </li>
             ))}
           </ol>
+          <div className="tool-actions">
+            <button type="button" onClick={() => insert(newBlock('paragraph'))}>
+              Add paragraph
+            </button>
+            <button type="button" onClick={() => insert(newBlock('math'))}>
+              Add math
+            </button>
+          </div>
           {block === undefined ? (
             <p>This section is empty. Insert a block below.</p>
           ) : (
@@ -99,6 +109,7 @@ export function SectionContent({ content, onChange }: { content: string; onChang
                   Delete block
                 </button>
               </div>
+              <BlockRecordFields key={`${index}:${block}`} source={block} onApply={(next) => write(replaced(blocks, index, next))} />
             </>
           )}
         </>
