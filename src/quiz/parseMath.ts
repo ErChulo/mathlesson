@@ -23,13 +23,25 @@ const GREEK = new Set(['alpha', 'beta', 'gamma', 'delta', 'epsilon', 'theta', 'l
 const SPACING = new Set([',', ';', ':', '!', ' ', 'left', 'right', 'quad', 'qquad']);
 const COMMANDS: Record<string, string> = { cdot: '*', times: '*', div: '/', lvert: '|', rvert: '|', vert: '|', '{': '(', '}': ')', dfrac: 'frac', tfrac: 'frac', exponentialE: 'e' };
 const SYMBOLS: Record<string, string> = { '×': '*', '·': '*', '÷': '/', '−': '-', 'π': 'pi' };
+const INVERSE: Record<string, string> = { sin: 'arcsin', cos: 'arccos', tan: 'arctan' };
+const MINUS_ONE = [['{', '-', '1', '}'], ['(', '-', '1', ')'], ['-', '1']];
+/** A whole number written against a fraction of whole numbers. Not after ^ or _, or as an argument. */
+const MIXED_NUMBER =
+  /(?<![\d.^_]\s*|\\(?:sqrt|frac|dfrac|tfrac|binom)\s*)(\d+)\s*\\[dt]?frac\s*(?:\{\s*(\d+)\s*\}|(\d))\s*(?:\{\s*(\d+)\s*\}|(\d))/g;
+
+/** Two numbers side by side are neither a product nor one number. An argument (\frac 1 2) is not such a pair. */
+const SPACED_NUMBERS = /(?<![\^_A-Za-z\d.]\s*)\d+(?:\.\d+)?\s+\.?\d/;
 
 class Unparseable extends Error {}
 
 function tokenize(source: string): string[] {
-  const text = source.replace(/\\(?:mathrm|operatorname|text)\s*\{\s*([A-Za-z]+)\s*\}/g, (_match, name: string) =>
-    name in FUNCTIONS ? `\\${name} ` : ` ${name} `,
-  );
+  if (SPACED_NUMBERS.test(source)) throw new Unparseable(source);
+  const text = source
+    .replace(/\\(?:mathrm|operatorname|text)\s*\{\s*([A-Za-z]+)\s*\}/g, (_match, name: string) =>
+      name in FUNCTIONS ? `\\${name} ` : ` ${name} `,
+    )
+    // 1½ is one and a half, not one times a half.
+    .replace(MIXED_NUMBER, '($1+\\frac{$2$3}{$4$5})');
   const pattern = /\s+|\\([A-Za-z]+|.)|(\d+(?:\.\d+)?|\.\d+)|(arcsin|arccos|arctan|sqrt|sin|cos|tan|exp|log|ln|pi)|([A-Za-z])|([-+*/^!%()[\]{}|_×·÷−π])|(.)/g;
   const tokens: string[] = [];
   for (const [match, command, number, word, letter, symbol, other] of text.matchAll(pattern)) {
@@ -61,6 +73,8 @@ export function parseMath(source: string): ParsedMath | undefined {
   let tokens: string[];
   let at = 0;
   let depth = 0;
+  // Bars open and close with one character: inside an open pair, the next one closes it.
+  let bars = 0;
 
   const peek = () => tokens[at];
   const take = () => {
@@ -97,7 +111,7 @@ export function parseMath(source: string): ParsedMath | undefined {
         const divide = take() === '/';
         const right = unary();
         value = divide ? (env) => left(env) / right(env) : (env) => left(env) * right(env);
-      } else if (startsFactor(peek())) {
+      } else if (startsFactor(peek()) || (peek() === '|' && bars === 0)) {
         const right = power();
         value = (env) => left(env) * right(env);
       } else return value;
@@ -143,12 +157,24 @@ export function parseMath(source: string): ParsedMath | undefined {
   }
 
   function group(close: string): MathFunction {
+    const outer = bars;
+    bars = close === '|' ? outer + 1 : 0;
     const inner = nested(expression);
     expect(close);
+    bars = outer;
     return inner;
   }
 
-  function apply(name: string): MathFunction {
+  function apply(written: string): MathFunction {
+    let name = written;
+    // \sin^{-1} is the inverse function, not one over the sine.
+    if (Object.hasOwn(INVERSE, name) && peek() === '^') {
+      const power = MINUS_ONE.find((shape) => shape.every((token, i) => tokens[at + 1 + i] === token));
+      if (power) {
+        at += 1 + power.length;
+        name = INVERSE[name];
+      }
+    }
     let fn = (x: number, _env: Env) => FUNCTIONS[name](x);
     if (name === 'log' && peek() === '_') {
       take();

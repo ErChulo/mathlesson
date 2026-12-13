@@ -21,9 +21,20 @@ const SPELLINGS: [RegExp, string][] = [
   [/\\geq?(?![A-Za-z])|>=/g, '≥'],
   [/\\leq?(?![A-Za-z])|<=/g, '≤'],
   [/\\imaginaryI(?![A-Za-z])/g, 'i'],
+  // Symbols typed as characters.
+  [/²/g, '^2'],
+  [/³/g, '^3'],
+  [/√\s*(\d+(?:\.\d+)?)/g, '\\sqrt{$1}'],
+  [/√/g, '\\sqrt '],
+  [/∞/g, '\\infty '],
+  [/(?:±|\\pm(?![A-Za-z]))\s*/g, '\\pm '],
   // Thousands separators, then scientific notation.
   [/(\d)(?:\\,|\{,\})(?=\d{3}(?!\d))/g, '$1'],
-  [/(?<![A-Za-z\\\d.])(\d+(?:\.\d+)?)[eE](\d+)(?![\d.])/g, '($1\\cdot10^{$2})'],
+  [/(?<![A-Za-z\\\d.])(\d+(?:\.\d+)?)[eE]([+-]?\d+)(?![\d.])/g, '($1\\cdot10^{$2})'],
+  // Thousands written with spaces. An argument (\log_2 100) stays apart.
+  [/(?<=(?<![\^_A-Za-z\d.]\s*)(?<!\d)\d{1,3}(?: \d{3})*) (?=\d{3}(?!\d))/g, ''],
+  // A full stop after the answer.
+  [/(?<=[A-Za-z\d)\]}])\.$/, ''],
   // A word typed in a math field.
   [/^\\(?:text|mathrm)\s*\{([^{}]*)\}$/g, '$1'],
   [/\s+/g, ' '],

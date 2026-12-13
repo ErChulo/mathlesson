@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - Lesson table, chart and board code: functions made in a `for (let …)` loop all saw the last value, `var` was block-scoped, `a[i++] += 1` changed the wrong element, and `sort()` ordered text differently from JavaScript.
+- Grading marked some wrong answers correct: a mixed number (`1½`) was read as `1 × ½`, `sin⁻¹ x` as `1 / sin x`, and `2 3` as `6`.
+- Grading rejected correct answers written as mixed numbers, inverse trig powers, sums with `|x|`, `1 000`, `5.`, `x²`, `√x`, `∞`, `±` or `1e-3`.
 
 ## [0.4.0-rc.7] - 2026-12-13
 
