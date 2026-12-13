@@ -25,6 +25,8 @@ type Guard = {
   dialogs: string[];
   pageErrors: string[];
   consoleCsp: string[];
+  /** Every console error; a test that causes one on purpose calls expectViolations(). */
+  consoleErrors: string[];
   violations(): Promise<CspViolation[]>;
   /** For the negative-control test only: skip the 0-violation assertion at teardown. */
   expectViolations(): void;
@@ -58,6 +60,7 @@ export const test = base.extend<{ guard: Guard }>({
         dialogs: [],
         pageErrors: [],
         consoleCsp: [],
+        consoleErrors: [],
         violations: () => readViolations(page),
         expectViolations: () => {
           violationsExpected = true;
@@ -74,6 +77,7 @@ export const test = base.extend<{ guard: Guard }>({
       page.on('pageerror', (error) => guard.pageErrors.push(String(error)));
       page.on('console', (message) => {
         if (cspMessage.test(message.text())) guard.consoleCsp.push(message.text());
+        if (message.type() === 'error') guard.consoleErrors.push(message.text().slice(0, 300));
       });
 
       await use(guard);
@@ -81,6 +85,7 @@ export const test = base.extend<{ guard: Guard }>({
       if (!violationsExpected) {
         expect(await readViolations(page), 'CSP violations').toEqual([]);
         expect(guard.consoleCsp, 'CSP console messages').toEqual([]);
+        expect(guard.consoleErrors, 'console errors').toEqual([]);
       }
       expect(guard.pageErrors, 'uncaught page errors').toEqual([]);
       expect(guard.dialogs, 'dialogs opened by the page').toEqual([]);
