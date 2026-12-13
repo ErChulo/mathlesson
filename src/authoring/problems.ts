@@ -1,5 +1,7 @@
 // What in a lesson will not show or cannot be graded, found with the player's own readers.
-import { runTableFunction, runTableScript } from '../arquero/run';
+import { checkBoardScript } from '../scripts/board';
+import { runPlotFunction } from '../scripts/plot';
+import { runTableFunction, runTableScript } from '../scripts/run';
 import { prepareSection } from '../components/lesson/prepareSection';
 import { readExploration } from '../explore/exploration';
 import type { Lesson, QuizQuestion } from '../lessons/types';
@@ -8,11 +10,19 @@ import { compute, readConfig } from '../statistics/compute';
 
 export type Problem = { where: string; message: string };
 
-function sectionProblems(content: string, figuresKey: string, tables: unknown): string[] {
+function sectionProblems(content: string, figuresKey: string, tables: unknown, plots: unknown): string[] {
   const messages: string[] = [];
   const { body } = new DOMParser().parseFromString(`<body>${content}`, 'text/html');
-  if (body.querySelector('script:not([type^="text/x-"]):not([type="text/arquero"])')) messages.push('It holds a script. Lesson scripts are not run.');
-  for (const slot of prepareSection(content, figuresKey, tables).slots) {
+  if (body.querySelector('script:not([type^="text/x-"]):not([type="text/arquero"]):not([type="text/jsxgraph"])')) messages.push('It holds a script. Lesson scripts are not run.');
+  for (const slot of prepareSection(content, figuresKey, tables, plots).slots) {
+    const read = slot.kind === 'board' && slot.code !== undefined ? () => checkBoardScript(slot.code!) : slot.kind === 'script-plot' ? () => runPlotFunction(slot.code) : undefined;
+    if (read) {
+      try {
+        read();
+      } catch (cause) {
+        messages.push(`${slot.kind === 'board' ? 'Geometry board' : 'Chart'}: ${(cause as Error).message}`);
+      }
+    }
     if (slot.kind === 'arquero') {
       try {
         if (slot.isFunction) runTableFunction(slot.code);
@@ -46,7 +56,7 @@ function questionProblem(question: QuizQuestion): string | undefined {
 
 export function findProblems(lesson: Lesson, figuresKey: string): Problem[] {
   const sections = lesson.sections.flatMap((section, i) =>
-    sectionProblems(section.content, figuresKey, lesson.tables).map((message) => ({ where: section.label || `Section ${i + 1}`, message })),
+    sectionProblems(section.content, figuresKey, lesson.tables, lesson.plots).map((message) => ({ where: section.label || `Section ${i + 1}`, message })),
   );
   const questions = lesson.quiz.flatMap((question, i) => {
     const message = questionProblem(question);

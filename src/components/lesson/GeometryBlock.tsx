@@ -3,6 +3,7 @@ import { mobileMediaQuery } from '../../design/breakpoints';
 import { readRendererPalette } from '../../design/tokens';
 import type { BoardName } from '../../renderers/jsxgraph/boardNames';
 import type { RendererContext } from '../../renderers/core/types';
+import { runBoardScript, type ScriptBoard } from '../../scripts/board';
 import { jsxgraphAdapter, type JsxGraphInstance } from '../../renderers/jsxgraph/jsxgraphAdapter';
 
 /** The boards' colors, from the design tokens. Kept here, out of the initial chunk. */
@@ -19,7 +20,9 @@ function readBoardColors() {
 }
 
 type GeometryBlockProps = {
-  board: BoardName;
+  board?: BoardName;
+  /** The lesson's own board code, read and carried out by the app. */
+  code?: string;
   title: string;
   height: number;
   sourceId: string;
@@ -28,7 +31,7 @@ type GeometryBlockProps = {
   theme: RendererContext['theme'];
 };
 
-export function GeometryBlock({ board, title, height, sourceId, lessonId, sectionId, theme }: GeometryBlockProps) {
+export function GeometryBlock({ board, code, title, height, sourceId, lessonId, sectionId, theme }: GeometryBlockProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [notice, setNotice] = useState('');
 
@@ -55,7 +58,7 @@ export function GeometryBlock({ board, title, height, sourceId, lessonId, sectio
       scheduleAfterVisible: (callback) => callback(),
     };
     void jsxgraphAdapter
-      .mount({ source: { sourceId, board, title, height, colors: readBoardColors() }, container, context })
+      .mount({ source: { sourceId, board, draw: code === undefined ? undefined : (made, colors) => runBoardScript(code, made as unknown as ScriptBoard, colors), title, height, colors: readBoardColors() }, container, context })
       .then((instance) => {
         if (cancelled) jsxgraphAdapter.unmount({ instance, container, context });
         else mounted = instance;
@@ -64,7 +67,7 @@ export function GeometryBlock({ board, title, height, sourceId, lessonId, sectio
       cancelled = true;
       if (mounted) jsxgraphAdapter.unmount({ instance: mounted, container, context });
     };
-  }, [board, height, lessonId, sectionId, sourceId, theme, title]);
+  }, [board, code, height, lessonId, sectionId, sourceId, theme, title]);
 
   return (
     <figure className="geometry-board">

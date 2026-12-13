@@ -48,15 +48,15 @@ Status: **Present**, **Different** (there, but not the same way), **Missing** (n
 | Export diagnostics pop-up, and a diagnostics slide in the deck | "Slide plan by section" and "Print advice by section"; nothing added to the deck. **Added: list after a download, and the slide, after v0.4.0-rc.4** |
 | All quiz questions on one slide | One slide per question |
 | Editor window: reset and maximize | The editor is a page, not a window |
-| Authoring prompt v1.5 | Prompt v1.7 |
+| Authoring prompt v1.5 | Prompt v1.8 |
 
 ### Still different
 
 - Placement and naming: narration player above the section, not a top-bar pill; "Menu" and "Import lesson"; "Edit whole section" and "Edit by block"; the editor is a page, not a window with reset and maximize.
 - Plans are built as soon as a panel opens, so there is no "Scan Active Lesson".
 - One slide per quiz question, not one slide for all.
-- The lesson generator prompt is v1.7: v1.5 asks for lesson JavaScript, which does not run.
-- Arquero table scripts support the verbs listed in ADR-0031, not the whole Arquero library.
+- The lesson generator prompt is v1.8, not v1.5.
+- Table, chart and board code supports what ADR-0031 and ADR-0032 list, not all of JavaScript, Arquero or JSXGraph. Charts are scatter, bar and pie.
 - A block record is applied to the section at once; there is no separate "Rebuild Section HTML".
 - The usage statistics leave out typed text and file names.
 

@@ -2,9 +2,9 @@
 // prototype, so nothing it reaches leads to the program around it.
 export class TableScriptError extends Error {}
 
-export const unsupported = (what: string) => new TableScriptError(`${what} is not supported in table scripts.`);
+export const unsupported = (what: string) => new TableScriptError(`${what} is not supported in lesson scripts.`);
 
-export const LIMITS = { code: 20_000, steps: 2_000_000, items: 20_000, text: 1_000_000, depth: 150 };
+export const LIMITS = { code: 20_000, steps: 30_000_000, stepsPerCall: 100_000, items: 20_000, text: 1_000_000, depth: 150 };
 
 export type Record_ = { [key: string]: unknown };
 
@@ -49,4 +49,12 @@ export function toText(value: unknown, depth = 0): string {
   if (typeof value === 'object' && value !== null) return '[object Object]';
   if (typeof value === 'function') throw unsupported('A function used as text');
   return String(value);
+}
+
+/** A thing of the app's that a script may hold, such as a board: only the members it lists can be read. */
+export class Host {
+  constructor(
+    readonly member: (name: string) => unknown,
+    readonly target?: unknown,
+  ) {}
 }

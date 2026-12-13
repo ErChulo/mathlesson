@@ -1,33 +1,22 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { prepareSection, type Slot } from './prepareSection';
+import { prepareSection } from './prepareSection';
 import { focusScrollers } from './scrollFocus';
 import { prepareVideos } from './videoBlocks';
 
-// Loaded when a section needs them, so their adapters stay out of the initial chunk (gate G6).
-const MermaidBlock = lazy(() => import('../renderers/MermaidBlock').then((m) => ({ default: m.MermaidBlock })));
-const FigureBlock = lazy(() => import('./FigureBlock'));
-// Loaded only for lessons with table scripts, with the parser that reads them.
-const ArqueroBlock = lazy(() => import('./ArqueroBlock'));
+// What a section's slots are drawn with. Loaded when a section has one, so it and the blocks behind
+// it stay out of the initial chunk (gate G6). Not lazy(): React would then show the slots one by one
+// as each block's own code arrives, and the page would jump.
+type SlotViewComponent = typeof import('./SlotView').default;
+let loadedSlotView: SlotViewComponent | undefined;
 
-const ExerciseBlock = lazy(() => import('./ExerciseBlock').then((m) => ({ default: m.ExerciseBlock })));
-
-const GeometryBlock = lazy(() => import('./GeometryBlock').then((m) => ({ default: m.GeometryBlock })));
-
-const DemoAudio = lazy(() => import('./DemoAudio'));
-
-const DemoCanvas = lazy(() => import('./DemoCanvas'));
-
-const Exploration = lazy(() => import('./Exploration'));
-// Loaded only for lessons with statistics blocks.
-const StatisticsBlock = lazy(() => import('./StatisticsBlock'));
-
-type LessonContentProps = {
+export type LessonContentProps = {
   content: string;
   /** The built-in lesson whose charts and tables the content may use. */
   figuresKey: string;
-  /** The lesson's `tables` functions. */
+  /** The lesson's `tables` and `plots` functions. */
   tables?: unknown;
+  plots?: unknown;
   lessonId: string;
   sectionId: string;
   theme: 'light' | 'dark';
@@ -35,10 +24,23 @@ type LessonContentProps = {
 };
 
 /** Mount with a key per lesson and section: the DOM below is owned here, not by React. */
-export function LessonContent({ content, figuresKey, tables, ...context }: LessonContentProps) {
-  const prepared = useMemo(() => prepareSection(content, figuresKey, tables), [content, figuresKey, tables]);
+export function LessonContent({ content, figuresKey, tables, plots, ...context }: LessonContentProps) {
+  const prepared = useMemo(() => prepareSection(content, figuresKey, tables, plots), [content, figuresKey, tables, plots]);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [hosts, setHosts] = useState<Element[]>([]);
+  const [SlotView, setSlotView] = useState<SlotViewComponent | undefined>(() => loadedSlotView);
+
+  useEffect(() => {
+    if (SlotView || !prepared.slots.length) return undefined;
+    let cancelled = false;
+    void import('./SlotView').then((module) => {
+      loadedSlotView = module.default;
+      if (!cancelled) setSlotView(() => module.default);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [SlotView, prepared]);
 
   useLayoutEffect(() => {
     const container = containerRef.current!;
@@ -74,7 +76,7 @@ export function LessonContent({ content, figuresKey, tables, ...context }: Lesso
       {hosts.map((host) => {
         const index = Number(host.getAttribute('data-ml-slot'));
         const slot = prepared.slots[index];
-        return slot
+        return slot && SlotView
           ? createPortal(
               <Suspense fallback={null}>
                 <SlotView slot={slot} index={index} figuresKey={figuresKey} {...context} />
@@ -85,43 +87,5 @@ export function LessonContent({ content, figuresKey, tables, ...context }: Lesso
           : null;
       })}
     </>
-  );
-}
-
-function SlotView({
-  slot,
-  index,
-  lessonId,
-  sectionId,
-  theme,
-  layoutKey,
-  figuresKey,
-}: { slot: Slot; index: number } & Omit<LessonContentProps, 'content'>) {
-  if (slot.kind === 'mermaid') {
-    const id = `mermaid-${lessonId}-${sectionId}-${index}`;
-    return <MermaidBlock lessonId={lessonId} sectionId={sectionId} theme={theme} source={{ sourceId: id, diagramId: id, source: slot.source }} />;
-  }
-  if (slot.kind === 'explore') {
-    return <Exploration attributes={slot.attributes} sourceId={`explore-${lessonId}-${sectionId}-${index}`} lessonId={lessonId} sectionId={sectionId} theme={theme} layoutKey={layoutKey} />;
-  }
-  if (slot.kind === 'statistics') {
-    return <StatisticsBlock config={slot.config} sourceId={`statistics-${lessonId}-${sectionId}-${index}`} lessonId={lessonId} sectionId={sectionId} theme={theme} layoutKey={layoutKey} />;
-  }
-  if (slot.kind === 'demo-audio') return <DemoAudio />;
-  if (slot.kind === 'demo-canvas') return <DemoCanvas theme={theme} />;
-  if (slot.kind === 'figure') {
-    return <FigureBlock figuresKey={figuresKey} figure={slot.figure} name={slot.name} lessonId={lessonId} sectionId={sectionId} theme={theme} layoutKey={layoutKey} />;
-  }
-  if (slot.kind === 'arquero') return <ArqueroBlock {...slot} />;
-  if (slot.kind === 'board') {
-    return <GeometryBlock {...slot} sourceId={`board-${lessonId}-${sectionId}-${index}`} lessonId={lessonId} sectionId={sectionId} theme={theme} />;
-  }
-  if (slot.kind === 'exercise') {
-    return <ExerciseBlock exercise={slot.exercise} sourceId={`exercise-${lessonId}-${sectionId}-${index}`} lessonId={lessonId} sectionId={sectionId} />;
-  }
-  return (
-    <p className="unsupported-block" role="note">
-      {slot.label} is not available in this version yet.
-    </p>
   );
 }

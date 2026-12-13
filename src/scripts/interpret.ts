@@ -77,10 +77,12 @@ export class Interpreter {
   private steps = 0;
   private depth = 0;
   private context: RowContext | undefined;
+  private running = false;
   private readonly root = new Scope();
 
-  constructor() {
-    for (const [name, value] of globals(this)) this.root.declare(name, value, true);
+  /** `extra` adds to, or replaces, the names every script has. */
+  constructor(extra: Array<[string, unknown]> = []) {
+    for (const [name, value] of [...globals(this), ...extra]) this.root.declare(name, value, true);
   }
 
   charge(amount = 1) {
@@ -90,7 +92,28 @@ export class Interpreter {
 
   /** Runs a list of statements in a new scope; the value of its `return`. */
   run(statements: Ast[]): unknown {
-    return this.block(statements, new Scope(this.root))?.value;
+    this.running = true;
+    try {
+      return this.block(statements, new Scope(this.root))?.value;
+    } finally {
+      this.running = false;
+    }
+  }
+
+  /**
+   * A script's function as the app may call it later, such as a curve JSXGraph draws or a drag
+   * handler. Each call has its own budget, and one that fails gives no value instead of throwing.
+   */
+  external(fn: Closure): (...args: unknown[]) => unknown {
+    return (...args) => {
+      if (!this.running) this.steps = LIMITS.steps - LIMITS.stepsPerCall;
+      try {
+        const result = this.invoke(fn, args.map((arg) => (typeof arg === 'number' ? arg : undefined)));
+        return typeof result === 'object' && !Array.isArray(result) ? undefined : result;
+      } catch {
+        return Number.NaN;
+      }
+    };
   }
 
   value(node: Node): unknown {
@@ -315,7 +338,7 @@ export class Interpreter {
         return node.value;
       case 'Identifier': {
         const binding = scope.find(node.name);
-        if (!binding) throw new TableScriptError(`"${node.name}" is not available to table scripts.`);
+        if (!binding) throw new TableScriptError(`"${node.name}" is not available to lesson scripts.`);
         return binding.value;
       }
       case 'TemplateLiteral': {

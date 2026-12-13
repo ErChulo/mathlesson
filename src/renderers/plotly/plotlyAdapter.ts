@@ -237,6 +237,8 @@ export function createPlotlyLayout(source: PlotlySource, context: RendererContex
     if (isRecord(base[key]) && isRecord(lesson[key])) layout[key] = { ...base[key], ...lesson[key] };
   }
   if (source.height !== undefined && layout.height === undefined) layout.height = source.height;
+  // Beside the plot, a legend takes half the width of a phone.
+  if (context.isMobile && lesson.legend === undefined) layout.legend = { ...(layout.legend as object | undefined), orientation: 'h', y: -0.25 };
   if (source.title && layout.title === undefined) layout.title = { text: source.title };
   const margin = layout.margin as Record<string, unknown>;
   if (layout.title !== undefined && !(isRecord(lesson.margin) && 't' in lesson.margin)) {

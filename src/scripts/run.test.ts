@@ -59,7 +59,7 @@ const MORTALITY = `() => {
 
 const S = `const s = aq.from([{k:'b',v:3,w:1},{k:'a',v:1,w:2},{k:'b',v:8,w:3},{k:'a',v:null,w:4},{k:'c',v:5,w:5}]);`;
 
-describe('table scripts of v4.9.22', () => {
+describe('lesson scripts of v4.9.22', () => {
   it('draws the inserted example, with two decimals', () => {
     const html = runTableScript(SNIPPET);
     expect(html).toContain('Arquero summary');
@@ -128,7 +128,7 @@ describe('table scripts of v4.9.22', () => {
   });
 });
 
-describe('table scripts are read, never run', () => {
+describe('lesson scripts are read, never run', () => {
   it.each([
     'return window.fetch("https://example.org");',
     'return fetch("https://example.org");',

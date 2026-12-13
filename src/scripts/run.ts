@@ -9,7 +9,7 @@ import { LIMITS, TableScriptError, toText, unsupported } from './values';
 export { Table, TableScriptError };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function syntax(code: string): any {
+export function syntax(code: string): any {
   if (code.length > LIMITS.code) throw new TableScriptError('The script is too large.');
   try {
     return parse(code, { ecmaVersion: 2022, sourceType: 'script', allowReturnOutsideFunction: true });
@@ -19,7 +19,7 @@ function syntax(code: string): any {
 }
 
 /** Every failure, the interpreter's own or JavaScript's, is a message fit to show. */
-function guarded<T>(work: () => T): T {
+export function guarded<T>(work: () => T): T {
   try {
     return work();
   } catch (cause) {
@@ -51,11 +51,16 @@ export function runTableScript(code: string): string {
 /** The HTML one of a lesson's `tables` functions builds. */
 export function runTableFunction(source: string): string {
   return guarded(() => {
-    const [statement, ...more] = syntax(`(${source}\n)`).body;
-    if (more.length || statement?.type !== 'ExpressionStatement') throw unsupported('A table that is not one function');
     const run = new Interpreter();
-    const fn = run.value(statement.expression);
-    if (!(fn instanceof Closure)) throw unsupported('A table that is not a function');
-    return html(run, run.invoke(fn, []));
+    return html(run, run.invoke(functionFrom(run, source, 'table'), []));
   });
+}
+
+/** The function a lesson saved as text, in `plots` or `tables`. */
+export function functionFrom(run: Interpreter, source: string, what: string): Closure {
+  const [statement, ...more] = syntax(`(${source}\n)`).body;
+  if (more.length || statement?.type !== 'ExpressionStatement') throw unsupported(`A ${what} that is not one function`);
+  const fn = run.value(statement.expression);
+  if (!(fn instanceof Closure)) throw unsupported(`A ${what} that is not a function`);
+  return fn;
 }

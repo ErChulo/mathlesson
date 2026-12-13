@@ -12,9 +12,10 @@ export type Slot =
   | { kind: 'demo-canvas' }
   | { kind: 'statistics'; config: string }
   | { kind: 'figure'; figure: 'plots' | 'tables'; name: string }
+  | { kind: 'script-plot'; code: string; title: string; height: number }
   | { kind: 'arquero'; code: string; title?: string; isFunction?: boolean }
   | { kind: 'exercise'; exercise: QuizQuestion }
-  | { kind: 'board'; board: BoardName; title: string; height: number }
+  | { kind: 'board'; board?: BoardName; code?: string; title: string; height: number }
   | { kind: 'unsupported'; label: string };
 
 export type PreparedSection = { fragment: DocumentFragment; slots: Slot[] };
@@ -29,8 +30,12 @@ const EXERCISE_ATTRIBUTES = [
 ] as const;
 
 /** `tables` is the lesson's own registry of table functions, as v4.9.22 saved it. */
-export function prepareSection(content: string, figuresKey: string, tables?: unknown): PreparedSection {
-  const functions = (typeof tables === 'object' && tables ? tables : {}) as Record<string, unknown>;
+export function prepareSection(content: string, figuresKey: string, tables?: unknown, plots?: unknown): PreparedSection {
+  const saved = (registry: unknown, name: string) => {
+    const code = typeof registry === 'object' && registry && Object.hasOwn(registry, name) ? (registry as Record<string, unknown>)[name] : undefined;
+    return typeof code === 'string' ? code : undefined;
+  };
+  const heightOf = (element: Element) => Number.parseInt((element as HTMLElement).style.height || (element.getAttribute('data-height') ?? ''), 10) || 360;
   const figures = Object.hasOwn(figureNames, figuresKey) ? figureNames[figuresKey] : undefined;
   const document = new DOMParser().parseFromString(`<body>${content}`, 'text/html');
   const { body } = document;
@@ -59,12 +64,14 @@ export function prepareSection(content: string, figuresKey: string, tables?: unk
   replace('.stat-block[data-stat-type]', (element) => ({ kind: 'statistics', config: element.getAttribute('data-stat-config') ?? '{}' }));
   replace('[data-plot]', (element) => {
     const name = element.getAttribute('data-plot') ?? '';
-    return figures?.plots.includes(name) ? { kind: 'figure', figure: 'plots', name } : titled('Chart', element);
+    if (figures?.plots.includes(name)) return { kind: 'figure', figure: 'plots', name };
+    const code = saved(plots, name);
+    return code === undefined ? titled('Chart', element) : { kind: 'script-plot', code, title: element.getAttribute('data-title') ?? '', height: heightOf(element) };
   });
   replace('div[id]', (element) => {
     if (figures?.tables.includes(element.id)) return { kind: 'figure', figure: 'tables', name: element.id };
-    const code = Object.hasOwn(functions, element.id) ? functions[element.id] : undefined;
-    return typeof code === 'string' ? { kind: 'arquero', code, isFunction: true } : null;
+    const code = saved(tables, element.id);
+    return code === undefined ? null : { kind: 'arquero', code, isFunction: true };
   });
   replace('.aq-wrap', (element) => {
     const script = element.querySelector('script[type="text/arquero"]');
@@ -79,11 +86,12 @@ export function prepareSection(content: string, figuresKey: string, tables?: unk
     return { kind: 'explore', attributes };
   });
   replace('.jsx-wrap, .jxgbox', (element) => {
-    const board = element.getAttribute('data-init');
-    // Inline code took precedence in v4.9.22. It is never run, so the board cannot be drawn.
-    if (!isBoardName(board) || element.querySelector('script')) return titled('Geometry board', element);
-    const height = Number.parseInt((element as HTMLElement).style.height, 10) || 360;
-    return { kind: 'board', board, title: element.getAttribute('data-title') ?? '', height };
+    const name = element.getAttribute('data-init');
+    // Inline code took precedence over a named board in v4.9.22.
+    const code = element.querySelector('script[type="text/jsxgraph"]')?.textContent?.trim();
+    const title = element.getAttribute('data-title') || element.getAttribute('data-jsx') || '';
+    if (code) return { kind: 'board', code, title, height: heightOf(element) };
+    return isBoardName(name) ? { kind: 'board', board: name, title, height: heightOf(element) } : titled('Geometry board', element);
   });
   // A canvas is drawn by script, which lessons do not bring: only the demo's is known.
   replace('canvas', (element) => (element.id === 'demo-canvas' ? { kind: 'demo-canvas' } : { kind: 'unsupported', label: 'Canvas animation' }));

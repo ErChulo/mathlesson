@@ -86,6 +86,8 @@ export default function QuizPanel({ lessonId, lesson, state, onChange, theme, la
             lessonId={lessonId}
             theme={theme}
             layoutKey={layoutKey}
+            tables={lesson.tables}
+            plots={lesson.plots}
             onEnter={submitOnEnter ? submit : undefined}
           />
         ))}
@@ -125,8 +127,12 @@ function Question({
   lessonId,
   theme,
   layoutKey,
+  tables,
+  plots,
   onEnter,
 }: {
+  tables?: unknown;
+  plots?: unknown;
   onEnter?: () => void;
   question: QuizQuestion;
   index: number;
@@ -151,6 +157,8 @@ function Question({
       <LessonContent
         content={stemHtml(question)}
         figuresKey=""
+        tables={tables}
+        plots={plots}
         lessonId={lessonId}
         sectionId={`quiz-${index}`}
         theme={theme}

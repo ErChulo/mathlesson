@@ -1,7 +1,7 @@
 // A table that a lesson makes with a script: an Arquero block, or one of its `tables` functions.
 // The script is read and computed by src/arquero, never run.
 import { useLayoutEffect, useMemo, useRef } from 'react';
-import { runTableFunction, runTableScript } from '../../arquero/run';
+import { runTableFunction, runTableScript } from '../../scripts/run';
 import { typesetMath } from '../../renderers/katex/katexRuntime';
 import { sanitizeLessonHtml } from '../../security/sanitizeLesson';
 import { focusScrollers } from './scrollFocus';

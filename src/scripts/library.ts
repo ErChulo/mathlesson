@@ -118,6 +118,12 @@ export function globals(run: Interpreter): Array<[string, unknown]> {
         run.charge(length);
         return Array.from({ length }, (_, i) => (fn === undefined ? items?.[i] : run.invoke(fn, [items?.[i], i])));
       }),
+    }, ([length]) => {
+      // `Array(n)`, as the built-in charts wrote a list of n bar widths.
+      if (typeof length !== 'number' || !Number.isInteger(length) || length < 0) throw unsupported('Array() with anything but a length');
+      fitsItems(length);
+      run.charge(length);
+      return Array.from({ length }, () => undefined);
     })],
     ['Number', space({ isFinite: native(([x]) => Number.isFinite(x)), isInteger: native(([x]) => Number.isInteger(x)) }, ([x]) => Number(toText(x)))],
     ['String', native(([x]) => toText(x))],

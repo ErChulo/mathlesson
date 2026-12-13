@@ -1,14 +1,14 @@
-TITLE: MathLesson JSON Lesson Generator Prompt — v1.7
+TITLE: MathLesson JSON Lesson Generator Prompt — v1.8
 
 PROMPT VERSION CONTROL
-- Prompt artifact: prompt-for-JSON-lesson-v1.7.txt
-- Prompt version: v1.7
-- Status: v1.7 prompt update for an app that runs no lesson JavaScript
+- Prompt artifact: prompt-for-JSON-lesson-v1.8.txt
+- Prompt version: v1.8
+- Status: v1.8 prompt update: chart functions and board code, which the app reads and does not run
 - Intended app baseline: mathlesson.v4.9.22 or later compatible builds
 - Future changes should increment the prompt version, for example v1.3, v1.4, v2.0.
 
-VERSION v1.7 CHANGE NOTES
-- Lessons run no JavaScript. Do not write plot functions, scripts or event handlers. Interactive plots are exploration widgets (pattern 8). The one script-like block is the Arquero table (pattern 9), which the app reads and computes itself.
+VERSION v1.8 CHANGE NOTES
+- The app never runs lesson JavaScript. It reads three kinds of code itself, in a limited form: Arquero tables (pattern 9), chart functions in `plots` (pattern 10) and JSXGraph board code (pattern 11). Write no other script and no event handler attribute.
 
 VERSION v1.5 CHANGE NOTES
 - For inline exercise widgets, use `data-answer` for the canonical expected answer and `data-alt-answers` for mathematically equivalent alternatives when likely student answers differ by sign convention, algebraic form, or wording. Separate alternatives with `||`.
@@ -200,7 +200,7 @@ Output exactly one valid JSON object with this top-level structure:
 Top-level requirements:
 - `sections` must contain the full lesson body.
 - `quiz` must contain the formal final assessment.
-- Do not include `plots`, event handlers or any script but an Arquero table block (pattern 9): this app runs no lesson JavaScript.
+- `plots` is optional (pattern 10). Include no event handler attributes and no script but Arquero and JSXGraph blocks (patterns 9 and 11): this app runs no lesson JavaScript.
 - `lessonKey` must be lowercase, URL-safe, and unique enough.
 - Every section `id` must be lowercase, URL-safe, and unique.
 - Every `content` value must be one JSON string.
@@ -316,6 +316,30 @@ return renderAqTable(tbl, "Average by group");
 Arquero rules:
 - The app reads the code and computes the table. It does not run it, so only this subset works: aq.from, aq.table, filter, derive, select, rename, groupby, ungroup, rollup, orderby, aq.desc, slice, count, dedupe, join, join_left, aq.op aggregates, Math, loops and list methods.
 - End with return renderAqTable(tbl, "Title").
+- Inside the JSON string, escape the quotes and line breaks.
+
+10. Charts drawn from a function (Plotly):
+Put `<div class="plot" data-plot="squares"></div>` in a section, and the function under the same name in the lesson's top-level `plots` object, as one string:
+"plots": {
+  "squares": "(L, el) => { const xs = [0, 1, 2, 3]; Plotly.newPlot(el, [{ x: xs, y: xs.map(x => x * x), mode: 'lines' }], { ...L, xaxis: { ...L.xaxis, title: 'x' } }, { displayModeBar: false }); }"
+}
+Chart rules:
+- The function must call Plotly.newPlot(el, data, layout, config). It is read, not run: use plain data, Math, loops and list methods only.
+- Trace types: scatter, bar and pie only.
+
+11. Geometry boards (JSXGraph):
+<div class="jsx-wrap" data-jsx="tangent" data-title="Tangent line" style="height:320px;">
+  <script type="text/jsxgraph">
+const f = x => x * x / 4;
+const curve = board.create('functiongraph', [f, -5, 5]);
+const P = board.create('glider', [2, f(2), curve], { name: 'P' });
+board.create('tangent', [P]);
+board.create('text', [-4, 4, () => 'x = ' + P.X().toFixed(2)]);
+  </script>
+</div>
+Board rules:
+- `board` already exists. Use board.create with geometric elements (point, glider, line, segment, circle, polygon, curve, functiongraph, tangent, angle, slider, text and the like). No images, buttons or inputs.
+- The code is read, not run: use Math, loops, functions and element methods such as X(), Y() and Value().
 - Inside the JSON string, escape the quotes and line breaks.
 
 ============================================================
