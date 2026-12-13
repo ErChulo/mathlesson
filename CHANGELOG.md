@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0-rc.6] - 2026-12-13
+
+Eighth release candidate for testing, and the one to test end to end: it adds Arquero table generation. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
+
 ### Added
 
 - Arquero tables: `text/arquero` blocks and a lesson's `tables` functions are drawn in the player, student copy, slides and print view. The app reads the script and computes the table itself, so no lesson code runs ([ADR-0031](docs/architecture/adr/adr-0031-table-scripts.md)).
