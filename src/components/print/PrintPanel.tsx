@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Lesson } from '../../lessons/types';
 import { printPlan } from '../../print/printPlan';
 import { LessonContent } from '../lesson/LessonContent';
-import { StudentExport } from './StudentExport';
+import { Exports } from './Exports';
 
 const PRESETS = {
   portrait: { label: 'Portrait', page: 'size: A4 portrait; margin: 0.8in 0.7in 0.85in' },
@@ -107,7 +107,7 @@ export default function PrintPanel({ lessonKey, lesson, figuresKey, theme }: Pri
           ))}
         </details>
 
-        <StudentExport lessonKey={lessonKey} lesson={lesson} />
+        <Exports lessonKey={lessonKey} lesson={lesson} />
       </div>
 
       {open ? (

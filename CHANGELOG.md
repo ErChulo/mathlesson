@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Slide deck export: one offline HTML presentation of a lesson, and a slide plan by section (ADR-0030).
 - Student copy: one HTML file with a lesson, its quiz and notes, and no authoring tools (ADR-0029).
 - Printing a whole lesson, or saving it as PDF, with page presets and advice by section (ADR-0028).
 - An authoring guide with the lesson generator prompt (v1.6), and a lesson planner that reports what will not show or cannot be graded (ADR-0027).

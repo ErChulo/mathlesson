@@ -1160,3 +1160,44 @@ body .ML__keyboard .ml-frac-key .ML__latex {
 .no-print details {
   margin-top: var(--space-inset);
 }
+
+/* A slide deck (deck/DeckPage.tsx): reveal.js moves the slides, the app's tokens color them. */
+/* reveal.css paints <body> white with black text, over the app's own body rule. */
+body.reveal-viewport {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.deck {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.deck .reveal {
+  color: var(--color-text);
+  line-height: var(--line-height-body);
+}
+
+.deck .reveal .slides {
+  text-align: left;
+}
+
+.deck .reveal .slides > section {
+  height: 100%;
+}
+
+.deck .slide-body {
+  height: 100%;
+  overflow-y: auto;
+  /* Room to scroll the last lines clear of the arrows. */
+  padding-bottom: var(--space-section);
+}
+
+.deck .reveal .controls,
+.deck .reveal .progress {
+  color: var(--color-accent);
+}
+
+.deck .lesson-content :is(h1) {
+  text-align: center;
+}

@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { questionOptions, stemHtml } from '../../quiz/questionText';
 import type { Lesson, QuizQuestion } from '../../lessons/types';
 import { gradeQuiz, type Answer, type ItemResult, type ItemStatus } from '../../quiz/gradeQuiz';
 import type { QuizState } from '../../quiz/quizState';
@@ -23,21 +24,6 @@ const STATUS_LABELS: Record<ItemStatus, string> = {
   recorded: 'Recorded',
   ungraded: 'Review',
 };
-// As v4.9.22 decides whether a stem is markup or text.
-const RICH_STEM = /<\s*(div|section|article|figure|table|thead|tbody|tr|td|th|pre|svg|video|canvas|p|h[1-6]|ul|ol|li|blockquote|hr|span)\b/i;
-
-const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-
-function stemHtml(question: QuizQuestion): string {
-  const part = (html: unknown, plain: unknown) => {
-    if (html !== undefined && html !== null) return String(html);
-    const value = String(plain ?? '');
-    const rich = Boolean(question.richStem || question.stemIsHTML) || RICH_STEM.test(value);
-    return rich ? value : escape(value);
-  };
-  return [part(question.preambleHtml, question.preamble), part(question.stemHtml, question.stem)].filter(Boolean).join('\n');
-}
-
 export default function QuizPanel({ lessonId, lesson, state, onChange, theme, layoutKey }: QuizPanelProps) {
   const [attempt, setAttempt] = useState(0);
   const result = state.submitted ? gradeQuiz(lesson.quiz, state.answers) : null;
@@ -126,15 +112,7 @@ function Question({
 }) {
   const id = `q-${lessonId}-${index}`;
   const locked = Boolean(item);
-  const options: Array<{ value: Answer; label: string }> =
-    question.type === 'mc' && Array.isArray(question.options)
-      ? question.options.map((option, i) => ({ value: i, label: String(option) }))
-      : question.type === 'tf'
-        ? [
-            { value: true, label: 'True' },
-            { value: false, label: 'False' },
-          ]
-        : [];
+  const options = questionOptions(question);
 
   return (
     <fieldset className={`question ${item?.status ?? ''}`}>
