@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0-rc.7] - 2026-12-13
+
+Ninth release candidate for testing: charts and geometry boards from a lesson's own code are now drawn. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
+
 ### Added
 
 - A lesson's `plots` functions and `text/jsxgraph` board code are drawn in the player, quiz, student copy, slides and print view. The app reads the code; none of it runs ([ADR-0032](docs/architecture/adr/adr-0032-chart-and-board-code.md)).
