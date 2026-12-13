@@ -44,12 +44,19 @@ export function lessonFingerprint({ title, sections, quiz }: Lesson): string {
   ]);
 }
 
+/** A short name for a lesson that was never saved, from what tells lessons apart (FNV-1a). */
+function draftKey(lesson: Lesson): string {
+  let hash = 0x811c9dc5;
+  for (const character of lessonFingerprint(lesson)) hash = Math.imul(hash ^ character.codePointAt(0)!, 0x01000193);
+  return `draft_${(hash >>> 0).toString(36)}`;
+}
+
 export function exportPayload(lesson: Lesson, { key, builtIn }: { key: string; builtIn: boolean }) {
   return {
     ...lesson,
     exportedFrom: 'mathlesson-react',
     source: builtIn ? 'built-in' : 'imported',
-    lessonKey: key,
+    lessonKey: key || draftKey(lesson),
     // Built-in charts and tables are app data, not lesson data: the file names whose they are.
     ...(builtIn ? { figuresFrom: key } : {}),
   };
