@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0-rc.5] - 2026-12-13
+
+Seventh release candidate for testing. The controls that the [control inventory](docs/migration/control-inventory.md) found missing have been added; that document lists what is still different. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
+
 ### Added
 
 - "Development assets" (the v4.9.22 roadmap: copy, download, preview) and "Stress test log" panels.
