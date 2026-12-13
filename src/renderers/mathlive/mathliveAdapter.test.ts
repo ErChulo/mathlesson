@@ -38,7 +38,13 @@ async function mount(provider = createFakeMathLive()) {
   return { adapter, container, outside, instance, field, keyboard: provider.keyboard };
 }
 
-const press = (element: Element) => element.dispatchEvent(new Event('pointerdown', { bubbles: true, composed: true }));
+const send = (element: Element, type: string) => element.dispatchEvent(new Event(type, { bubbles: true, composed: true }));
+const down = (element: Element) => send(element, 'pointerdown');
+/** A whole tap or click. */
+const press = (element: Element) => {
+  down(element);
+  send(element, 'click');
+};
 
 describe('MathLive adapter', () => {
   it('mounts a named field with the manual keyboard policy, and opens nothing', async () => {
@@ -62,6 +68,31 @@ describe('MathLive adapter', () => {
 
     press(outside);
     expect(keyboard.hide).toHaveBeenCalledTimes(1);
+  });
+
+  // Hiding it shrinks the page. Before the click lands, that moved the tap onto another button.
+  it('keeps the keyboard until the click outside has landed, or the press is cancelled', async () => {
+    const { field, outside, keyboard } = await mount();
+    press(field);
+    down(outside);
+    expect(keyboard.hide).not.toHaveBeenCalled();
+    send(outside, 'click');
+    expect(keyboard.hide).toHaveBeenCalledTimes(1);
+
+    press(field);
+    down(outside);
+    send(outside, 'pointercancel');
+    expect(keyboard.hide).toHaveBeenCalledTimes(2);
+  });
+
+  it('leaves the keyboard up when the press is in another math field', async () => {
+    const { field, keyboard } = await mount();
+    press(field);
+    const other = document.createElement('math-field');
+    document.body.append(other);
+    press(other);
+
+    expect(keyboard.hide).not.toHaveBeenCalled();
   });
 
   it('does not hide a keyboard this field never opened', async () => {

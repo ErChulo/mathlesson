@@ -6,7 +6,7 @@ import { App } from './App';
 afterEach(() => vi.unstubAllGlobals());
 
 describe('E1: React storage keys', () => {
-  it('uses only mlr_ keys and never reads or writes the legacy ml_ keys', () => {
+  it('uses only mlr_ keys and never reads or writes the legacy ml_ keys', async () => {
     const storage = createMemoryStorage();
     const legacy = {
       ml_lesson: '"bayes"',
@@ -23,7 +23,7 @@ describe('E1: React storage keys', () => {
     render(<App />);
     const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
     click(/Arquero Table/);
-    fireEvent.change(screen.getByLabelText('My notes'), { target: { value: 'n' } });
+    fireEvent.change(await screen.findByLabelText('My notes', {}, { timeout: 20_000 }), { target: { value: 'n' } });
     click('Mark as done');
     click('Dark theme');
     click('Collapsed');

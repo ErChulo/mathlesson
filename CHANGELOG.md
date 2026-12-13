@@ -4,6 +4,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- From v4.9.22: in a student copy, "Clear saved state", links to a section (`#section-id`) and Enter to submit from a math answer; Ctrl or Cmd+Enter in the calculator; notes that open and close, count characters and have a Clear button; a progress ring and summary in the table of contents.
+
+### Fixed
+
+- Pressing "Check" with the math keyboard open could act on another button: the page shrank before the click landed.
+
 ## [0.4.0-rc.4] - 2026-12-13
 
 Sixth release candidate for testing. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.

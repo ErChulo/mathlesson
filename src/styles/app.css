@@ -645,8 +645,66 @@ select:focus-visible {
 .toc-list {
   display: grid;
   gap: var(--space-stack-sm);
+  grid-template-columns: minmax(0, 1fr);
   list-style: none;
   padding: 0;
+}
+
+/* The status drops under the name when there is no room beside it. */
+.toc-list .nav-item {
+  flex-wrap: wrap;
+}
+
+.toc-summary {
+  align-items: center;
+  display: flex;
+  gap: var(--space-inset);
+}
+
+.toc-ring {
+  display: grid;
+  flex-shrink: 0;
+  font-weight: var(--font-weight-bold);
+  height: var(--layout-ring);
+  place-items: center;
+  width: var(--layout-ring);
+}
+
+.toc-ring > * {
+  grid-area: 1 / 1;
+}
+
+.toc-ring svg {
+  fill: none;
+  stroke-width: 4;
+  transform: rotate(-90deg);
+}
+
+.toc-ring-track {
+  stroke: var(--color-border);
+}
+
+.toc-ring-fill {
+  stroke: var(--color-accent);
+}
+
+.toc-number {
+  color: var(--color-text-muted);
+  display: block;
+  font-size: var(--font-size-caption-sm);
+}
+
+.notes-meta {
+  align-items: center;
+  color: var(--color-text-muted);
+  display: flex;
+  font-size: var(--font-size-caption-sm);
+  gap: var(--space-inline-sm);
+  justify-content: space-between;
+}
+
+.section-notes-panel > summary {
+  cursor: pointer;
 }
 
 .toc-status {
