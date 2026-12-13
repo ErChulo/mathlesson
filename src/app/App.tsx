@@ -357,7 +357,6 @@ export function App() {
           </div>
         </div>
         <div className="topbar-actions" role="group" aria-label="Shell controls">
-          {student ? null : <span className="status-chip">v4.9.22 baseline preserved</span>}
           <button
             type="button"
             className="toggle"

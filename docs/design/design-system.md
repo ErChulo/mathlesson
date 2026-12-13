@@ -36,12 +36,12 @@ Components use semantic tokens (`--space-inset`, `--font-size-label`, `--space-c
 | `--color-surface-active` | `#2c4b5a` | `#e0f2fe` | Active navigation item, pressed toggle |
 | `--color-surface-math`, `-diagram`, `-block`, `-media` | | | Renderer block backgrounds |
 | `--color-border` | `#303846` | `#cfd9e8` | Borders, Plotly grid |
-| `--color-border-accent`, `--color-border-warning` | | | Callout and chip borders |
+| `--color-border-accent` | | | Callout borders |
 | `--color-text` | `#e6edf3` | `#111827` | Body text, Plotly and Mermaid text |
 | `--color-text-muted` | `#9ca3af` | `#5b6472` | Secondary text, Plotly axes |
 | `--color-accent` | `#67e8f9` | `#0369a1` | Links, active state, logo |
 | `--color-on-accent` | `#001018` | `#ffffff` | Text on accent |
-| `--color-warning` | `#fbbf24` | `#92400e` | Status chip, diagnostics |
+| `--color-warning` | `#fbbf24` | `#92400e` | Diagnostics |
 | `--color-focus-ring` | `#67e8f959` | `#0369a159` | Focus outline |
 | `--color-backdrop` | `#0000008c` | `#0000008c` | Mobile drawer backdrop |
 
@@ -89,7 +89,7 @@ The browser check is `e2e/a11y.e2e.ts`: axe, with no `color-contrast` exception,
 
 ## Mobile (at most 780px)
 
-- Header is one row: menu button, breadcrumb, theme toggle. The status chip, eyebrow and layout controls are hidden there, because they have no effect on mobile (U4).
+- Header is one row: menu button, breadcrumb, theme toggle. The eyebrow and layout controls are hidden there, because they have no effect on mobile (U4).
 - Drawer (U5): opening it moves focus to the lesson select. Tab and Shift+Tab wrap inside it. Focus that lands outside is pulled back. Escape, the backdrop or a choice closes it and returns focus to the menu button. The header and main are `inert` while it is open, and the closed drawer is `inert` and `visibility: hidden`. Wrap and return do not depend on `inert`, which Safari before 15.5 ignores; `src/app/shell.test.tsx` proves them with `inert` removed.
 
 ## Out of scope for G5

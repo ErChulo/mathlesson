@@ -30,7 +30,6 @@
   --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-size-label: var(--font-size-xs);
   --font-size-caption-sm: var(--font-size-xs);
-  --font-size-chip: var(--font-size-xs);
   --font-size-note: var(--font-size-sm);
   --font-size-caption: var(--font-size-sm);
   --font-size-body: clamp(var(--font-size-md), 2vw, var(--font-size-lg));
@@ -47,8 +46,6 @@
   --space-hairline: var(--space-05);
   --space-eyebrow: var(--space-1);
   --space-stack-xs: var(--space-1);
-  --space-chip-y: var(--space-1);
-  --space-chip-x: var(--space-3);
   --space-stack-sm: var(--space-2);
   --space-inline-sm: var(--space-2);
   --space-control-y: var(--space-2);
@@ -135,7 +132,6 @@
   --color-surface-active: #2c4b5a;
   --color-border: #303846;
   --color-border-accent: #4e99a8;
-  --color-border-warning: #967c35;
   --color-text: #e6edf3;
   --color-text-muted: #9ca3af;
   --color-accent: #67e8f9;
@@ -162,7 +158,6 @@
   --color-surface-active: #e0f2fe;
   --color-border: #cfd9e8;
   --color-border-accent: #5f9bc1;
-  --color-border-warning: #b89e78;
   --color-text: #111827;
   --color-text-muted: #5b6472;
   --color-accent: #0369a1;

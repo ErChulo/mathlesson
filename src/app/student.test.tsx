@@ -32,7 +32,6 @@ describe('a student copy (EXP-003)', () => {
     expect(await screen.findByRole('heading', { name: 'Read this' })).toBeInTheDocument();
     expect(screen.queryByRole('combobox', { name: 'Lesson' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Advanced panels' })).toBeNull();
-    expect(screen.queryByText(/baseline preserved/)).toBeNull();
     fireEvent.change(screen.getByRole('textbox', { name: 'My notes' }), { target: { value: 'mine' } });
     // Its own keys, so it does not share progress with the lesson it was made from.
     expect(window.localStorage.getItem(storageKeys.notes('student_demo'))).toContain('mine');
