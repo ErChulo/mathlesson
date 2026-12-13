@@ -5,18 +5,22 @@ import { sectionSlides } from '../../deck/slides';
 import { toolInventory } from '../../deck/toolInventory';
 import { appDocument } from '../../export/appDocument';
 import { buildStudentPage } from '../../export/studentPage';
+import { deckWarnings, studentWarnings } from '../../export/warnings';
 import { builtinLessons } from '../../lessons/builtin';
 import { downloadFile, exportPayload, filenameStem } from '../../lessons/importExport';
 import type { Lesson } from '../../lessons/types';
 
 export function Exports({ lessonKey, lesson }: { lessonKey: string; lesson: Lesson }) {
   const [status, setStatus] = useState('');
+  const [diagnostics, setDiagnostics] = useState<{ title: string; items: string[] } | null>(null);
   const plan = useMemo(() => lesson.sections.map((section) => ({ label: section.label, slides: sectionSlides(section.content) })), [lesson]);
   const tools = useMemo(() => toolInventory(lesson), [lesson]);
-  const count = 1 + plan.reduce((sum, section) => sum + section.slides.length, 0) + lesson.quiz.length;
+  const count = 1 + plan.reduce((sum, section) => sum + section.slides.length, 0) + lesson.quiz.length + (deckWarnings(lesson).length ? 1 : 0);
 
   async function download(name: string, dataId: string, suffix: string) {
     setStatus('Preparing…');
+    const deck = dataId === DECK_DATA_ID;
+    setDiagnostics({ title: `${name} diagnostics`, items: deck ? deckWarnings(lesson) : studentWarnings(lesson) });
     try {
       const builtIn = Object.hasOwn(builtinLessons, lessonKey);
       const page = buildStudentPage(await appDocument(), exportPayload(lesson, { key: lessonKey, builtIn }), dataId);
@@ -53,6 +57,19 @@ export function Exports({ lessonKey, lesson }: { lessonKey: string; lesson: Less
       <p role="status" aria-label="Export">
         {status}
       </p>
+      {diagnostics ? (
+        <section className="plan-card" aria-label={diagnostics.title}>
+          <h3>{diagnostics.title}</h3>
+          <ul>
+            {(diagnostics.items.length ? diagnostics.items : ['No major layout risks detected.']).map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <button type="button" onClick={() => setDiagnostics(null)}>
+            Close diagnostics
+          </button>
+        </section>
+      ) : null}
 
       <details>
         <summary>Tools in this lesson</summary>

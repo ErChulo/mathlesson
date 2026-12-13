@@ -1,4 +1,5 @@
 // A slide deck of one lesson, in a copy made by "Download slide deck" (v4.9.22 Reveal export).
+import { deckWarnings } from '../export/warnings';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Reveal from 'reveal.js';
 import 'reveal.js/reveal.css';
@@ -9,7 +10,7 @@ import { deckSlides } from './slides';
 const typing = () => document.activeElement?.matches('input, textarea, select, math-field, [contenteditable="true"]') ?? false;
 
 export default function DeckPage({ lesson }: { lesson: Lesson }) {
-  const slides = useMemo(() => deckSlides(lesson), [lesson]);
+  const slides = useMemo(() => deckSlides(lesson, deckWarnings(lesson)), [lesson]);
   const rootRef = useRef<HTMLDivElement | null>(null);
   // Charts and diagrams need a visible box to measure, so a slide is drawn when first shown.
   const [shown, setShown] = useState<ReadonlySet<number>>(() => new Set([0]));

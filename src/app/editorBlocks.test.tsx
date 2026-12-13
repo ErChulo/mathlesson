@@ -143,3 +143,27 @@ describe('code blocks tools (v4.9.22)', () => {
     expect(content().value).toContain('A[Start]');
   });
 });
+
+describe('structured blocks and draft export (v4.9.22)', () => {
+  it('edits a block as a record and adds a paragraph and math', async () => {
+    await newLesson('<p>first</p>\n');
+    click('Edit by block');
+    click('Add paragraph');
+    click('Add math');
+    fireEvent.click(within(screen.getByRole('list', { name: 'Blocks' })).getByRole('button', { name: /first/ }));
+    type('Record type', 'heading');
+    type('Title / label', 'h3');
+    click('Apply block record');
+    click('Edit whole section');
+    expect(content().value).toContain('<h3>first</h3>');
+    expect(content().value).toContain('New paragraph block.');
+    expect(content().value).toContain('x^2+y^2=1');
+  });
+
+  it('exports the draft without saving it first', async () => {
+    await newLesson('<p>unsaved words</p>');
+    click('Export student copy or slides');
+    expect(await screen.findByRole('button', { name: 'Download student copy' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Download slide deck' })).toBeInTheDocument();
+  });
+});

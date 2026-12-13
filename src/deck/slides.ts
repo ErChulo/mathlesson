@@ -80,7 +80,8 @@ export function sectionSlides(content: string): Slide[] {
   return slides;
 }
 
-export function deckSlides(lesson: Lesson): string[] {
+/** `warnings` become a last slide, as in v4.9.22. */
+export function deckSlides(lesson: Lesson, warnings: string[] = []): string[] {
   const questions = lesson.quiz.map((question, i) => {
     const options = questionOptions(question).map((option) => `<li>${escapeText(option.label)}</li>`);
     const list = options.length ? `<ol type="A">${options.join('')}</ol>` : '';
@@ -90,5 +91,6 @@ export function deckSlides(lesson: Lesson): string[] {
     `<h1>${escapeText(lesson.title)}</h1>`,
     ...lesson.sections.flatMap((section) => sectionSlides(section.content).map((slide) => slide.html)),
     ...questions,
+    ...(warnings.length ? [`<h2>Export Diagnostics</h2><ul>${warnings.map((one) => `<li>${escapeText(one)}</li>`).join('')}</ul>`] : []),
   ];
 }
