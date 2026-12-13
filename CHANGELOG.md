@@ -4,6 +4,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Grading marked some wrong answers correct: a mixed number (`1½`) was read as `1 × ½`, `sin⁻¹ x` as `1 / sin x`, and `2 3` as `6`.
+- Grading rejected correct answers written as mixed numbers, inverse trig powers, sums with `|x|`, `1 000`, `5.`, `x²`, `√x`, `∞`, `±` or `1e-3`.
+
 ## [0.4.0-rc.7] - 2026-12-13
 
 Ninth release candidate for testing: charts and geometry boards from a lesson's own code are now drawn. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
