@@ -4,6 +4,7 @@ import { defineConfig } from 'vitest/config';
 import { webResponseHeaders } from './tools/build/csp.mjs';
 import { chunkMapPlugin } from './tools/build/chunk-map-plugin.mjs';
 import { cspPlugin } from './tools/build/csp-plugin.mjs';
+import { mathliveLocationPlugin } from './tools/build/mathlive-location-plugin.mjs';
 import { noticesPlugin } from './tools/build/notices-plugin.mjs';
 
 // Two delivery targets from one source tree (ADR-0012), each with its CSP (ADR-0015).
@@ -15,8 +16,8 @@ export default defineConfig(({ mode }) => {
   return {
     // noticesPlugin: third-party license notices in both targets (ADR-0014).
     plugins: offline
-      ? [react(), viteSingleFile(), noticesPlugin('offline'), cspPlugin('offline')]
-      : [react(), chunkMapPlugin(), noticesPlugin('web'), cspPlugin('web')],
+      ? [react(), mathliveLocationPlugin(), viteSingleFile(), noticesPlugin('offline'), cspPlugin('offline')]
+      : [react(), mathliveLocationPlugin(), chunkMapPlugin(), noticesPlugin('web'), cspPlugin('web')],
     build: offline
       ? { outDir: 'dist-offline', manifest: false, chunkSizeWarningLimit: 16 * 1024 }
       : {

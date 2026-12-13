@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The offline app and exported files no longer log two errors at startup.
+
 ## [0.4.0-rc.1] - 2026-12-12
 
 Third release candidate for testing. Every feature on [the roadmap](docs/migration/remaining-features.md) is migrated. Parity is not claimed: see [what still needs a person](docs/testing/checks-v0.4.0-rc.1.md).
