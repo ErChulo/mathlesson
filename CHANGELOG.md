@@ -4,6 +4,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- "Save and preview" lost the editor draft's link to the saved lesson, so the next Save made a second copy.
+- The editor could leave you on the wrong panel after deleting the lesson on screen, or previewing a lesson you had visited earlier.
+
 ## [0.4.0-rc.7] - 2026-12-13
 
 Ninth release candidate for testing: charts and geometry boards from a lesson's own code are now drawn. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
