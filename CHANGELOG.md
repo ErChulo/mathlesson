@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- UX Stats dashboard (button or Shift+T): frequency, transitions, Markov matrix, insights, events and sessions, kept in the browser; typed text and file names are not recorded.
+- Buttons that jump between the lesson editor, planner, print and exports, and the authoring guide.
+- A table of the tools a lesson uses, with how each is shown on slides and on paper.
 - Lesson editor: code blocks from the whole lesson, filtered by type, with validate, insert example, copy, duplicate, delete and save (the v4.9.22 Code Blocks tab).
 - From v4.9.22: in a student copy, "Clear saved state", links to a section (`#section-id`) and Enter to submit from a math answer; Ctrl or Cmd+Enter in the calculator; notes that open and close, count characters and have a Clear button; a progress ring and summary in the table of contents.
 

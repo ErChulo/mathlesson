@@ -1250,3 +1250,81 @@ body.reveal-viewport {
 .deck .lesson-content :is(h1) {
   text-align: center;
 }
+
+.ux-pill {
+  bottom: var(--space-inset);
+  font-size: var(--font-size-caption-sm);
+  position: fixed;
+  right: var(--space-inset);
+  z-index: var(--z-menu);
+}
+
+/* With the math keyboard open the button would sit on its keys. */
+:root[data-keyboard='open'] .ux-pill {
+  display: none;
+}
+
+.ux-overlay {
+  background: var(--color-backdrop);
+  display: grid;
+  inset: 0;
+  padding: var(--space-inset);
+  place-items: center;
+  position: fixed;
+  z-index: var(--z-overlay);
+}
+
+.ux-dialog {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-sm);
+  max-height: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  padding: var(--space-inset);
+}
+
+.ux-body {
+  overflow: auto;
+}
+
+.ux-body td,
+.ux-body th {
+  padding: var(--space-hairline) var(--space-inline-sm);
+  text-align: left;
+}
+
+@media print {
+  .ux-root {
+    display: none;
+  }
+}
+
+.panel-links {
+  margin-top: var(--space-stack-sm);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table-scroll td,
+.table-scroll th {
+  padding: var(--space-hairline) var(--space-inline-sm);
+  text-align: left;
+  vertical-align: top;
+}
+
+@media print {
+  .panel-links {
+    display: none;
+  }
+}
+
+/* Room to scroll the end of a page clear of the floating button. */
+body:has(> .ux-root) main {
+  padding-bottom: var(--layout-pill-room);
+}

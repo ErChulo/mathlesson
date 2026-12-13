@@ -88,6 +88,8 @@
   /* Stacking */
   --z-topbar: 10;
   --layout-ring: 4rem;
+  --layout-pill-room: 4rem;
+  --z-overlay: 100;
   --z-backdrop: 15;
   --z-sidebar: 20;
   --z-menu: 40;

@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import type { AdvancedPanel } from '../../app/advancedPanels';
 import type { EditorProps } from '../editor/LessonEditor';
+import { PanelLinks } from './PanelLinks';
 
 const CalculatorPanel = lazy(() => import('../panels/CalculatorPanel'));
 const StatisticsPanel = lazy(() => import('../panels/StatisticsPanel'));
@@ -9,9 +10,18 @@ const PlannerPanel = lazy(() => import('../authoring/PlannerPanel'));
 const GuidePanel = lazy(() => import('../authoring/GuidePanel'));
 const PrintPanel = lazy(() => import('../print/PrintPanel'));
 
-type Props = { panel: AdvancedPanel } & EditorProps;
+type Props = { panel: AdvancedPanel; onOpen: (panelId: string) => void } & EditorProps;
 
-export default function AdvancedPanelCard({ panel, ...view }: Props) {
+export default function AdvancedPanelCard({ onOpen, ...props }: Props) {
+  return (
+    <>
+      <Panel {...props} />
+      <PanelLinks panel={props.panel.id} onOpen={onOpen} />
+    </>
+  );
+}
+
+function Panel({ panel, ...view }: Omit<Props, 'onOpen'>) {
   if (panel.id === 'calculator') {
     return (
       <Suspense fallback={null}>

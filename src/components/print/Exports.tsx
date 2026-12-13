@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import { DECK_DATA_ID, STUDENT_DATA_ID } from '../../app/student';
 import { sectionSlides } from '../../deck/slides';
+import { toolInventory } from '../../deck/toolInventory';
 import { appDocument } from '../../export/appDocument';
 import { buildStudentPage } from '../../export/studentPage';
 import { builtinLessons } from '../../lessons/builtin';
@@ -11,6 +12,7 @@ import type { Lesson } from '../../lessons/types';
 export function Exports({ lessonKey, lesson }: { lessonKey: string; lesson: Lesson }) {
   const [status, setStatus] = useState('');
   const plan = useMemo(() => lesson.sections.map((section) => ({ label: section.label, slides: sectionSlides(section.content) })), [lesson]);
+  const tools = useMemo(() => toolInventory(lesson), [lesson]);
   const count = 1 + plan.reduce((sum, section) => sum + section.slides.length, 0) + lesson.quiz.length;
 
   async function download(name: string, dataId: string, suffix: string) {
@@ -51,6 +53,36 @@ export function Exports({ lessonKey, lesson }: { lessonKey: string; lesson: Less
       <p role="status" aria-label="Export">
         {status}
       </p>
+
+      <details>
+        <summary>Tools in this lesson</summary>
+        {tools.length ? (
+          <div className="table-scroll" tabIndex={0} role="region" aria-label="Tool table">
+            <table aria-label="Tools in this lesson">
+              <thead>
+                <tr>
+                  <th>Tool</th>
+                  <th>Blocks</th>
+                  <th>On slides</th>
+                  <th>On paper</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tools.map((tool) => (
+                  <tr key={tool.label}>
+                    <th scope="row">{tool.label}</th>
+                    <td>{tool.sections.map((one) => `${one.label} (${one.count})`).join(', ')}</td>
+                    <td>{tool.slides}</td>
+                    <td>{tool.print}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p>No special tool blocks detected in this lesson.</p>
+        )}
+      </details>
 
       <details>
         <summary>Slide plan by section</summary>
