@@ -1156,3 +1156,7 @@ body .ML__keyboard .ml-frac-key .ML__latex {
     display: none;
   }
 }
+
+.no-print details {
+  margin-top: var(--space-inset);
+}
