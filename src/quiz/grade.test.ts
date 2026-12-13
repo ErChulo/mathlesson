@@ -145,3 +145,45 @@ describe('choice answers (legacy mlMCAnswerIndex and mlBoolAnswer)', () => {
     expect(tfAnswer({ answer })).toBe(value);
   });
 });
+
+// Found by comparing with v4.9.22: each of these was graded differently there, and wrongly here.
+describe('math notation that was misread', () => {
+  it.each([
+    ['1\\frac{1}{2}', '\\frac{3}{2}'],
+    ['-2\\frac{1}{4}', '-2.25'],
+    ['1\\dfrac12x', '\\frac{3}{2}x'],
+    ['\\sin^{-1}(x)', '\\arcsin(x)'],
+    ['\\sin^{-1}x', '\\arcsin x'],
+    ['\\cos^{-1}(x)', '\\arccos(x)'],
+    ['tan^-1(x)', '\\arctan(x)'],
+    ['1+2|x|', '2|x|+1'],
+    ['3\\left|x\\right|', '|3x|'],
+    ['1 000', '1000'],
+    ['5.', '5'],
+    ['x²+2x+1', 'x^2+2x+1'],
+    ['(x+1)³', '(x+1)^3'],
+    ['√x', '\\sqrt{x}'],
+    ['√12', '2\\sqrt{3}'],
+    ['∞', '\\infty'],
+    ['(2, ∞)', '(2,\\infty)'],
+    ['±2', '\\pm 2'],
+    ['1e-3', '10^{-3}'],
+    ['1.5E+3', '1500'],
+  ])('%s is %s', (input, answer) => expect(gradeMath(input, { answer })).toBe(true));
+
+  it.each([
+    ['1\\frac{1}{2}', '\\frac{1}{2}'],
+    ['x^2\\frac{1}{2}', 'x^{2.5}'],
+    ['2\\frac{x}{3}', '2+\\frac{x}{3}'],
+    ['\\sin^{-1}(x)', '\\frac{1}{\\sin x}'],
+    ['\\sin^{-2}(x)', '\\arcsin(x)'],
+    ['2 3', '6'],
+    ['2 3', '23'],
+  ])('%s is not %s', (input, answer) => expect(gradeMath(input, { answer })).toBe(false));
+
+  it('keeps the base and the argument apart when a space follows them', () => {
+    expect(gradeMath('\\log_2 8', { answer: '3' })).toBe(true);
+    expect(gradeMath('\\log_2 1024', { answer: '10' })).toBe(true);
+    expect(gradeMath('\\frac 1 2', { answer: '0.5' })).toBe(true);
+  });
+});

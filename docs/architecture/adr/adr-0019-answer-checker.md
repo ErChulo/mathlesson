@@ -31,3 +31,8 @@ Tests: `src/quiz/grade.test.ts`. The table states intended behavior; it was not 
 The same run found that `1\,000` was read as 1 × 000, so it was accepted for 0. Fixed.
 
 Still different: v4.9.22 accepted `\sqrt{-1}` for `i` (complex numbers stay out) and any rearrangement of a word's letters. The new checker accepts some correct forms that v4.9.22 rejected, such as `(x-1)(x+1)` for `x^2-1`.
+
+## Amendment, 2026-12-13: notation that was misread
+
+A second comparison with more spellings found answers graded wrongly. Accepted by mistake: `1½` for `½` (read as 1 × ½), `sin⁻¹ x` for `1 / sin x`, `2 3` for `6`. Rejected by mistake: mixed numbers, `sin⁻¹`/`cos⁻¹`/`tan⁻¹`, a term times `|x|` or `+ |x|`, `1 000`, `5.`, `x²`, `√x`, `∞`, `±`, `1e-3`. All are fixed and in the corpus. Two other numbers with only a space between them match nothing: v4.9.22 joined them into one number.
+
