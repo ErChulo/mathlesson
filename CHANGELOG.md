@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Student copies made from unsaved editor drafts all shared one set of saved progress and quiz answers.
 - Lesson table, chart and board code: functions made in a `for (let …)` loop all saw the last value, `var` was block-scoped, `a[i++] += 1` changed the wrong element, and `sort()` ordered text differently from JavaScript.
 - The lesson editor could freeze the tab on an unfinished HTML tag with many attributes.
 - "Save and preview" lost the editor draft's link to the saved lesson, so the next Save made a second copy.
