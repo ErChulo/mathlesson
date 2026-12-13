@@ -105,6 +105,9 @@ for (const target of targetIds) {
     await openNavigation(page);
     await page.getByLabel('Lesson files to import').setInputFiles(file);
     await expect(page.getByRole('heading', { name: 'Boards' })).toBeVisible();
+    // On a phone the menu is still open over the lesson after an import; choosing the section closes it.
+    await openNavigation(page);
+    await page.getByRole('button', { name: /§1 Figures/ }).click();
     const content = page.locator('.lesson-content').first();
     const main = page.locator('main');
     await expectFigures(main);
@@ -115,6 +118,8 @@ for (const target of targetIds) {
     await tangent.scrollIntoViewIfNeeded();
     const at = (await tangent.locator('.jxgbox').boundingBox())!;
     const start = { x: at.x + at.width * 0.6, y: at.y + at.height * 0.49 };
+    // Nothing may be over the point that is about to be dragged.
+    await expect.poll(() => page.evaluate(({ x, y }) => Boolean(document.elementFromPoint(x, y)?.closest('.jxgbox')), start)).toBe(true);
     await page.mouse.move(start.x, start.y);
     await page.mouse.down();
     await page.mouse.move(start.x + at.width * 0.2, start.y, { steps: 8 });
