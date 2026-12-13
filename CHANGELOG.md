@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- An authoring guide with the lesson generator prompt (v1.6), and a lesson planner that reports what will not show or cannot be graded (ADR-0027).
+- Grid layouts in lessons now show in columns.
 - Editing a section block by block, an insert menu with forms for explorations and exercises, and inserting calculator and statistics results into the lesson being edited (ADR-0026).
 - The lesson editor: create, copy, edit, save, preview and delete lessons, with their sections, quiz questions and narration (ADR-0025).
 - Statistics: descriptive statistics, five distributions, seeded simulation, linear regression and life tables, in a panel and as blocks inside lessons (ADR-0024).

@@ -997,3 +997,49 @@ body .ML__keyboard .ml-frac-key .ML__latex {
   border-color: var(--color-accent);
   font-weight: bold;
 }
+
+/* Grid layouts written in lessons (v4.9.22 ml-grid). */
+.lesson-content .ml-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-stack-sm);
+}
+
+.lesson-content .ml-grid-title {
+  grid-column: 1 / -1;
+  font-weight: bold;
+}
+
+.lesson-content .ml-grid-cell {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+/* Planner and guide. */
+.plan-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-stack-sm);
+}
+
+.plan-summary dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+.plan-summary > div,
+.plan-card {
+  padding: var(--space-stack-sm);
+  border: thin solid var(--color-border);
+}
+
+.plan-card {
+  margin-block: var(--space-stack-sm);
+}
+
+.guide-code {
+  max-block-size: 50vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

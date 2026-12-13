@@ -5,6 +5,8 @@ import type { EditorProps } from '../editor/LessonEditor';
 const CalculatorPanel = lazy(() => import('../panels/CalculatorPanel'));
 const StatisticsPanel = lazy(() => import('../panels/StatisticsPanel'));
 const LessonEditor = lazy(() => import('../editor/LessonEditor'));
+const PlannerPanel = lazy(() => import('../authoring/PlannerPanel'));
+const GuidePanel = lazy(() => import('../authoring/GuidePanel'));
 
 const summaries: Record<string, string> = {
   'print-export': 'Export and print pipelines are not migrated.',
@@ -24,6 +26,20 @@ export default function AdvancedPanelCard({ panel, ...view }: Props) {
     return (
       <Suspense fallback={null}>
         <LessonEditor {...view} />
+      </Suspense>
+    );
+  }
+  if (panel.id === 'planner') {
+    return (
+      <Suspense fallback={null}>
+        <PlannerPanel lesson={view.lesson} figuresKey={view.figuresKey} />
+      </Suspense>
+    );
+  }
+  if (panel.id === 'guide') {
+    return (
+      <Suspense fallback={null}>
+        <GuidePanel />
       </Suspense>
     );
   }

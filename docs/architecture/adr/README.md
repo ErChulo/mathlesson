@@ -40,3 +40,4 @@ These ADRs capture proposed Phase 0 decisions for the MathLesson React migration
 | [ADR-0024](adr-0024-statistics.md) | Accepted | Statistics on jStat 1.9.6, loaded on demand; histograms drawn as bars |
 | [ADR-0025](adr-0025-lesson-editor.md) | Accepted | The lesson editor saves through the import path; plain text area, stored draft |
 | [ADR-0026](adr-0026-block-editing.md) | Accepted | Block editing works on lossless slices of the source; insert menu; calculator and statistics inserts |
+| [ADR-0027](adr-0027-authoring-help.md) | Accepted | Authoring guide written anew; lesson prompt v1.6; planner with diagnostics |
