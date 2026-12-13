@@ -10,6 +10,7 @@ import { canStore, newLessonKey, removeLessonState } from '../../lessons/savedLe
 import type { Lesson, LessonSection } from '../../lessons/types';
 import { LessonContent } from '../lesson/LessonContent';
 import { QuestionEditor } from './QuestionEditor';
+import { SectionContent } from './SectionContent';
 
 export type EditorProps = {
   lessonKey: string;
@@ -37,10 +38,9 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
   const [stored, setStored] = usePersistentJsonState<Draft | null>(storageKeys.draft, null, isDraft);
   const [initial] = useState(newDraft);
   const draft = stored ?? initial;
-  const [sectionAt, setSection] = useState(0);
   const [questionAt, setQuestion] = useState(0);
   const [status, setStatus] = useState('');
-  const sectionIndex = Math.min(sectionAt, draft.lesson.sections.length - 1);
+  const sectionIndex = Math.min(draft.section ?? 0, draft.lesson.sections.length - 1);
   const questionIndex = Math.min(questionAt, draft.lesson.quiz.length - 1);
   const { sections, quiz, title, audio } = draft.lesson;
   const section = sections[sectionIndex];
@@ -48,6 +48,7 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
   const preview = useSettled(section.content);
   const dirty = isDirty(draft);
 
+  const setSection = (section: number) => setStored((current) => ({ ...(current ?? initial), section }));
   const change = (next: Partial<Lesson>) => {
     setStored((current) => {
       const base = current ?? initial;
@@ -60,7 +61,6 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
   function open(next: Draft) {
     if (dirty && !window.confirm('Discard the unsaved changes in the editor?')) return;
     setStored(next);
-    setSection(0);
     setQuestion(0);
     setStatus('');
   }
@@ -82,7 +82,7 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
       return undefined;
     }
     onImportedChange(next);
-    setStored(draftOf(key, checked));
+    setStored({ ...draftOf(key, checked), section: sectionIndex });
     setStatus('Saved.');
     return { key, sectionId: checked.sections[Math.min(sectionIndex, checked.sections.length - 1)].id };
   }
@@ -216,17 +216,7 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
           Section label
           <input className="answer-input" value={section.label} onChange={(event) => changeSection({ label: event.target.value })} />
         </label>
-        <label>
-          Content (HTML and LaTeX)
-          <textarea
-            className="section-notes editor-code"
-            rows={12}
-            spellCheck={false}
-            autoCapitalize="none"
-            value={section.content}
-            onChange={(event) => changeSection({ content: event.target.value })}
-          />
-        </label>
+        <SectionContent key={section.id} content={section.content} onChange={(content) => changeSection({ content })} />
       </div>
 
       <h2>Preview</h2>

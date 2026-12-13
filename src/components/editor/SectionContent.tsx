@@ -1,0 +1,122 @@
+// A section's HTML, edited whole or one top-level block at a time.
+import { useRef, useState } from 'react';
+import { insertAt } from '../../editor/insert';
+import { moved, replaced, without } from '../../editor/draft';
+import { splitBlocks } from '../../editor/segments';
+import { parseBlocks } from '../../lessons/blocks';
+import { InsertBar } from './InsertBar';
+
+function describe(source: string): string {
+  const [block] = parseBlocks(source);
+  if (!block) return 'empty';
+  const text = new DOMParser().parseFromString(`<body>${source}`, 'text/html').body.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+  return `${block.type}${text ? `: ${text.slice(0, 40)}` : ''}`;
+}
+
+export function SectionContent({ content, onChange }: { content: string; onChange: (content: string) => void }) {
+  const [byBlock, setByBlock] = useState(false);
+  const [at, setAt] = useState(0);
+  const areaRef = useRef<HTMLTextAreaElement | null>(null);
+  const blocks = byBlock ? splitBlocks(content) : [];
+  const index = Math.min(at, blocks.length - 1);
+  const block = blocks[index];
+  const write = (next: string[]) => onChange(next.join(''));
+  // A block that ends a file may lack the line break that would separate it from a neighbor.
+  const lines = blocks.map((one) => (one.endsWith('\n') ? one : `${one}\n`));
+
+  function insert(html: string) {
+    if (!byBlock) {
+      // At the cursor; a field that never had one appends.
+      const area = areaRef.current;
+      onChange(insertAt(content, area && area.selectionStart > 0 ? area.selectionStart : content.length, html));
+    } else {
+      write(blocks.length ? [...blocks.slice(0, index), lines[index], html, ...blocks.slice(index + 1)] : [html]);
+      setAt(blocks.length ? index + 1 : 0);
+    }
+  }
+
+  return (
+    <>
+      <div className="tool-actions">
+        <button type="button" aria-pressed={!byBlock} onClick={() => setByBlock(false)}>
+          Edit whole section
+        </button>
+        <button type="button" aria-pressed={byBlock} onClick={() => setByBlock(true)}>
+          Edit by block
+        </button>
+      </div>
+      {byBlock ? (
+        <>
+          <ol className="editor-blocks" aria-label="Blocks">
+            {blocks.map((one, i) => (
+              <li key={i}>
+                <button type="button" aria-pressed={i === index} onClick={() => setAt(i)}>
+                  {describe(one)}
+                </button>
+              </li>
+            ))}
+          </ol>
+          {block === undefined ? (
+            <p>This section is empty. Insert a block below.</p>
+          ) : (
+            <>
+              <label>
+                Block source
+                <textarea
+                  className="section-notes editor-code"
+                  rows={8}
+                  spellCheck={false}
+                  autoCapitalize="none"
+                  value={block}
+                  onChange={(event) => write(replaced(blocks, index, event.target.value))}
+                />
+              </label>
+              <div className="tool-actions">
+                <button
+                  type="button"
+                  disabled={index === 0}
+                  onClick={() => {
+                    write(moved(lines, index, -1));
+                    setAt(index - 1);
+                  }}
+                >
+                  Move block up
+                </button>
+                <button
+                  type="button"
+                  disabled={index === blocks.length - 1}
+                  onClick={() => {
+                    write(moved(lines, index, 1));
+                    setAt(index + 1);
+                  }}
+                >
+                  Move block down
+                </button>
+                <button type="button" onClick={() => write([...blocks.slice(0, index), lines[index], ...blocks.slice(index)])}>
+                  Duplicate block
+                </button>
+                <button type="button" onClick={() => write(without(blocks, index))}>
+                  Delete block
+                </button>
+              </div>
+            </>
+          )}
+        </>
+      ) : (
+        <label>
+          Content (HTML and LaTeX)
+          <textarea
+            ref={areaRef}
+            className="section-notes editor-code"
+            rows={12}
+            spellCheck={false}
+            autoCapitalize="none"
+            value={content}
+            onChange={(event) => onChange(event.target.value)}
+          />
+        </label>
+      )}
+      <InsertBar onInsert={insert} />
+    </>
+  );
+}

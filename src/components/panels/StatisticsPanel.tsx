@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { insertIntoDraft } from '../../editor/insert';
+import { escapeHtml, statisticsBlockHtml } from '../../editor/snippets';
 import {
   compute,
   defaultParams,
@@ -7,6 +9,7 @@ import {
   parseParams,
   type Distribution,
   type Operation,
+  type StatConfig,
   type StatResult,
 } from '../../statistics/compute';
 import { StatisticsResult } from './StatisticsResult';
@@ -32,12 +35,19 @@ const EXAMPLES: Array<{ name: string; form: Partial<Form> }> = [
   },
 ];
 
+function calloutHtml({ title, columns, rows }: StatResult): string {
+  const cells = (row: Array<string | number>, cell: string) => `<tr>${row.map((value) => `<${cell}>${escapeHtml(String(value))}</${cell}>`).join('')}</tr>`;
+  const head = columns ? `<thead>${cells(columns, 'th')}</thead>` : '';
+  return `<div class="callout ex">\n  <div class="callout-tag">Statistics result: ${escapeHtml(title)}</div>\n  <table>${head}<tbody>${rows.map((row) => cells(row, 'td')).join('')}</tbody></table>\n</div>\n`;
+}
+
 // Parameters that were offered, not typed; choosing another distribution may replace them.
 const offered = new Set(['', ...Object.values(defaultParams), ...EXAMPLES.map((example) => example.form.params ?? '')]);
 
 export default function StatisticsPanel({ theme, layoutKey }: { theme: 'light' | 'dark'; layoutKey: string }) {
   const [form, setForm] = useState<Form>({ op: 'summary', dist: 'normal', params: defaultParams.normal, data: '1, 2, 3, 5, 8, 13, 21' });
-  const [outcome, setOutcome] = useState<{ result: StatResult | null; status: string }>({
+  const [inserted, setInserted] = useState('');
+  const [outcome, setOutcome] = useState<{ result: StatResult | null; config?: StatConfig; status: string }>({
     result: null,
     status: 'Choose an operation and run it.',
   });
@@ -45,8 +55,9 @@ export default function StatisticsPanel({ theme, layoutKey }: { theme: 'light' |
 
   function run() {
     try {
-      const result = compute({ op: form.op, dist: form.dist, params: parseParams(form.params), data: form.data });
-      setOutcome({ result, status: 'Done.' });
+      const config = { op: form.op, dist: form.dist, params: parseParams(form.params), data: form.data };
+      setOutcome({ result: compute(config), config, status: 'Done.' });
+      setInserted('');
     } catch (cause) {
       setOutcome({ result: null, status: cause instanceof Error ? cause.message : 'That could not be calculated.' });
     }
@@ -126,10 +137,25 @@ export default function StatisticsPanel({ theme, layoutKey }: { theme: 'light' |
           ))}
         </div>
       </form>
-      <p role="status">{outcome.status}</p>
+      <p role="status" aria-label="Result">
+        {outcome.status}
+      </p>
       {outcome.result ? (
         <StatisticsResult result={outcome.result} sourceId="statistics-panel" lessonId="tools" sectionId="statistics" theme={theme} layoutKey={layoutKey} />
       ) : null}
+      {outcome.result && outcome.config ? (
+        <div className="tool-actions">
+          <button type="button" onClick={() => setInserted(insertIntoDraft(statisticsBlockHtml(outcome.config!)))}>
+            Insert statistics block
+          </button>
+          <button type="button" onClick={() => setInserted(insertIntoDraft(calloutHtml(outcome.result!)))}>
+            Insert result as a callout
+          </button>
+        </div>
+      ) : null}
+      <p role="status" aria-label="Insertion">
+        {inserted}
+      </p>
     </>
   );
 }

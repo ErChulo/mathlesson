@@ -969,3 +969,31 @@ body .ML__keyboard .ml-frac-key .ML__latex {
   max-block-size: 60vh;
   overflow: auto;
 }
+
+.editor-insert {
+  display: grid;
+  gap: var(--space-stack-sm);
+}
+
+.editor-blocks {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: var(--space-stack-sm);
+  max-block-size: 40vh;
+  overflow: auto;
+  padding: var(--space-stack-sm);
+  list-style: none;
+}
+
+.editor-blocks button {
+  white-space: normal;
+  inline-size: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.editor-blocks [aria-pressed='true'],
+.tool-actions [aria-pressed='true'] {
+  border-color: var(--color-accent);
+  font-weight: bold;
+}

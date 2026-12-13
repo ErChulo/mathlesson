@@ -1,6 +1,24 @@
 import { useState } from 'react';
 import { calculate, operations, type Calculation, type Operation, type Result } from '../../calculator/calculate';
+import { insertIntoDraft } from '../../editor/insert';
+import { escapeHtml } from '../../editor/snippets';
 import { MathText } from '../quiz/MathText';
+
+/** The ways v4.9.22 put a result into a lesson. */
+function resultHtml(kind: string, { raw, latex }: Result, { operation, input }: Calculation): string {
+  const tex = escapeHtml(latex);
+  if (kind === 'inline') return `\\(${tex}\\)`;
+  if (kind === 'display') return `<div class="math-display">\n  \\[ ${tex} \\]\n</div>\n`;
+  const [tag, variant] = kind === 'step' ? [`Calculator step: ${operation}`, 'ex'] : ['Calculator result', 'id'];
+  return `<div class="callout ${variant}">\n  <div class="callout-tag">${tag}</div>\n  <p>Input: <code>${escapeHtml(input)}</code></p>\n  \\[ ${tex} \\]\n  <p>Result: <code>${escapeHtml(raw)}</code></p>\n</div>\n`;
+}
+
+const INSERTS = [
+  ['inline', 'Insert as inline math'],
+  ['display', 'Insert as display math'],
+  ['step', 'Insert as a worked step'],
+  ['callout', 'Insert as a callout'],
+];
 
 const EXAMPLES: Array<{ name: string; operation: Operation; input: string }> = [
   { name: 'Simplify', operation: 'simplify', input: '(x^2 + 2*x + 1)/(x + 1)' },
@@ -14,12 +32,17 @@ export default function CalculatorPanel() {
   const [form, setForm] = useState<Calculation>({ operation: 'evaluate', input: 'x^2 + 2*x + 1', variable: 'x', substitutions: '' });
   const [result, setResult] = useState<Result | null>(null);
   const [status, setStatus] = useState('Enter an expression and run an operation.');
+  const [inserted, setInserted] = useState('');
+  // The result belongs to the input it came from, even after the form changes.
+  const [ran, setRan] = useState(form);
   const set = (change: Partial<Calculation>) => setForm((current) => ({ ...current, ...change }));
 
   async function run() {
     try {
       const { default: engine } = await import('nerdamer');
       setResult(calculate(engine, form));
+      setRan(form);
+      setInserted('');
       setStatus('Done.');
     } catch (cause) {
       setResult(null);
@@ -99,6 +122,18 @@ export default function CalculatorPanel() {
           </>
         ) : null}
       </div>
+      {result ? (
+        <div className="tool-actions">
+          {INSERTS.map(([kind, label]) => (
+            <button key={kind} type="button" onClick={() => setInserted(insertIntoDraft(resultHtml(kind, result, ran)))}>
+              {label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <p role="status" aria-label="Insertion">
+        {inserted}
+      </p>
     </>
   );
 }
