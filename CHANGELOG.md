@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- "Save and preview" lost the editor draft's link to the saved lesson, so the next Save made a second copy.
+- The editor could leave you on the wrong panel after deleting the lesson on screen, or previewing a lesson you had visited earlier.
 - Grading marked some wrong answers correct: a mixed number (`1½`) was read as `1 × ½`, `sin⁻¹ x` as `1 / sin x`, and `2 3` as `6`.
 - Grading rejected correct answers written as mixed numbers, inverse trig powers, sums with `|x|`, `1 000`, `5.`, `x²`, `√x`, `∞`, `±` or `1e-3`.
 

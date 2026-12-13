@@ -37,7 +37,7 @@ function useSettled<T>(value: T, delay = 250): T {
 }
 
 export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, onImportedChange, onShow, theme, layoutKey }: EditorProps) {
-  const [stored, setStored] = usePersistentJsonState<Draft | null>(storageKeys.draft, null, isDraft);
+  const [stored, setStored, storeNow] = usePersistentJsonState<Draft | null>(storageKeys.draft, null, isDraft);
   const [initial] = useState(newDraft);
   const draft = stored ?? initial;
   const [questionAt, setQuestion] = useState(0);
@@ -85,7 +85,8 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
       return undefined;
     }
     onImportedChange(next);
-    setStored({ ...draftOf(key, checked), section: sectionIndex });
+    // At once: "Save and preview" leaves the editor before an effect could write it.
+    storeNow(storageKeys.draft, { ...draftOf(key, checked), section: sectionIndex });
     setStatus('Saved.');
     return { key, sectionId: checked.sections[Math.min(sectionIndex, checked.sections.length - 1)].id };
   }
@@ -95,7 +96,7 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
     if (!key || !window.confirm(`Delete "${title || 'Untitled'}"? This cannot be undone.`)) return;
     removeLessonState(key);
     onImportedChange(imported.filter((entry) => entry.key !== key));
-    setStored(newDraft());
+    storeNow(storageKeys.draft, newDraft());
     setStatus('Deleted.');
     // The deleted lesson was on screen: stay in the editor, on another lesson.
     if (key === lessonKey) onShow('', 'editor');

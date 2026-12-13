@@ -10,7 +10,6 @@ import {
   isLayoutState,
   isStoredTheme,
   isStringArray,
-  writeJsonValue,
   isStringRecord,
   type LayoutState,
   type SidebarMode,
@@ -75,7 +74,7 @@ export function App() {
   // An exported built-in lesson says whose charts and tables it uses.
   const figuresKey = Object.hasOwn(builtinLessons, lessonKey) ? lessonKey : String(lesson.figuresFrom ?? '');
   const isLessonPanelId = useCallback((value: unknown): value is string => isPanelId(lesson, value), [lesson]);
-  const [activePanelId, setActivePanelId] = usePersistentJsonState(
+  const [activePanelId, setActivePanelId, setPanelOf] = usePersistentJsonState(
     storageKeys.section(lessonKey),
     lesson.sections[0].id,
     isLessonPanelId,
@@ -204,11 +203,8 @@ export function App() {
   /** For the editor: a lesson and one of its panels. An empty key means the first lesson. */
   function showLesson(key: string, panelId: string) {
     const next = key || firstLessonKey;
-    if (next === lessonKey) setActivePanelId(panelId);
-    else {
-      writeJsonValue(window.localStorage, storageKeys.section(next), panelId);
-      setLessonKey(next);
-    }
+    setPanelOf(storageKeys.section(next), panelId);
+    setLessonKey(next);
   }
 
   function setSidebarMode(sidebar: SidebarMode) {
