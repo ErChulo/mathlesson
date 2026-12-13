@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0-rc.1] - 2026-12-12
+
+Third release candidate for testing. Every feature on [the roadmap](docs/migration/remaining-features.md) is migrated. Parity is not claimed: see [what still needs a person](docs/testing/checks-v0.4.0-rc.1.md).
+
 ### Added
 
 - Slide deck export: one offline HTML presentation of a lesson, and a slide plan by section (ADR-0030).
@@ -22,6 +26,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - The math keyboard on phones: a fraction key that looks like one, arrow and backspace icons no longer cut off, and the answer field stays above the keyboard.
+
+### Removed
+
+- The "v4.9.22 baseline preserved" label in the top bar.
 
 ## [0.3.0-rc.2] - 2026-12-12
 
