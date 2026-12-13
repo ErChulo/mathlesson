@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0-rc.2] - 2026-12-12
+
+Fourth release candidate for testing. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged.
+
 ### Fixed
 
 - The offline app and exported files no longer log two errors at startup.
