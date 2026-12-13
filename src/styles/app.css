@@ -927,3 +927,45 @@ body .ML__keyboard .ml-frac-key .ML__latex {
   padding: var(--space-stack-sm);
   text-align: left;
 }
+
+/* Lesson editor. */
+.editor-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-stack-sm);
+  padding: 0;
+  list-style: none;
+}
+
+.editor-list [aria-pressed='true'] {
+  border-color: var(--color-accent);
+  font-weight: bold;
+}
+
+.editor-code {
+  font-family: var(--font-family-mono);
+}
+
+.editor-options {
+  display: grid;
+  gap: var(--space-stack-sm);
+}
+
+.editor-option,
+.tool-form .editor-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-stack-sm);
+}
+
+.editor-option .answer-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.editor-preview {
+  margin-block: var(--space-stack-sm);
+  border-block: thin solid var(--color-border);
+  max-block-size: 60vh;
+  overflow: auto;
+}

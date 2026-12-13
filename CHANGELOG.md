@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- The lesson editor: create, copy, edit, save, preview and delete lessons, with their sections, quiz questions and narration (ADR-0025).
 - Statistics: descriptive statistics, five distributions, seeded simulation, linear regression and life tables, in a panel and as blocks inside lessons (ADR-0024).
 - The calculator: evaluate, simplify, expand, factor, differentiate, integrate, solve and LaTeX preview (ADR-0023).
 - Quiz results: "Review answers" and "Back to score".

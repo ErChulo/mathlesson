@@ -16,4 +16,4 @@ A statistics block's configuration comes from lesson HTML, so it is parsed as JS
 - A simulation repeats with its seed for every distribution; v4.9.22 drew gamma samples without the seed.
 - For a binomial simulation, `n` is the number of trials and `samples` the number of draws; v4.9.22 used `n` for both.
 - Parameters that give no distribution (a negative sd) are refused with a message instead of showing NaN.
-- Inserting a result into a lesson waits for the editor (gate M8a).
+- Inserting a result into a lesson waits for the editor's insert controls (gate M8b).

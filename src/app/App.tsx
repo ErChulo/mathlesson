@@ -10,6 +10,7 @@ import {
   isLayoutState,
   isStoredTheme,
   isStringArray,
+  writeJsonValue,
   isStringRecord,
   type LayoutState,
   type SidebarMode,
@@ -186,6 +187,16 @@ export function App() {
     if (!isKnownLessonKey(nextLessonKey)) return;
     startTransition(() => setLessonKey(nextLessonKey));
     setMobileSidebarOpen(false);
+  }
+
+  /** For the editor: a lesson and one of its panels. An empty key means the first lesson. */
+  function showLesson(key: string, panelId: string) {
+    const next = key || firstLessonKey;
+    if (next === lessonKey) setActivePanelId(panelId);
+    else {
+      writeJsonValue(window.localStorage, storageKeys.section(next), panelId);
+      setLessonKey(next);
+    }
   }
 
   function setSidebarMode(sidebar: SidebarMode) {
@@ -404,7 +415,13 @@ export function App() {
             </Suspense>
           ) : activeAdvancedPanel ? (
             <Suspense fallback={null}>
-              <AdvancedPanelCard panel={activeAdvancedPanel} theme={theme} layoutKey={`${layout.sidebar}:${layout.wide}`} />
+              <AdvancedPanelCard
+                panel={activeAdvancedPanel}
+                {...{ lessonKey, lesson, figuresKey, imported, theme }}
+                onImportedChange={setImported}
+                onShow={showLesson}
+                layoutKey={`${layout.sidebar}:${layout.wide}`}
+              />
             </Suspense>
           ) : (
             <Suspense fallback={null}>

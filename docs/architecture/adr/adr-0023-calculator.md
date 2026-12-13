@@ -13,4 +13,4 @@ The budget grows: a new `nerdamer` lazy chunk (605 KB, 180 KB gzip), and the off
 ## What differs from v4.9.22
 
 - Numeric evaluation has no units or matrices.
-- Inserting a result into a lesson waits for the editor (gate M8a).
+- Inserting a result into a lesson waits for the editor's insert controls (gate M8b).

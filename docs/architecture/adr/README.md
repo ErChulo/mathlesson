@@ -38,3 +38,4 @@ These ADRs capture proposed Phase 0 decisions for the MathLesson React migration
 | [ADR-0022](adr-0022-explorations.md) | Accepted | Explorations parse their formula and never run it; the 3D surface is SVG, with no new dependency |
 | [ADR-0023](adr-0023-calculator.md) | Accepted | The calculator uses Nerdamer 2.1.0, loaded on demand; no math.js |
 | [ADR-0024](adr-0024-statistics.md) | Accepted | Statistics on jStat 1.9.6, loaded on demand; histograms drawn as bars |
+| [ADR-0025](adr-0025-lesson-editor.md) | Accepted | The lesson editor saves through the import path; plain text area, stored draft |

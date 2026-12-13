@@ -106,3 +106,27 @@ for (const target of targetIds) {
     expect(results.violations.filter(blockingImpact).map(summary), 'serious/critical violations').toEqual([]);
   });
 }
+
+// The tool panels, each after it has produced a result.
+const toolPanels = [
+  { name: 'Calculator', act: ['Derivative example', 'Run'] },
+  { name: 'Statistics', act: ['Regression example', 'Run'] },
+  { name: 'Lesson editor', act: ['Add question'] },
+];
+
+for (const target of targetIds) {
+  for (const { name, act } of toolPanels) {
+    test(`axe ${target}: 0 serious and 0 critical violations on ${name}`, async ({ page }) => {
+      await openApp(page, target);
+      await openNavigation(page);
+      await page.getByRole('button', { name: 'Advanced panels' }).click();
+      await openNavigation(page);
+      await page.getByRole('button', { name }).click();
+      for (const button of act) await page.getByRole('button', { name: button, exact: true }).click();
+      await expect(page.getByRole('heading', { level: 1, name }).first()).toBeVisible();
+
+      const results = await new AxeBuilder({ page }).analyze();
+      expect(results.violations.filter(blockingImpact).map(summary), 'serious/critical violations').toEqual([]);
+    });
+  }
+}
