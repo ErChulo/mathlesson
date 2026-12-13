@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0-rc.3] - 2026-12-13
+
+Fifth release candidate for testing. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged.
+
 ### Fixed
 
 - Answers that v4.9.22 accepted are accepted again: tuples with spaces or without parentheses, sets in any order, intervals and inequalities as a math field writes them, percentages, `\log_2`, `\binom`, thousands separators, `1e3`, and a word followed by a full stop (ADR-0019, amendment).
