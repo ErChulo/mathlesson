@@ -55,8 +55,8 @@ Status: **Present**, **Different** (there, but not the same way), **Missing** (n
 | Legacy control | Decision |
 | --- | --- |
 | Rotate-your-phone hint and "Dismiss" | `remaining-features.md` |
-| Stress Test Runner: copy and clear log | `remaining-features.md` |
-| Development assets: roadmap copy, download, preview | `remaining-features.md` (the prompt is in the Authoring guide) |
+| Stress Test Runner: copy and clear log | `remaining-features.md`. **Added after all, after v0.4.0-rc.4** |
+| Development assets: roadmap copy, download, preview | `remaining-features.md` (the prompt is in the Authoring guide). **Added after all, after v0.4.0-rc.4** |
 | Insert "Arquero" table | ADR-0010: lesson JavaScript does not run |
 
 ## Present

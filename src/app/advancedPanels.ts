@@ -8,4 +8,6 @@ export const advancedPanels: AdvancedPanel[] = [
   { id: 'planner', label: 'Lesson planner' },
   { id: 'guide', label: 'Authoring guide' },
   { id: 'print-export', label: 'Print and Exports' },
+  { id: 'dev-assets', label: 'Development assets' },
+  { id: 'stress', label: 'Stress test log' },
 ];

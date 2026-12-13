@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- "Development assets" (the v4.9.22 roadmap: copy, download, preview) and "Stress test log" panels.
 - Editor: block records (type, title, body), "Add paragraph" and "Add math", and student copy or slide export of an unsaved draft.
 - Export diagnostics after a download, and a diagnostics slide at the end of a deck that has layout risks.
 - Down and up arrows also move between sections; a "Substitute values" calculator operation; a Print button in the top bar; a score ring, a score bar that stays in view while reviewing, and "Retake".

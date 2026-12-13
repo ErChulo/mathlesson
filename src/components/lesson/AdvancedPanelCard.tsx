@@ -8,6 +8,8 @@ const StatisticsPanel = lazy(() => import('../panels/StatisticsPanel'));
 const LessonEditor = lazy(() => import('../editor/LessonEditor'));
 const PlannerPanel = lazy(() => import('../authoring/PlannerPanel'));
 const GuidePanel = lazy(() => import('../authoring/GuidePanel'));
+const DevAssetsPanel = lazy(() => import('../authoring/DevAssetsPanel'));
+const StressPanel = lazy(() => import('../authoring/StressPanel'));
 const PrintPanel = lazy(() => import('../print/PrintPanel'));
 
 type Props = { panel: AdvancedPanel; onOpen: (panelId: string) => void; printAsked?: boolean; onPrintShown?: () => void } & EditorProps;
@@ -47,6 +49,14 @@ function Panel({ panel, ...view }: Omit<Props, 'onOpen'>) {
     return (
       <Suspense fallback={null}>
         <GuidePanel />
+      </Suspense>
+    );
+  }
+  if (panel.id === 'dev-assets' || panel.id === 'stress') {
+    const Chosen = panel.id === 'stress' ? StressPanel : DevAssetsPanel;
+    return (
+      <Suspense fallback={null}>
+        <Chosen />
       </Suspense>
     );
   }
