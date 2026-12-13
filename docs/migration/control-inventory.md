@@ -19,10 +19,10 @@ Status: **Present**, **Different** (there, but not the same way), **Missing** (n
 | 3 | A link to one section (`file.html#section-id`) | Student copy. **Added after v0.4.0-rc.4** |
 | 4 | Ctrl+Enter or Cmd+Enter runs the calculator | Calculator. **Added after v0.4.0-rc.4** |
 | 5 | "Clear" button for a section's notes (the text can still be deleted by hand) | Every section. **Added after v0.4.0-rc.4** |
-| 6 | Filter a section's blocks by type (Mermaid, Plotly, JSXGraph, ...) | Editor, Code Blocks tab |
-| 7 | "Validate" a block's code | Editor, Code Blocks tab |
-| 8 | "Insert example" into a block | Editor, Code Blocks tab |
-| 9 | "Copy" a block's code (it can be selected and copied by hand) | Editor, Code Blocks tab |
+| 6 | Filter a section's blocks by type (Mermaid, Plotly, JSXGraph, ...) | Editor, Code Blocks tab. **Added after v0.4.0-rc.4** |
+| 7 | "Validate" a block's code | Editor, Code Blocks tab. **Added after v0.4.0-rc.4** |
+| 8 | "Insert example" into a block | Editor, Code Blocks tab. **Added after v0.4.0-rc.4** |
+| 9 | "Copy" a block's code (it can be selected and copied by hand) | Editor, Code Blocks tab. **Added after v0.4.0-rc.4** |
 | 10 | Progress ring and "N sections read, M completed" summary | Table of contents. **Added after v0.4.0-rc.4** |
 | 11 | UX Stats dashboard: pill button and Shift+T (labelled development-only) | Everywhere |
 | 12 | "Active Tool Adapters" table (labelled diagnostic only) | Reveal planner |
