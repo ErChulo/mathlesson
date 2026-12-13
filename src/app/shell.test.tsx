@@ -114,10 +114,17 @@ describe('U5: the mobile drawer moves, traps and returns focus', () => {
     fireEvent.click(menuButton());
   }
 
-  it('moves focus to the first control in the drawer when it opens', () => {
+  // iOS Safari does not open the picker of a <select> that a script has focused.
+  it('moves focus to the drawer itself when it opens, never onto the lesson select', () => {
     openDrawer();
-    expect(sidebar()).toContainElement(document.activeElement as HTMLElement);
-    expect(document.activeElement).toBe(screen.getByLabelText('Lesson'));
+    expect(document.activeElement).toBe(sidebar());
+  });
+
+  it('keeps Shift+Tab from the drawer itself inside the drawer, without inert', () => {
+    openDrawer();
+    dropInert();
+    fireEvent.keyDown(sidebar(), { key: 'Tab', shiftKey: true });
+    expect(document.activeElement).toBe(focusables().at(-1));
   });
 
   it('makes the background inert while open, and the closed drawer inert', () => {
