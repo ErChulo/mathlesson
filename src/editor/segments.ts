@@ -9,7 +9,9 @@ const ENDS_PARAGRAPH = new Set([
   'header', 'hr', 'main', 'nav', 'ol', 'p', 'pre', 'section', 'table', 'ul',
 ]);
 
-const TAG = /<(\/?)([A-Za-z][^\s/>]*)((?:"[^"]*"|'[^']*'|=\s*"[^"]*"|=\s*'[^']*'|[^>"'])*)>/y;
+// The three alternatives never match the same text. When they could, an unfinished tag took
+// exponential time.
+const TAG = /<(\/?)([A-Za-z][^\s/>]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/y;
 
 /** `splitBlocks(content).join('')` is `content`. */
 export function splitBlocks(content: string): string[] {

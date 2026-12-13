@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The lesson editor could freeze the tab on an unfinished HTML tag with many attributes.
+
 ## [0.4.0-rc.7] - 2026-12-13
 
 Ninth release candidate for testing: charts and geometry boards from a lesson's own code are now drawn. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
