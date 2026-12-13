@@ -32,11 +32,14 @@ for (const target of targetIds) {
       await page.keyboard.press('ArrowRight');
       await expect(current.locator('.js-plotly-plot')).toBeVisible({ timeout: 700 });
     }).toPass({ timeout: 60_000 });
-    // The chart is drawn at the size of the slide, inside the window.
-    const box = (await current.locator('.js-plotly-plot').boundingBox())!;
+    // The chart is drawn at the size of the slide, inside the window once the slide has moved in.
+    const chart = current.locator('.js-plotly-plot');
     const width = page.viewportSize()!.width;
-    expect(box.width).toBeGreaterThan(width / 3);
-    expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
+    await expect.poll(async () => {
+      const box = (await chart.boundingBox())!;
+      return box.x + box.width;
+    }).toBeLessThanOrEqual(width + 1);
+    expect((await chart.boundingBox())!.width).toBeGreaterThan(width / 3);
     await testInfo.attach(`slide-${isMobile ? 'phone' : 'desktop'}.png`, { body: await page.screenshot(), contentType: 'image/png' });
 
     for (let i = 0; i < total; i += 1) await page.keyboard.press('ArrowRight');
