@@ -14,16 +14,16 @@ Status: **Present**, **Different** (there, but not the same way), **Missing** (n
 
 | # | Legacy control | Where |
 | --- | --- | --- |
-| 1 | "Clear saved state" button | Student copy. The React student copy hides it with the other lesson file buttons. |
-| 2 | Enter in a math answer submits the quiz | Student copy |
-| 3 | A link to one section (`file.html#section-id`) | Student copy |
-| 4 | Ctrl+Enter or Cmd+Enter runs the calculator | Calculator |
-| 5 | "Clear" button for a section's notes (the text can still be deleted by hand) | Every section |
+| 1 | "Clear saved state" button | Student copy. **Added after v0.4.0-rc.4** |
+| 2 | Enter in a math answer submits the quiz | Student copy. **Added after v0.4.0-rc.4** |
+| 3 | A link to one section (`file.html#section-id`) | Student copy. **Added after v0.4.0-rc.4** |
+| 4 | Ctrl+Enter or Cmd+Enter runs the calculator | Calculator. **Added after v0.4.0-rc.4** |
+| 5 | "Clear" button for a section's notes (the text can still be deleted by hand) | Every section. **Added after v0.4.0-rc.4** |
 | 6 | Filter a section's blocks by type (Mermaid, Plotly, JSXGraph, ...) | Editor, Code Blocks tab |
 | 7 | "Validate" a block's code | Editor, Code Blocks tab |
 | 8 | "Insert example" into a block | Editor, Code Blocks tab |
 | 9 | "Copy" a block's code (it can be selected and copied by hand) | Editor, Code Blocks tab |
-| 10 | Progress ring and "N sections read, M completed" summary | Table of contents |
+| 10 | Progress ring and "N sections read, M completed" summary | Table of contents. **Added after v0.4.0-rc.4** |
 | 11 | UX Stats dashboard: pill button and Shift+T (labelled development-only) | Everywhere |
 | 12 | "Active Tool Adapters" table (labelled diagnostic only) | Reveal planner |
 | 13 | Buttons that jump between the editor, guide and planners (the sidebar reaches each) | Planner and editor panels |

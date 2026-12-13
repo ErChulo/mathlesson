@@ -8,6 +8,8 @@ import { LessonContent } from '../lesson/LessonContent';
 import { MathText } from './MathText';
 
 type QuizPanelProps = {
+  /** A student copy: Enter in a math answer submits, as in v4.9.22. */
+  submitOnEnter?: boolean;
   lessonId: string;
   lesson: Lesson;
   state: QuizState;
@@ -24,7 +26,7 @@ const STATUS_LABELS: Record<ItemStatus, string> = {
   recorded: 'Recorded',
   ungraded: 'Review',
 };
-export default function QuizPanel({ lessonId, lesson, state, onChange, theme, layoutKey }: QuizPanelProps) {
+export default function QuizPanel({ lessonId, lesson, state, onChange, theme, layoutKey, submitOnEnter }: QuizPanelProps) {
   const [attempt, setAttempt] = useState(0);
   const result = state.submitted ? gradeQuiz(lesson.quiz, state.answers) : null;
   const scoreRef = useRef<HTMLDivElement | null>(null);
@@ -32,6 +34,8 @@ export default function QuizPanel({ lessonId, lesson, state, onChange, theme, la
 
   const answer = (index: number, value: Answer) =>
     onChange((current) => (current.submitted ? current : { ...current, answers: { ...current.answers, [index]: value } }));
+
+  const submit = () => onChange((current) => ({ ...current, submitted: true }));
 
   return (
     <>
@@ -61,6 +65,7 @@ export default function QuizPanel({ lessonId, lesson, state, onChange, theme, la
             lessonId={lessonId}
             theme={theme}
             layoutKey={layoutKey}
+            onEnter={submitOnEnter ? submit : undefined}
           />
         ))}
       </div>
@@ -71,7 +76,7 @@ export default function QuizPanel({ lessonId, lesson, state, onChange, theme, la
           </button>
         ) : null}
         {state.submitted ? null : (
-          <button type="button" onClick={() => onChange((current) => ({ ...current, submitted: true }))}>
+          <button type="button" onClick={submit}>
             Submit quiz
           </button>
         )}
@@ -99,7 +104,9 @@ function Question({
   lessonId,
   theme,
   layoutKey,
+  onEnter,
 }: {
+  onEnter?: () => void;
   question: QuizQuestion;
   index: number;
   total: number;
@@ -135,15 +142,23 @@ function Question({
         </label>
       ))}
       {question.type === 'math' ? (
-        <AnswerField
-          kind="math"
-          lessonId={lessonId}
-          sectionId="quiz"
-          sourceId={id}
-          initialValue={typeof value === 'string' ? value : ''}
-          disabled={locked}
-          onInput={onAnswer}
-        />
+        <div
+          onKeyDown={(event) => {
+            if (event.key !== 'Enter' || !onEnter) return;
+            event.preventDefault();
+            onEnter();
+          }}
+        >
+          <AnswerField
+            kind="math"
+            lessonId={lessonId}
+            sectionId="quiz"
+            sourceId={id}
+            initialValue={typeof value === 'string' ? value : ''}
+            disabled={locked}
+            onInput={onAnswer}
+          />
+        </div>
       ) : null}
       {question.type === 'free' ? (
         <textarea

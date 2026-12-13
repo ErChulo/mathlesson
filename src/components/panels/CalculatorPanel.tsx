@@ -63,7 +63,14 @@ export default function CalculatorPanel() {
       >
         <label>
           Expression or equation
-          <textarea className="section-notes" rows={3} spellCheck={false} autoCapitalize="none" value={form.input} onChange={(event) => set({ input: event.target.value })} />
+          <textarea className="section-notes" rows={3} spellCheck={false} autoCapitalize="none" value={form.input}
+            onChange={(event) => set({ input: event.target.value })}
+            onKeyDown={(event) => {
+              if (event.key !== 'Enter' || !(event.ctrlKey || event.metaKey)) return;
+              event.preventDefault();
+              void run();
+            }}
+          />
         </label>
         <label>
           Operation

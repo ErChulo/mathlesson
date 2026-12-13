@@ -61,9 +61,9 @@ describe('lesson player', () => {
     expect(stored(storageKeys.done('demo'))).toEqual([]);
   });
 
-  it('keeps notes per lesson and section', () => {
+  it('keeps notes per lesson and section', async () => {
     const { unmount } = render(<App />);
-    fireEvent.change(screen.getByLabelText('My notes'), { target: { value: 'remember this' } });
+    fireEvent.change(await screen.findByLabelText('My notes', {}, { timeout: 20_000 }), { target: { value: 'remember this' } });
 
     fireEvent.click(section(/Plotly/));
     expect(screen.getByLabelText('My notes')).toHaveValue('');
@@ -81,14 +81,14 @@ describe('lesson player', () => {
   it('lists every section with its status in the table of contents, and opens one', async () => {
     render(<App />);
     click('Mark as done');
-    fireEvent.change(screen.getByLabelText('My notes'), { target: { value: 'n' } });
+    fireEvent.change(await screen.findByLabelText('My notes', {}, { timeout: 20_000 }), { target: { value: 'n' } });
     fireEvent.click(section(/Plotly/));
 
     click('Table of contents');
 
     const items = within(await screen.findByRole('list', { name: 'Sections in Framework Demo' })).getAllByRole('button');
     expect(items).toHaveLength(5);
-    expect(items[0]).toHaveTextContent('Done');
+    expect(items[0]).toHaveTextContent('Completed');
     expect(items[0]).toHaveTextContent('Has notes');
     expect(items[1]).toHaveTextContent('Visited');
     expect(items[2]).toHaveTextContent('Not started');
@@ -131,13 +131,13 @@ describe('arrow keys (v4.9.22 NAV-003)', () => {
     expect(current()).toContain('Overview');
   });
 
-  it('leaves the keys alone while typing, with a modifier, or for scrolling', () => {
+  it('leaves the keys alone while typing, with a modifier, or for scrolling', async () => {
     render(<App />);
     const scroller = document.createElement('div');
     scroller.tabIndex = 0;
     document.body.append(scroller);
 
-    press('ArrowRight', screen.getByLabelText('My notes'));
+    press('ArrowRight', await screen.findByLabelText('My notes', {}, { timeout: 20_000 }));
     press('ArrowRight', screen.getByLabelText('Lesson'));
     press('ArrowRight', scroller);
     press('ArrowRight', document.body, { altKey: true });

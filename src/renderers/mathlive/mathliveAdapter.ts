@@ -65,17 +65,33 @@ function mathInstance(field: MathFieldElement, runtime: MathLiveRuntime): MathLi
     runtime.keyboard.hide();
     field.blur();
   };
+  // A press outside closes the keyboard, but only once its click has landed: hiding the keyboard
+  // shrinks the page, which would move another button under the pointer before the click.
+  let leaving = false;
   const onPress = (event: Event) => {
     const path = event.composedPath();
+    leaving = false;
     if (path.includes(field)) {
       opened = true;
       runtime.keyboard.show();
-    } else if (!path.some((target) => target instanceof Element && target.matches(KEYBOARD))) dismiss();
+      return;
+    }
+    const inside = (selector: string) => path.some((target) => target instanceof Element && target.matches(selector));
+    // Another field takes the keyboard over.
+    if (inside('math-field')) opened = false;
+    else if (!inside(KEYBOARD)) leaving = true;
+  };
+  const onRelease = () => {
+    if (!leaving) return;
+    leaving = false;
+    dismiss();
   };
   const onKey = (event: KeyboardEvent) => {
     if (event.key === 'Tab' || event.key === 'Escape') dismiss();
   };
   document.addEventListener('pointerdown', onPress, true);
+  document.addEventListener('click', onRelease, true);
+  document.addEventListener('pointercancel', onRelease, true);
   field.addEventListener('keydown', onKey);
 
   return {
@@ -88,6 +104,8 @@ function mathInstance(field: MathFieldElement, runtime: MathLiveRuntime): MathLi
     destroy: () => {
       dismiss();
       document.removeEventListener('pointerdown', onPress, true);
+      document.removeEventListener('click', onRelease, true);
+      document.removeEventListener('pointercancel', onRelease, true);
       field.removeEventListener('keydown', onKey);
       field.remove();
     },

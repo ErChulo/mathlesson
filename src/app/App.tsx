@@ -30,6 +30,8 @@ const QUIZ_ID = 'quiz';
 // The quiz and its grading load when first opened (gate G6).
 const AdvancedPanelCard = lazy(() => import('../components/lesson/AdvancedPanelCard'));
 const TableOfContents = lazy(() => import('../components/lesson/TableOfContents'));
+const SectionNotes = lazy(() => import('../components/lesson/SectionNotes'));
+const StudentControls = lazy(() => import('../components/lesson/StudentControls'));
 const QuizPanel = lazy(() => import('../components/quiz/QuizPanel'));
 const QuizBadge = lazy(() => import('../components/quiz/QuizBadge'));
 const LessonFiles = lazy(() => import('../components/lesson/LessonFiles'));
@@ -188,6 +190,8 @@ export function App() {
   function activatePanel(panelId: string) {
     startTransition(() => setActivePanelId(panelId));
     setMobileSidebarOpen(false);
+    // A student copy keeps the panel in its address, so that it can be linked to.
+    if (student) window.history.replaceState(null, '', `#${panelId}`);
   }
 
   function selectLesson(nextLessonKey: string) {
@@ -316,7 +320,11 @@ export function App() {
           ) : null}
         </div>
 
-        {student ? null : (
+        {student ? (
+          <Suspense fallback={null}>
+            <StudentControls lessonKey={lessonKey} open={(id) => setActivePanelId(isLessonPanelId(id) ? id : TOC_ID)} />
+          </Suspense>
+        ) : (
           <>
             <div className="nav-separator" />
 
@@ -404,16 +412,13 @@ export function App() {
                 <button type="button" className="toggle" aria-pressed={done.includes(activeSection.id)} onClick={() => toggleDone(activeSection.id)}>
                   {done.includes(activeSection.id) ? 'Done' : 'Mark as done'}
                 </button>
-                <label className="field-label" htmlFor="section-notes">
-                  My notes
-                </label>
-                <textarea
-                  id="section-notes"
-                  className="section-notes"
-                  rows={4}
-                  value={notes[activeSection.id] ?? ''}
-                  onChange={(event) => writeNote(activeSection.id, event.target.value)}
-                />
+                <Suspense fallback={null}>
+                  <SectionNotes
+                    key={`${lessonKey}:${activeSection.id}`}
+                    text={notes[activeSection.id] ?? ''}
+                    onChange={(text) => writeNote(activeSection.id, text)}
+                  />
+                </Suspense>
               </div>
             </>
           ) : showQuiz ? (
@@ -424,6 +429,7 @@ export function App() {
                 lesson={lesson}
                 state={quiz}
                 onChange={setQuiz}
+                submitOnEnter={Boolean(student)}
                 theme={theme}
                 layoutKey={`${layout.sidebar}:${layout.wide}`}
               />

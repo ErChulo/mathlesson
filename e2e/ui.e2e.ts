@@ -1,4 +1,4 @@
-import { expect, openApp, targetIds, test } from './support/fixtures';
+import { expect, openApp, openNavigation, targetIds, test } from './support/fixtures';
 import type { Page, TestInfo } from '@playwright/test';
 
 // Gate G5: U4–U9 and reduced motion, in a real browser. Mobile = viewport at or below the
@@ -122,5 +122,23 @@ for (const target of targetIds) {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       expect((await duration()).split(',').every((value) => parseFloat(value) === 0)).toBe(true);
     });
+  });
+}
+
+for (const target of targetIds) {
+  test(`${target}: the table of contents stays inside its card, at any width`, async ({ page }) => {
+    await openApp(page, target);
+    await page.getByRole('button', { name: 'Mark as done' }).click();
+    await page.getByText('My notes', { exact: true }).click();
+    await page.getByRole('textbox', { name: 'My notes' }).fill('note');
+    await openNavigation(page);
+    await page.getByRole('button', { name: 'Table of contents' }).click();
+    const list = page.getByRole('list', { name: /^Sections in/ });
+    await expect(list).toBeVisible();
+    const overflow = await list.evaluate((element) => {
+      const card = element.closest('.panel-card')!.getBoundingClientRect();
+      return Math.max(...[...element.querySelectorAll('button, .toc-status')].map((child) => child.getBoundingClientRect().right - card.right));
+    });
+    expect(overflow).toBeLessThanOrEqual(0);
   });
 }
