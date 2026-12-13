@@ -1,5 +1,4 @@
-// Destinations for features that are not migrated yet. What each one says is in AdvancedPanelCard,
-// which loads when one is opened.
+// The tools under "Advanced panels". AdvancedPanelCard loads each one when it is opened.
 export type AdvancedPanel = { id: string; label: string };
 
 export const advancedPanels: AdvancedPanel[] = [

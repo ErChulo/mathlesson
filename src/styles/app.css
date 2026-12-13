@@ -1043,3 +1043,116 @@ body .ML__keyboard .ml-frac-key .ML__latex {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Printing. The print view is laid out at about the page's width, so charts are drawn to fit. */
+.print-view {
+  max-width: 7in;
+}
+
+.print-view.preset-landscape {
+  max-width: 10in;
+}
+
+.print-view.preset-compact {
+  font-size: var(--font-size-print-compact);
+}
+
+@media print {
+  html,
+  body {
+    background: none;
+    overflow: visible;
+  }
+
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .app-shell,
+  .app-shell.sidebar-collapsed {
+    display: block;
+    min-height: 0;
+  }
+
+  .sidebar,
+  .app-shell .sidebar,
+  .topbar,
+  .mobile-menu-button,
+  .sidebar-backdrop,
+  .section-footer,
+  .no-print,
+  .print-view .exercise-input-row,
+  .print-view .exploration-slider,
+  .print-view button,
+  .print-view audio {
+    display: none;
+  }
+
+  .app-shell .content {
+    max-width: none;
+    padding: 0;
+  }
+
+  .panel-card {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .print-section {
+    break-after: page;
+  }
+
+  .print-section:last-child {
+    break-after: auto;
+  }
+
+  .lesson-content hr.page-break,
+  .lesson-content .print-landscape,
+  .lesson-content .print-graph-page {
+    break-before: page;
+  }
+
+  .lesson-content hr.page-break {
+    border: 0;
+  }
+
+  .lesson-content .print-graph-page {
+    break-after: page;
+  }
+
+  .lesson-content :is(table, tr, h1, h2, h3, h4, p, pre, figure, .callout, .math-display, .katex-display, .mermaid-wrap, .svg-wrap, .jxgbox, .plot, .avoid-break),
+  .lesson-content .ml-slot {
+    break-inside: avoid;
+  }
+
+  .lesson-content .allow-break,
+  .lesson-content .allow-break * {
+    break-inside: auto;
+  }
+
+  .lesson-content :is(h1, h2, h3, h4) {
+    break-after: avoid;
+  }
+
+  .lesson-content .print-compact {
+    font-size: var(--font-size-print-compact);
+  }
+
+  .lesson-content :is(svg, img, video, canvas) {
+    max-width: 100%;
+  }
+
+  .lesson-content .table-scroll {
+    overflow: visible;
+  }
+
+  /* An answer box prints as space to write in. */
+  .print-view math-field::part(virtual-keyboard-toggle),
+  .print-view math-field::part(menu-toggle) {
+    display: none;
+  }
+}

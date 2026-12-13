@@ -10,7 +10,7 @@ Confirmed by the user on 2026-12-12: migrate everything. One gate is one branch 
 | M8a | Lesson editor: create, edit, save, delete, preview, sections and quiz questions | AUTH-001, AUTH-002 | Done |
 | M8b | Insert toolbar and block editing (workspace and structured workbench) | AUTH-007, AUTH-008 | Done |
 | M8c | Authoring guide, prompt library, lesson planner and diagnostics | AUTH-009 | Done |
-| M9 | Print and print/PDF planner | EXP-006 | |
+| M9 | Print and print/PDF planner | EXP-006 | Done |
 | M10 | Student standalone export | EXP-003, EXP-004 | |
 | M11 | Reveal export and planner | EXP-005 | |
 
