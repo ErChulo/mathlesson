@@ -1,0 +1,47 @@
+// What in a lesson will not show or cannot be graded, found with the player's own readers.
+import { prepareSection } from '../components/lesson/prepareSection';
+import { readExploration } from '../explore/exploration';
+import type { Lesson, QuizQuestion } from '../lessons/types';
+import { mcAnswerIndex, tfAnswer } from '../quiz/grade';
+import { compute, readConfig } from '../statistics/compute';
+
+export type Problem = { where: string; message: string };
+
+function sectionProblems(content: string, figuresKey: string): string[] {
+  const messages: string[] = [];
+  const { body } = new DOMParser().parseFromString(`<body>${content}`, 'text/html');
+  if (body.querySelector('script:not([type^="text/x-"])')) messages.push('It holds a script. Lesson scripts are not run.');
+  for (const slot of prepareSection(content, figuresKey).slots) {
+    if (slot.kind === 'unsupported') messages.push(`${slot.label} is not available in this version.`);
+    if (slot.kind === 'explore' && !readExploration(slot.attributes)) messages.push('An exploration cannot be drawn: check its function, ranges and parameters.');
+    if (slot.kind === 'statistics') {
+      try {
+        compute(readConfig(slot.config));
+      } catch (cause) {
+        messages.push(`Statistics block: ${(cause as Error).message}`);
+      }
+    }
+  }
+  return messages;
+}
+
+function questionProblem(question: QuizQuestion): string | undefined {
+  const type = question.type ?? '';
+  if (!['mc', 'tf', 'math', 'free'].includes(type)) return `The type "${type}" is not graded.`;
+  if (!(question.stem || question.stemHtml || question.preamble || question.preambleHtml)) return 'The question has no text.';
+  if (type === 'mc' && mcAnswerIndex(question) === undefined) return 'No option is marked as correct.';
+  if (type === 'tf' && tfAnswer(question) === undefined) return 'The answer is neither true nor false.';
+  const hasAnswer = [question.answer, question.answerRegex, question.altAnswers, question.acceptedAnswers].some((value) => value !== undefined && value !== '');
+  return type === 'math' && !hasAnswer ? 'There is no answer to compare with.' : undefined;
+}
+
+export function findProblems(lesson: Lesson, figuresKey: string): Problem[] {
+  const sections = lesson.sections.flatMap((section, i) =>
+    sectionProblems(section.content, figuresKey).map((message) => ({ where: section.label || `Section ${i + 1}`, message })),
+  );
+  const questions = lesson.quiz.flatMap((question, i) => {
+    const message = questionProblem(question);
+    return message ? [{ where: `Question ${i + 1}`, message }] : [];
+  });
+  return [...sections, ...questions];
+}

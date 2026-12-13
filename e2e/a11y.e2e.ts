@@ -112,6 +112,8 @@ const toolPanels = [
   { name: 'Calculator', act: ['Derivative example', 'Run'] },
   { name: 'Statistics', act: ['Regression example', 'Run'] },
   { name: 'Lesson editor', act: ['Add question', 'Edit by block'] },
+  { name: 'Lesson planner', act: [] },
+  { name: 'Authoring guide', act: ['Copy prompt'] },
 ];
 
 for (const target of targetIds) {
