@@ -1326,5 +1326,5 @@ body.reveal-viewport {
 
 /* Room to scroll the end of a page clear of the floating button. */
 body:has(> .ux-root) main {
-  padding-bottom: calc(var(--space-inset) * 4);
+  padding-bottom: var(--layout-pill-room);
 }
