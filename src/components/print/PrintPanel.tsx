@@ -13,7 +13,12 @@ const PRESETS = {
 };
 type Preset = keyof typeof PRESETS;
 
-export type PrintPanelProps = { lessonKey: string; lesson: Lesson; figuresKey: string; theme: 'light' | 'dark' };
+export type PrintPanelProps = {
+  /** The top bar's Print button asked for the print view. */
+  printAsked?: boolean;
+  onPrintShown?: () => void;
+  lessonKey: string; lesson: Lesson; figuresKey: string; theme: 'light' | 'dark';
+};
 
 /** Paper is light, and only the print view goes on it. */
 function onPaper(on: boolean, theme: string) {
@@ -21,7 +26,7 @@ function onPaper(on: boolean, theme: string) {
   document.documentElement.classList.toggle('printing-lesson', on);
 }
 
-export default function PrintPanel({ lessonKey, lesson, figuresKey, theme }: PrintPanelProps) {
+export default function PrintPanel({ lessonKey, lesson, figuresKey, theme, printAsked, onPrintShown }: PrintPanelProps) {
   const [preset, setPreset] = useState<Preset>('portrait');
   // The lesson being viewed; choosing another closes the view.
   const [viewOf, setViewOf] = useState<string | null>(null);
@@ -32,6 +37,12 @@ export default function PrintPanel({ lessonKey, lesson, figuresKey, theme }: Pri
   useEffect(() => {
     themeRef.current = theme;
   }, [theme]);
+  useEffect(() => {
+    if (!printAsked) return;
+    onPaper(true, themeRef.current);
+    setViewOf(lessonKey);
+    onPrintShown?.();
+  }, [printAsked, lessonKey, onPrintShown]);
   useLayoutEffect(() => {
     if (!open) return undefined;
     onPaper(true, themeRef.current);

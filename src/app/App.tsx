@@ -62,6 +62,7 @@ function isAdvancedOpenValue(value: string): boolean {
 export function App() {
   const [imported, setImported] = usePersistentJsonState(storageKeys.imported, noImports, isImportedList);
   const [student] = useState(studentLessons);
+  const [printAsked, setPrintAsked] = useState(false);
   const lessons = useMemo(
     () => student ?? { ...builtinLessons, ...Object.fromEntries(imported.map((entry) => [entry.key, entry.lesson])) },
     [imported, student],
@@ -368,6 +369,19 @@ export function App() {
           </div>
         </div>
         <div className="topbar-actions" role="group" aria-label="Shell controls">
+          {student ? null : (
+            <button
+              type="button"
+              className="toggle"
+              onClick={() => {
+                activatePanel('print-export');
+                setPrintAsked(true);
+              }}
+            >
+              <span aria-hidden="true">🖨</span>
+              <span className="narrow-hidden"> Print lesson</span>
+            </button>
+          )}
           <button
             type="button"
             className="toggle"
@@ -442,6 +456,8 @@ export function App() {
                 onImportedChange={setImported}
                 onShow={showLesson}
                 onOpen={activatePanel}
+                printAsked={printAsked}
+                onPrintShown={() => setPrintAsked(false)}
                 layoutKey={`${layout.sidebar}:${layout.wide}`}
               />
             </Suspense>
