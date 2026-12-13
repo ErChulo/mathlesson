@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest';
+import { codeExample, duplicateBlock, findCodeBlocks, removeBlock, replaceBlock, validateCode, type CodeType } from './codeBlocks';
+
+const section = (content: string, label = '§1') => ({ id: label, label, content });
+const MIXED = [
+  '<h2>Top</h2>',
+  '<div class="mermaid-wrap"><div class="mermaid-label">Loop</div><pre class="mermaid">flowchart TD\n  A-->B</pre></div>',
+  '<div class="ml-grid"><div class="explore-widget" data-explore="2d" data-title="Wave" data-fn="(x,p) => x"></div></div>',
+  '<div class="jxgbox" data-init="circleTheorem"></div>',
+  '<div class="svg-wrap" data-title="Square"><svg viewBox="0 0 1 1"></svg></div>',
+  '<div class="manim-slot"><div class="manim-header">scene.mp4</div></div>',
+  '<div class="aq-wrap" data-aq-title="Means"></div>',
+].join('\n');
+
+describe('code blocks (v4.9.22 Code Blocks tab)', () => {
+  it('finds every block that has source, nested ones too, with its type and name', () => {
+    const found = findCodeBlocks([section(MIXED)]);
+    expect(found.map((block) => [block.type, block.name])).toEqual([
+      ['mermaid', 'Loop'],
+      ['plotly', 'Wave'],
+      ['jsxgraph', 'circleTheorem'],
+      ['arquero', 'Means'],
+      ['manim', 'scene.mp4'],
+      ['svg', 'Square'],
+    ]);
+    expect(found[0].code).toBe('flowchart TD\n  A-->B');
+    expect(found[1].code).toContain('data-explore="2d"');
+  });
+
+  it('replaces, duplicates and removes one block', () => {
+    const [mermaid, plot] = findCodeBlocks([section(MIXED)]);
+    expect(replaceBlock(MIXED, mermaid, 'graph LR\n  C-->D')).toContain('graph LR');
+    const twice = duplicateBlock(MIXED, mermaid);
+    expect(findCodeBlocks([section(twice)]).filter((block) => block.type === 'mermaid')).toHaveLength(2);
+    expect(findCodeBlocks([section(removeBlock(MIXED, plot))]).some((block) => block.type === 'plotly')).toBe(false);
+    expect(() => replaceBlock(MIXED, plot, 'just words')).toThrow('one valid HTML element');
+  });
+
+  it.each<[CodeType, string, boolean]>([
+    ['mermaid', 'flowchart TD\n A-->B', true],
+    ['mermaid', 'picture of a cat', false],
+    ['plotly', '<div data-explore="2d" data-fn="(x,p) => x" data-params="[]"></div>', true],
+    ['plotly', '<div data-explore="2d" data-fn="(x,p) => fetch(x)" data-params="[]"></div>', false],
+    ['jsxgraph', '<div class="jxgbox" data-init="circleTheoremBoard"></div>', true],
+    ['jsxgraph', '<div class="jxgbox" data-init="mine"></div>', false],
+    ['arquero', '<div class="aq-wrap"></div>', false],
+    ['manim', '<div class="manim-slot"></div>', false],
+    ['manim', '<div class="manim-slot"><video src="a.mp4"></video></div>', true],
+    ['svg', '<svg viewBox="0 0 1 1"></svg>', true],
+    ['svg', '', false],
+  ])('validates %s %j as %s', (type, code, ok) => expect(validateCode(type, code).ok).toBe(ok));
+
+  it.each<CodeType>(['mermaid', 'plotly', 'jsxgraph', 'manim', 'svg'])('offers an example of %s that validates', (type) => {
+    expect(validateCode(type, codeExample(type))).toMatchObject({ ok: true });
+  });
+});

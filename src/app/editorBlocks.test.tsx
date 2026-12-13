@@ -120,3 +120,26 @@ describe('calculator and statistics inserts (AUTH-008)', () => {
     expect(screen.getByRole('status', { name: 'Insertion' })).toHaveTextContent('Lesson editor');
   });
 });
+
+describe('code blocks tools (v4.9.22)', () => {
+  it('filters by type, validates, inserts an example, copies and saves', async () => {
+    const writeText = vi.fn(() => Promise.resolve());
+    vi.stubGlobal('navigator', { ...window.navigator, clipboard: { writeText } });
+    await newLesson('<pre class="mermaid">flowchart TD\n A-->B</pre>\n<svg viewBox="0 0 1 1"></svg>');
+    const list = () => screen.getByRole('list', { name: 'Code blocks' });
+    expect(within(list()).getAllByRole('button')).toHaveLength(2);
+    type('Block type', 'mermaid');
+    expect(within(list()).getAllByRole('button')).toHaveLength(1);
+
+    fireEvent.click(within(list()).getByRole('button'));
+    type('Mermaid source', 'nonsense');
+    click('Validate');
+    expect(screen.getByRole('status', { name: 'Code block' })).toHaveTextContent('start with a valid diagram keyword');
+    click('Insert example');
+    expect(screen.getByLabelText<HTMLTextAreaElement>('Mermaid source').value).toContain('A[Start]');
+    click('Copy');
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('A[Start]'));
+    click('Save code');
+    expect(content().value).toContain('A[Start]');
+  });
+});

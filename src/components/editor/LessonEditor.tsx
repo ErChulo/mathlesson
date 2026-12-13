@@ -9,6 +9,7 @@ import { downloadLesson, parseImport } from '../../lessons/importExport';
 import { canStore, newLessonKey, removeLessonState } from '../../lessons/savedLessons';
 import type { Lesson, LessonSection } from '../../lessons/types';
 import { LessonContent } from '../lesson/LessonContent';
+import { CodeBlocks } from './CodeBlocks';
 import { QuestionEditor } from './QuestionEditor';
 import { SectionContent } from './SectionContent';
 
@@ -219,6 +220,10 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
         <SectionContent key={section.id} content={section.content} onChange={(content) => changeSection({ content })} />
       </div>
 
+      <CodeBlocks
+        sections={sections}
+        onChange={(at, content) => change({ sections: replaced(sections, at, { ...sections[at], content }) })}
+      />
       <h2>Preview</h2>
       <section className="editor-preview" aria-label="Section preview" tabIndex={0}>
         <LessonContent

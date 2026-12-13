@@ -23,6 +23,9 @@ export default defineConfig(({ mode }) => {
       : {
           outDir: 'dist',
           manifest: true,
+          // Vite writes each lazy chunk's dependencies into the entry chunk, which every new chunk grows.
+          // Only stylesheets are kept: a chunk cannot ask for those itself. Scripts it imports still load.
+          modulePreload: { resolveDependencies: (_file: string, deps: string[]) => deps.filter((dep) => dep.endsWith('.css')) },
           // One KaTeX chunk: lesson math (with auto-render) and Mermaid share it (perf-budget.json).
           rollupOptions: {
             output: {
