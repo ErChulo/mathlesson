@@ -158,3 +158,54 @@ describe('lesson editor (AUTH-001, AUTH-002)', () => {
     vi.restoreAllMocks();
   });
 });
+
+describe('leaving the editor for another lesson or panel', () => {
+  it('keeps the draft tied to the saved lesson after "Save and preview"', async () => {
+    render(<App />);
+    await openEditor();
+    await createLesson('Only once');
+    click('Save and preview');
+    await screen.findByRole('heading', { name: 'Written here' });
+    await openEditor();
+
+    expect(screen.queryByText('Unsaved changes')).not.toBeInTheDocument();
+    click('Save');
+    expect(saved()).toHaveLength(1);
+  });
+
+  it('stays in the editor when the lesson on screen is deleted', async () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    render(<App />);
+    const first = lessonSelect().value;
+    await openEditor();
+    await createLesson('Short lived');
+    click('Save');
+    const mine = saved()[0].key;
+    click('Table of contents');
+    fireEvent.change(lessonSelect(), { target: { value: mine } });
+    await openEditor();
+    click('Delete lesson');
+
+    expect(lessonSelect().value).toBe(first);
+    expect(screen.getByRole('heading', { name: 'Lesson editor' })).toBeInTheDocument();
+    expect(saved()).toHaveLength(0);
+    confirm.mockRestore();
+  });
+
+  it('previews the chosen section of a lesson visited earlier', async () => {
+    render(<App />);
+    const first = lessonSelect().value;
+    await openEditor();
+    await createLesson('Visited');
+    click('Save');
+    const mine = saved()[0].key;
+    fireEvent.change(lessonSelect(), { target: { value: mine } });
+    await openEditor();
+    fireEvent.change(lessonSelect(), { target: { value: first } });
+    await openEditor();
+    click('Save and preview');
+
+    expect(lessonSelect().value).toBe(mine);
+    expect(screen.queryByRole('heading', { name: 'Lesson editor' })).not.toBeInTheDocument();
+  });
+});
