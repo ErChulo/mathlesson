@@ -74,3 +74,14 @@ The tables above describe v0.3.0-rc.1 as tagged. v0.3.0-rc.2 adds:
 | Interactive explorations (2D curve, 3D surface) | `exploration.test.ts`, `Exploration.test.tsx`, `smoke.e2e.ts` | Surface zoom, hover values, contours and numbered axes; lesson formulas using other JavaScript (ADR-0022) |
 
 No video playback, and nothing here was checked on a real phone.
+
+## Added after v0.3.0-rc.2
+
+| Feature | Legacy items | Test | Record |
+| --- | --- | --- | --- |
+| Clear saved data, video blocks, quiz review | PER-002, RND-007, QUIZ-004 | unit and e2e | CHANGELOG |
+| Calculator, statistics | RND-008 | unit and e2e | ADR-0023, ADR-0024 |
+| Lesson editor, block editing, authoring guide and planner | AUTH-001, AUTH-002, AUTH-007 to AUTH-009 | unit, `editor.e2e.ts` | ADR-0025 to ADR-0027 |
+| Printing | EXP-006 | unit, `print.e2e.ts` | ADR-0028 |
+| Student copy | EXP-003, EXP-004 | unit, `student.e2e.ts` (Chromium phone emulation, no real iPhone) | ADR-0029 |
+| Slide deck | EXP-005 | unit, `deck.e2e.ts` | ADR-0030 |
