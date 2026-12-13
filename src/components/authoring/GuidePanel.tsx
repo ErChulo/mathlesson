@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import prompt from '../../authoring/lessonPrompt.txt?raw';
 
-const PROMPT_FILE = 'prompt-for-JSON-lesson-v1.6.txt';
+const PROMPT_FILE = 'prompt-for-JSON-lesson-v1.7.txt';
 
 const shape = `{
   "schemaVersion": "mathlesson.lesson.v1",
@@ -18,6 +18,7 @@ const blocks: Array<[string, string]> = [
   ['Explorations', '<div class="explore-widget" data-explore="2d" data-fn="(x,p) => …" data-params=\'[…]\'>. The function is arithmetic only; 3d takes (x,y,p).'],
   ['Diagrams', '<pre class="mermaid"> with a Mermaid diagram.'],
   ['Geometry', '<div class="jxgbox" data-init="circleTheoremBoard"> or derivativeBoard. Other board code is not run.'],
+  ['Tables from data', '<div class="aq-wrap"> with a <script type="text/arquero"> that ends with return renderAqTable(tbl, "Title"). The script is read and computed, not run.'],
   ['Statistics', 'A block inserted from the Statistics panel, which keeps its settings in data-stat-config.'],
   ['Pictures and video', 'Inline <svg>, or <video controls> with a file that sits next to the app. Addresses on other sites are removed.'],
   ['Exercises', '<div class="exercise-widget" data-type="math" data-answer="2x" data-hint="…"> with a <div class="exercise-prompt">.'],
@@ -84,7 +85,7 @@ export default function GuidePanel() {
         device.
       </p>
 
-      <h2>Prompt library: lesson generator v1.6</h2>
+      <h2>Prompt library: lesson generator v1.7</h2>
       <div className="tool-actions">
         <button type="button" onClick={() => void copy()}>
           Copy prompt

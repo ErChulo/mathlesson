@@ -17,9 +17,9 @@ describe('built-in figures (the legacy plot and table functions, as data)', () =
 
     expect(table.columns).toEqual(['dept', 'n', 'avg_score', 'max_score']);
     expect(table.rows).toEqual([
-      ['CS', '105', '92', '94'],
-      ['Math', '60', '89.5', '91'],
-      ['Stats', '85', '81', '83'],
+      ['CS', '105.00', '92.00', '94.00'],
+      ['Math', '60.00', '89.50', '91.00'],
+      ['Stats', '85.00', '81.00', '83.00'],
     ]);
   });
 

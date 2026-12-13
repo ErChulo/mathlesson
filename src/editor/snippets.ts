@@ -1,5 +1,4 @@
-// What the editor can insert (v4.9.22 insert toolbar), and the forms' HTML. Arquero is not offered:
-// its blocks are JavaScript, which lessons do not run (ADR-0010).
+// What the editor can insert (v4.9.22 insert toolbar), and the forms' HTML.
 import { readExploration } from '../explore/exploration';
 import type { StatConfig } from '../statistics/compute';
 
@@ -21,6 +20,26 @@ ${cells.map((cell) => `  <div class="ml-grid-cell">\n    ${cell}\n  </div>`).joi
 const wrapper = (className: string, body: string) => `<div class="${className}">\n  ${body}\n</div>\n`;
 
 export type Snippet = { id: string; label: string; html: string };
+
+/** v4.9.22's example. The app reads and computes it; it is not run (ADR-0031). */
+export const ARQUERO_EXAMPLE = `const raw = [
+  {group:"A", value:10},
+  {group:"A", value:14},
+  {group:"B", value:20},
+  {group:"B", value:22}
+];
+const tbl = aq.from(raw)
+  .groupby("group")
+  .rollup({ avg_value: d => aq.op.mean(d.value) })
+  .orderby("group");
+return renderAqTable(tbl, "Arquero summary");`;
+
+const arqueroBlock = `<div class="aq-wrap" data-aq-title="Arquero summary">
+  <script type="text/arquero">
+${ARQUERO_EXAMPLE}
+  </script>
+</div>
+`;
 
 export const snippets: Snippet[] = [
   { id: 'callout-def', label: 'Definition', html: callout('def', 'Definition 1.1', 'Content with $x$ here.') },
@@ -62,6 +81,7 @@ export const snippets: Snippet[] = [
       '<h3>Explanation</h3>\n    <p>Say what the picture shows.</p>',
     ]),
   },
+  { id: 'arquero', label: 'Arquero table', html: arqueroBlock },
   { id: 'mermaid', label: 'Mermaid diagram', html: '<pre class="mermaid">\nflowchart TD\n    A[Start] --> B{Condition}\n    B -->|Yes| C[Result 1]\n    B -->|No| D[Result 2]\n</pre>\n' },
   { id: 'jsxgraph-circle', label: 'Geometry: circle theorem', html: '<div class="jxgbox" data-init="circleTheoremBoard" data-title="Circle theorem" style="height:360px;"></div>\n' },
   { id: 'jsxgraph-derivative', label: 'Geometry: derivative', html: '<div class="jxgbox" data-init="derivativeBoard" data-title="Derivative" style="height:360px;"></div>\n' },

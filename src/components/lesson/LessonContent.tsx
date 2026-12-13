@@ -7,6 +7,8 @@ import { prepareVideos } from './videoBlocks';
 // Loaded when a section needs them, so their adapters stay out of the initial chunk (gate G6).
 const MermaidBlock = lazy(() => import('../renderers/MermaidBlock').then((m) => ({ default: m.MermaidBlock })));
 const FigureBlock = lazy(() => import('./FigureBlock'));
+// Loaded only for lessons with table scripts, with the parser that reads them.
+const ArqueroBlock = lazy(() => import('./ArqueroBlock'));
 
 const ExerciseBlock = lazy(() => import('./ExerciseBlock').then((m) => ({ default: m.ExerciseBlock })));
 
@@ -24,6 +26,8 @@ type LessonContentProps = {
   content: string;
   /** The built-in lesson whose charts and tables the content may use. */
   figuresKey: string;
+  /** The lesson's `tables` functions. */
+  tables?: unknown;
   lessonId: string;
   sectionId: string;
   theme: 'light' | 'dark';
@@ -31,8 +35,8 @@ type LessonContentProps = {
 };
 
 /** Mount with a key per lesson and section: the DOM below is owned here, not by React. */
-export function LessonContent({ content, figuresKey, ...context }: LessonContentProps) {
-  const prepared = useMemo(() => prepareSection(content, figuresKey), [content, figuresKey]);
+export function LessonContent({ content, figuresKey, tables, ...context }: LessonContentProps) {
+  const prepared = useMemo(() => prepareSection(content, figuresKey, tables), [content, figuresKey, tables]);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [hosts, setHosts] = useState<Element[]>([]);
 
@@ -108,6 +112,7 @@ function SlotView({
   if (slot.kind === 'figure') {
     return <FigureBlock figuresKey={figuresKey} figure={slot.figure} name={slot.name} lessonId={lessonId} sectionId={sectionId} theme={theme} layoutKey={layoutKey} />;
   }
+  if (slot.kind === 'arquero') return <ArqueroBlock {...slot} />;
   if (slot.kind === 'board') {
     return <GeometryBlock {...slot} sourceId={`board-${lessonId}-${sectionId}-${index}`} lessonId={lessonId} sectionId={sectionId} theme={theme} />;
   }

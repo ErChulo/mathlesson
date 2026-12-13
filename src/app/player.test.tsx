@@ -112,7 +112,7 @@ describe('lesson player', () => {
     fireEvent.click(section(/Table/));
 
     expect(screen.getByRole('columnheader', { name: 'avg_score' })).toBeInTheDocument();
-    expect(screen.getByRole('cell', { name: '89.5' })).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: '89.50' })).toBeInTheDocument();
   });
 });
 

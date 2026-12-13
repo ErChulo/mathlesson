@@ -595,6 +595,20 @@ select:focus-visible {
   overflow-x: auto;
 }
 
+/* Cells keep words and numbers whole; the box around the table scrolls instead. */
+@media screen {
+  .lesson-content .table-scroll :is(th, td) {
+    overflow-wrap: normal;
+  }
+}
+
+/* Smaller table text on a phone, so that a table of a few columns fits without scrolling. */
+@media screen and (max-width: 780px) {
+  .lesson-content .table-scroll table {
+    font-size: var(--font-size-caption);
+  }
+}
+
 .lesson-content table {
   border-collapse: collapse;
 }
@@ -1363,4 +1377,15 @@ body:has(> .ux-root) main {
   aspect-ratio: auto;
   background: none;
   width: auto;
+}
+
+/* A table a lesson makes with a script (Arquero). */
+.aq-block {
+  margin: var(--space-stack-sm) 0;
+}
+
+.aq-header,
+.aq-caption {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-note);
 }

@@ -12,6 +12,7 @@ export type Slot =
   | { kind: 'demo-canvas' }
   | { kind: 'statistics'; config: string }
   | { kind: 'figure'; figure: 'plots' | 'tables'; name: string }
+  | { kind: 'arquero'; code: string; title?: string; isFunction?: boolean }
   | { kind: 'exercise'; exercise: QuizQuestion }
   | { kind: 'board'; board: BoardName; title: string; height: number }
   | { kind: 'unsupported'; label: string };
@@ -27,7 +28,9 @@ const EXERCISE_ATTRIBUTES = [
   ['hint', 'hint'],
 ] as const;
 
-export function prepareSection(content: string, figuresKey: string): PreparedSection {
+/** `tables` is the lesson's own registry of table functions, as v4.9.22 saved it. */
+export function prepareSection(content: string, figuresKey: string, tables?: unknown): PreparedSection {
+  const functions = (typeof tables === 'object' && tables ? tables : {}) as Record<string, unknown>;
   const figures = Object.hasOwn(figureNames, figuresKey) ? figureNames[figuresKey] : undefined;
   const document = new DOMParser().parseFromString(`<body>${content}`, 'text/html');
   const { body } = document;
@@ -58,7 +61,18 @@ export function prepareSection(content: string, figuresKey: string): PreparedSec
     const name = element.getAttribute('data-plot') ?? '';
     return figures?.plots.includes(name) ? { kind: 'figure', figure: 'plots', name } : titled('Chart', element);
   });
-  replace('div[id]', (element) => (figures?.tables.includes(element.id) ? { kind: 'figure', figure: 'tables', name: element.id } : null));
+  replace('div[id]', (element) => {
+    if (figures?.tables.includes(element.id)) return { kind: 'figure', figure: 'tables', name: element.id };
+    const code = Object.hasOwn(functions, element.id) ? functions[element.id] : undefined;
+    return typeof code === 'string' ? { kind: 'arquero', code, isFunction: true } : null;
+  });
+  replace('.aq-wrap', (element) => {
+    const script = element.querySelector('script[type="text/arquero"]');
+    // A wrapper around a table written out by hand stays as it is.
+    if (!script && element.children.length) return null;
+    const title = element.getAttribute('data-aq-title') || element.getAttribute('data-title') || 'Arquero table';
+    return { kind: 'arquero', code: script?.textContent ?? '', title };
+  });
   replace('[data-explore]', (element) => {
     if (!/^[23]d$/.test(element.getAttribute('data-explore') ?? '')) return titled('Interactive exploration', element);
     const attributes = Object.fromEntries([...element.attributes].flatMap((a) => (a.name.startsWith('data-') ? [[a.name, a.value]] : [])));

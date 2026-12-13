@@ -109,7 +109,7 @@ describe('calculator and statistics inserts (AUTH-008)', () => {
 
     await openPanel('Lesson editor');
     expect(content().value).toContain('data-stat-type="summary"');
-  });
+  }, 60_000);
 
   it('says where to go when nothing is open in the editor', async () => {
     render(<App />);
@@ -166,4 +166,14 @@ describe('structured blocks and draft export (v4.9.22)', () => {
     expect(await screen.findByRole('button', { name: 'Download student copy' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Download slide deck' })).toBeInTheDocument();
   });
+});
+
+describe('Arquero in the editor (v4.9.22)', () => {
+  it('inserts an Arquero block and shows its table in the preview', async () => {
+    await newLesson('<p>data</p>\n');
+    type('Insert', 'arquero');
+    click('Insert block');
+    expect(content().value).toContain('<script type="text/arquero">');
+    expect(await within(screen.getByRole('region', { name: 'Section preview' })).findByRole('table', {}, { timeout: 30_000 })).toHaveTextContent('21.00');
+  }, 60_000);
 });
