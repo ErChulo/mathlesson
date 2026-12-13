@@ -23,3 +23,11 @@ v4.9.22 grades math answers with the Compute Engine, loaded from a CDN. Both del
 - Sampling is not a proof: two functions that agree at every sample point are accepted.
 
 Tests: `src/quiz/grade.test.ts`. The table states intended behavior; it was not produced by running the Compute Engine, so parity with it is not claimed.
+
+## Amendment, 2026-12-13: a side-by-side comparison
+
+`node tools/parity/compare-grading.mjs` ran both checkers on 126 answers. The first run showed answers that v4.9.22 accepted and the new checker rejected, several of them in forms a math field writes. They are now accepted: other spellings (`\lbrack`, `\gt`, `\imaginaryI`, spaces, thousands separators, `1e3`, a trailing full stop), tuples, sets in any order, intervals, reversed inequalities, percentages, `\log_2` and `\binom`. This replaces "sets, intervals" in the limits above: their parts are compared one by one.
+
+The same run found that `1\,000` was read as 1 × 000, so it was accepted for 0. Fixed.
+
+Still different: v4.9.22 accepted `\sqrt{-1}` for `i` (complex numbers stay out) and any rearrangement of a word's letters. The new checker accepts some correct forms that v4.9.22 rejected, such as `(x-1)(x+1)` for `x^2-1`.

@@ -30,7 +30,7 @@ function tokenize(source: string): string[] {
   const text = source.replace(/\\(?:mathrm|operatorname|text)\s*\{\s*([A-Za-z]+)\s*\}/g, (_match, name: string) =>
     name in FUNCTIONS ? `\\${name} ` : ` ${name} `,
   );
-  const pattern = /\s+|\\([A-Za-z]+|.)|(\d+(?:\.\d+)?|\.\d+)|(arcsin|arccos|arctan|sqrt|sin|cos|tan|exp|log|ln|pi)|([A-Za-z])|([-+*/^!()[\]{}|_×·÷−π])|(.)/g;
+  const pattern = /\s+|\\([A-Za-z]+|.)|(\d+(?:\.\d+)?|\.\d+)|(arcsin|arccos|arctan|sqrt|sin|cos|tan|exp|log|ln|pi)|([A-Za-z])|([-+*/^!%()[\]{}|_×·÷−π])|(.)/g;
   const tokens: string[] = [];
   for (const [match, command, number, word, letter, symbol, other] of text.matchAll(pattern)) {
     if (other !== undefined) throw new Unparseable(match);
@@ -52,7 +52,7 @@ function factorial(x: number): number {
 const isNumber = (token: string | undefined) => token !== undefined && /^[\d.]/.test(token);
 const isVariable = (token: string) => /^[A-Za-z]$/.test(token) || GREEK.has(token);
 const startsFactor = (token: string | undefined) =>
-  token !== undefined && (isNumber(token) || isVariable(token) || ['pi', 'frac', 'sqrt', '(', '[', '{'].includes(token) || token in FUNCTIONS);
+  token !== undefined && (isNumber(token) || isVariable(token) || ['pi', 'frac', 'binom', 'sqrt', '(', '[', '{'].includes(token) || token in FUNCTIONS);
 
 /** Undefined when the text is not an expression this parser knows. */
 export function parseMath(source: string): ParsedMath | undefined {
@@ -121,10 +121,10 @@ export function parseMath(source: string): ParsedMath | undefined {
 
   function power(): MathFunction {
     let base = atom();
-    while (peek() === '!') {
-      take();
+    while (peek() === '!' || peek() === '%') {
+      const percent = take() === '%';
       const operand = base;
-      base = (env) => factorial(operand(env));
+      base = percent ? (env) => operand(env) / 100 : (env) => factorial(operand(env));
     }
     if (peek() !== '^') return base;
     take();
@@ -149,7 +149,12 @@ export function parseMath(source: string): ParsedMath | undefined {
   }
 
   function apply(name: string): MathFunction {
-    const fn = FUNCTIONS[name];
+    let fn = (x: number, _env: Env) => FUNCTIONS[name](x);
+    if (name === 'log' && peek() === '_') {
+      take();
+      const base = argument();
+      fn = (x, env) => Math.log(x) / Math.log(base(env));
+    }
     let exponent: MathFunction | undefined;
     if (peek() === '^') {
       take();
@@ -166,7 +171,7 @@ export function parseMath(source: string): ParsedMath | undefined {
         operand = (env) => left(env) * right(env);
       }
     }
-    return exponent ? (env) => fn(operand(env)) ** exponent(env) : (env) => fn(operand(env));
+    return exponent ? (env) => fn(operand(env), env) ** exponent(env) : (env) => fn(operand(env), env);
   }
 
   function atom(): MathFunction {
@@ -189,6 +194,11 @@ export function parseMath(source: string): ParsedMath | undefined {
         const top = argument();
         const bottom = argument();
         return (env: Env) => top(env) / bottom(env);
+      }
+      if (token === 'binom') {
+        const n = argument();
+        const k = argument();
+        return (env: Env) => factorial(n(env)) / (factorial(k(env)) * factorial(n(env) - k(env)));
       }
       if (token === 'sqrt') {
         let index: MathFunction = () => 2;
