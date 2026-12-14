@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0-rc.8] - 2026-12-14
+
+Tenth release candidate for testing: fixes to grading, the lesson editor, lesson table and chart code, and student copies. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
+
 ### Fixed
 
 - Student copies made from unsaved editor drafts all shared one set of saved progress and quiz answers.
