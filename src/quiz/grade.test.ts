@@ -169,6 +169,8 @@ describe('math notation that was misread', () => {
     ['±2', '\\pm 2'],
     ['1e-3', '10^{-3}'],
     ['1.5E+3', '1500'],
+    ['1\\ \\frac{1}{2}', '\\frac{3}{2}'],
+    ['1\\,\\frac{1}{2}', '\\frac{3}{2}'],
   ])('%s is %s', (input, answer) => expect(gradeMath(input, { answer })).toBe(true));
 
   it.each([
@@ -179,6 +181,15 @@ describe('math notation that was misread', () => {
     ['\\sin^{-2}(x)', '\\arcsin(x)'],
     ['2 3', '6'],
     ['2 3', '23'],
+    // LaTeX spacing commands separate numbers just as a typed space does.
+    ['2\\ 3', '6'],
+    ['2\\,3', '6'],
+    ['2\\:3', '6'],
+    ['2\\;3', '6'],
+    ['2\\!3', '6'],
+    ['2\\quad 3', '6'],
+    ['2\\qquad3', '6'],
+    ['1\\,\\frac{1}{2}', '\\frac{1}{2}'],
   ])('%s is not %s', (input, answer) => expect(gradeMath(input, { answer })).toBe(false));
 
   it('keeps the base and the argument apart when a space follows them', () => {

@@ -34,9 +34,13 @@ const SPACED_NUMBERS = /(?<![\^_A-Za-z\d.]\s*)\d+(?:\.\d+)?\s+\.?\d/;
 
 class Unparseable extends Error {}
 
+/** LaTeX's spacing commands mean what a typed space means. */
+const SPACE_COMMAND = /\\(?:[,;:! ]|q?quad(?![A-Za-z]))/g;
+
 function tokenize(source: string): string[] {
-  if (SPACED_NUMBERS.test(source)) throw new Unparseable(source);
-  const text = source
+  const spaced = source.replace(SPACE_COMMAND, ' ');
+  if (SPACED_NUMBERS.test(spaced)) throw new Unparseable(source);
+  const text = spaced
     .replace(/\\(?:mathrm|operatorname|text)\s*\{\s*([A-Za-z]+)\s*\}/g, (_match, name: string) =>
       name in FUNCTIONS ? `\\${name} ` : ` ${name} `,
     )
