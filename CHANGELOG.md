@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Grading read numbers separated by a LaTeX spacing command (`2\,3`, `2\ 3`) as a product, and a mixed number written that way as `1 × ½`.
+
 ## [0.4.0-rc.8] - 2026-12-14
 
 Tenth release candidate for testing: fixes to grading, the lesson editor, lesson table and chart code, and student copies. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
