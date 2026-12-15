@@ -34,6 +34,7 @@ const SectionNotes = lazy(() => import('../components/lesson/SectionNotes'));
 const Mastery = lazy(() => import('../components/student/Mastery'));
 const StudentControls = lazy(() => import('../components/lesson/StudentControls'));
 const QuizPanel = lazy(() => import('../components/quiz/QuizPanel'));
+const PrintKey = lazy(() => import('../components/print/PrintKey'));
 const QuizBadge = lazy(() => import('../components/quiz/QuizBadge'));
 const LessonFiles = lazy(() => import('../components/lesson/LessonFiles'));
 const Narration = lazy(() => import('../components/lesson/Narration'));
@@ -483,6 +484,7 @@ export function App() {
       </main>
       <Suspense fallback={null}>
         <Tooltips student={Boolean(student)} />
+        <PrintKey {...{ lessonKey, lesson, figuresKey, theme }} />
       </Suspense>
     </div>
   );

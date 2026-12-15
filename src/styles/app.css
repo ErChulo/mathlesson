@@ -1755,6 +1755,18 @@ body .ML__keyboard .ml-frac-key .ML__latex {
   }
 }
 
+/* Ctrl+P: the whole lesson takes the page's place while it is drawn. */
+.printing-all .content > :not(.print-all) {
+  display: none;
+}
+
+/* Not held to one page of the open notebook: charts are drawn at this width. */
+.printing-all .content > .print-all,
+.printing-all .content.spread > .print-all {
+  max-width: none;
+  width: auto;
+}
+
 .no-print details {
   margin-top: var(--space-inset);
 }
