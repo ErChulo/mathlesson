@@ -225,9 +225,7 @@ select:focus-visible {
 }
 
 .field-label,
-.nav-group-title,
-.eyebrow,
-.panel-eyebrow {
+.nav-group-title {
   color: var(--color-text-muted);
   font-size: var(--font-size-label);
   font-weight: var(--font-weight-bold);
@@ -293,10 +291,6 @@ select:focus-visible {
   flex-wrap: wrap;
   gap: var(--space-stack-sm);
   font-weight: var(--font-weight-bold);
-}
-
-.eyebrow {
-  margin: 0 0 var(--space-eyebrow);
 }
 
 .topbar-actions {
@@ -376,11 +370,6 @@ select:focus-visible {
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
   max-width: var(--layout-text-measure);
-}
-
-.panel-eyebrow {
-  color: var(--color-accent);
-  margin: 0 0 var(--space-eyebrow-bottom);
 }
 
 .phase-boundary {
@@ -661,9 +650,8 @@ select:focus-visible {
     position: static;
   }
 
-  .topbar .eyebrow,
   .topbar .layout-control {
-    /* Layout controls have no effect on mobile; the eyebrow costs a row. */
+    /* Layout controls have no effect on mobile. */
     display: none;
   }
 
@@ -835,14 +823,16 @@ select:focus-visible {
 
 .toc-list {
   display: grid;
-  gap: var(--space-stack-sm);
   grid-template-columns: minmax(0, 1fr);
   list-style: none;
   padding: 0;
 }
 
-/* The status drops under the name when there is no room beside it. */
+/* A contents page: ruled entries. The status drops under the name when there is no room beside it. */
 .toc-list .nav-item {
+  background: none;
+  border-width: 0 0 1px;
+  border-radius: 0;
   flex-wrap: wrap;
 }
 
@@ -1148,6 +1138,23 @@ select:focus-visible {
 
 .question-result {
   margin-top: var(--space-stack-md);
+}
+
+/* Questions are set like the lesson's theorems: a heading and room, no box. */
+.question {
+  border: 0;
+  margin: var(--space-statement) 0;
+  padding: 0;
+}
+
+.question legend {
+  color: var(--color-accent);
+  font-weight: var(--font-weight-bold);
+  padding: 0;
+}
+
+.panel-card .question p:not(.question-type) {
+  color: var(--color-text);
 }
 
 .quiz-score {

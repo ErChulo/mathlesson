@@ -52,7 +52,6 @@ export default function CalculatorPanel() {
 
   return (
     <>
-      <p className="panel-eyebrow">Tools</p>
       <h1>Calculator</h1>
       <form
         className="tool-form"

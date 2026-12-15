@@ -21,7 +21,6 @@ export default function TableOfContents({
 
   return (
     <>
-      <p className="panel-eyebrow">Table of contents</p>
       <h1>{title}</h1>
       <div className="toc-summary">
         <div className="toc-ring" role="img" aria-label={`${percent}% of sections completed`}>

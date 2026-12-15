@@ -65,7 +65,6 @@ export default function StatisticsPanel({ theme, layoutKey }: { theme: 'light' |
 
   return (
     <>
-      <p className="panel-eyebrow">Tools</p>
       <h1>Statistics</h1>
       <form
         className="tool-form"

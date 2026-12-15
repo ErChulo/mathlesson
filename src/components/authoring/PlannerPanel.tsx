@@ -17,7 +17,6 @@ export default function PlannerPanel({ lesson, figuresKey }: { lesson: Lesson; f
 
   return (
     <>
-      <p className="panel-eyebrow">Authoring</p>
       <h1>Lesson planner</h1>
       <p>This reads “{lesson.title}” and changes nothing. To work on it, open it in the Lesson editor and save.</p>
       <dl className="plan-summary">

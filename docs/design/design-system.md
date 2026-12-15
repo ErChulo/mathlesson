@@ -84,6 +84,10 @@ The app is a navy cover (`--color-cover`) with the page set into it. The sidebar
 
 `.lesson-content` reads a step larger than the controls (`--font-size-lesson`). Subheadings are in the accent color. Definitions, theorems and other callouts have a heading and room around them, no box. Tables have horizontal rules only. Charts and diagrams keep their frames.
 
+## Other screens
+
+Panels have a title and no label above it: the header already names the screen. Quiz questions are set like the lesson's theorems, with an accent heading and no box. The contents page is a ruled list.
+
 ## Theme
 
 - The theme is `data-theme` on `<html>`, set in a layout effect in `App.tsx`.

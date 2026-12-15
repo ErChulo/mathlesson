@@ -20,7 +20,6 @@ export default function DevAssetsPanel() {
 
   return (
     <>
-      <p className="panel-eyebrow">Development</p>
       <h1>Development assets</h1>
       <p>
         The lesson generator prompt is in the Authoring guide. Below is the roadmap that came with v4.9.22; it describes that app, not
