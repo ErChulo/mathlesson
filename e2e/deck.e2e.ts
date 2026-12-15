@@ -25,6 +25,8 @@ for (const target of targetIds) {
     // Readable: the text of a slide stands out from what is behind it.
     await page.keyboard.press('ArrowRight');
     await expect(current.getByRole('heading', { name: 'Callout Types' })).toBeVisible();
+    // The slide fades in: text measured on the way reads fainter than it is.
+    await expect(current).toHaveCSS('opacity', '1');
     const scan = await new AxeBuilder({ page }).include('.reveal .slides > section.present').withRules(['color-contrast']).analyze();
     expect(scan.violations.flatMap((violation) => violation.nodes.map((node) => node.failureSummary))).toEqual([]);
     expect(total).toBeGreaterThan(8);

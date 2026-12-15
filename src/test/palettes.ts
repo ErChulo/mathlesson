@@ -19,6 +19,6 @@ export const testPaletteB: RendererPalette = {
 
 /** The token values from src/styles/tokens.css, written out so a token change is a visible test change. */
 export const tokenPalettes = {
-  dark: { text: '#e6edf3', muted: '#9ca3af', border: '#303846' },
-  light: { text: '#111827', muted: '#5b6472', border: '#cfd9e8' },
+  dark: { text: '#e3e7f1', muted: '#a9b3c8', border: '#3f4a66' },
+  light: { text: '#141c33', muted: '#38455e', border: '#8d9bab' },
 } as const;
