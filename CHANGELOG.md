@@ -4,7 +4,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0-rc.9] - 2026-12-14
+
+Eleventh release candidate for testing: the interface is redesigned as an open notebook (ADR-0034). Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged, and the new notes page has not been tried on a real phone. A single-file download is attached to the GitHub release.
+
+### Changed
+
+- New colors and bundled Alegreya fonts. The page sits in a navy cover, sections are tabs, and the layout controls are in a View menu.
+- Section notes are on a page that slides over the lesson, or a sheet pulled up from the bottom on a narrow screen. They are always open, and the position is remembered.
+- Larger lesson text, accent subheadings, definitions and theorems without boxes, and ruled tables.
+- The contents page is a ruled list, quiz questions are no longer boxed, and panels have no label above their title.
+
 ### Fixed
+
+- Each diagram had a label and no role, so screen readers could ignore the label.
 
 - Grading read numbers separated by a LaTeX spacing command (`2\,3`, `2\ 3`) as a product, and a mixed number written that way as `1 × ½`.
 
