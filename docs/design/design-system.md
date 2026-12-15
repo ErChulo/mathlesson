@@ -72,6 +72,10 @@ The browser check is `e2e/a11y.e2e.ts`: axe, with no `color-contrast` exception,
 - Breakpoint: use `mobileMediaQuery` from `src/design/breakpoints.ts` in JS, and `@media (max-width: 780px)` in CSS.
 - Renderer colors: take them from `context.palette`. Do not write a color in an adapter.
 
+## The cover and the page
+
+The app is a navy cover (`--color-cover`) with the page set into it. The sidebar lies on the cover, which is dark in both themes, so `tokens.css` re-points the color names inside `.sidebar`; rules there need no colors of their own. Each section is a tab, and the open one takes the page's color and joins it.
+
 ## Theme
 
 - The theme is `data-theme` on `<html>`, set in a layout effect in `App.tsx`.
@@ -85,12 +89,12 @@ The browser check is `e2e/a11y.e2e.ts`: axe, with no `color-contrast` exception,
 
 ## Controls
 
-- Toggles use `aria-pressed` and keep a fixed name: "Dark theme", "Wide content". The sidebar mode is a `role="group"` labeled "Sidebar" with three toggles (Expanded, Collapsed, Hidden). There is no arrow-key navigation, so the group does not claim `toolbar` or `radiogroup` (U7).
+- Toggles use `aria-pressed` and keep a fixed name: "Dark theme", "Wide content". Both layout controls sit behind the "View" button, a disclosure (`aria-expanded`), not a menu: it closes on Escape, on a press outside and when focus leaves, and stays open after a choice. The sidebar mode is a `role="group"` labeled "Sidebar" with three toggles (Expanded, Collapsed, Hidden). There is no arrow-key navigation, so the group does not claim `toolbar` or `radiogroup` (U7).
 - The pressed state shows by background, border, color and weight, not by color alone.
 
 ## Mobile (at most 780px)
 
-- Header is one row: menu button, breadcrumb, theme toggle. The eyebrow and layout controls are hidden there, because they have no effect on mobile (U4).
+- Header is one row: menu button, breadcrumb, theme toggle. The View button is hidden there, because layout controls have no effect on mobile (U4).
 - Drawer (U5): opening it moves focus to the lesson select. Tab and Shift+Tab wrap inside it. Focus that lands outside is pulled back. Escape, the backdrop or a choice closes it and returns focus to the menu button. The header and main are `inert` while it is open, and the closed drawer is `inert` and `visibility: hidden`. Wrap and return do not depend on `inert`, which Safari before 15.5 ignores; `src/app/shell.test.tsx` proves them with `inert` removed.
 
 ## Out of scope for G5

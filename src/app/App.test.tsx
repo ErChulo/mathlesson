@@ -50,8 +50,9 @@ describe('App shell', () => {
     });
   }, 20_000);
 
-  it('persists theme and layout under the React storage keys', () => {
+  it('persists theme and layout under the React storage keys', async () => {
     render(<App />);
+    fireEvent.click(await screen.findByRole('button', { name: 'View' }, { timeout: 20_000 }));
 
     fireEvent.click(screen.getByRole('button', { name: 'Dark theme' }));
     fireEvent.click(screen.getByRole('button', { name: 'Collapsed' }));

@@ -64,7 +64,7 @@ describe('B1: per-lesson section memory', () => {
 });
 
 describe('B2: storage writes', () => {
-  it('writes once per change under StrictMode, and not on mount or lesson load', () => {
+  it('writes once per change under StrictMode, and not on mount or lesson load', async () => {
     const setItem = vi.spyOn(storage, 'setItem');
     const writes = (key: string) => setItem.mock.calls.filter(([written]) => written === key).length;
     render(
@@ -76,6 +76,7 @@ describe('B2: storage writes', () => {
     expect(writes(storageKeys.visited('demo'))).toBe(1);
     expect(setItem).toHaveBeenCalledTimes(1);
 
+    fireEvent.click(await screen.findByRole('button', { name: 'View' }, { timeout: 20_000 }));
     click(/Wide content/);
     expect(writes(storageKeys.layout)).toBe(1);
 
@@ -91,12 +92,13 @@ describe('B2: storage writes', () => {
 });
 
 describe('B3: storage reads', () => {
-  it('does not read storage again on unrelated renders', () => {
+  it('does not read storage again on unrelated renders', async () => {
     const getItem = vi.spyOn(storage, 'getItem');
     render(<App />);
     selectLesson('bayes');
     getItem.mockClear();
 
+    fireEvent.click(await screen.findByRole('button', { name: 'View' }, { timeout: 20_000 }));
     click('Dark theme');
     click('Wide content');
     click('Collapsed');

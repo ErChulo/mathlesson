@@ -39,7 +39,7 @@ select {
 
 button {
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--color-surface-raised);
   color: var(--color-text);
   cursor: pointer;
@@ -69,6 +69,8 @@ select:focus-visible {
 }
 
 .app-shell {
+  /* The cover: the sidebar lies on it, and the page is set into it. */
+  background: var(--color-cover);
   display: grid;
   grid-template-areas:
     "sidebar topbar"
@@ -99,11 +101,76 @@ select:focus-visible {
   top: 0;
   z-index: var(--z-sidebar);
   height: 100vh;
-  border-right: 1px solid var(--color-border);
-  background: var(--color-surface-sidebar);
-  box-shadow: var(--shadow-lg);
+  background: var(--color-cover);
+  color: var(--color-text);
   overflow-y: auto;
-  padding: var(--space-sidebar);
+  padding: var(--space-sidebar) 0 var(--space-sidebar) var(--space-inset);
+}
+
+/* Everything keeps a margin from the page, except the tabs, which reach it. */
+.sidebar > :not(nav[aria-label='Lesson sections']) {
+  margin-right: var(--space-inset);
+}
+
+.sidebar .nav-group > .nav-item,
+.sidebar .nav-group-title {
+  white-space: normal;
+}
+
+.sidebar .nav-item,
+.sidebar .nav-disclosure {
+  border-color: transparent;
+  background: transparent;
+}
+
+.sidebar nav[aria-label='Lesson sections'] > .nav-item {
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  margin-left: var(--space-inline-sm);
+  padding-block: var(--space-field-y);
+  width: auto;
+}
+
+/* The open section's tab is part of the page. */
+.sidebar nav[aria-label='Lesson sections'] > .nav-item.active {
+  background: var(--color-bg);
+  border-color: transparent;
+  color: var(--color-on-page);
+  font-weight: var(--font-weight-bold);
+  margin-left: 0;
+}
+
+.sidebar nav[aria-label='Lesson sections'] > .nav-item.active * {
+  color: inherit;
+}
+
+.sidebar .nav-group:not([aria-label='Lesson sections']) > .nav-item.active,
+.sidebar .nav-disclosure:hover {
+  background: var(--color-surface-active);
+}
+
+/* Accent text on the lit-up cover is too faint; the outline and weight mark the open item. */
+.sidebar .nav-group:not([aria-label='Lesson sections']) > .nav-item.active {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+}
+
+.sidebar-files {
+  margin-top: var(--space-block);
+}
+
+/* A narrow strip: each label keeps to one line, and the file buttons to the strip's width. */
+.sidebar-collapsed .sidebar .nav-group > .nav-item {
+  justify-content: flex-start;
+  overflow: hidden;
+  padding-inline: var(--space-inline-sm);
+  white-space: nowrap;
+}
+
+.sidebar-collapsed .lesson-files button {
+  flex-basis: 100%;
+  white-space: normal;
 }
 
 .sidebar-collapsed .sidebar {
@@ -124,6 +191,14 @@ select:focus-visible {
   padding-inline: var(--space-inline-sm);
 }
 
+.logo-mark {
+  display: none;
+}
+
+.sidebar-collapsed .logo-mark {
+  display: inline-flex;
+}
+
 .sidebar-logo {
   align-items: center;
   display: flex;
@@ -136,7 +211,6 @@ select:focus-visible {
   background: var(--color-accent);
   border-radius: var(--radius-md);
   color: var(--color-on-accent);
-  display: inline-flex;
   font-weight: var(--font-weight-heavy);
   height: var(--layout-logo);
   justify-content: center;
@@ -157,8 +231,6 @@ select:focus-visible {
   color: var(--color-text-muted);
   font-size: var(--font-size-label);
   font-weight: var(--font-weight-bold);
-  letter-spacing: var(--letter-spacing-label);
-  text-transform: uppercase;
 }
 
 #lesson-select {
@@ -208,6 +280,7 @@ select:focus-visible {
   gap: var(--space-inset);
   grid-area: topbar;
   justify-content: space-between;
+  margin: var(--space-inset) var(--space-inset) 0 0;
   padding: var(--space-inset) var(--space-topbar-x);
   position: sticky;
   top: 0;
@@ -234,25 +307,60 @@ select:focus-visible {
   justify-content: flex-end;
 }
 
-.content {
-  grid-area: content;
-  margin: 0 auto;
-  max-width: var(--layout-content);
-  padding: var(--space-section);
-  width: 100%;
+.topbar .toggle:not([aria-pressed='true']) {
+  background: transparent;
+  border-color: transparent;
 }
 
-.wide-content .content {
+.topbar .toggle:hover {
+  border-color: var(--color-accent);
+}
+
+.view-menu {
+  position: relative;
+}
+
+.view-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  gap: var(--space-stack-sm);
+  padding: var(--space-inset);
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: var(--z-menu);
+}
+
+/* The page: it fills the cover beside the tabs, and its text keeps a readable measure. */
+.content {
+  background: var(--color-bg);
+  grid-area: content;
+  margin: 0 var(--space-inset) var(--space-inset) 0;
+  min-width: 0;
+  padding: var(--space-section);
+}
+
+.content > * {
+  margin-inline: auto;
+  max-width: var(--layout-content);
+}
+
+.wide-content .content > * {
   max-width: var(--layout-content-wide);
 }
 
+/* With the sidebar hidden the cover shows evenly on both sides. */
+.sidebar-hidden .topbar,
+.sidebar-hidden .content {
+  margin-left: var(--space-inset);
+}
+
 .panel-card {
-  background: var(--color-surface-card);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
   min-height: var(--layout-card-min-height);
-  padding: var(--space-card);
+  padding: var(--space-inset) var(--space-card) var(--space-card);
 }
 
 .panel-card h1 {
@@ -484,7 +592,7 @@ select:focus-visible {
     height: 100dvh;
     left: 0;
     max-width: min(var(--layout-drawer-max), var(--layout-drawer));
-    padding: var(--space-sidebar);
+    padding: var(--space-sidebar) 0 var(--space-sidebar) var(--space-inset);
     position: fixed;
     top: 0;
     transform: translateX(-105%);
@@ -516,6 +624,10 @@ select:focus-visible {
     display: initial;
   }
 
+  .sidebar-collapsed .sidebar .nav-group > .nav-item {
+    white-space: normal;
+  }
+
   .sidebar-backdrop {
     background: var(--color-backdrop);
     border: 0;
@@ -525,6 +637,21 @@ select:focus-visible {
     padding: 0;
     position: fixed;
     z-index: var(--z-backdrop);
+  }
+
+  .topbar,
+  .content,
+  .sidebar-hidden .topbar,
+  .sidebar-hidden .content {
+    margin: 0;
+  }
+
+  .sidebar > :not(nav[aria-label='Lesson sections']) {
+    margin-right: var(--space-inset);
+  }
+
+  .panel-card {
+    padding: 0;
   }
 
   /* U4: one row on mobile: menu button, breadcrumb, theme toggle. */
@@ -1154,6 +1281,7 @@ body .ML__keyboard .ml-frac-key .ML__latex {
 
   .app-shell,
   .app-shell.sidebar-collapsed {
+    background: none;
     display: block;
     min-height: 0;
   }
@@ -1173,8 +1301,13 @@ body .ML__keyboard .ml-frac-key .ML__latex {
   }
 
   .app-shell .content {
-    max-width: none;
+    background: none;
+    margin: 0;
     padding: 0;
+  }
+
+  .app-shell .content > * {
+    max-width: none;
   }
 
   .panel-card {

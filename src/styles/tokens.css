@@ -182,6 +182,9 @@
   --color-focus-ring: #9cc4ff;
   --color-backdrop: #0000008c;
   --shadow-lg: 0 18px 40px #00000073;
+  --color-cover: #0a0e18;
+  --color-on-cover: #dde3f0;
+  --color-on-page: #e3e7f1;
 }
 
 :root[data-theme='light'] {
@@ -208,6 +211,27 @@
   --color-focus-ring: #1148a0;
   --color-backdrop: #0000008c;
   --shadow-lg: 0 18px 40px #141c3340;
+  --color-cover: #22304a;
+  --color-on-cover: #eef1f7;
+  --color-on-page: #141c33;
+}
+
+/*
+ * The sidebar lies on the notebook's cover, which is dark in both themes. Inside it the usual color
+ * names are re-pointed, so that everything there stays readable without rules of its own.
+ */
+.sidebar {
+  color-scheme: dark;
+  --color-text: #eef1f7;
+  --color-text-muted: #b9c2d4;
+  --color-accent: #f0a9b0;
+  --color-on-accent: #200b10;
+  --color-warning: #fbbf24;
+  --color-border: #ffffff3d;
+  --color-surface: #2a3552;
+  --color-surface-raised: #ffffff14;
+  --color-surface-active: #ffffff26;
+  --color-focus-ring: #eef1f7;
 }
 
 /*
