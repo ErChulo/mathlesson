@@ -1944,3 +1944,135 @@ body:has(> .ux-root) main {
     display: none;
   }
 }
+
+/* A student copy: the rule of passing, and how far the student is. */
+.pass-notice,
+.pass-progress {
+  align-items: center;
+  background: var(--color-surface-block);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-stack-xs) var(--space-4);
+  justify-content: space-between;
+  margin: var(--space-inset) auto;
+  max-width: var(--layout-text-measure);
+  padding: var(--space-stack-sm) var(--space-inset);
+  width: calc(100% - 2 * var(--space-inset));
+}
+
+.pass-notice p,
+.pass-progress p {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+.pass-notice p {
+  flex-basis: 16rem;
+}
+
+.pass-closing {
+  color: var(--color-accent);
+  font-weight: var(--font-weight-bold);
+}
+
+/* The mastery page: a sheet of the notebook laid over the lesson, stamped and underlined. */
+.mastery {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text);
+  max-height: calc(100dvh - 2 * var(--space-inset));
+  max-width: min(var(--layout-mastery), calc(100vw - 2 * var(--space-inset)));
+  overflow: auto;
+  padding: 0;
+  width: 100%;
+}
+
+.mastery::backdrop {
+  background: var(--color-backdrop);
+}
+
+.mastery-page {
+  display: grid;
+  justify-items: center;
+  padding: var(--space-card);
+  text-align: center;
+}
+
+.mastery .seal[data-tier] {
+  height: var(--layout-seal-page);
+  width: var(--layout-seal-page);
+}
+
+.mastery h2 {
+  font-family: var(--font-family-serif);
+  font-size: var(--font-size-display);
+  line-height: var(--line-height-display);
+  margin: var(--space-block) 0 0;
+  text-wrap: balance;
+}
+
+.mastery-rule {
+  height: var(--space-4);
+  overflow: visible;
+  width: 70%;
+}
+
+.mastery-rule path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+  stroke-width: var(--stroke-rule);
+  vector-effect: non-scaling-stroke;
+}
+
+.mastery-lesson {
+  font-size: var(--font-size-lg);
+  margin: var(--space-stack-md) 0 0;
+}
+
+.mastery-praise {
+  color: var(--color-accent);
+  font-size: var(--font-size-verdict);
+  font-weight: var(--font-weight-bold);
+  margin: var(--space-stack-sm) 0 0;
+}
+
+.mastery-score {
+  color: var(--color-text-muted);
+  margin: var(--space-stack-xs) 0 var(--space-block);
+}
+
+.mastery.fresh .seal {
+  animation: stamp var(--motion-duration-celebrate) var(--motion-easing-out) both;
+}
+
+.mastery.fresh .mastery-rule path {
+  animation: tick-draw var(--motion-duration-celebrate) var(--motion-easing-out) var(--motion-delay-tick) both;
+}
+
+.mastery.fresh h2,
+.mastery.fresh .mastery-lesson,
+.mastery.fresh .mastery-praise,
+.mastery.fresh .mastery-score {
+  animation: ink-rise var(--motion-duration-celebrate) var(--motion-easing-out) var(--motion-delay-tick) both;
+}
+
+/* Comes down onto the page from above it. */
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.9) rotate(14deg);
+  }
+}
+
+@media print {
+  .pass-notice,
+  .mastery {
+    display: none;
+  }
+}

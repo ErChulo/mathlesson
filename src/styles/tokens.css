@@ -162,6 +162,9 @@
   --layout-seal-sm: 3rem;
   --layout-seal-md: 4rem;
   --layout-seal-lg: 5.25rem;
+  --layout-seal-page: 8rem;
+  --layout-mastery: 30rem;
+  --stroke-rule: 2.5px;
   --font-size-score: 1.5rem;
   --font-size-verdict: 1.6rem;
   --font-size-verdict-grand: 2.1rem;

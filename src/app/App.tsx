@@ -31,6 +31,7 @@ const AdvancedPanelCard = lazy(() => import('../components/lesson/AdvancedPanelC
 const TableOfContents = lazy(() => import('../components/lesson/TableOfContents'));
 const ViewMenu = lazy(() => import('./ViewMenu'));
 const SectionNotes = lazy(() => import('../components/lesson/SectionNotes'));
+const Mastery = lazy(() => import('../components/student/Mastery'));
 const StudentControls = lazy(() => import('../components/lesson/StudentControls'));
 const QuizPanel = lazy(() => import('../components/quiz/QuizPanel'));
 const QuizBadge = lazy(() => import('../components/quiz/QuizBadge'));
@@ -406,6 +407,11 @@ export function App() {
             <Narration key={lessonKey} src={lesson.audio.src} label={lesson.audio.label} />
           </Suspense>
         ) : null}
+        {student ? (
+          <Suspense fallback={null}>
+            <Mastery part="page" {...{ lessonKey, lesson, done, quiz }} progress={showToc || showQuiz} />
+          </Suspense>
+        ) : null}
         <section className="panel-card" aria-label={activeLabel}>
           {activeSection ? (
             <>
@@ -423,7 +429,11 @@ export function App() {
                 <button data-tip={done.includes(activeSection.id) ? 'done' : 'mark-done'} type="button" className="toggle" aria-pressed={done.includes(activeSection.id)} onClick={() => toggleDone(activeSection.id)}>
                   {done.includes(activeSection.id) ? 'Done' : 'Mark as done'}
                 </button>
-                {finished === activeSection.id && done.includes(finished) ? (
+                {student ? (
+                  <Suspense fallback={null}>
+                    <Mastery part="closing" {...{ lessonKey, lesson, done, quiz }} />
+                  </Suspense>
+                ) : finished === activeSection.id && done.includes(finished) ? (
                   <p role="status" data-testid="lesson-complete" className="lesson-complete">
                     All {lesson.sections.length} sections done. Well read.
                   </p>
@@ -472,7 +482,7 @@ export function App() {
         </section>
       </main>
       <Suspense fallback={null}>
-        <Tooltips />
+        <Tooltips student={Boolean(student)} />
       </Suspense>
     </div>
   );

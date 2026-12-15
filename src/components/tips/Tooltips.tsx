@@ -2,7 +2,7 @@
 // It can be dismissed with Escape, pointed at, and stays until left (WCAG 1.4.13).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { TIPS } from './tips';
+import { STUDENT_TIPS, TIPS } from './tips';
 
 const ID = 'ml-tip';
 /** The pointer must rest this long, so that tips do not flash while it crosses the page. */
@@ -41,7 +41,7 @@ function place(tip: HTMLElement, target: Element) {
 
 const owner = (target: EventTarget | null) => (target instanceof Element ? target.closest('[data-tip]') : null);
 
-export default function Tooltips() {
+export default function Tooltips({ student }: { student?: boolean }) {
   const [target, setTarget] = useState<Element | null>(null);
   const box = useRef<HTMLDivElement | null>(null);
 
@@ -118,7 +118,7 @@ export default function Tooltips() {
   if (!Object.hasOwn(TIPS, key)) return null;
   return createPortal(
     <div ref={box} id={ID} role="tooltip" className="tooltip">
-      {TIPS[key]}
+      {(student && STUDENT_TIPS[key]) || TIPS[key]}
     </div>,
     target.closest('dialog') ?? document.body,
   );
