@@ -32,6 +32,11 @@ export const TIPS: Record<string, string> = {
   transcript: 'Show or hide the words of this recording.',
   'open-panel': 'Go to the tool this section uses.',
 
+  // Passing, in a student copy
+  'got-it': 'Hide this note. The rule stays on the contents page.',
+  'view-result': 'Open the page that marks your pass again.',
+  'close-mastery': 'Close this page and carry on.',
+
   // Quiz
   'review-answers': 'Shrink the score and go to the first question.',
   retake: 'Erase your answers and start the quiz again.',
@@ -132,4 +137,10 @@ export const TIPS: Record<string, string> = {
   'ux-tab': 'Show this view of the figures.',
   'ux-clear': 'Erase the usage figures on this device. You are asked first.',
   'ux-copy': 'Copy the figures as JSON.',
+};
+
+/** Where a student copy has more to say. */
+export const STUDENT_TIPS: Record<string, string> = {
+  'mark-done': 'Count this section as finished. Every section must be done to pass.',
+  quiz: 'Answer the questions on this lesson. At least 70% is needed to pass.',
 };

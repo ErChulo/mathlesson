@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- In a student copy, passing the lesson (every section done and at least 70% on the quiz) opens a mastery page, richer the higher the grade. The student is told the rule on first opening and sees what is left on the contents page and the quiz. It is feedback only: nothing is recorded or sent.
 - A tooltip on every button of the app and of student copies, on hover and keyboard focus. Escape closes it. Phones have no hover, so touch shows none, and buttons drawn by the chart, math-input and geometry libraries keep their own.
 
 ## [0.4.0-rc.10] - 2026-12-15

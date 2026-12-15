@@ -126,3 +126,7 @@ Components (Button, Toggle, Select, Drawer, Card, Callout) are deferred. The rea
 ## Button tooltips
 
 Every `button` and `summary` carries `data-tip="key"`; the words are in `src/components/tips/tips.ts`, loaded after the first paint. `Tooltips` shows them on hover and keyboard focus (WCAG 1.4.13: dismissible, hoverable, persistent). Say what happens, not the label again. A test fails on a button without one.
+
+## Passing, in a student copy
+
+The rule is `src/quiz/passing.ts`; everything shown is `src/components/student/Mastery.tsx`, mounted only in a student copy. The mastery page stamps its seal once, at the moment of passing; opened again it is still. No confetti, sound or loops.
