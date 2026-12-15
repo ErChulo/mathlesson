@@ -130,7 +130,6 @@ for (const target of targetIds) {
   test(`${target}: the table of contents stays inside its card, at any width`, async ({ page }) => {
     await openApp(page, target);
     await page.getByRole('button', { name: 'Mark as done' }).click();
-    await page.getByText('My notes', { exact: true }).click();
     await page.getByRole('textbox', { name: 'My notes' }).fill('note');
     await openNavigation(page);
     await page.getByRole('button', { name: 'Table of contents' }).click();
