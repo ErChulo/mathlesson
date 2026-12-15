@@ -46,6 +46,29 @@ describe('PlotlyBlock', () => {
     expect(container.querySelector('.plotly-frame')).toHaveAttribute('data-renderer-adapter', 'plotly');
   });
 
+  it('redraws to fit when its box changes size, as when the notes page slides', async () => {
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(640);
+    let changed = () => {};
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: () => void) {
+          changed = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    const renderer = createFakeRenderer();
+    render(<PlotlyBlock adapter={createPlotlyAdapter(renderer)} layoutKey="expanded:false" lessonId="demo" sectionId="plotly-renderer" source={source} theme="dark" />);
+    await waitFor(() => expect(renderer.newPlot).toHaveBeenCalledTimes(1));
+
+    vi.mocked(renderer.Plots.resize).mockClear();
+    act(() => changed());
+    expect(renderer.Plots.resize).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
+  });
+
   it('updates source changes through the adapter update path', async () => {
     vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(640);
     const renderer = createFakeRenderer();

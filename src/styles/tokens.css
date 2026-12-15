@@ -115,6 +115,23 @@
   /* Height of the on-screen math keyboard; its runtime sets it while the keyboard is up. */
   --keyboard-inset: 0px;
 
+  /* The notes page (SectionNotes.tsx sets these on the page while it shows). */
+  --spread-edge: 55%;
+  --spread-rest: 55%;
+  --spread-total: 100%;
+  --sheet-height: 3.5rem;
+  --sheet-left: 0px;
+  --sheet-right: 0px;
+  /* What always shows of a tucked-away page. SectionNotes.tsx uses the same 56px. */
+  --layout-strip: 3.5rem;
+  --layout-notes-top: 6rem;
+  --layout-notes-height: 60vh;
+  --layout-notes-min: 15rem;
+  --layout-notes-chrome: 10rem;
+  --layout-grip-top: 40vh;
+  --layout-grip-width: 0.625rem;
+  --layout-grip-length: 4.5rem;
+
   /* Motion */
   --motion-duration-base: 180ms;
   --motion-duration-instant: 0s;
@@ -122,7 +139,10 @@
   --motion-iterations-reduced: 1;
 
   /* Stacking */
+  /* The divider and strip tabs: over the pages, under the header. */
+  --z-page-edge: 5;
   --z-topbar: 10;
+  --z-sheet-handle: 11;
   --layout-ring: 4rem;
   --layout-pill-room: 4rem;
   --layout-score-ring: 5.5rem;
@@ -182,6 +202,7 @@
   --color-focus-ring: #9cc4ff;
   --color-backdrop: #0000008c;
   --shadow-lg: 0 18px 40px #00000073;
+  --shadow-sheet: -18px 0 30px -14px #000000aa;
   --color-cover: #0a0e18;
   --color-on-cover: #dde3f0;
   --color-on-page: #e3e7f1;
@@ -211,6 +232,7 @@
   --color-focus-ring: #1148a0;
   --color-backdrop: #0000008c;
   --shadow-lg: 0 18px 40px #141c3340;
+  --shadow-sheet: -18px 0 30px -14px #141c3366;
   --color-cover: #22304a;
   --color-on-cover: #eef1f7;
   --color-on-page: #141c33;

@@ -417,9 +417,10 @@ export function App() {
                 </button>
                 <Suspense fallback={null}>
                   <SectionNotes
-                    key={`${lessonKey}:${activeSection.id}`}
                     text={notes[activeSection.id] ?? ''}
                     onChange={(text) => writeNote(activeSection.id, text)}
+                    position={layout.notes}
+                    onPosition={(position) => setLayout((current) => ({ ...current, notes: position }))}
                   />
                 </Suspense>
               </div>

@@ -84,6 +84,20 @@ export function PlotlyBlock({ source, lessonId, sectionId, theme, layoutKey, ada
     };
   }, [adapter, layoutKey, lessonId, sectionId, source, theme]);
 
+  // The page can narrow or widen with no change of props, as when the notes page slides.
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(() => {
+      const lifecycle = lifecycleRef.current;
+      if (!lifecycle) return;
+      const context = createPlotlyContext({ blockId: lifecycle.instance.source.sourceId, container, lessonId, reportDiagnostic: () => undefined, sectionId, theme });
+      adapter.resize?.({ instance: lifecycle.instance, container, context });
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [adapter, lessonId, sectionId, theme]);
+
   useEffect(() => {
     return () => {
       const container = containerRef.current;
