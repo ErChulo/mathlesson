@@ -707,7 +707,32 @@ select:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.lesson-content .callout,
+.lesson-content {
+  font-size: var(--font-size-lesson);
+}
+
+.lesson-content h1 {
+  font-size: var(--font-size-lesson-title);
+  line-height: var(--line-height-display);
+  text-wrap: balance;
+}
+
+.lesson-content h2 {
+  color: var(--color-accent);
+  font-size: var(--font-size-lesson-heading);
+  margin: var(--space-heading-top) 0 var(--space-heading-bottom);
+  text-wrap: balance;
+}
+
+.lesson-content .katex {
+  font-size: var(--font-size-math);
+}
+
+/* Definitions, theorems and the like are set on the page: a heading and room, no box. */
+.lesson-content .callout {
+  margin: var(--space-statement) 0;
+}
+
 .lesson-content .plot,
 .lesson-content .mermaid-wrap {
   border: 1px solid var(--color-border);
@@ -752,9 +777,14 @@ select:focus-visible {
 
 .lesson-content th,
 .lesson-content td {
-  border: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
   padding: var(--space-control-y) var(--space-control-x);
   text-align: left;
+}
+
+.lesson-content th {
+  border-bottom-width: 2px;
+  font-family: var(--font-family-sans);
 }
 
 .lesson-content img,

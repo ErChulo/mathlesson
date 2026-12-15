@@ -83,7 +83,7 @@ export function MermaidBlock({ source, lessonId, sectionId, theme, adapter = mer
 
   return (
     <figure className="mermaid-block" data-source-id={source.sourceId}>
-      <div ref={containerRef} aria-label="Rendered Mermaid diagram" />
+      <div ref={containerRef} role="group" aria-label="Rendered Mermaid diagram" />
       {diagnostics.length ? (
         <figcaption className="renderer-diagnostic" role="status">
           {diagnostics[0].message}

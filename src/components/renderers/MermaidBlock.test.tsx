@@ -28,6 +28,19 @@ describe('MermaidBlock', () => {
     expect(container.querySelector('[data-source-id="test-mermaid"]')).not.toHaveAttribute('data-source-mermaid');
   });
 
+  it('names the diagram with a role that may carry a name', () => {
+    render(
+      <MermaidBlock
+        adapter={createTestAdapter()}
+        lessonId="demo"
+        sectionId="math-renderers"
+        source={{ sourceId: 'test-mermaid', diagramId: 'test-mermaid', source: 'flowchart LR\n  A --> B' }}
+        theme="dark"
+      />,
+    );
+    expect(screen.getByRole('group', { name: 'Rendered Mermaid diagram' })).toBeInTheDocument();
+  });
+
   it('rerenders when source changes', async () => {
     const adapter = createTestAdapter();
     const firstSource = 'flowchart LR\n  A --> B';

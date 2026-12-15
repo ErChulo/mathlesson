@@ -69,6 +69,11 @@
   /* The fraction key holds two boxes: this is the size at which they stay inside it. */
   --font-size-keycap-fraction: 0.875rem;
   --font-size-body: clamp(var(--font-size-md), 1.15vw, var(--font-size-lg));
+  /* The lesson's own text reads a step larger than the controls around it. */
+  --font-size-lesson: clamp(var(--font-size-md), 0.25rem + 0.9vw, var(--font-size-lg));
+  --font-size-lesson-title: clamp(2rem, 1rem + 2.4vw, 3rem);
+  --font-size-lesson-heading: 1.4em;
+  --font-size-math: 1.1em;
   /* U9: one line for a short heading at desktop widths. */
   --font-size-display: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
   --font-weight-bold: 700;
@@ -102,6 +107,9 @@
   --space-logo-bottom: var(--space-6);
   --space-card: clamp(var(--space-6), 4vw, var(--space-8));
   --space-section: var(--space-7);
+  --space-statement: 2em;
+  --space-heading-top: 1.8em;
+  --space-heading-bottom: 0.5em;
   /* Clears the fixed mobile menu button: its left offset plus its width. */
   --space-topbar-menu: 6.25rem;
   --space-segment: var(--space-05);
