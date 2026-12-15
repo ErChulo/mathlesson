@@ -10,6 +10,8 @@ The legacy file was loaded unchanged (served from memory) in headless Chromium, 
 
 Status: **Present**, **Different** (there, but not the same way), **Missing** (not there, and never decided), **Dropped** (left out by a recorded decision).
 
+Superseded on 2026-12-15 by the [parity record](../testing/parity-record.md), which lists the open gaps.
+
 ## Missing
 
 | # | Legacy control | Where |
