@@ -48,7 +48,6 @@ export default function GuidePanel() {
 
   return (
     <>
-      <p className="panel-eyebrow">Authoring</p>
       <h1>Authoring guide</h1>
 
       <h2>Ways to make a lesson</h2>

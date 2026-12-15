@@ -52,7 +52,6 @@ export default function PrintPanel({ lessonKey, lesson, figuresKey, theme, print
   return (
     <>
       <div className="no-print">
-        <p className="panel-eyebrow">Output</p>
         <h1>Print and Exports</h1>
         <h2>Print or save as PDF</h2>
         <p>

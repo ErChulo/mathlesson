@@ -47,7 +47,6 @@ export default function QuizPanel({ lessonId, lesson, state, onChange, theme, la
 
   return (
     <>
-      <p className="panel-eyebrow">Quiz</p>
       <h1>{lesson.title} quiz</h1>
       {result ? (
         <div ref={scoreRef} role="status" aria-label="Quiz score" className={reviewing ? 'quiz-score compact' : 'quiz-score'}>

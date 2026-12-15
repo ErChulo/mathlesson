@@ -29,7 +29,6 @@ export default function StressPanel() {
 
   return (
     <>
-      <p className="panel-eyebrow">Development</p>
       <h1>Stress test log</h1>
       <p>Import heavy lessons one at a time and note what breaks.</p>
       <ul>

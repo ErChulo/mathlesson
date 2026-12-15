@@ -85,7 +85,6 @@
 
   /* Spacing (semantic) */
   --space-hairline: var(--space-05);
-  --space-eyebrow: var(--space-1);
   --space-stack-xs: var(--space-1);
   --space-stack-sm: var(--space-2);
   --space-inline-sm: var(--space-2);
@@ -96,7 +95,6 @@
   --space-stack-md: var(--space-3);
   --space-logo-gap: var(--space-3);
   --space-menu-top: var(--space-3);
-  --space-eyebrow-bottom: var(--space-3);
   --space-control-x: var(--space-4);
   --space-inset: var(--space-4);
   --space-block: var(--space-5);

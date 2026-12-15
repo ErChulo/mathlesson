@@ -104,7 +104,6 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
 
   return (
     <>
-      <p className="panel-eyebrow">Authoring</p>
       <h1>Lesson editor</h1>
 
       <div className="tool-form">
