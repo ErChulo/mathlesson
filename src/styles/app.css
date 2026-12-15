@@ -47,7 +47,10 @@ button {
   white-space: nowrap;
 }
 
-button:hover,
+button:hover {
+  border-color: var(--color-accent);
+}
+
 button:focus-visible,
 select:focus-visible {
   border-color: var(--color-accent);

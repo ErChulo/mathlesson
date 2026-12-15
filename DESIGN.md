@@ -121,7 +121,7 @@ Cool paper, blue-black ink and one ribbon of red.
 - **Cover** (`cover`, `night-cover`): the frame around the page and the ground of the sidebar.
 
 ### Signals
-- **Focus blue** (`focus-blue`, `night-focus`): the focus and hover outline only.
+- **Focus blue** (`focus-blue`, `night-focus`): the keyboard focus outline only.
 - **Warning** (`warning`, `night-warning`): diagnostics.
 
 ### Named Rules
@@ -173,7 +173,8 @@ Nearly square: 4px on buttons, fields and tooltips, 6px on the mastery page and 
 ### Buttons
 Small, plain slips of paper.
 - **Shape:** 4px corners, 1px rule border, `0.5rem 1rem`, sans, on one line.
-- **Hover and focus:** Ribbon Red border and a 2px focus-blue outline at 2px offset.
+- **Hover:** Ribbon Red border.
+- **Keyboard focus:** the red border and a 2px focus-blue outline at 2px offset.
 - **Pressed toggle** (`aria-pressed`): active surface, red border, red text, bold. The name does not change.
 - **In the sidebar:** no border or fill until it is the open one.
 

@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Hovering a button colors its border only; the outline is for keyboard focus.
+
 ## [0.4.0-rc.11] - 2026-12-15
 
 Thirteenth release candidate for testing: a mastery page for students who pass a lesson, and a tooltip on every button. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
