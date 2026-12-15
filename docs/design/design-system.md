@@ -80,6 +80,10 @@ The app is a navy cover (`--color-cover`) with the page set into it. The sidebar
 
 `src/components/lesson/SectionNotes.tsx`. On a page at least 860px wide the notes lie over the right of the lesson (5 parts lesson to 4 notes), and dragging the divider covers or uncovers. Neither page is ever narrower than it starts, so covered content does not reflow; an uncovered page may use the room. A 56px strip with a button always remains. Narrower, the notes are a sheet pulled up from the bottom. The divider is a `role="separator"`: arrows move it, Home and End go to the ends, Enter or a double click restores it. Focus that lands on covered content moves it back. The position is stored with the layout.
 
+## Lesson text
+
+`.lesson-content` reads a step larger than the controls (`--font-size-lesson`). Subheadings are in the accent color. Definitions, theorems and other callouts have a heading and room around them, no box. Tables have horizontal rules only. Charts and diagrams keep their frames.
+
 ## Theme
 
 - The theme is `data-theme` on `<html>`, set in a layout effect in `App.tsx`.
