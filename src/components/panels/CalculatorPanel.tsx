@@ -90,8 +90,9 @@ export default function CalculatorPanel() {
           <input className="answer-input" autoCapitalize="none" placeholder="x=2, y=3" value={form.substitutions} onChange={(event) => set({ substitutions: event.target.value })} />
         </label>
         <div className="tool-actions">
-          <button type="submit">Run</button>
+          <button data-tip="run-calc" type="submit">Run</button>
           <button
+            data-tip="clear-calc"
             type="button"
             onClick={() => {
               set({ input: '', substitutions: '' });
@@ -105,6 +106,7 @@ export default function CalculatorPanel() {
         <div className="tool-actions">
           {EXAMPLES.map(({ name, operation, input }) => (
             <button
+              data-tip="calc-example"
               key={name}
               type="button"
               onClick={() => {
@@ -131,7 +133,7 @@ export default function CalculatorPanel() {
       {result ? (
         <div className="tool-actions">
           {INSERTS.map(([kind, label]) => (
-            <button key={kind} type="button" onClick={() => setInserted(insertIntoDraft(resultHtml(kind, result, ran)))}>
+            <button data-tip={`insert-${kind}`} key={kind} type="button" onClick={() => setInserted(insertIntoDraft(resultHtml(kind, result, ran)))}>
               {label}
             </button>
           ))}

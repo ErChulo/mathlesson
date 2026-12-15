@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- A tooltip on every button of the app and of student copies, on hover and keyboard focus. Escape closes it. Phones have no hover, so touch shows none, and buttons drawn by the chart, math-input and geometry libraries keep their own.
+
 ## [0.4.0-rc.10] - 2026-12-15
 
 Twelfth release candidate for testing: feedback on success and encouragement after a miss. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.

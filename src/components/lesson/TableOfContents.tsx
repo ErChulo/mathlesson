@@ -35,7 +35,7 @@ export default function TableOfContents({
       <ol className="toc-list" aria-label={`Sections in ${title}`}>
         {sections.map((section, index) => (
           <li key={section.id}>
-            <button type="button" className="nav-item" onClick={() => onSelect(section.id)}>
+            <button data-tip="toc-entry" type="button" className="nav-item" onClick={() => onSelect(section.id)}>
               <span>
                 <small className="toc-number">{`Section ${index + 1} of ${sections.length}`}</small>
                 {section.label}

@@ -80,6 +80,7 @@
   --font-weight-heavy: 800;
   --line-height-display: 1.1;
   --line-height-body: 1.7;
+  --line-height-tip: 1.35;
   --letter-spacing-label: 0.08em;
   --letter-spacing-display: -0.02em;
 
@@ -170,6 +171,8 @@
   --rise: 0.5em;
   --score-pct: 0%;
   --z-overlay: 100;
+  --z-tip: 120;
+  --layout-tip: 18rem;
   --z-backdrop: 15;
   --z-sidebar: 20;
   --z-menu: 40;

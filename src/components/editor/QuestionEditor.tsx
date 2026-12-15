@@ -43,10 +43,11 @@ export function QuestionEditor({ question, onChange }: { question: QuizQuestion;
             </div>
           ))}
           <div className="tool-actions">
-            <button type="button" onClick={() => set({ options: [...options, ''] })}>
+            <button data-tip="add-option" type="button" onClick={() => set({ options: [...options, ''] })}>
               Add option
             </button>
             <button
+              data-tip="remove-option"
               type="button"
               disabled={options.length <= 2}
               onClick={() => set({ options: options.slice(0, -1), answer: Math.min(correct ?? 0, options.length - 2) })}

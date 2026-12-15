@@ -72,18 +72,18 @@ export default function LessonFiles({ lessonKey, lesson, imported, onChange }: L
           });
         }}
       />
-      <button type="button" onClick={() => inputRef.current?.click()}>
+      <button data-tip="import" type="button" onClick={() => inputRef.current?.click()}>
         Import lesson
       </button>
-      <button type="button" onClick={() => void tools().then((t) => t.downloadLesson(lesson, { key: lessonKey, builtIn: !isImported }))}>
+      <button data-tip="export" type="button" onClick={() => void tools().then((t) => t.downloadLesson(lesson, { key: lessonKey, builtIn: !isImported }))}>
         Export lesson
       </button>
       {isImported ? (
-        <button type="button" onClick={remove}>
+        <button data-tip="remove-lesson" type="button" onClick={remove}>
           Remove lesson
         </button>
       ) : null}
-      <button type="button" onClick={clearSavedData}>
+      <button data-tip="clear-data" type="button" onClick={clearSavedData}>
         Clear saved data
       </button>
       <div role="status" aria-label="Import result" className="import-result">

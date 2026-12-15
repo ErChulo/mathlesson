@@ -122,3 +122,7 @@ The flourish plays only when the result is first shown, not on returning to a sa
 ## Out of scope for G5
 
 Components (Button, Toggle, Select, Drawer, Card, Callout) are deferred. The reason is in the audit's G5 status.
+
+## Button tooltips
+
+Every `button` and `summary` carries `data-tip="key"`; the words are in `src/components/tips/tips.ts`, loaded after the first paint. `Tooltips` shows them on hover and keyboard focus (WCAG 1.4.13: dismissible, hoverable, persistent). Say what happens, not the label again. A test fails on a button without one.

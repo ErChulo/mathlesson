@@ -108,10 +108,11 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
 
       <div className="tool-form">
         <div className="tool-actions">
-          <button type="button" onClick={() => open(newDraft())}>
+          <button data-tip="new-lesson" type="button" onClick={() => open(newDraft())}>
             New lesson
           </button>
           <button
+            data-tip="edit-lesson"
             type="button"
             onClick={() => {
               const own = imported.some((entry) => entry.key === lessonKey);
@@ -148,10 +149,11 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
           <input className="answer-input" value={title} onChange={(event) => change({ title: event.target.value })} />
         </label>
         <div className="tool-actions">
-          <button type="button" onClick={save}>
+          <button data-tip="save" type="button" onClick={save}>
             Save
           </button>
           <button
+            data-tip="save-preview"
             type="button"
             onClick={() => {
               const done = save();
@@ -160,15 +162,15 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
           >
             Save and preview
           </button>
-          <button type="button" onClick={() => downloadLesson(draft.lesson, { key: draft.key ?? '', builtIn: false })}>
+          <button data-tip="export-draft" type="button" onClick={() => downloadLesson(draft.lesson, { key: draft.key ?? '', builtIn: false })}>
             Export draft
           </button>
-          <button type="button" onClick={remove} disabled={!draft.key}>
+          <button data-tip="delete-lesson" type="button" onClick={remove} disabled={!draft.key}>
             Delete lesson
           </button>
         </div>
         <div className="tool-actions">
-          <button type="button" aria-expanded={exporting} onClick={() => setExporting(!exporting)}>
+          <button data-tip="export-tools" type="button" aria-expanded={exporting} onClick={() => setExporting(!exporting)}>
             Export student copy or slides
           </button>
         </div>
@@ -181,7 +183,7 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
         <ol className="editor-list">
           {sections.map((one, i) => (
             <li key={one.id}>
-              <button type="button" aria-pressed={i === sectionIndex} onClick={() => setSection(i)}>
+              <button data-tip="pick-section" type="button" aria-pressed={i === sectionIndex} onClick={() => setSection(i)}>
                 {one.label || `Section ${i + 1}`}
               </button>
             </li>
@@ -189,6 +191,7 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
         </ol>
         <div className="tool-actions">
           <button
+            data-tip="add-section"
             type="button"
             onClick={() => {
               change({ sections: [...sections, newSection(sections.length + 1)] });
@@ -198,6 +201,7 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
             Add section
           </button>
           <button
+            data-tip="section-up"
             type="button"
             disabled={sectionIndex === 0}
             onClick={() => {
@@ -208,6 +212,7 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
             Move section up
           </button>
           <button
+            data-tip="section-down"
             type="button"
             disabled={sectionIndex === sections.length - 1}
             onClick={() => {
@@ -217,7 +222,7 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
           >
             Move section down
           </button>
-          <button type="button" disabled={sections.length === 1} onClick={() => change({ sections: without(sections, sectionIndex) })}>
+          <button data-tip="delete-section" type="button" disabled={sections.length === 1} onClick={() => change({ sections: without(sections, sectionIndex) })}>
             Delete section
           </button>
         </div>
@@ -251,7 +256,7 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
         <ol className="editor-list">
           {quiz.map((one, i) => (
             <li key={i}>
-              <button type="button" aria-pressed={i === questionIndex} onClick={() => setQuestion(i)}>
+              <button data-tip="pick-question" type="button" aria-pressed={i === questionIndex} onClick={() => setQuestion(i)}>
                 Question {i + 1}
               </button>
             </li>
@@ -259,6 +264,7 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
         </ol>
         <div className="tool-actions">
           <button
+            data-tip="add-question"
             type="button"
             onClick={() => {
               change({ quiz: [...quiz, newQuestion()] });
@@ -270,6 +276,7 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
           {question ? (
             <>
               <button
+                data-tip="question-up"
                 type="button"
                 disabled={questionIndex === 0}
                 onClick={() => {
@@ -280,6 +287,7 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
                 Move question up
               </button>
               <button
+                data-tip="question-down"
                 type="button"
                 disabled={questionIndex === quiz.length - 1}
                 onClick={() => {
@@ -289,7 +297,7 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
               >
                 Move question down
               </button>
-              <button type="button" onClick={() => change({ quiz: without(quiz, questionIndex) })}>
+              <button data-tip="delete-question" type="button" onClick={() => change({ quiz: without(quiz, questionIndex) })}>
                 Delete question
               </button>
             </>

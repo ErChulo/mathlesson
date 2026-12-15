@@ -27,16 +27,16 @@ export default function DevAssetsPanel() {
       </p>
       <h2>Roadmap to future versions</h2>
       <div className="tool-actions">
-        <button type="button" onClick={() => void copy()}>
+        <button data-tip="copy-roadmap" type="button" onClick={() => void copy()}>
           Copy current roadmap
         </button>
-        <button type="button" onClick={() => downloadFile(roadmap, 'text/markdown', NAME)}>
+        <button data-tip="download-roadmap" type="button" onClick={() => downloadFile(roadmap, 'text/markdown', NAME)}>
           Download current roadmap
         </button>
       </div>
       <p role="status">{status}</p>
       <details>
-        <summary>Preview current roadmap text</summary>
+        <summary data-tip="preview-roadmap">Preview current roadmap text</summary>
         <pre className="table-scroll" tabIndex={0}>
           {roadmap}
         </pre>

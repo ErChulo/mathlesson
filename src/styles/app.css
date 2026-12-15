@@ -1911,3 +1911,36 @@ body:has(> .ux-root) main {
   color: var(--color-text-muted);
   font-size: var(--font-size-note);
 }
+
+/* Button tooltips: a small slip of paper in the ink of the page. The margin is the gap to the button. */
+.tooltip {
+  animation: tip-in var(--motion-duration-base) var(--motion-easing-out) both;
+  background: var(--color-text);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-bg);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-caption-sm);
+  left: 0;
+  line-height: var(--line-height-tip);
+  margin: var(--space-stack-sm) 0 0;
+  max-width: min(var(--layout-tip), calc(100vw - 2 * var(--space-stack-sm)));
+  padding: var(--space-1) var(--space-2);
+  position: fixed;
+  text-align: left;
+  top: 0;
+  width: max-content;
+  z-index: var(--z-tip);
+}
+
+@keyframes tip-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media print {
+  .tooltip {
+    display: none;
+  }
+}

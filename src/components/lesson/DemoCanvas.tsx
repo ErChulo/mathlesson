@@ -55,7 +55,7 @@ export default function DemoCanvas({ theme }: { theme: 'light' | 'dark' }) {
   return (
     <div className="demo-canvas">
       <canvas ref={canvasRef} width={WIDTH} height={HEIGHT} role="img" aria-label="Animation of two moving waves" />
-      <button type="button" onClick={() => setChoice(!running)}>
+      <button data-tip="animation" type="button" onClick={() => setChoice(!running)}>
         {running ? 'Pause animation' : 'Play animation'}
       </button>
     </div>

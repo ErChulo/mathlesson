@@ -103,7 +103,7 @@ export function MediaBlock({ source, lessonId, sectionId, adapter = mediaAdapter
       {source.caption ? <figcaption className="media-caption">{source.caption}</figcaption> : null}
       {source.transcript ? (
         <details className="media-transcript">
-          <summary>Transcript</summary>
+          <summary data-tip="transcript">Transcript</summary>
           <p>{source.transcript}</p>
         </details>
       ) : null}

@@ -71,13 +71,13 @@ export function Dashboard({ recorder, onClose }: { recorder: Recorder; onClose: 
               ))}
             </select>
           </label>
-          <button ref={close} type="button" onClick={onClose}>
+          <button data-tip="ux-close" ref={close} type="button" onClick={onClose}>
             Close
           </button>
         </div>
         <div className="tool-actions" role="group" aria-label="Views">
           {TABS.map(([id, label]) => (
-            <button key={id} type="button" className="toggle" aria-pressed={tab === id} onClick={() => setTab(id)}>
+            <button data-tip="ux-tab" key={id} type="button" className="toggle" aria-pressed={tab === id} onClick={() => setTab(id)}>
               {label}
             </button>
           ))}
@@ -168,6 +168,7 @@ export function Dashboard({ recorder, onClose }: { recorder: Recorder; onClose: 
           <span>Shift+T opens and closes this.</span>
           <span role="status">{copied}</span>
           <button
+            data-tip="ux-clear"
             type="button"
             onClick={() => {
               if (!window.confirm('Clear all local UX stats data?')) return;
@@ -177,7 +178,7 @@ export function Dashboard({ recorder, onClose }: { recorder: Recorder; onClose: 
           >
             Clear all data
           </button>
-          <button type="button" onClick={() => void copy()}>
+          <button data-tip="ux-copy" type="button" onClick={() => void copy()}>
             Copy JSON
           </button>
         </div>

@@ -13,7 +13,7 @@ export function PanelLinks({ panel, onOpen }: { panel: string; onOpen: (panel: s
   return links.length ? (
     <div className="tool-actions panel-links">
       {links.map((id) => (
-        <button key={id} type="button" onClick={() => onOpen(id)}>
+        <button data-tip="open-panel" key={id} type="button" onClick={() => onOpen(id)}>
           {`Open ${advancedPanels.find((one) => one.id === id)!.label}`}
         </button>
       ))}
