@@ -2075,3 +2075,23 @@ body:has(> .ux-root) main {
     display: none;
   }
 }
+
+/* A phone held sideways: a smaller seal, so that the whole page is there at once. */
+@media (max-height: 30rem) {
+  .mastery .seal[data-tier] {
+    height: var(--layout-seal-md);
+    width: var(--layout-seal-md);
+  }
+
+  .mastery-page {
+    padding-block: var(--space-inset);
+  }
+
+  .mastery h2 {
+    margin-top: var(--space-stack-sm);
+  }
+
+  .mastery-score {
+    margin-bottom: var(--space-stack-md);
+  }
+}

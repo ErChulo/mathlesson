@@ -62,6 +62,15 @@ describe('a student copy tells how to pass', () => {
     expect(await screen.findByTestId('pass-progress', {}, { timeout: 20_000 })).toHaveTextContent('Sections 0 of 2 · Quiz not yet passed');
   });
 
+  it('for good on the contents page, in one box, also after the notice is dismissed', async () => {
+    window.history.replaceState(null, '', '#toc');
+    render(<App />);
+    const progress = await screen.findByTestId('pass-progress', {}, { timeout: 20_000 });
+    expect(progress).toHaveTextContent(RULE);
+    expect(screen.getAllByText(RULE)).toHaveLength(1);
+    expect(screen.queryByRole('button', { name: 'Got it' })).not.toBeInTheDocument();
+  });
+
   it('which sections are left after passing the quiz first', async () => {
     render(<App />);
     await passQuiz();
@@ -96,6 +105,14 @@ describe('passing the lesson', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Table of contents' }));
     fireEvent.click(await button('View your result'));
     expect(open()).toBeInTheDocument();
+  });
+
+  it('gives the keyboard somewhere to be after closing, when what had focus is gone', async () => {
+    render(<App />);
+    await button('Done');
+    await passQuiz();
+    fireEvent.click(await button('Back to the lesson'));
+    expect(document.activeElement).toBe(document.getElementById('content'));
   });
 
   it('does not open by itself when the lesson is opened again', async () => {

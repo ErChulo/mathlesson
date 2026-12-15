@@ -45,16 +45,15 @@ function PassPage({ lessonKey, lesson, progress, state }: MasteryProps & { state
   }, [state.passed]);
 
   const { hasQuiz, pct, quizPassed, sectionsDone, sectionsTotal, sectionsLeft, passed } = state;
+  const rule = hasQuiz
+    ? `To pass this lesson, mark every section as done and score at least ${PASS_PCT}% on the quiz.`
+    : 'To finish this lesson, mark every section as done.';
   return (
     // One box round it all: on two pages, each child of the content area is laid out as a page.
     <div className="pass-strip">
-      {seen || passed ? null : (
+      {seen || passed || progress ? null : (
         <div className="pass-notice">
-          <p>
-            {hasQuiz
-              ? `To pass this lesson, mark every section as done and score at least ${PASS_PCT}% on the quiz.`
-              : 'To finish this lesson, mark every section as done.'}
-          </p>
+          <p>{rule}</p>
           <button data-tip="got-it" type="button" onClick={() => setSeen(true)}>
             Got it
           </button>
@@ -62,6 +61,7 @@ function PassPage({ lessonKey, lesson, progress, state }: MasteryProps & { state
       )}
       {progress ? (
         <div className="pass-progress" data-testid="pass-progress">
+          {passed ? null : <p>{rule}</p>}
           <p>
             {`Sections ${sectionsDone} of ${sectionsTotal}`}
             {hasQuiz ? ` · ${quizPassed ? 'Quiz passed' : 'Quiz not yet passed'}` : ''}
@@ -101,8 +101,11 @@ function MasteryPage({ title, pct, sections, fresh, onClose }: { title: string; 
     else element.setAttribute('open', '');
     // The page itself, so that no button is lit up over the moment.
     element.focus();
+    element.scrollTop = 0;
     return () => {
-      if (before instanceof HTMLElement && before.isConnected) before.focus();
+      // What had focus may be gone (the quiz's Submit button is): then the lesson takes it.
+      if (before instanceof HTMLElement && before !== document.body && before.isConnected) before.focus();
+      else document.getElementById('content')?.focus();
     };
   }, []);
 

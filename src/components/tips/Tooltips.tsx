@@ -26,12 +26,20 @@ function keyboardFocus(element: Element) {
   }
 }
 
-/** Under the button, or over it when there is no room, and never past an edge of the window. */
+/**
+ * Under the button, or over it when there is no room, and never past an edge of the window. A
+ * sidebar entry has it alongside, so that the next entry is not covered.
+ */
 function place(tip: HTMLElement, target: Element) {
   const at = target.getBoundingClientRect();
   const { offsetWidth: width, offsetHeight: height } = tip;
   const gap = parseFloat(getComputedStyle(tip).marginTop) || 0;
   const viewport = document.documentElement;
+  if (target.closest('.sidebar') && at.right + width + 2 * gap <= viewport.clientWidth) {
+    tip.style.left = `${at.right + gap}px`;
+    tip.style.top = `${Math.max(0, at.top + (at.height - height) / 2 - gap)}px`;
+    return;
+  }
   const left = Math.max(gap, Math.min(at.left + (at.width - width) / 2, viewport.clientWidth - width - gap));
   const below = at.bottom + gap;
   const top = below + height + gap > viewport.clientHeight ? at.top - height - 2 * gap : at.bottom;
