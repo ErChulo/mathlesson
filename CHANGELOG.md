@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Hovering a button colors its border only; the outline is for keyboard focus.
+
 ### Added
 
 - In a student copy, passing the lesson (every section done and at least 70% on the quiz) opens a mastery page, richer the higher the grade. The student is told the rule on first opening and sees what is left on the contents page and the quiz. It is feedback only: nothing is recorded or sent.
