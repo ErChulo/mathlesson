@@ -1,0 +1,513 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-15T00:00:00Z",
+ "title": "Design System: MathLesson",
+ "extensions": {
+  "colorMeta": {
+   "paper": {
+    "role": "paper",
+    "displayName": "Paper",
+    "canonical": "#d3d9dc",
+    "tonalRamp": [
+     "#353637",
+     "#5f6263",
+     "#898d8f",
+     "#b3b8bb",
+     "#d3d9dc",
+     "#e0e4e6",
+     "#edf0f1",
+     "#f8f9fa"
+    ]
+   },
+   "leaf": {
+    "role": "leaf",
+    "displayName": "Leaf",
+    "canonical": "#e9edef",
+    "tonalRamp": [
+     "#3a3b3c",
+     "#696b6c",
+     "#979a9b",
+     "#c6c9cb",
+     "#e9edef",
+     "#f0f2f4",
+     "#f6f8f9",
+     "#fcfcfd"
+    ]
+   },
+   "ink": {
+    "role": "ink",
+    "displayName": "Ink",
+    "canonical": "#141c33",
+    "tonalRamp": [
+     "#05070d",
+     "#090d17",
+     "#0d1221",
+     "#11182b",
+     "#141c33",
+     "#5a6070",
+     "#a1a4ad",
+     "#dcdde0"
+    ]
+   },
+   "ink-muted": {
+    "role": "ink-muted",
+    "displayName": "Ink Muted",
+    "canonical": "#38455e",
+    "tonalRamp": [
+     "#0e1118",
+     "#191f2a",
+     "#242d3d",
+     "#303b50",
+     "#38455e",
+     "#747d8e",
+     "#afb5bf",
+     "#e1e3e7"
+    ]
+   },
+   "ribbon-red": {
+    "role": "ribbon-red",
+    "displayName": "Ribbon Red",
+    "canonical": "#8c2f39",
+    "tonalRamp": [
+     "#230c0e",
+     "#3f151a",
+     "#5b1f25",
+     "#772830",
+     "#8c2f39",
+     "#ae6d74",
+     "#d1acb0",
+     "#eee0e1"
+    ]
+   },
+   "ribbon-red-deep": {
+    "role": "ribbon-red-deep",
+    "displayName": "Ribbon Red Deep",
+    "canonical": "#6f222b",
+    "tonalRamp": [
+     "#1c080b",
+     "#320f13",
+     "#48161c",
+     "#5e1d25",
+     "#6f222b",
+     "#9a646b",
+     "#c5a7aa",
+     "#e9dedf"
+    ]
+   },
+   "on-ribbon": {
+    "role": "on-ribbon",
+    "displayName": "On Ribbon",
+    "canonical": "#ffffff",
+    "tonalRamp": [
+     "#404040",
+     "#737373",
+     "#a6a6a6",
+     "#d9d9d9",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ]
+   },
+   "rule": {
+    "role": "rule",
+    "displayName": "Rule",
+    "canonical": "#8d9bab",
+    "tonalRamp": [
+     "#23272b",
+     "#3f464d",
+     "#5c656f",
+     "#788491",
+     "#8d9bab",
+     "#afb9c4",
+     "#d1d7dd",
+     "#eef0f2"
+    ]
+   },
+   "cover": {
+    "role": "cover",
+    "displayName": "Cover",
+    "canonical": "#22304a",
+    "tonalRamp": [
+     "#080c12",
+     "#0f1621",
+     "#161f30",
+     "#1d293f",
+     "#22304a",
+     "#646e80",
+     "#a7acb7",
+     "#dee0e4"
+    ]
+   },
+   "focus-blue": {
+    "role": "focus-blue",
+    "displayName": "Focus Blue",
+    "canonical": "#1148a0",
+    "tonalRamp": [
+     "#041228",
+     "#082048",
+     "#0b2f68",
+     "#0e3d88",
+     "#1148a0",
+     "#587fbc",
+     "#a0b6d9",
+     "#dbe4f1"
+    ]
+   },
+   "warning": {
+    "role": "warning",
+    "displayName": "Warning",
+    "canonical": "#7a3a08",
+    "tonalRamp": [
+     "#1e0e02",
+     "#371a04",
+     "#4f2605",
+     "#683107",
+     "#7a3a08",
+     "#a27552",
+     "#cab09c",
+     "#ebe1da"
+    ]
+   },
+   "night-paper": {
+    "role": "night-paper",
+    "displayName": "Night Paper",
+    "canonical": "#1b2233",
+    "tonalRamp": [
+     "#07080d",
+     "#0c0f17",
+     "#121621",
+     "#171d2b",
+     "#1b2233",
+     "#5f6470",
+     "#a4a7ad",
+     "#dddee0"
+    ]
+   },
+   "night-leaf": {
+    "role": "night-leaf",
+    "displayName": "Night Leaf",
+    "canonical": "#273049",
+    "tonalRamp": [
+     "#0a0c12",
+     "#121621",
+     "#191f2f",
+     "#21293e",
+     "#273049",
+     "#686e80",
+     "#a9acb6",
+     "#dfe0e4"
+    ]
+   },
+   "night-ink": {
+    "role": "night-ink",
+    "displayName": "Night Ink",
+    "canonical": "#e3e7f1",
+    "tonalRamp": [
+     "#393a3c",
+     "#66686c",
+     "#94969d",
+     "#c1c4cd",
+     "#e3e7f1",
+     "#ebeef5",
+     "#f4f5f9",
+     "#fbfbfd"
+    ]
+   },
+   "night-ink-muted": {
+    "role": "night-ink-muted",
+    "displayName": "Night Ink Muted",
+    "canonical": "#a9b3c8",
+    "tonalRamp": [
+     "#2a2d32",
+     "#4c515a",
+     "#6e7482",
+     "#9098aa",
+     "#a9b3c8",
+     "#c3cad8",
+     "#dde1e9",
+     "#f2f4f7"
+    ]
+   },
+   "night-ribbon": {
+    "role": "night-ribbon",
+    "displayName": "Night Ribbon",
+    "canonical": "#f0a9b0",
+    "tonalRamp": [
+     "#3c2a2c",
+     "#6c4c4f",
+     "#9c6e72",
+     "#cc9096",
+     "#f0a9b0",
+     "#f4c3c8",
+     "#f9dddf",
+     "#fdf2f3"
+    ]
+   },
+   "night-ribbon-deep": {
+    "role": "night-ribbon-deep",
+    "displayName": "Night Ribbon Deep",
+    "canonical": "#e88b94",
+    "tonalRamp": [
+     "#3a2325",
+     "#683f43",
+     "#975a60",
+     "#c5767e",
+     "#e88b94",
+     "#efaeb4",
+     "#f6d1d4",
+     "#fceeef"
+    ]
+   },
+   "night-on-ribbon": {
+    "role": "night-on-ribbon",
+    "displayName": "Night On Ribbon",
+    "canonical": "#200b10",
+    "tonalRamp": [
+     "#080304",
+     "#0e0507",
+     "#15070a",
+     "#1b090e",
+     "#200b10",
+     "#635458",
+     "#a69d9f",
+     "#dedadb"
+    ]
+   },
+   "night-rule": {
+    "role": "night-rule",
+    "displayName": "Night Rule",
+    "canonical": "#3f4a66",
+    "tonalRamp": [
+     "#10121a",
+     "#1c212e",
+     "#293042",
+     "#363f57",
+     "#3f4a66",
+     "#798094",
+     "#b2b7c2",
+     "#e2e4e8"
+    ]
+   },
+   "night-cover": {
+    "role": "night-cover",
+    "displayName": "Night Cover",
+    "canonical": "#0a0e18",
+    "tonalRamp": [
+     "#020406",
+     "#04060b",
+     "#060910",
+     "#080c14",
+     "#0a0e18",
+     "#54565d",
+     "#9d9fa3",
+     "#dadbdc"
+    ]
+   },
+   "night-focus": {
+    "role": "night-focus",
+    "displayName": "Night Focus",
+    "canonical": "#9cc4ff",
+    "tonalRamp": [
+     "#273140",
+     "#465873",
+     "#657fa6",
+     "#85a7d9",
+     "#9cc4ff",
+     "#bad6ff",
+     "#d7e7ff",
+     "#f0f6ff"
+    ]
+   },
+   "night-warning": {
+    "role": "night-warning",
+    "displayName": "Night Warning",
+    "canonical": "#fbbf24",
+    "tonalRamp": [
+     "#3f3009",
+     "#715610",
+     "#a37c17",
+     "#d5a21f",
+     "#fbbf24",
+     "#fcd266",
+     "#fde5a7",
+     "#fef5de"
+    ]
+   }
+  },
+  "typographyMeta": {
+   "display": {
+    "displayName": "Display",
+    "purpose": "The lesson title."
+   },
+   "headline": {
+    "displayName": "Headline",
+    "purpose": "A panel title."
+   },
+   "title": {
+    "displayName": "Title",
+    "purpose": "Lesson subheadings."
+   },
+   "body": {
+    "displayName": "Body",
+    "purpose": "Lesson text."
+   },
+   "label": {
+    "displayName": "Label",
+    "purpose": "Field labels and group titles."
+   }
+  },
+  "shadows": [
+   {
+    "name": "lifted",
+    "value": "0 18px 40px #141c3340",
+    "purpose": "Menus, tooltips, the mastery page."
+   },
+   {
+    "name": "sheet-edge",
+    "value": "-18px 0 30px -14px #141c3366",
+    "purpose": "The notes page over the lesson."
+   }
+  ],
+  "motion": [
+   {
+    "name": "base",
+    "value": "180ms ease",
+    "purpose": "State changes."
+   },
+   {
+    "name": "ease-out",
+    "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "purpose": "Marks of success."
+   },
+   {
+    "name": "tick",
+    "value": "320ms",
+    "purpose": "A tick draws."
+   },
+   {
+    "name": "celebrate",
+    "value": "900ms",
+    "purpose": "A seal settles."
+   },
+   {
+    "name": "ripple",
+    "value": "1400ms",
+    "purpose": "Full marks."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "mobile",
+    "value": "780px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Button",
+   "kind": "button",
+   "refersTo": "button",
+   "description": "A plain slip of paper.",
+   "html": "<button class=\"ds-btn\">Mark as done</button>",
+   "css": ".ds-btn{font-family:'MathLesson Alegreya Sans',system-ui,sans-serif;background:#e9edef;color:#141c33;border:1px solid #8d9bab;border-radius:.25rem;padding:.5rem 1rem;cursor:pointer}.ds-btn:hover,.ds-btn:focus-visible{border-color:#8c2f39;outline:2px solid #1148a0;outline-offset:2px}"
+  },
+  {
+   "name": "Pressed Toggle",
+   "kind": "button",
+   "refersTo": "button",
+   "description": "A toggle that is on.",
+   "html": "<button class=\"ds-on\" aria-pressed=\"true\">Dark theme</button>",
+   "css": ".ds-on{font-family:'MathLesson Alegreya Sans',system-ui,sans-serif;background:#f1f3f5;color:#8c2f39;border:1px solid #8c2f39;border-radius:.25rem;padding:.5rem 1rem;font-weight:700}.ds-on:focus-visible{outline:2px solid #1148a0;outline-offset:2px}"
+  },
+  {
+   "name": "Section Tabs",
+   "kind": "nav",
+   "refersTo": "section-tab",
+   "description": "Sections as tabs on the cover; the open one joins the page.",
+   "html": "<nav class=\"ds-tabs\"><a class=\"ds-open\">§1 Overview</a><a>§2 Plotly Chart</a></nav>",
+   "css": ".ds-tabs{font-family:'MathLesson Alegreya Sans',system-ui,sans-serif;background:#22304a;padding:.75rem 0 .75rem .75rem;display:grid;gap:.5rem;width:14rem}.ds-tabs a{color:#eef1f7;background:#ffffff14;border-radius:.375rem 0 0 .375rem;padding:.75rem 1rem;margin-left:.5rem}.ds-tabs .ds-open{background:#d3d9dc;color:#141c33;font-weight:700;margin-left:0}"
+  },
+  {
+   "name": "Notes Field",
+   "kind": "input",
+   "refersTo": "field",
+   "description": "Where notes are written.",
+   "html": "<textarea class=\"ds-field\" placeholder=\"Write your notes here\"></textarea>",
+   "css": ".ds-field{font-family:'MathLesson Alegreya',Georgia,serif;background:#e9edef;color:#141c33;border:1px solid #8d9bab;border-radius:.25rem;padding:.75rem;width:100%;min-height:6rem}.ds-field:focus-visible{outline:2px solid #1148a0;outline-offset:2px}"
+  },
+  {
+   "name": "Definition",
+   "kind": "custom",
+   "description": "A named statement set into the text, without a box.",
+   "html": "<div class=\"ds-def\"><strong>Definition 1.1</strong><p>A random variable is normally distributed if…</p></div>",
+   "css": ".ds-def{font-family:'MathLesson Alegreya',Georgia,serif;color:#141c33;line-height:1.7;margin:2em 0}.ds-def strong{color:#8c2f39}.ds-def p{margin:0}"
+  },
+  {
+   "name": "Tooltip",
+   "kind": "custom",
+   "refersTo": "tooltip",
+   "description": "What a button does.",
+   "html": "<div class=\"ds-tip\" role=\"tooltip\">Switch between the dark and the light page.</div>",
+   "css": ".ds-tip{font-family:'MathLesson Alegreya Sans',system-ui,sans-serif;display:inline-block;background:#141c33;color:#d3d9dc;border-radius:.25rem;padding:.25rem .5rem;font-size:.8125rem;line-height:1.35;box-shadow:0 18px 40px #141c3340;max-width:18rem}"
+  },
+  {
+   "name": "Seal",
+   "kind": "custom",
+   "description": "Work that is whole.",
+   "html": "<svg class=\"ds-seal\" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"24\" r=\"21\"/><path d=\"M16.5 25 L22 30.5 L32 18.5\"/></svg>",
+   "css": ".ds-seal{width:4rem;height:4rem}.ds-seal circle{fill:#8c2f39}.ds-seal path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}"
+  }
+ ],
+ "narrative": {
+  "northStar": "The Open Notebook",
+  "overview": "\n**Creative North Star: \"The Open Notebook\"**\n\nThe app is a notebook lying open on its navy cover. The lesson is on one page, your notes on the other, and the sections are tabs at the edge of the page. The notes page slides over the lesson and nothing under it moves. What is read is set in a book face; what is pressed is set in its sans companion.\n\nFeedback is a teacher's pen on that page: a drawn tick, a few words, and a seal when the work is whole. Both themes are the same notebook, by day and by lamplight; neither is the main one, and without a stored choice the app follows the system.",
+  "keyCharacteristics": [
+   "A cover and a page: the sidebar is dark in both themes, the page follows the theme.",
+   "One red, used for what is open, named or earned.",
+   "Rules and tone separate things; shadow means something lies on top.",
+   "Theorems, definitions and questions are set into the text, without boxes."
+  ],
+  "rules": [
+   {
+    "name": "The Ribbon Rule",
+    "body": "Red marks what is open, what is named and what was earned. It is never a background wash or an ornament.",
+    "section": "colors"
+   },
+   {
+    "name": "The Cover Rule",
+    "body": "Inside the sidebar the usual color names are re-pointed in `tokens.css`; a rule there never needs a color of its own.",
+    "section": "colors"
+   },
+   {
+    "name": "The Two Hands Rule",
+    "body": "What is read is serif; what is pressed or filled in is sans, even inside a lesson. The notes are writing, so they are serif.",
+    "section": "typography"
+   },
+   {
+    "name": "The Still Page Rule",
+    "body": "Covering a page never rewraps it. An uncovered page may use the room; neither is ever narrower than it starts.",
+    "section": "layout"
+   },
+   {
+    "name": "The On-Top Rule",
+    "body": "A shadow means this lies over something else. Panels, blocks and buttons at rest cast none.",
+    "section": "elevation"
+   }
+  ],
+  "dos": [
+   "**Do** add a new value to `tokens.css`, in both theme blocks for a color or shadow, then use `var(--…)`.",
+   "**Do** keep every color as plain hex under the same name in both themes; charts and diagrams parse them.",
+   "**Do** keep text at WCAG AA or better in both themes.",
+   "**Do** give every button a tooltip that says what happens.",
+   "**Do** let a mark of success grow with the effort: less for one exercise, most for the whole lesson."
+  ],
+  "donts": [
+   "**Don't** make it childish or gamified: no confetti, sound, streaks or looping motion.",
+   "**Don't** add texture that hurts reading, or a grid behind the lesson.",
+   "**Don't** let it look like a generic web app: no card around every block, no small label above a panel's title.",
+   "**Don't** cram the page, cut off a formula, table or figure, or use pixelated graphics.",
+   "**Don't** shrink a page to make room for the notes."
+  ]
+ }
+}
