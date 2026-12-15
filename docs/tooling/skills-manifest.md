@@ -22,6 +22,14 @@ Security note: skills run with full agent permissions when loaded. During Phase 
 | `frontend-design` | `https://github.com/anthropics/skills.git` | `.agents/skills/frontend-design` | HEAD `b29e7cf65e5cb78a5ac33d582270551bc74a14eb`; lock hash `4eabc66183767153e404b39d1b839b1c37f2d82d86f0a0d7e880a579d8d62336` | Future visual direction after parity; design-system planning only during audit | Skills CLI reported Safe generation risk, 0 Socket alerts, Low Snyk risk. Must not override observed v4.9.22 behavior. |
 | `grill-me` | `https://github.com/mattpocock/skills.git` | `.agents/skills/grill-me` | HEAD `ed37663cc5fbef691ddfecd080dff42f7e7e350d`; lock hash `f361db4e15e6bfd562a9282b1dccda513910a50061f9e838ce017be9c69dde3f` | Challenge unresolved architecture decisions before Phase 1 implementation | Skills CLI reported Safe generation risk, 0 Socket alerts, Low Snyk risk. Use for decision review; no autonomous implementation authority. |
 
+## Claude Code skills
+
+Added 2026-12-14 by the owner's installer, for the visual redesign ([ADR-0033](../architecture/adr/adr-0033-impeccable-for-claude-code.md)). These are not in `skills-lock.json`, which covers `.agents/skills/`.
+
+| Skill | Source repository | Installed path | Revision or version | Intended use | Security/permission notes |
+| ----- | ----------------- | -------------- | ------------------- | ------------ | ------------------------- |
+| `impeccable` | `https://github.com/pbakaus/impeccable.git` | `.claude/skills/impeccable`, `.claude/agents/impeccable-*.md` | frontmatter version `4.13.14`; engine `0.1.49`; Apache 2.0 | Visual redesign: direction, build and critique | Downloads a native engine on first use, checked against `scripts/engine-checksums.txt`. The installer also wires `SessionStart`, `PostToolUse` and `Stop` hooks into the untracked `.claude/settings.local.json`. |
+
 ## Validation Commands Run
 
 | Command | Result |
