@@ -972,7 +972,7 @@ body .ML__keyboard .MLK__row > .action {
 
 /* The fraction is two boxes tall: set a little smaller so it sits inside its key. */
 body .ML__keyboard .ml-frac-key .ML__latex {
-  font-size: var(--font-size-caption);
+  font-size: var(--font-size-keycap-fraction);
 }
 
 /* On a phone held sideways the floating Menu button would lie over the field being typed in. */

@@ -66,6 +66,8 @@
   --font-size-caption-sm: var(--font-size-xs);
   --font-size-note: var(--font-size-sm);
   --font-size-caption: var(--font-size-sm);
+  /* The fraction key holds two boxes: this is the size at which they stay inside it. */
+  --font-size-keycap-fraction: 0.875rem;
   --font-size-body: clamp(var(--font-size-md), 1.15vw, var(--font-size-lg));
   /* U9: one line for a short heading at desktop widths. */
   --font-size-display: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
