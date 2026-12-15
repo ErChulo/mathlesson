@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0-rc.10] - 2026-12-15
+
+Twelfth release candidate for testing: feedback on success and encouragement after a miss. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
+
 ### Added
 
 - Feedback on success, scaled to the effort: a tick that draws itself on a section marked done and a closing word when the last one is; a verdict and a seal after a quiz that grow with the grade; encouragement after a wrong answer and after a low score. Motion stops under `prefers-reduced-motion`.
