@@ -1,0 +1,77 @@
+# Parity record: v4.9.22 and the React app
+
+Date: 2026-12-15. React: `main` after v0.4.0-rc.11. Legacy: the preserved file, checksums verified.
+
+**Requirement (user, 2026-12-15):** every feature of the original is migrated, including the ones
+earlier decisions dropped or reduced. The notebook redesign and where controls sit stay.
+
+**Parity is not claimed.** The gaps below are open, and nothing was tried on a real iPhone.
+
+## Method and limits
+
+Both apps were driven side by side in headless Chromium (desktop size). The legacy file was served
+unchanged from memory with its libraries from their CDNs, several without a fixed version. This
+was not a full run of the [manual checklist](manual-checklists/mathlesson-v4.9.22-parity.md):
+phone-size layouts, rotation and touch were not compared, and not every control was operated in
+every state.
+
+## Gaps to build
+
+| # | v4.9.22 | React app today | How found |
+| --- | --- | --- | --- |
+| G1 | The browser's own Print (Ctrl+P) prints every section, with the chosen print preset | Prints only the section on screen; the whole lesson prints from the print view | Compared |
+| G2 | Code editor (CodeMirror) with syntax highlighting and line numbers for section HTML and block code | Plain text areas | Compared |
+| G3 | Calculator "LaTeX" gives the LaTeX source | Shows typeset math and a plain expression; no LaTeX source | Compared |
+| G4 | Calculator "Substitute" with no substitutions still evaluates; "Simplify" ignores the substitutions field | "Substitute" asks for a substitution; "Simplify" applies them | Compared |
+| G5 | Statistics shows the raw result as JSON under the table | Table and plot only | Compared |
+| G6 | Escape, or a click outside, closes the editor | The editor is a page; Escape does nothing | Source |
+| G7 | Downloads are named `Title.v4.9.22.html` (student) and `title.reveal.html` (deck) | `Title_student.html` and `Title_slides.html` | Compared |
+| G8 | The Stress Test Runner page has "My Notes" | No notes there | Compared |
+| G9 | "My Notes" opens and closes | Always open | Inventory |
+| G10 | All quiz questions on one deck slide | One slide per question | Inventory |
+| G11 | "Scan Active Lesson" in the three planners | Plans are built without a button | Compared |
+| G12 | "Rebuild Section HTML" in the structured builder | A block record applies at once | Inventory |
+| G13 | Rotate-your-phone hint with "Dismiss" | Dropped | Inventory |
+| G14 | Saved progress, notes, quiz answers and imported lessons (`ml_*` keys) | Not read (ADR-0018) | Inventory |
+| G15 | Narration from another website | Not loaded | Inventory |
+| G16 | 3D surface zoom, hover values, contours, numbered axes | Not there (ADR-0022) | Inventory |
+| G17 | Lesson JavaScript (tables, charts, boards) | A supported subset only (ADR-0010, ADR-0031, ADR-0032) | Inventory |
+
+"Compared" was seen in both running apps. "Source" was read in the legacy source and checked against
+the React source. "Inventory" comes from the [control inventory](../migration/control-inventory.md)
+and was not re-run.
+
+## Same
+
+| What | Compared |
+| --- | --- |
+| The four built-in lessons | Both list them |
+| Quiz submitted empty | Score, verdict, per-question badges and feedback text |
+| Statistics | Every value of the descriptive, distribution, regression and life-table results on the default data (one exception below); seeded normal, exponential and Poisson simulations |
+| Calculator operations | The same nine are offered |
+| Answer checking | Earlier, ADR-0019 |
+
+## Differences that are not gaps
+
+These are places where v4.9.22 is wrong. They are not reproduced.
+
+- A gamma simulation in v4.9.22 ignores its seed, so it cannot repeat; React's does.
+- A binomial simulation in v4.9.22 draws only as many samples as the number of trials (10).
+- `solve (x^2-1)/(x-1)` gives 1 and -1 in v4.9.22; 1 is not a solution.
+- The editor's "reset window" and "maximize" buttons are hidden by the legacy file's own style sheet.
+
+To confirm when G5 is built: the binomial distribution's "variance" (2.5) was not found in the
+React table.
+
+## Needs a person
+
+A real iPhone, portrait and landscape: the math keyboard (ML-001 to ML-009), the drawer (MOB-001 to
+MOB-003), geometry boards, the notes page and the mastery page; and the single offline file opened on
+a phone or school computer.
+
+## Not checked
+
+Phone-size comparison, import of duplicate or broken files, video and audio playback, the contents of
+the exported student copy and deck beyond their controls and file names, and board behavior under
+dragging. Where automated tests cover these, see the older
+[record](parity-results-v0.3.0-rc.1.md); tests are not a comparison with v4.9.22.
