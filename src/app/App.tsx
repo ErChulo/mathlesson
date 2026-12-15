@@ -29,6 +29,7 @@ const QUIZ_ID = 'quiz';
 // The quiz and its grading load when first opened (gate G6).
 const AdvancedPanelCard = lazy(() => import('../components/lesson/AdvancedPanelCard'));
 const TableOfContents = lazy(() => import('../components/lesson/TableOfContents'));
+const ViewMenu = lazy(() => import('./ViewMenu'));
 const SectionNotes = lazy(() => import('../components/lesson/SectionNotes'));
 const StudentControls = lazy(() => import('../components/lesson/StudentControls'));
 const QuizPanel = lazy(() => import('../components/quiz/QuizPanel'));
@@ -41,11 +42,6 @@ function isPanelId(lesson: Lesson, value: unknown): value is string {
   return value === TOC_ID || value === QUIZ_ID || lesson.sections.some((s) => s.id === value) || advancedPanels.some((panel) => panel.id === value);
 }
 
-const sidebarModes: Array<{ mode: SidebarMode; label: string }> = [
-  { mode: 'expanded', label: 'Expanded' },
-  { mode: 'collapsed', label: 'Collapsed' },
-  { mode: 'hidden', label: 'Hidden' },
-];
 const lightSchemeQuery = '(prefers-color-scheme: light)';
 const focusableSelector = 'button:not([disabled]), select:not([disabled]), input:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
 
@@ -281,19 +277,6 @@ export function App() {
                 </option>
               ))}
             </select>
-            <Suspense fallback={null}>
-              <LessonFiles
-                lessonKey={lessonKey}
-                lesson={lesson}
-                imported={imported}
-                onChange={(next, show) => {
-                  setImported(next);
-                  // Not selectLesson: it does not know the new lesson until the next render, and it closes
-                  // the phone menu, which holds the import result.
-                  setLessonKey(show ?? firstLessonKey);
-                }}
-              />
-            </Suspense>
           </>
         )}
 
@@ -344,6 +327,23 @@ export function App() {
             ) : null}
           </>
         )}
+        {student ? null : (
+          <div className="sidebar-files">
+            <Suspense fallback={null}>
+              <LessonFiles
+                lessonKey={lessonKey}
+                lesson={lesson}
+                imported={imported}
+                onChange={(next, show) => {
+                  setImported(next);
+                  // Not selectLesson: it does not know the new lesson until the next render, and it closes
+                  // the phone menu, which holds the import result.
+                  setLessonKey(show ?? firstLessonKey);
+                }}
+              />
+            </Suspense>
+          </div>
+        )}
       </aside>
 
       {mobileSidebarOpen ? (
@@ -357,7 +357,6 @@ export function App() {
 
       <header className="topbar" inert={drawerOpen}>
         <div>
-          <p className="eyebrow">Lesson</p>
           <div className="breadcrumb">
             <span>{lesson.title}</span>
             <span>/</span>
@@ -386,16 +385,9 @@ export function App() {
           >
             Dark theme
           </button>
-          <div className="segmented layout-control" role="group" aria-label="Sidebar">
-            {sidebarModes.map(({ mode, label }) => (
-              <button key={mode} type="button" className="toggle" aria-pressed={layout.sidebar === mode} onClick={() => setSidebarMode(mode)}>
-                {label}
-              </button>
-            ))}
-          </div>
-          <button type="button" className="toggle layout-control" aria-pressed={layout.wide} onClick={toggleWideContent}>
-            Wide content
-          </button>
+          <Suspense fallback={null}>
+            <ViewMenu layout={layout} onSidebar={setSidebarMode} onWide={toggleWideContent} />
+          </Suspense>
         </div>
       </header>
 

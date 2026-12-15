@@ -60,6 +60,55 @@ describe('U6: the default theme follows prefers-color-scheme', () => {
   });
 });
 
+const openView = async () => fireEvent.click(await screen.findByRole('button', { name: 'View' }, { timeout: 20_000 }));
+
+describe('the View menu holds the layout controls', () => {
+  beforeEach(() => {
+    installMatchMedia({ [lightQuery]: false });
+  });
+
+  const viewButton = () => screen.getByRole('button', { name: 'View' });
+  const wide = () => screen.queryByRole('button', { name: 'Wide content' });
+
+  it('is closed at first and opens and closes from its button', async () => {
+    render(<App />);
+    await screen.findByRole('button', { name: 'View' }, { timeout: 20_000 });
+    expect(viewButton()).toHaveAttribute('aria-expanded', 'false');
+    expect(wide()).toBeNull();
+
+    fireEvent.click(viewButton());
+    expect(viewButton()).toHaveAttribute('aria-expanded', 'true');
+    expect(wide()).toBeInTheDocument();
+
+    fireEvent.click(viewButton());
+    expect(wide()).toBeNull();
+  });
+
+  it('closes on Escape and returns focus to its button', async () => {
+    render(<App />);
+    await openView();
+    wide()!.focus();
+    fireEvent.keyDown(wide()!, { key: 'Escape' });
+    expect(wide()).toBeNull();
+    expect(viewButton()).toHaveFocus();
+  });
+
+  it('closes on a press outside it, and when focus leaves it, but not for a choice inside', async () => {
+    render(<App />);
+    await openView();
+    fireEvent.pointerDown(wide()!);
+    fireEvent.click(wide()!);
+    expect(wide()).toBeInTheDocument();
+
+    fireEvent.pointerDown(document.body);
+    expect(wide()).toBeNull();
+
+    fireEvent.click(viewButton());
+    fireEvent.blur(wide()!, { relatedTarget: screen.getByRole('button', { name: 'Dark theme' }) });
+    expect(wide()).toBeNull();
+  });
+});
+
 describe('U7: shell controls are toggles with aria-pressed and stable names', () => {
   beforeEach(() => {
     installMatchMedia({ [lightQuery]: false });
@@ -76,8 +125,9 @@ describe('U7: shell controls are toggles with aria-pressed and stable names', ()
     expect(html.dataset.theme).toBe('light');
   });
 
-  it('the wide content toggle keeps its name and flips aria-pressed', () => {
+  it('the wide content toggle keeps its name and flips aria-pressed', async () => {
     render(<App />);
+    await openView();
     const toggle = screen.getByRole('button', { name: 'Wide content' });
     expect(toggle).toHaveAttribute('aria-pressed', 'false');
 
@@ -86,8 +136,9 @@ describe('U7: shell controls are toggles with aria-pressed and stable names', ()
     expect(toggle).toHaveAccessibleName('Wide content');
   });
 
-  it('the sidebar mode is a labelled group of 3 toggles with exactly one pressed', () => {
+  it('the sidebar mode is a labelled group of 3 toggles with exactly one pressed', async () => {
     const { container } = render(<App />);
+    await openView();
     const group = screen.getByRole('group', { name: 'Sidebar' });
     const buttons = within(group).getAllByRole('button');
     expect(buttons.map((button) => button.textContent)).toEqual(['Expanded', 'Collapsed', 'Hidden']);

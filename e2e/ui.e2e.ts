@@ -30,6 +30,7 @@ for (const target of targetIds) {
       await expect(theme).toHaveAttribute('aria-pressed', 'false');
 
       test.skip(isMobile(testInfo), 'Layout controls are hidden on mobile (U4).');
+      await page.getByRole('button', { name: 'View', exact: true }).click();
       const wide = page.getByRole('button', { name: 'Wide content' });
       await expect(wide).toHaveAttribute('aria-pressed', 'false');
       await wide.click();

@@ -26,6 +26,7 @@ describe('E1: React storage keys', () => {
     fireEvent.change(await screen.findByLabelText('My notes', {}, { timeout: 20_000 }), { target: { value: 'n' } });
     click('Mark as done');
     click('Dark theme');
+    fireEvent.click(await screen.findByRole('button', { name: 'View' }, { timeout: 20_000 }));
     click('Collapsed');
     click('Advanced panels');
     fireEvent.change(screen.getByLabelText('Lesson'), { target: { value: 'bayes' } });
