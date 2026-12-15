@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Feedback on success, scaled to the effort: a tick that draws itself on a section marked done and a closing word when the last one is; a verdict and a seal after a quiz that grow with the grade; encouragement after a wrong answer and after a low score. Motion stops under `prefers-reduced-motion`.
+
 ## [0.4.0-rc.9] - 2026-12-14
 
 Eleventh release candidate for testing: the interface is redesigned as an open notebook (ADR-0034). Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged, and the new notes page has not been tried on a real phone. A single-file download is attached to the GitHub release.

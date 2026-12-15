@@ -45,6 +45,39 @@ describe('quiz', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: /^Quiz/ })).toHaveAccessibleName(/100%/));
   });
 
+  it('marks a perfect quiz with a seal and words, once, and shows it still on return without the flourish', async () => {
+    const { unmount } = render(<App />);
+    await openQuiz();
+    await answerAll();
+    click('Submit quiz');
+
+    const verdict = screen.getByRole('status', { name: 'Quiz score' });
+    expect(within(verdict).getByText('Full marks.')).toBeInTheDocument();
+    expect(within(verdict).getByTestId('seal')).toHaveAttribute('data-tier', 'full');
+    expect(verdict).toHaveClass('fresh');
+    unmount();
+
+    render(<App />);
+    const again = await screen.findByRole('status', { name: 'Quiz score' });
+    expect(within(again).getByText('Full marks.')).toBeInTheDocument();
+    expect(again).not.toHaveClass('fresh');
+  });
+
+  it('answers a low score with encouragement and no seal', async () => {
+    render(<App />);
+    await openQuiz();
+    fireEvent.click(radio(1, 'D3.js'));
+    fireEvent.click(radio(2, 'False'));
+    fireEvent.click(radio(3, 'True'));
+    fireEvent.input(await within(question(4)).findByLabelText('Your answer'), { target: { value: '7' } });
+    click('Submit quiz');
+
+    const verdict = screen.getByRole('status', { name: 'Quiz score' });
+    expect(within(verdict).getByText('Keep going.')).toBeInTheDocument();
+    expect(within(verdict).queryByTestId('seal')).not.toBeInTheDocument();
+    expect(verdict).toHaveTextContent('0%');
+  });
+
   it('shows what was expected and the hint after a wrong math answer', async () => {
     render(<App />);
     await openQuiz();

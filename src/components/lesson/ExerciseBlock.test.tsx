@@ -39,6 +39,19 @@ describe('inline exercise (legacy exercise widget)', () => {
     expect(screen.getByText('Factor first.')).toBeInTheDocument();
   });
 
+  it('encourages after a wrong answer, differently each time, and not after a right one', async () => {
+    const { answer } = await setup();
+    answer('x');
+    const first = screen.getByTestId('encouragement').textContent;
+    expect(first).toBeTruthy();
+    answer('x+2');
+    const second = screen.getByTestId('encouragement').textContent;
+    expect(second).not.toBe(first);
+
+    answer('1+x');
+    expect(screen.queryByTestId('encouragement')).not.toBeInTheDocument();
+  });
+
   it('accepts an equivalent answer and locks', async () => {
     const { field, answer } = await setup();
     answer('1+x');

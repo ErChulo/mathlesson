@@ -60,3 +60,26 @@ describe('calculator keyboard', () => {
     expect(await screen.findByText('Done.')).toBeInTheDocument();
   });
 });
+
+describe('finishing the lesson', () => {
+  it('says so when the last section is marked done, and only on the section that finished it', async () => {
+    storage.setItem(storageKeys.done('demo'), JSON.stringify(['demo-chart', 'demo-table', 'demo-media', 'demo-diagrams']));
+    render(<App />);
+    await ready();
+    expect(screen.queryByTestId('lesson-complete')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Mark as done' }));
+    expect(screen.getByTestId('lesson-complete')).toHaveTextContent('All 5 sections done. Well read.');
+    expect(screen.getByRole('button', { name: 'Done' })).toHaveAttribute('aria-pressed', 'true');
+
+    fireEvent.click(screen.getByRole('button', { name: /^§2/ }));
+    expect(screen.queryByTestId('lesson-complete')).not.toBeInTheDocument();
+  });
+
+  it('stays quiet for a section that is not the last', async () => {
+    render(<App />);
+    await ready();
+    fireEvent.click(screen.getByRole('button', { name: 'Mark as done' }));
+    expect(screen.queryByTestId('lesson-complete')).not.toBeInTheDocument();
+  });
+});

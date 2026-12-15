@@ -1165,7 +1165,174 @@ select:focus-visible {
 }
 
 .quiz-score strong {
-  font-size: var(--font-size-display);
+  font-size: var(--font-size-score);
+}
+
+/* Words and a seal under the score: bigger and warmer the higher the grade (verdict.ts). */
+.quiz-verdict {
+  align-items: center;
+  display: flex;
+  flex: 1 0 100%;
+  gap: var(--space-inset);
+  order: 1;
+  margin: var(--space-stack-md) 0;
+}
+
+.quiz-score > button {
+  order: 2;
+}
+
+.panel-card .quiz-verdict p {
+  color: var(--color-text);
+  margin: 0;
+}
+
+.panel-card .quiz-verdict .quiz-headline {
+  color: var(--color-accent);
+  font-size: var(--font-size-verdict);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-display);
+}
+
+:is(.full, .excellent) .quiz-verdict .quiz-headline {
+  font-size: var(--font-size-verdict-grand);
+}
+
+.seal {
+  flex: none;
+  height: var(--layout-seal-md);
+  overflow: visible;
+  width: var(--layout-seal-md);
+}
+
+.seal[data-tier='good'] {
+  height: var(--layout-seal-sm);
+  width: var(--layout-seal-sm);
+}
+
+.seal[data-tier='full'] {
+  height: var(--layout-seal-lg);
+  width: var(--layout-seal-lg);
+}
+
+.seal-edge {
+  fill: var(--color-accent);
+}
+
+.seal-ring,
+.seal-ripple {
+  fill: none;
+  stroke: var(--color-on-accent);
+  stroke-width: 0.8;
+}
+
+.seal-ripple {
+  opacity: 0;
+  stroke: var(--color-accent);
+}
+
+.seal-tick {
+  fill: none;
+  stroke: var(--color-on-accent);
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.exercise-encouragement {
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin: 0;
+}
+
+.lesson-complete {
+  color: var(--color-accent);
+  font-size: var(--font-size-lesson);
+  font-style: italic;
+  margin: 0;
+}
+
+/* A tick drawn in ink: on a section marked done, and beside the word that the lesson is. */
+.section-footer .toggle[aria-pressed='true']::before,
+.lesson-complete::before {
+  border: solid currentcolor;
+  border-width: 0 var(--stroke-tick) var(--stroke-tick) 0;
+  content: '';
+  display: inline-block;
+  height: var(--size-tick-h);
+  margin-right: var(--space-inline-sm);
+  transform: rotate(45deg);
+  width: var(--size-tick-w);
+}
+
+.quiz-score strong {
+  transition: --score-pct var(--motion-duration-celebrate) var(--motion-easing-out);
+}
+
+.exercise-result.correct,
+.exercise-encouragement,
+.lesson-complete,
+.fresh .quiz-verdict {
+  animation: ink-rise var(--motion-duration-celebrate) var(--motion-easing-out) both;
+}
+
+.section-footer .toggle[aria-pressed='true']::before,
+.lesson-complete::before {
+  animation: tick-grow var(--motion-duration-tick) var(--motion-easing-out) both;
+}
+
+.fresh .seal {
+  animation: seal-in var(--motion-duration-celebrate) var(--motion-easing-out) both;
+}
+
+.fresh .seal-tick {
+  animation: tick-draw var(--motion-duration-tick) var(--motion-easing-out) var(--motion-delay-tick) both;
+}
+
+.fresh .seal-ripple {
+  animation: seal-ripple var(--motion-duration-ripple) var(--motion-easing-out) var(--motion-delay-tick) both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes ink-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise));
+  }
+}
+
+@keyframes tick-grow {
+  from {
+    height: 0;
+    width: 0;
+  }
+}
+
+@keyframes tick-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes seal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-10deg);
+  }
+}
+
+@keyframes seal-ripple {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
 }
 
 .quiz-actions {

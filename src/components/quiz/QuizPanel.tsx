@@ -1,8 +1,10 @@
-import { useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { questionOptions, stemHtml } from '../../quiz/questionText';
 import type { Lesson, QuizQuestion } from '../../lessons/types';
 import { gradeQuiz, type Answer, type ItemResult, type ItemStatus } from '../../quiz/gradeQuiz';
 import type { QuizState } from '../../quiz/quizState';
+import { quizVerdict } from '../../quiz/verdict';
+import { Seal } from '../delight/Seal';
 import { AnswerField } from '../lesson/AnswerField';
 import { LessonContent } from '../lesson/LessonContent';
 import { MathText } from './MathText';
@@ -30,32 +32,57 @@ export default function QuizPanel({ lessonId, lesson, state, onChange, theme, la
   const [attempt, setAttempt] = useState(0);
   // While the answers are reviewed the score stays in view as a bar, as in v4.9.22.
   const [reviewing, setReviewing] = useState(false);
+  // The flourish is for the moment of submitting, not for coming back to a saved result.
+  const [fresh, setFresh] = useState(false);
   const result = state.submitted ? gradeQuiz(lesson.quiz, state.answers) : null;
+  const verdict = result ? quizVerdict(result) : null;
+  // The ring fills from empty once, after the first paint, so that the fill can be seen.
+  const [filled, setFilled] = useState(false);
+  useEffect(() => {
+    if (!fresh) return undefined;
+    const frame = requestAnimationFrame(() => setFilled(true));
+    return () => cancelAnimationFrame(frame);
+  }, [fresh]);
+  const shown = fresh && !filled ? 0 : (result?.pct ?? 0);
   const scoreRef = useRef<HTMLDivElement | null>(null);
   const questionsRef = useRef<HTMLDivElement | null>(null);
 
   const answer = (index: number, value: Answer) =>
     onChange((current) => (current.submitted ? current : { ...current, answers: { ...current.answers, [index]: value } }));
 
-  const submit = () => onChange((current) => ({ ...current, submitted: true }));
+  const submit = () => {
+    setFresh(true);
+    setFilled(false);
+    onChange((current) => ({ ...current, submitted: true }));
+  };
 
   const reset = () => {
     onChange(() => ({ answers: {}, submitted: false }));
     setAttempt((current) => current + 1);
     setReviewing(false);
+    setFresh(false);
   };
 
   return (
     <>
       <h1>{lesson.title} quiz</h1>
       {result ? (
-        <div ref={scoreRef} role="status" aria-label="Quiz score" className={reviewing ? 'quiz-score compact' : 'quiz-score'}>
-          <strong style={{ '--score-pct': `${result.pct}%` } as CSSProperties}>{result.pct}%</strong>
+        <div ref={scoreRef} role="status" aria-label="Quiz score" className={`quiz-score${reviewing ? ' compact' : ''}${fresh ? ' fresh' : ''}${verdict ? ` ${verdict.tier}` : ''}`}>
+          <strong style={{ '--score-pct': `${shown}%` } as CSSProperties}>{result.pct}%</strong>
           <span>
             {reviewing
               ? `Saved score · ${result.correct} / ${result.gradeable} graded`
               : `${result.correct}/${result.gradeable} auto-graded · ${result.grade}`}
           </span>
+          {verdict && !reviewing ? (
+            <div className="quiz-verdict">
+              {verdict.seal ? <Seal tier={verdict.tier as 'full' | 'excellent' | 'good'} /> : null}
+              <div>
+                <p className="quiz-headline">{verdict.headline}</p>
+                <p>{verdict.line}</p>
+              </div>
+            </div>
+          ) : null}
           {reviewing ? null : (
             <button
               type="button"
