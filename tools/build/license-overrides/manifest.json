@@ -37,5 +37,53 @@
         }
       ]
     }
-  }
+  },
+  "bundledFonts": [
+    {
+      "name": "Alegreya",
+      "version": "@fontsource-variable/alegreya@5.3.1",
+      "license": "OFL-1.1",
+      "fontFiles": [
+        {
+          "file": "src/styles/fonts/alegreya-latin-wght-italic.woff2",
+          "sha256": "1846c307495f922d3fc00ce3c32aaaba8eefc7c348425a8244a7ffc63ddc0993"
+        },
+        {
+          "file": "src/styles/fonts/alegreya-latin-wght-normal.woff2",
+          "sha256": "2431eca3ed8ed66e713cf7093d170d77a083a793a5f19a615506d63770abd973"
+        }
+      ],
+      "files": [
+        {
+          "file": "fonts/alegreya-license.txt",
+          "sha256": "a616403914fd16d254244f482b348af457a54f7e79a7919daec24129c1bd3571",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/@fontsource-variable/alegreya/-/alegreya-5.3.1.tgz"
+        }
+      ]
+    },
+    {
+      "name": "Alegreya Sans",
+      "version": "@fontsource/alegreya-sans@5.3.1",
+      "license": "OFL-1.1",
+      "fontFiles": [
+        {
+          "file": "src/styles/fonts/alegreya-sans-latin-400-normal.woff2",
+          "sha256": "b2a5a35a2563a2f9bf9fb91939fc6ea6c115e9811cda5c4a37d02f623c7c4dbe"
+        },
+        {
+          "file": "src/styles/fonts/alegreya-sans-latin-700-normal.woff2",
+          "sha256": "5acd19a588614d23e52b741a21dd8555178ab4932c3195c6d8fb4b296f84acae"
+        }
+      ],
+      "files": [
+        {
+          "file": "fonts/alegreya-sans-license.txt",
+          "sha256": "88e1533e966154efb4a5279bbbc919d94e85d2a0d864849ecd6e1506b74a38c2",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/@fontsource/alegreya-sans/-/alegreya-sans-5.3.1.tgz"
+        }
+      ]
+    }
+  ]
 }

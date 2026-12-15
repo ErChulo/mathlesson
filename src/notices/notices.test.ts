@@ -217,3 +217,19 @@ describe('vendored Plotly manifest', () => {
     expect(() => collectNotices({ ...fixture, overridesDir })).toThrow(/plotly-vendored.*2\.32\.0/);
   });
 });
+
+describe('fonts kept in the repository', () => {
+  const fonts = () => readJson(join(overridesDir, 'manifest.json')).bundledFonts as Array<{ name: string; fontFiles: Array<{ file: string; sha256: string }> }>;
+
+  it('lists every font file, at its recorded sha256', () => {
+    const listed = fonts().flatMap((font) => font.fontFiles);
+    expect(listed.map((font) => font.file).sort()).toEqual(readdirSync('src/styles/fonts').map((name) => `src/styles/fonts/${name}`).sort());
+    for (const font of listed) expect(createHash('sha256').update(readFileSync(font.file)).digest('hex'), font.file).toBe(font.sha256);
+  });
+
+  it('carries the OFL notice of each family, whatever packages are bundled', () => {
+    const text = renderNotices(collectNotices({ root: process.cwd(), packageDirs: [], overridesDir }));
+    for (const name of ['Alegreya', 'Alegreya Sans']) expect(text).toContain(`FONTS: ${name} (from @fontsource`);
+    expect(text).toContain('SIL OPEN FONT LICENSE Version 1.1');
+  });
+});

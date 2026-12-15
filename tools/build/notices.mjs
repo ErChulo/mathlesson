@@ -146,6 +146,13 @@ export function collectNotices({ root, packageDirs, overridesDir }) {
   const overrides = readJson(join(overridesDir, 'manifest.json'));
   const byKey = new Map();
   const add = (notice) => byKey.set(noticeHeading(notice), notice);
+  const addFont = ({ name, license, files }, from) => {
+    if (!licenseAllowed(license, { font: true })) throw new Error(`Notices: ${name} license is not on the allowlist.`);
+    add(recordedNotice({ kind: 'font', name, version: from, license }, overridesDir, files));
+  };
+
+  // Font files kept in src/styles/fonts are in every build, so no chunk names them.
+  for (const font of overrides.bundledFonts) addFont(font, font.version);
 
   for (const packageDir of packageDirs) {
     const notice = packageNotice(join(root, packageDir), overrides, overridesDir);
@@ -154,8 +161,7 @@ export function collectNotices({ root, packageDirs, overridesDir }) {
     if (FONT_HOSTS.includes(notice.name)) {
       const fonts = overrides.fonts[key];
       if (!fonts) throw new Error(`Notices: no font license override for ${key}.`);
-      if (!licenseAllowed(fonts.license, { font: true })) throw new Error(`Notices: ${fonts.name} license is not on the allowlist.`);
-      add(recordedNotice({ kind: 'font', name: fonts.name, version: key, license: fonts.license }, overridesDir, fonts.files));
+      addFont(fonts, key);
     }
     if (notice.name === PLOTLY_HOST) vendoredNotices(overridesDir, key).forEach(add);
   }

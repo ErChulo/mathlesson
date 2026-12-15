@@ -4,6 +4,16 @@
   font-family: var(--font-family-sans);
 }
 
+/* Lesson and quiz text is set like a book; controls keep the sans. */
+.content,
+.content textarea {
+  font-family: var(--font-family-serif);
+}
+
+.content :is(button, select, input, th, summary, .field-label) {
+  font-family: var(--font-family-sans);
+}
+
 * {
   box-sizing: border-box;
 }
