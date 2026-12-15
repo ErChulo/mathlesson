@@ -46,7 +46,8 @@ function PassPage({ lessonKey, lesson, progress, state }: MasteryProps & { state
 
   const { hasQuiz, pct, quizPassed, sectionsDone, sectionsTotal, sectionsLeft, passed } = state;
   return (
-    <>
+    // One box round it all: on two pages, each child of the content area is laid out as a page.
+    <div className="pass-strip">
       {seen || passed ? null : (
         <div className="pass-notice">
           <p>
@@ -85,7 +86,7 @@ function PassPage({ lessonKey, lesson, progress, state }: MasteryProps & { state
           onClose={() => setShown(null)}
         />
       ) : null}
-    </>
+    </div>
   );
 }
 

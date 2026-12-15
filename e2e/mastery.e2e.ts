@@ -53,5 +53,18 @@ for (const target of targetIds) {
     await page.reload();
     await expect(page.getByRole('button', { name: 'View your result' })).toBeVisible();
     await expect(mastery).toHaveCount(0);
+
+    // Passing from a section, where the page and the notes lie side by side: it is still centred.
+    await openNavigation(page);
+    await page.getByRole('button', { name: /^Second part/ }).click();
+    await page.getByRole('button', { name: 'Done', exact: true }).click();
+    await page.getByRole('button', { name: 'Mark as done' }).click();
+    await expect(mastery).toBeVisible();
+    await expect
+      .poll(async () => {
+        const box = (await mastery.boundingBox())!;
+        return Math.abs(box.x + box.width / 2 - page.viewportSize()!.width / 2);
+      })
+      .toBeLessThan(20);
   });
 }

@@ -1959,7 +1959,6 @@ body:has(> .ux-root) main {
   margin: var(--space-inset) auto;
   max-width: var(--layout-text-measure);
   padding: var(--space-stack-sm) var(--space-inset);
-  width: calc(100% - 2 * var(--space-inset));
 }
 
 .pass-notice p,
