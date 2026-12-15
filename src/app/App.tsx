@@ -108,6 +108,7 @@ export function App() {
     activeAdvancedPanel || showToc || showQuiz ? undefined : (lesson.sections.find((section) => section.id === activePanelId) ?? lesson.sections[0]);
   const activeLabel = activeSection?.label ?? activeAdvancedPanel?.label ?? (showQuiz ? 'Quiz' : 'Table of contents');
   const activeSectionId = activeSection?.id;
+  const [finished, setFinished] = useState<string | null>(null);
   const doneCount = lesson.sections.filter((section) => done.includes(section.id)).length;
   const advancedOpen = advancedOpenRaw === '1';
 
@@ -216,6 +217,7 @@ export function App() {
   }
 
   function toggleDone(sectionId: string) {
+    setFinished(!done.includes(sectionId) && lesson.sections.every((section) => section.id === sectionId || done.includes(section.id)) ? sectionId : null);
     setDone((current) => (current.includes(sectionId) ? current.filter((id) => id !== sectionId) : [...current, sectionId]));
   }
 
@@ -415,6 +417,11 @@ export function App() {
                 <button type="button" className="toggle" aria-pressed={done.includes(activeSection.id)} onClick={() => toggleDone(activeSection.id)}>
                   {done.includes(activeSection.id) ? 'Done' : 'Mark as done'}
                 </button>
+                {finished === activeSection.id && done.includes(finished) ? (
+                  <p role="status" data-testid="lesson-complete" className="lesson-complete">
+                    All {lesson.sections.length} sections done. Well read.
+                  </p>
+                ) : null}
                 <Suspense fallback={null}>
                   <SectionNotes
                     text={notes[activeSection.id] ?? ''}

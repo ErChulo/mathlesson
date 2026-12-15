@@ -142,6 +142,12 @@
   --motion-duration-base: 180ms;
   --motion-duration-instant: 0s;
   --motion-easing-standard: ease;
+  /* Marks of success: a tick draws in 320ms, a seal and a ring settle in 900ms. */
+  --motion-duration-tick: 320ms;
+  --motion-duration-celebrate: 900ms;
+  --motion-duration-ripple: 1400ms;
+  --motion-delay-tick: 280ms;
+  --motion-easing-out: cubic-bezier(0.16, 1, 0.3, 1);
   --motion-iterations-reduced: 1;
 
   /* Stacking */
@@ -152,6 +158,16 @@
   --layout-ring: 4rem;
   --layout-pill-room: 4rem;
   --layout-score-ring: 5.5rem;
+  --layout-seal-sm: 3rem;
+  --layout-seal-md: 4rem;
+  --layout-seal-lg: 5.25rem;
+  --font-size-score: 1.5rem;
+  --font-size-verdict: 1.6rem;
+  --font-size-verdict-grand: 2.1rem;
+  --size-tick-w: 0.3em;
+  --size-tick-h: 0.62em;
+  --stroke-tick: 2px;
+  --rise: 0.5em;
   --score-pct: 0%;
   --z-overlay: 100;
   --z-backdrop: 15;
@@ -176,10 +192,21 @@
   --focus-ring-offset: 2px;
 }
 
+/* The score ring fills when it is first shown (the quiz result sets it from 0). */
+@property --score-pct {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+
 /* prefers-reduced-motion: every duration token becomes 0. */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-duration-base: 0s;
+    --motion-duration-tick: 0s;
+    --motion-duration-celebrate: 0s;
+    --motion-duration-ripple: 0s;
+    --motion-delay-tick: 0s;
   }
 }
 

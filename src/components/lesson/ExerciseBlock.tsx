@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { QuizQuestion } from '../../lessons/types';
+import { encouragement } from '../../quiz/encouragement';
 import { gradeExercise } from '../../quiz/grade';
 import type { mathliveAdapter, MathLiveInstance, MathLiveSource } from '../../renderers/mathlive/mathliveAdapter';
 import { AnswerField } from './AnswerField';
@@ -73,6 +74,11 @@ export function ExerciseBlock({ exercise, sourceId, lessonId, sectionId, adapter
       <p role="status" className={`exercise-result ${result ?? ''}`}>
         {result ? message[result] : ''}
       </p>
+      {result === 'wrong' ? (
+        <p data-testid="encouragement" className="exercise-encouragement">
+          {encouragement(attempts)}
+        </p>
+      ) : null}
       {showHint ? (
         <p ref={hintRef} className="exercise-hint">
           {hint}

@@ -88,6 +88,16 @@ The app is a navy cover (`--color-cover`) with the page set into it. The sidebar
 
 Panels have a title and no label above it: the header already names the screen. Quiz questions are set like the lesson's theorems, with an accent heading and no box. The contents page is a ruled list.
 
+## Marks of success
+
+Feedback is set like a teacher's pen: a tick drawn in ribbon-red ink, a few words, and a seal when the work is whole. It grows with the effort and the grade, and nothing moves for long or loops.
+
+- **A correct inline answer:** the line rises in. A wrong one adds a line of encouragement (`src/quiz/encouragement.ts`), different for the first three tries.
+- **A section marked done:** a tick draws itself in the button. The section that finishes the lesson also says "All N sections done. Well read."
+- **A quiz result** (`src/quiz/verdict.ts`): the ring fills, with a headline and a line under it. 90% and up and 100% get a seal (`src/components/delight/Seal.tsx`), larger at each step; 100% also gets one ripple. Below 70% there is no seal, only encouragement and a pointer to review and retake.
+
+The flourish plays only when the result is first shown, not on returning to a saved one. Durations are tokens and become 0 under `prefers-reduced-motion`; the words and the seal are still there. No sound, no confetti.
+
 ## Theme
 
 - The theme is `data-theme` on `<html>`, set in a layout effect in `App.tsx`.
