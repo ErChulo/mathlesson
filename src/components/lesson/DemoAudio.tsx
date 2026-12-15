@@ -67,7 +67,7 @@ export default function DemoAudio() {
 
   return (
     <div className="demo-audio">
-      <button type="button" onClick={play}>
+      <button data-tip="audio-play" type="button" onClick={play}>
         Play
       </button>
       <div className="demo-audio-progress">
@@ -76,7 +76,7 @@ export default function DemoAudio() {
           {(elapsed ?? 0).toFixed(1)} / {DURATION.toFixed(1)} s
         </span>
       </div>
-      <button type="button" onClick={stop}>
+      <button data-tip="audio-stop" type="button" onClick={stop}>
         Stop
       </button>
       {failed ? <p className="renderer-diagnostic">This browser cannot play the sound.</p> : null}

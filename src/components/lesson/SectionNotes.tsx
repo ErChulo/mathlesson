@@ -150,12 +150,13 @@ export default function SectionNotes({ text, onChange, position, onPosition }: P
   return (
     <div ref={root} className="notes-overlay">
       {two && edge < STRIP + 1.5 ? (
-        <button type="button" className="sheet-tab lesson-tab" onClick={() => keep(undefined)}>
+        <button data-tip="show-lesson" type="button" className="sheet-tab lesson-tab" onClick={() => keep(undefined)}>
           <span>Show lesson</span>
         </button>
       ) : null}
       <div
         className="sheet-edge"
+        data-tip="sheet-edge"
         role="separator"
         tabIndex={0}
         aria-orientation={two ? 'vertical' : 'horizontal'}
@@ -175,7 +176,7 @@ export default function SectionNotes({ text, onChange, position, onPosition }: P
         </span>
       </div>
       {two && edge > width - STRIP - 1.5 ? (
-        <button type="button" className="sheet-tab notes-tab" onClick={() => keep(undefined)}>
+        <button data-tip="show-notes" type="button" className="sheet-tab notes-tab" onClick={() => keep(undefined)}>
           <span>Show notes</span>
         </button>
       ) : null}
@@ -193,6 +194,7 @@ export default function SectionNotes({ text, onChange, position, onPosition }: P
           <div className="notes-meta">
             <span>{text.length ? `${text.length} chars` : 'Start typing to save automatically'}</span>
             <button
+              data-tip="clear-notes"
               type="button"
               aria-label="Clear notes"
               onClick={() => {

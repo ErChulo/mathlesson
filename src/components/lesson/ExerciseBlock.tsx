@@ -67,7 +67,7 @@ export function ExerciseBlock({ exercise, sourceId, lessonId, sectionId, adapter
             setReady(Boolean(instance));
           }}
         />
-        <button type="button" onClick={check} disabled={!ready || result === 'correct'}>
+        <button data-tip="check" type="button" onClick={check} disabled={!ready || result === 'correct'}>
           Check
         </button>
       </div>

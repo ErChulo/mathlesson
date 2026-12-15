@@ -36,6 +36,7 @@ const QuizPanel = lazy(() => import('../components/quiz/QuizPanel'));
 const QuizBadge = lazy(() => import('../components/quiz/QuizBadge'));
 const LessonFiles = lazy(() => import('../components/lesson/LessonFiles'));
 const Narration = lazy(() => import('../components/lesson/Narration'));
+const Tooltips = lazy(() => import('../components/tips/Tooltips'));
 const noImports: ImportedLesson[] = [];
 
 function isPanelId(lesson: Lesson, value: unknown): value is string {
@@ -237,6 +238,7 @@ export function App() {
   return (
     <div className={appClassName}>
       <button
+        data-tip="menu"
         ref={menuButtonRef}
         aria-label="Open navigation menu"
         className="mobile-menu-button"
@@ -287,11 +289,11 @@ export function App() {
           {doneCount} of {lesson.sections.length} sections done
         </p>
         <div className="nav-group">
-          <button className={showToc ? 'nav-item active' : 'nav-item'} type="button" onClick={() => activatePanel(TOC_ID)}>
+          <button data-tip="toc" className={showToc ? 'nav-item active' : 'nav-item'} type="button" onClick={() => activatePanel(TOC_ID)}>
             Table of contents
           </button>
           {lesson.quiz.length ? (
-            <button className={showQuiz ? 'nav-item active' : 'nav-item'} type="button" onClick={() => activatePanel(QUIZ_ID)}>
+            <button data-tip="quiz" className={showQuiz ? 'nav-item active' : 'nav-item'} type="button" onClick={() => activatePanel(QUIZ_ID)}>
               <span>Quiz</span>
               {quiz.submitted ? (
                 <Suspense fallback={null}>
@@ -310,13 +312,14 @@ export function App() {
           <>
             <div className="nav-separator" />
 
-            <button className="nav-disclosure" type="button" onClick={toggleAdvancedOpen} aria-expanded={advancedOpen}>
+            <button data-tip="advanced" className="nav-disclosure" type="button" onClick={toggleAdvancedOpen} aria-expanded={advancedOpen}>
               Advanced panels
             </button>
             {advancedOpen ? (
               <nav className="nav-group" aria-label="Advanced panels">
                 {advancedPanels.map((panel) => (
                   <button
+                    data-tip={`panel:${panel.id}`}
                     key={panel.id}
                     className={panel.id === activePanelId ? 'nav-item active' : 'nav-item'}
                     type="button"
@@ -350,6 +353,7 @@ export function App() {
 
       {mobileSidebarOpen ? (
         <button
+          data-tip="close-menu"
           aria-label="Close navigation"
           className="sidebar-backdrop"
           type="button"
@@ -368,6 +372,7 @@ export function App() {
         <div className="topbar-actions" role="group" aria-label="Shell controls">
           {student ? null : (
             <button
+              data-tip="print"
               type="button"
               className="toggle"
               onClick={() => {
@@ -380,6 +385,7 @@ export function App() {
             </button>
           )}
           <button
+            data-tip="theme"
             type="button"
             className="toggle"
             aria-pressed={theme === 'dark'}
@@ -414,7 +420,7 @@ export function App() {
                 layoutKey={`${layout.sidebar}:${layout.wide}`}
               />
               <div className="section-footer">
-                <button type="button" className="toggle" aria-pressed={done.includes(activeSection.id)} onClick={() => toggleDone(activeSection.id)}>
+                <button data-tip={done.includes(activeSection.id) ? 'done' : 'mark-done'} type="button" className="toggle" aria-pressed={done.includes(activeSection.id)} onClick={() => toggleDone(activeSection.id)}>
                   {done.includes(activeSection.id) ? 'Done' : 'Mark as done'}
                 </button>
                 {finished === activeSection.id && done.includes(finished) ? (
@@ -465,6 +471,9 @@ export function App() {
           )}
         </section>
       </main>
+      <Suspense fallback={null}>
+        <Tooltips />
+      </Suspense>
     </div>
   );
 }
@@ -489,6 +498,7 @@ function SectionNav({
         const status = done.includes(section.id) ? 'done' : visited.includes(section.id) ? 'visited' : '';
         return (
           <button
+            data-tip="section"
             key={section.id}
             className={section.id === activeId ? 'nav-item active' : 'nav-item'}
             type="button"

@@ -46,19 +46,19 @@ export default function ViewMenu({
 
   return (
     <div className="view-menu layout-control" ref={box} onKeyDown={closeOnEscape} onBlur={closeWhenFocusLeaves}>
-      <button ref={button} type="button" className="toggle" aria-expanded={open} onClick={() => setOpen((current) => !current)}>
+      <button data-tip="view" ref={button} type="button" className="toggle" aria-expanded={open} onClick={() => setOpen((current) => !current)}>
         View
       </button>
       {open ? (
         <div className="view-panel">
           <div className="segmented" role="group" aria-label="Sidebar">
             {sidebarModes.map(({ mode, label }) => (
-              <button key={mode} type="button" className="toggle" aria-pressed={layout.sidebar === mode} onClick={() => onSidebar(mode)}>
+              <button data-tip={`sidebar-${mode}`} key={mode} type="button" className="toggle" aria-pressed={layout.sidebar === mode} onClick={() => onSidebar(mode)}>
                 {label}
               </button>
             ))}
           </div>
-          <button type="button" className="toggle" aria-pressed={layout.wide} onClick={onWide}>
+          <button data-tip="wide" type="button" className="toggle" aria-pressed={layout.wide} onClick={onWide}>
             Wide content
           </button>
         </div>

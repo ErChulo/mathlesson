@@ -71,7 +71,7 @@ export function CodeBlocks({ sections, onChange }: { sections: LessonSection[]; 
         <ol className="editor-blocks" aria-label="Code blocks">
           {shown.map((one) => (
             <li key={`${one.sectionIndex}-${one.type}-${one.index}`}>
-              <button type="button" aria-pressed={same(one, picked)} onClick={() => pick(one, one.code)}>
+              <button data-tip="pick-code" type="button" aria-pressed={same(one, picked)} onClick={() => pick(one, one.code)}>
                 {`${CODE_TYPES[one.type].label}: ${one.section} — ${one.name}`}
               </button>
             </li>
@@ -88,10 +88,11 @@ export function CodeBlocks({ sections, onChange }: { sections: LessonSection[]; 
             <textarea className="section-notes editor-code" rows={8} spellCheck={false} autoCapitalize="none" value={code} onChange={(event) => setCode(event.target.value)} />
           </label>
           <div className="tool-actions">
-            <button type="button" onClick={() => validate(block.type, code)}>
+            <button data-tip="validate-code" type="button" onClick={() => validate(block.type, code)}>
               Validate
             </button>
             <button
+              data-tip="code-example"
               type="button"
               onClick={() => {
                 const example = codeExample(block.type);
@@ -101,10 +102,11 @@ export function CodeBlocks({ sections, onChange }: { sections: LessonSection[]; 
             >
               Insert example
             </button>
-            <button type="button" onClick={() => void copy()}>
+            <button data-tip="copy-code" type="button" onClick={() => void copy()}>
               Copy
             </button>
             <button
+              data-tip="duplicate-code"
               type="button"
               onClick={() => {
                 onChange(block.sectionIndex, duplicateBlock(sections[block.sectionIndex].content, block));
@@ -114,6 +116,7 @@ export function CodeBlocks({ sections, onChange }: { sections: LessonSection[]; 
               Duplicate
             </button>
             <button
+              data-tip="delete-code"
               type="button"
               onClick={() => {
                 if (!window.confirm('Delete this code block?')) return;
@@ -123,7 +126,7 @@ export function CodeBlocks({ sections, onChange }: { sections: LessonSection[]; 
             >
               Delete
             </button>
-            <button type="button" onClick={() => save(block)}>
+            <button data-tip="save-code" type="button" onClick={() => save(block)}>
               Save code
             </button>
           </div>

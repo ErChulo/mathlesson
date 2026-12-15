@@ -39,7 +39,7 @@ export function Exports({ lessonKey, lesson }: { lessonKey: string; lesson: Less
         tools.
       </p>
       <div className="tool-actions">
-        <button type="button" onClick={() => void download('Student copy', STUDENT_DATA_ID, 'student')}>
+        <button data-tip="student-copy" type="button" onClick={() => void download('Student copy', STUDENT_DATA_ID, 'student')}>
           Download student copy
         </button>
       </div>
@@ -50,7 +50,7 @@ export function Exports({ lessonKey, lesson }: { lessonKey: string; lesson: Less
         overview.
       </p>
       <div className="tool-actions">
-        <button type="button" onClick={() => void download('Slide deck', DECK_DATA_ID, 'slides')}>
+        <button data-tip="slide-deck" type="button" onClick={() => void download('Slide deck', DECK_DATA_ID, 'slides')}>
           Download slide deck
         </button>
       </div>
@@ -65,14 +65,14 @@ export function Exports({ lessonKey, lesson }: { lessonKey: string; lesson: Less
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <button type="button" onClick={() => setDiagnostics(null)}>
+          <button data-tip="close-diagnostics" type="button" onClick={() => setDiagnostics(null)}>
             Close diagnostics
           </button>
         </section>
       ) : null}
 
       <details>
-        <summary>Tools in this lesson</summary>
+        <summary data-tip="lesson-tools">Tools in this lesson</summary>
         {tools.length ? (
           <div className="table-scroll" tabIndex={0} role="region" aria-label="Tool table">
             <table aria-label="Tools in this lesson">
@@ -102,7 +102,7 @@ export function Exports({ lessonKey, lesson }: { lessonKey: string; lesson: Less
       </details>
 
       <details>
-        <summary>Slide plan by section</summary>
+        <summary data-tip="slide-plan">Slide plan by section</summary>
         <p>
           To choose a break yourself, write <code>{'<!-- slide -->'}</code> in the section where the next slide should start.
         </p>

@@ -39,7 +39,7 @@ function Stats({ recorder }: { recorder: Recorder }) {
   return open ? (
     <Dashboard recorder={recorder} onClose={() => setOpen(false)} />
   ) : (
-    <button type="button" className="ux-pill" onClick={() => setOpen(true)}>
+    <button data-tip="ux-open" type="button" className="ux-pill" onClick={() => setOpen(true)}>
       UX Stats
     </button>
   );

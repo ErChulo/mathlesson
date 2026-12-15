@@ -85,6 +85,7 @@ export default function QuizPanel({ lessonId, lesson, state, onChange, theme, la
           ) : null}
           {reviewing ? null : (
             <button
+              data-tip="review-answers"
               type="button"
               onClick={() => {
                 setReviewing(true);
@@ -94,7 +95,7 @@ export default function QuizPanel({ lessonId, lesson, state, onChange, theme, la
               Review answers
             </button>
           )}
-          <button type="button" onClick={reset}>
+          <button data-tip="retake" type="button" onClick={reset}>
             Retake
           </button>
         </div>
@@ -121,6 +122,7 @@ export default function QuizPanel({ lessonId, lesson, state, onChange, theme, la
       <div className="quiz-actions">
         {state.submitted ? (
           <button
+            data-tip="back-to-score"
             type="button"
             onClick={() => {
               setReviewing(false);
@@ -131,11 +133,11 @@ export default function QuizPanel({ lessonId, lesson, state, onChange, theme, la
           </button>
         ) : null}
         {state.submitted ? null : (
-          <button type="button" onClick={submit}>
+          <button data-tip="submit" type="button" onClick={submit}>
             Submit quiz
           </button>
         )}
-        <button type="button" onClick={reset}>
+        <button data-tip="reset-quiz" type="button" onClick={reset}>
           Reset quiz
         </button>
       </div>

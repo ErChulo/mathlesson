@@ -110,7 +110,7 @@ export function InsertBar({ onInsert }: { onInsert: (html: string) => void }) {
       ) : null}
       {problem ? <p role="alert">{problem}</p> : null}
       <div className="tool-actions">
-        <button type="button" onClick={insert}>
+        <button data-tip="insert-block" type="button" onClick={insert}>
           Insert block
         </button>
       </div>

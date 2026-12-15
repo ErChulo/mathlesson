@@ -5,7 +5,7 @@ import { useAddressPanel } from '../../hooks/useAddressPanel';
 export default function StudentControls({ lessonKey, open }: { lessonKey: string; open: (id: string) => void }) {
   useAddressPanel(open);
   return (
-    <button type="button" className="nav-item" onClick={() => clearStudentState(lessonKey)}>
+    <button data-tip="clear-state" type="button" className="nav-item" onClick={() => clearStudentState(lessonKey)}>
       Clear saved state
     </button>
   );

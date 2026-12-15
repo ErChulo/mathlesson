@@ -52,10 +52,11 @@ export default function StressPanel() {
         />
       </label>
       <div className="tool-actions">
-        <button type="button" onClick={() => void copy()}>
+        <button data-tip="copy-log" type="button" onClick={() => void copy()}>
           Copy log
         </button>
         <button
+          data-tip="clear-log"
           type="button"
           onClick={() => {
             if (!window.confirm('Clear the local stress-test log?')) return;

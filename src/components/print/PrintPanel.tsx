@@ -71,15 +71,16 @@ export default function PrintPanel({ lessonKey, lesson, figuresKey, theme, print
           <div className="tool-actions">
             {open ? (
               <>
-                <button type="button" onClick={() => window.print()}>
+                <button data-tip="print-now" type="button" onClick={() => window.print()}>
                   Print
                 </button>
-                <button type="button" onClick={() => setViewOf(null)}>
+                <button data-tip="close-print" type="button" onClick={() => setViewOf(null)}>
                   Close print view
                 </button>
               </>
             ) : (
               <button
+                data-tip="print-view"
                 type="button"
                 onClick={() => {
                   // Before the view draws: charts take their colors from the theme on <html>.
@@ -95,7 +96,7 @@ export default function PrintPanel({ lessonKey, lesson, figuresKey, theme, print
         {open ? <p>Scroll through the view below. When the charts and diagrams have appeared, choose Print.</p> : null}
 
         <details>
-          <summary>Print advice by section</summary>
+          <summary data-tip="print-advice">Print advice by section</summary>
           {plans.map((plan, i) => (
             <article key={i} className="plan-card">
               <h3>{plan.label}</h3>

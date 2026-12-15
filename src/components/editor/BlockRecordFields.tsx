@@ -26,7 +26,7 @@ export function BlockRecordFields({ source, onApply }: { source: string; onApply
         <textarea className="section-notes editor-code" rows={5} spellCheck={false} autoCapitalize="none" value={record.body} onChange={(event) => setRecord({ ...record, body: event.target.value })} />
       </label>
       <div className="tool-actions">
-        <button type="button" onClick={() => onApply(recordHtml(record))}>
+        <button data-tip="apply-record" type="button" onClick={() => onApply(recordHtml(record))}>
           Apply block record
         </button>
       </div>

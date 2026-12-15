@@ -87,10 +87,10 @@ export default function GuidePanel() {
 
       <h2>Prompt library: lesson generator v1.8</h2>
       <div className="tool-actions">
-        <button type="button" onClick={() => void copy()}>
+        <button data-tip="copy-prompt" type="button" onClick={() => void copy()}>
           Copy prompt
         </button>
-        <button type="button" onClick={download}>
+        <button data-tip="download-prompt" type="button" onClick={download}>
           Download prompt
         </button>
       </div>
@@ -98,7 +98,7 @@ export default function GuidePanel() {
         {status}
       </p>
       <details>
-        <summary>Open the full prompt</summary>
+        <summary data-tip="full-prompt">Open the full prompt</summary>
         <pre className="guide-code" tabIndex={0}>
           {prompt}
         </pre>

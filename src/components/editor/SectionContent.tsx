@@ -40,10 +40,10 @@ export function SectionContent({ content, onChange }: { content: string; onChang
   return (
     <>
       <div className="tool-actions">
-        <button type="button" aria-pressed={!byBlock} onClick={() => setByBlock(false)}>
+        <button data-tip="whole-section" type="button" aria-pressed={!byBlock} onClick={() => setByBlock(false)}>
           Edit whole section
         </button>
-        <button type="button" aria-pressed={byBlock} onClick={() => setByBlock(true)}>
+        <button data-tip="by-block" type="button" aria-pressed={byBlock} onClick={() => setByBlock(true)}>
           Edit by block
         </button>
       </div>
@@ -52,17 +52,17 @@ export function SectionContent({ content, onChange }: { content: string; onChang
           <ol className="editor-blocks" aria-label="Blocks">
             {blocks.map((one, i) => (
               <li key={i}>
-                <button type="button" aria-pressed={i === index} onClick={() => setAt(i)}>
+                <button data-tip="pick-block" type="button" aria-pressed={i === index} onClick={() => setAt(i)}>
                   {describe(one)}
                 </button>
               </li>
             ))}
           </ol>
           <div className="tool-actions">
-            <button type="button" onClick={() => insert(newBlock('paragraph'))}>
+            <button data-tip="add-paragraph" type="button" onClick={() => insert(newBlock('paragraph'))}>
               Add paragraph
             </button>
-            <button type="button" onClick={() => insert(newBlock('math'))}>
+            <button data-tip="add-math" type="button" onClick={() => insert(newBlock('math'))}>
               Add math
             </button>
           </div>
@@ -83,6 +83,7 @@ export function SectionContent({ content, onChange }: { content: string; onChang
               </label>
               <div className="tool-actions">
                 <button
+                  data-tip="block-up"
                   type="button"
                   disabled={index === 0}
                   onClick={() => {
@@ -93,6 +94,7 @@ export function SectionContent({ content, onChange }: { content: string; onChang
                   Move block up
                 </button>
                 <button
+                  data-tip="block-down"
                   type="button"
                   disabled={index === blocks.length - 1}
                   onClick={() => {
@@ -102,10 +104,10 @@ export function SectionContent({ content, onChange }: { content: string; onChang
                 >
                   Move block down
                 </button>
-                <button type="button" onClick={() => write([...blocks.slice(0, index), lines[index], ...blocks.slice(index)])}>
+                <button data-tip="duplicate-block" type="button" onClick={() => write([...blocks.slice(0, index), lines[index], ...blocks.slice(index)])}>
                   Duplicate block
                 </button>
-                <button type="button" onClick={() => write(without(blocks, index))}>
+                <button data-tip="delete-block" type="button" onClick={() => write(without(blocks, index))}>
                   Delete block
                 </button>
               </div>

@@ -110,8 +110,9 @@ export default function StatisticsPanel({ theme, layoutKey }: { theme: 'light' |
           <textarea className="section-notes" rows={4} spellCheck={false} value={form.data} onChange={(event) => set({ data: event.target.value })} />
         </label>
         <div className="tool-actions">
-          <button type="submit">Run</button>
+          <button data-tip="run-stats" type="submit">Run</button>
           <button
+            data-tip="clear-stats"
             type="button"
             onClick={() => {
               set({ data: '', params: defaultParams[form.dist] });
@@ -124,6 +125,7 @@ export default function StatisticsPanel({ theme, layoutKey }: { theme: 'light' |
         <div className="tool-actions">
           {EXAMPLES.map((example) => (
             <button
+              data-tip="stats-example"
               key={example.name}
               type="button"
               onClick={() => {
@@ -144,10 +146,10 @@ export default function StatisticsPanel({ theme, layoutKey }: { theme: 'light' |
       ) : null}
       {outcome.result && outcome.config ? (
         <div className="tool-actions">
-          <button type="button" onClick={() => setInserted(insertIntoDraft(statisticsBlockHtml(outcome.config!)))}>
+          <button data-tip="insert-stats" type="button" onClick={() => setInserted(insertIntoDraft(statisticsBlockHtml(outcome.config!)))}>
             Insert statistics block
           </button>
-          <button type="button" onClick={() => setInserted(insertIntoDraft(calloutHtml(outcome.result!)))}>
+          <button data-tip="insert-callout" type="button" onClick={() => setInserted(insertIntoDraft(calloutHtml(outcome.result!)))}>
             Insert result as a callout
           </button>
         </div>
