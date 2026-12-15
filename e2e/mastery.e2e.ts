@@ -47,6 +47,16 @@ for (const target of targetIds) {
     const mastery = page.getByRole('dialog', { name: /mastered the material/ });
     await expect(mastery).toBeVisible();
     await expect(mastery).toContainText('Quiz 100% · 2 of 2 sections');
+    // On a phone held sideways the page opens at its top: the seal is whole.
+    const size = page.viewportSize()!;
+    await page.setViewportSize({ width: 700, height: 360 });
+    // Polled: the seal is still coming down when the page has only just opened.
+    await expect
+      .poll(async () => (await mastery.getByTestId('seal').boundingBox())!.y - (await mastery.boundingBox())!.y)
+      .toBeGreaterThanOrEqual(0);
+    expect((await mastery.getByRole('button', { name: 'Back to the lesson' }).boundingBox())!.y).toBeLessThan(360);
+    await page.setViewportSize(size);
+
     await page.keyboard.press('Escape');
     await expect(mastery).toHaveCount(0);
 

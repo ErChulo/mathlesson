@@ -28,6 +28,16 @@ for (const target of targetIds) {
     await page.keyboard.press('Escape');
     await expect(tip).toHaveCount(0);
 
+    // In the sidebar it goes beside the list, not over the next entry.
+    if (page.viewportSize()!.width > 780) {
+      const entry = page.getByRole('navigation', { name: 'Lesson sections' }).getByRole('button').first();
+      await entry.hover();
+      await expect(tip).toContainText('Read this section');
+      const at = (await entry.boundingBox())!;
+      expect((await tip.boundingBox())!.x).toBeGreaterThanOrEqual(at.x + at.width);
+      await page.keyboard.press('Escape');
+    }
+
     await openNavigation(page);
     await page.getByRole('button', { name: 'Advanced panels' }).click();
     const panels = await page.getByRole('navigation', { name: 'Advanced panels' }).getByRole('button').allTextContents();
