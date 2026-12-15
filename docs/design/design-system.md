@@ -76,6 +76,10 @@ The browser check is `e2e/a11y.e2e.ts`: axe, with no `color-contrast` exception,
 
 The app is a navy cover (`--color-cover`) with the page set into it. The sidebar lies on the cover, which is dark in both themes, so `tokens.css` re-points the color names inside `.sidebar`; rules there need no colors of their own. Each section is a tab, and the open one takes the page's color and joins it.
 
+## The notes page
+
+`src/components/lesson/SectionNotes.tsx`. On a page at least 860px wide the notes lie over the right of the lesson (5 parts lesson to 4 notes), and dragging the divider covers or uncovers. Neither page is ever narrower than it starts, so covered content does not reflow; an uncovered page may use the room. A 56px strip with a button always remains. Narrower, the notes are a sheet pulled up from the bottom. The divider is a `role="separator"`: arrows move it, Home and End go to the ends, Enter or a double click restores it. Focus that lands on covered content moves it back. The position is stored with the layout.
+
 ## Theme
 
 - The theme is `data-theme` on `<html>`, set in a layout effect in `App.tsx`.

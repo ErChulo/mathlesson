@@ -3,6 +3,8 @@ export type SidebarMode = 'expanded' | 'collapsed' | 'hidden';
 export type LayoutState = {
   sidebar: SidebarMode;
   wide: boolean;
+  /** Where the notes page was left, as a share of the width (SectionNotes checks the range). */
+  notes?: number;
 };
 
 export type ThemeName = 'dark' | 'light';

@@ -14,25 +14,16 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 const notes = () => screen.getByRole('textbox', { name: 'My notes' });
-const disclosure = () => screen.getByText('My notes', { selector: 'summary' }).closest('details')!;
 const ready = () => screen.findByRole('textbox', { name: 'My notes' }, { timeout: 20_000 });
 const clear = () => fireEvent.click(screen.getByRole('button', { name: 'Clear notes' }));
 
 describe('section notes', () => {
-  it('start closed when empty, and count what is typed', async () => {
+  it('are on the page, and count what is typed', async () => {
     render(<App />);
     await ready();
-    expect(disclosure().open).toBe(false);
     expect(screen.getByText('Start typing to save automatically')).toBeInTheDocument();
     fireEvent.change(notes(), { target: { value: 'four' } });
     expect(screen.getByText('4 chars')).toBeInTheDocument();
-  });
-
-  it('start open when there are notes', async () => {
-    storage.setItem(storageKeys.notes('demo'), JSON.stringify({ 'demo-overview': 'kept' }));
-    render(<App />);
-    await ready();
-    expect(disclosure().open).toBe(true);
   });
 
   it('are cleared after asking, and kept when the question is declined', async () => {
