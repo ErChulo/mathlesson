@@ -28,9 +28,9 @@ every state.
 | G7 | Downloads are named `Title.v4.9.22.html` (student) and `title.reveal.html` (deck) | **Built 2026-12-15** (`importExport.test.ts`, `student.e2e.ts`, `deck.e2e.ts`), with this app's version number | Compared |
 | G8 | The Stress Test Runner page has "My Notes" | **Built 2026-12-15** (`devPanels.test.tsx`), kept per lesson | Compared |
 | G9 | "My Notes" opens and closes | Always open | Inventory |
-| G10 | All quiz questions on one deck slide | One slide per question | Inventory |
-| G11 | "Scan Active Lesson" in the three planners | Plans are built without a button | Compared |
-| G12 | "Rebuild Section HTML" in the structured builder | A block record applies at once | Inventory |
+| G10 | All quiz questions on one deck slide | **Built 2026-12-15** (`slides.test.ts`) | Inventory |
+| G11 | "Scan Active Lesson" in the three planners | **Built 2026-12-15** (`print.test.tsx`). Plans were already current; the button reports and opens them | Compared |
+| G12 | "Rebuild Section HTML" in the structured builder | **Built 2026-12-15** (`editorBlocks.test.tsx`) | Inventory |
 | G13 | Rotate-your-phone hint with "Dismiss" | Dropped | Inventory |
 | G14 | Saved progress, notes, quiz answers and imported lessons (`ml_*` keys) | Not read (ADR-0018) | Inventory |
 | G15 | Narration from another website | Not loaded | Inventory |

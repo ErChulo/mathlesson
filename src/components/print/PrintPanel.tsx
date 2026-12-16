@@ -19,6 +19,8 @@ export default function PrintPanel({ lessonKey, lesson, figuresKey, theme, print
   // The lesson being viewed; choosing another closes the view.
   const [viewOf, setViewOf] = useState<string | null>(null);
   const open = viewOf === lessonKey;
+  const [scanned, setScanned] = useState('');
+  const advice = useRef<HTMLDetailsElement | null>(null);
   const themeRef = useRef(theme);
   const plans = useMemo(() => printPlan(lesson.sections), [lesson]);
 
@@ -86,7 +88,23 @@ export default function PrintPanel({ lessonKey, lesson, figuresKey, theme, print
         </div>
         {open ? <p>Scroll through the view below. When the charts and diagrams have appeared, choose Print.</p> : null}
 
-        <details>
+        <div className="tool-actions">
+          <button
+            data-tip="scan-print"
+            type="button"
+            aria-label="Scan Active Lesson for printing"
+            onClick={() => {
+              advice.current!.open = true;
+              setScanned(`Scanned “${lesson.title}”: ${plans.length} sections.`);
+            }}
+          >
+            Scan Active Lesson
+          </button>
+        </div>
+        <p role="status" aria-label="Print scan">
+          {scanned}
+        </p>
+        <details ref={advice}>
           <summary data-tip="print-advice">Print advice by section</summary>
           {plans.map((plan, i) => (
             <article key={i} className="plan-card">

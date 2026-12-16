@@ -65,6 +65,9 @@ export function SectionContent({ content, onChange }: { content: string; onChang
             <button data-tip="add-math" type="button" onClick={() => insert(newBlock('math'))}>
               Add math
             </button>
+            <button data-tip="rebuild" type="button" onClick={() => onChange(blocks.map((one) => one.trim()).filter(Boolean).join('\n\n'))}>
+              Rebuild section HTML
+            </button>
           </div>
           {block === undefined ? (
             <p>This section is empty. Insert a block below.</p>

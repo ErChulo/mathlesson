@@ -90,7 +90,8 @@ export function deckSlides(lesson: Lesson, warnings: string[] = []): string[] {
   return [
     `<h1>${escapeText(lesson.title)}</h1>`,
     ...lesson.sections.flatMap((section) => sectionSlides(section.content).map((slide) => slide.html)),
-    ...questions,
+    // One slide for all of them, as in v4.9.22; it scrolls.
+    ...(questions.length ? [`<h1>Quiz</h1>${questions.join('')}`] : []),
     ...(warnings.length ? [`<h2>Export Diagnostics</h2><ul>${warnings.map((one) => `<li>${escapeText(one)}</li>`).join('')}</ul>`] : []),
   ];
 }
