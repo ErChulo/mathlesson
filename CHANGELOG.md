@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A downloaded student copy is named `Title.v<version>.html` and a slide deck `title.reveal.html`, as v4.9.22 named them.
 - Statistics shows the raw result as JSON under the table, as v4.9.22 did, with the normalized parameters for distributions and simulations.
 - Ctrl+P (Cmd+P) prints the whole lesson, as in v4.9.22: every section is laid out, then the print dialog opens. The browser's own Print menu still prints only what is on screen.
+- The calculator uses math.js again, as v4.9.22 did: "Evaluate" handles units and matrices, "Simplify" and "Substitute values" show its answers, and the result names the engine used.
 - The calculator follows v4.9.22 again: "LaTeX preview" gives the LaTeX source, "Simplify" ignores the substitutions, and "Substitute values" with nothing to put in evaluates the expression.
 
 ### Fixed
