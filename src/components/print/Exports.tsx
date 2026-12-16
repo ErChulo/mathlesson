@@ -1,5 +1,5 @@
 // Files made from the selected lesson: a student copy and a slide deck (app/student.ts).
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { DECK_DATA_ID, STUDENT_DATA_ID } from '../../app/student';
 import { sectionSlides } from '../../deck/slides';
 import { toolInventory } from '../../deck/toolInventory';
@@ -12,10 +12,13 @@ import type { Lesson } from '../../lessons/types';
 
 export function Exports({ lessonKey, lesson }: { lessonKey: string; lesson: Lesson }) {
   const [status, setStatus] = useState('');
+  // The plan is always current; scanning opens it and says what was read (v4.9.22).
+  const [scanned, setScanned] = useState('');
+  const slidePlan = useRef<HTMLDetailsElement | null>(null);
   const [diagnostics, setDiagnostics] = useState<{ title: string; items: string[] } | null>(null);
   const plan = useMemo(() => lesson.sections.map((section) => ({ label: section.label, slides: sectionSlides(section.content) })), [lesson]);
   const tools = useMemo(() => toolInventory(lesson), [lesson]);
-  const count = 1 + plan.reduce((sum, section) => sum + section.slides.length, 0) + lesson.quiz.length + (deckWarnings(lesson).length ? 1 : 0);
+  const count = 1 + plan.reduce((sum, section) => sum + section.slides.length, 0) + (lesson.quiz.length ? 1 : 0) + (deckWarnings(lesson).length ? 1 : 0);
 
   async function download(name: string, dataId: string, filename: (title: string) => string) {
     setStatus('Preparing…');
@@ -101,7 +104,23 @@ export function Exports({ lessonKey, lesson }: { lessonKey: string; lesson: Less
         )}
       </details>
 
-      <details>
+      <div className="tool-actions">
+        <button
+          data-tip="scan-slides"
+          type="button"
+          aria-label="Scan Active Lesson for slides"
+          onClick={() => {
+            slidePlan.current!.open = true;
+            setScanned(`Scanned “${lesson.title}”: ${count} slides.`);
+          }}
+        >
+          Scan Active Lesson
+        </button>
+      </div>
+      <p role="status" aria-label="Slide scan">
+        {scanned}
+      </p>
+      <details ref={slidePlan}>
         <summary data-tip="slide-plan">Slide plan by section</summary>
         <p>
           To choose a break yourself, write <code>{'<!-- slide -->'}</code> in the section where the next slide should start.

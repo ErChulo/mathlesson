@@ -1,5 +1,5 @@
 // The lesson planner and diagnostics for the selected lesson (v4.9.22 panel-lessonplanner).
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { planLesson } from '../../authoring/planner';
 import { findProblems } from '../../authoring/problems';
 import type { Lesson } from '../../lessons/types';
@@ -7,6 +7,8 @@ import type { Lesson } from '../../lessons/types';
 export default function PlannerPanel({ lesson, figuresKey }: { lesson: Lesson; figuresKey: string }) {
   const plans = useMemo(() => planLesson(lesson), [lesson]);
   const problems = useMemo(() => findProblems(lesson, figuresKey), [lesson, figuresKey]);
+  // The plan is always current; scanning says what was read (v4.9.22).
+  const [scanned, setScanned] = useState('');
   const summary: Array<[string, number]> = [
     ['Sections', plans.length],
     ['High-density sections', plans.filter((plan) => plan.risk === 'high').length],
@@ -19,6 +21,18 @@ export default function PlannerPanel({ lesson, figuresKey }: { lesson: Lesson; f
     <>
       <h1>Lesson planner</h1>
       <p>This reads “{lesson.title}” and changes nothing. To work on it, open it in the Lesson editor and save.</p>
+      <div className="tool-actions">
+        <button
+          data-tip="scan-lesson"
+          type="button"
+          onClick={() => setScanned(`Scanned “${lesson.title}”: ${plans.length} sections, ${problems.length} problems.`)}
+        >
+          Scan Active Lesson
+        </button>
+      </div>
+      <p role="status" aria-label="Lesson scan">
+        {scanned}
+      </p>
       <dl className="plan-summary">
         {summary.map(([name, value]) => (
           <div key={name}>

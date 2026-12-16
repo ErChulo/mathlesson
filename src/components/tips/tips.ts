@@ -119,6 +119,10 @@ export const TIPS: Record<string, string> = {
   'print-now': 'Open your browser’s print dialog.',
   'close-print': 'Leave the print view.',
   'stress-notes': 'Open or close your notes for this page.',
+  'scan-slides': 'Read the lesson again and open its slide plan.',
+  'scan-print': 'Read the lesson again and open its print advice.',
+  'scan-lesson': 'Read the lesson again and report what was found.',
+  rebuild: 'Write the section again from its blocks, tidying the space between them.',
   'print-view': 'Lay the lesson out for paper, then print it.',
   'print-advice': 'Show or hide advice on page breaks for each section.',
 

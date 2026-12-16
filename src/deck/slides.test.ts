@@ -30,19 +30,20 @@ describe('slide breaks (v4.9.22 rules)', () => {
 });
 
 describe('deck (EXP-005)', () => {
-  it('is a title, the sections in order, then one slide per question', () => {
+  it('is a title, the sections in order, then the quiz on one slide', () => {
     const slides = deckSlides({
       schemaVersion: 'mathlesson.lesson.v1',
       title: 'A <b> deck',
       audio: { src: '', label: '' },
       sections: [{ id: 'a', label: 'A', content: '<p>body</p>' }],
-      quiz: [{ type: 'mc', stem: '1 < 2?', options: ['yes', '<no>'] }],
+      quiz: [{ type: 'mc', stem: '1 < 2?', options: ['yes', '<no>'] }, { type: 'tf', stem: 'Sure?' }],
     });
 
     expect(slides).toEqual([
       '<h1>A &lt;b&gt; deck</h1>',
       '<p>body</p>',
-      '<h2>Question 1</h2><div>1 &lt; 2?</div><ol type="A"><li>yes</li><li>&lt;no&gt;</li></ol>',
+      // Every question on one slide, as in v4.9.22.
+      expect.stringMatching(/^<h1>Quiz<\/h1><h2>Question 1<\/h2><div>1 &lt; 2\?<\/div><ol type="A"><li>yes<\/li><li>&lt;no&gt;<\/li><\/ol><h2>Question 2<\/h2><div>Sure\?<\/div>/),
     ]);
   });
 });

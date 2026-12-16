@@ -65,3 +65,24 @@ describe('printing (EXP-006)', () => {
     expect(document.documentElement.dataset.theme).toBe('dark');
   });
 });
+
+describe('"Scan Active Lesson" in the planners (v4.9.22)', () => {
+  it('opens the print advice and the slide plan, and says what it read', async () => {
+    await openPrint();
+    click('Scan Active Lesson for printing');
+    expect(screen.getByRole('status', { name: 'Print scan' })).toHaveTextContent('Scanned “Two parts”: 2 sections');
+    expect(screen.getByText('Print advice by section').closest('details')).toHaveAttribute('open');
+    click('Scan Active Lesson for slides');
+    expect(screen.getByRole('status', { name: 'Slide scan' })).toHaveTextContent('Scanned “Two parts”: 3 slides');
+    expect(screen.getByText('Slide plan by section').closest('details')).toHaveAttribute('open');
+  });
+
+  it('says what the lesson planner read', async () => {
+    render(<App />);
+    click('Advanced panels');
+    click('Lesson planner');
+    await screen.findByRole('heading', { level: 1, name: 'Lesson planner' });
+    click('Scan Active Lesson');
+    expect(screen.getByRole('status', { name: 'Lesson scan' })).toHaveTextContent('Scanned “Two parts”: 2 sections');
+  });
+});

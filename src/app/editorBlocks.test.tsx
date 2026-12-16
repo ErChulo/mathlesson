@@ -84,6 +84,16 @@ describe('block editing (AUTH-007)', () => {
   });
 });
 
+describe('"Rebuild section HTML" (v4.9.22)', () => {
+  it('writes the section again from its blocks, one blank line apart', async () => {
+    await newLesson('  <h2>Top</h2>\n\n\n\n<p>Middle  kept</p>   <p>End</p>\n\n');
+    click('Edit by block');
+    click('Rebuild section HTML');
+    click('Edit whole section');
+    expect(content().value).toBe('<h2>Top</h2>\n\n<p>Middle  kept</p>\n\n<p>End</p>');
+  });
+});
+
 describe('calculator and statistics inserts (AUTH-008)', () => {
   const draftContent = () => (JSON.parse(storage.getItem(storageKeys.draft)!) as { lesson: { sections: Array<{ content: string }> } }).lesson.sections;
 
