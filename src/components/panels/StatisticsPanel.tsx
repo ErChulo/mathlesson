@@ -45,11 +45,11 @@ function calloutHtml({ title, columns, rows }: StatResult): string {
 const offered = new Set(['', ...Object.values(defaultParams), ...EXAMPLES.map((example) => example.form.params ?? '')]);
 
 /** The result as v4.9.22 also showed it: the numbers, and what they were computed from. */
-function rawResult({ op, dist, params }: StatConfig, { columns, rows }: StatResult): string {
+function rawResult({ op, dist, params }: StatConfig, { columns, rows, normalizedParams }: StatResult): string {
   const result = columns
     ? rows.map((row) => Object.fromEntries(columns.map((column, i) => [column, row[i]])))
     : Object.fromEntries(rows.map(([name, value]) => [name, value]));
-  return JSON.stringify({ operation: op, dist, params, result }, null, 2);
+  return JSON.stringify({ operation: op, dist, params, normalizedParams, result }, null, 2);
 }
 
 export default function StatisticsPanel({ theme, layoutKey }: { theme: 'light' | 'dark'; layoutKey: string }) {
