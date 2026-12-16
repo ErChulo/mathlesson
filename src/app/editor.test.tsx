@@ -209,3 +209,16 @@ describe('leaving the editor for another lesson or panel', () => {
     expect(screen.queryByRole('heading', { name: 'Lesson editor' })).not.toBeInTheDocument();
   });
 });
+
+describe('Escape closes the editor (v4.9.22)', () => {
+  it('returns to the lesson, keeping the draft', async () => {
+    render(<App />);
+    await openEditor();
+    await createLesson('Half written');
+    fireEvent.keyDown(screen.getByLabelText('Lesson title'), { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('heading', { name: 'Lesson editor' })).not.toBeInTheDocument());
+    expect(screen.getByRole('button', { name: 'Mark as done' })).toBeInTheDocument();
+    await openEditor();
+    expect(screen.getByLabelText('Lesson title')).toHaveValue('Half written');
+  });
+});

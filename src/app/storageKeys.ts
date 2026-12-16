@@ -11,6 +11,7 @@ export const storageKeys = {
   notes: (lessonKey: string) => `mlr_notes_${lessonKey}`,
   quiz: (lessonKey: string) => `mlr_quiz_${lessonKey}`,
   passNotice: (lessonKey: string) => `mlr_pass_notice_${lessonKey}`,
+  stressNotes: (lessonKey: string) => `mlr_stress_notes_${lessonKey}`,
   imported: 'mlr_imported',
   draft: 'mlr_editor_draft',
   theme: 'mlr_theme_v1',

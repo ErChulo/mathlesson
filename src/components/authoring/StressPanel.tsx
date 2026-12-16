@@ -14,7 +14,8 @@ const CHECKS = [
 ];
 const isText = (value: unknown): value is string => typeof value === 'string';
 
-export default function StressPanel() {
+export default function StressPanel({ lessonKey }: { lessonKey: string }) {
+  const [notes, setNotes] = usePersistentJsonState(storageKeys.stressNotes(lessonKey), '', isText);
   const [log, setLog] = usePersistentJsonState(storageKeys.stressLog, '', isText);
   const [status, setStatus] = useState('Log is local to this browser.');
 
@@ -68,6 +69,16 @@ export default function StressPanel() {
         </button>
       </div>
       <p role="status">{status}</p>
+      <details>
+        <summary data-tip="stress-notes">My Notes</summary>
+        <textarea
+          className="section-notes"
+          rows={5}
+          aria-label="My notes for this page"
+          value={notes}
+          onChange={(event) => setNotes(event.target.value)}
+        />
+      </details>
     </>
   );
 }

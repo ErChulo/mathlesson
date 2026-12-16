@@ -24,9 +24,9 @@ every state.
 | G3 | Calculator "LaTeX" gives the LaTeX source | **Built 2026-12-15** (`calculate.test.ts`) | Compared |
 | G4 | Calculator "Substitute" with no substitutions still evaluates; "Simplify" ignores the substitutions field | **Built 2026-12-15** (`calculate.test.ts`). v4.9.22 also showed a second engine's answer, math.js; not carried over | Compared |
 | G5 | Statistics shows the raw result as JSON under the table | **Built 2026-12-15** (`StatisticsPanel.test.tsx`): operation, parameters as typed and the table's values. The normalized parameters v4.9.22 listed, such as the binomial variance, are not there | Compared |
-| G6 | Escape, or a click outside, closes the editor | The editor is a page; Escape does nothing | Source |
-| G7 | Downloads are named `Title.v4.9.22.html` (student) and `title.reveal.html` (deck) | `Title_student.html` and `Title_slides.html` | Compared |
-| G8 | The Stress Test Runner page has "My Notes" | No notes there | Compared |
+| G6 | Escape, or a click outside, closes the editor | **Built 2026-12-15** (`editor.test.tsx`): Escape returns to the section being edited. There is no "outside" to click on a page | Source |
+| G7 | Downloads are named `Title.v4.9.22.html` (student) and `title.reveal.html` (deck) | **Built 2026-12-15** (`importExport.test.ts`, `student.e2e.ts`, `deck.e2e.ts`), with this app's version number | Compared |
+| G8 | The Stress Test Runner page has "My Notes" | **Built 2026-12-15** (`devPanels.test.tsx`), kept per lesson | Compared |
 | G9 | "My Notes" opens and closes | Always open | Inventory |
 | G10 | All quiz questions on one deck slide | One slide per question | Inventory |
 | G11 | "Scan Active Lesson" in the three planners | Plans are built without a button | Compared |

@@ -53,10 +53,9 @@ function Panel({ panel, ...view }: Omit<Props, 'onOpen'>) {
     );
   }
   if (panel.id === 'dev-assets' || panel.id === 'stress') {
-    const Chosen = panel.id === 'stress' ? StressPanel : DevAssetsPanel;
     return (
       <Suspense fallback={null}>
-        <Chosen />
+        {panel.id === 'stress' ? <StressPanel lessonKey={view.lessonKey} /> : <DevAssetsPanel />}
       </Suspense>
     );
   }

@@ -118,6 +118,7 @@ export const TIPS: Record<string, string> = {
   'slide-plan': 'Show or hide how sections are split into slides.',
   'print-now': 'Open your browser’s print dialog.',
   'close-print': 'Leave the print view.',
+  'stress-notes': 'Open or close your notes for this page.',
   'print-view': 'Lay the lesson out for paper, then print it.',
   'print-advice': 'Show or hide advice on page breaks for each section.',
 

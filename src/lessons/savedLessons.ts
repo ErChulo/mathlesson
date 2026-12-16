@@ -16,7 +16,7 @@ export function canStore(imported: ImportedLesson[]): boolean {
 
 export function removeLessonState(key: string) {
   try {
-    for (const name of [storageKeys.section, storageKeys.visited, storageKeys.done, storageKeys.notes, storageKeys.quiz]) {
+    for (const name of [storageKeys.section, storageKeys.visited, storageKeys.done, storageKeys.notes, storageKeys.quiz, storageKeys.stressNotes]) {
       window.localStorage.removeItem(name(key));
     }
   } catch {

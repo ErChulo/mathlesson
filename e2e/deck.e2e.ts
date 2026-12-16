@@ -13,7 +13,7 @@ for (const target of targetIds) {
     const download = page.waitForEvent('download', { timeout: 60_000 });
     await page.getByRole('button', { name: 'Download slide deck' }).click();
     const file = await download;
-    expect(file.suggestedFilename()).toBe('Framework_Demo_slides.html');
+    expect(file.suggestedFilename()).toBe('framework_demo.reveal.html');
     const path = testInfo.outputPath('slides.html');
     await file.saveAs(path);
     const before = guard.requests.length;

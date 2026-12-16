@@ -1,5 +1,6 @@
 // Reading and writing lesson files (v4.9.22 editorImport and buildLessonExportPayload). A file is
 // untrusted data: nothing in it is run, and its HTML is sanitized where it is shown.
+import { version } from '../../package.json';
 import { advancedPanels } from '../app/advancedPanels';
 import { templates } from './builtin';
 import { normalizeLesson } from './normalizeLesson';
@@ -64,6 +65,14 @@ export function exportPayload(lesson: Lesson, { key, builtIn }: { key: string; b
 
 export const filenameStem = (title: string) => (title || 'lesson').replace(/[^a-z0-9]/gi, '_');
 export const exportFilename = (title: string) => `${filenameStem(title)}.json`;
+
+/** Downloaded pages are named as v4.9.22 named them. */
+export const studentFilename = (title: string) => {
+  const stem = (title.trim() || 'MathLesson').replace(/[<>:"/\\|?*\x00-\x1F]+/g, ' ').replace(/\s+/g, '_').replace(/^\.+|\.+$/g, '').slice(0, 90);
+  return `${stem || 'MathLesson'}.v${version}.html`;
+};
+export const deckFilename = (title: string) =>
+  `${title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'mathlesson'}.reveal.html`;
 
 export function downloadFile(content: string, type: string, name: string) {
   const url = URL.createObjectURL(new Blob([content], { type }));

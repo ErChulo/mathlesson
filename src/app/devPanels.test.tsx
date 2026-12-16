@@ -28,6 +28,13 @@ const open = async (name: string) => {
 };
 
 describe('development panels', () => {
+  it('has "My Notes" on the stress test page, kept for the lesson (v4.9.22)', async () => {
+    await open('Stress test log');
+    fireEvent.click(screen.getByText('My Notes'));
+    fireEvent.change(screen.getByRole('textbox', { name: 'My notes for this page' }), { target: { value: 'slow plots' } });
+    expect(storage.getItem(storageKeys.stressNotes('demo'))).toContain('slow plots');
+  });
+
   it('copies the roadmap of the old app and shows it', async () => {
     const writeText = vi.fn((_text: string) => Promise.resolve());
     vi.stubGlobal('navigator', { ...window.navigator, clipboard: { writeText } });
