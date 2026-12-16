@@ -44,6 +44,14 @@ function calloutHtml({ title, columns, rows }: StatResult): string {
 // Parameters that were offered, not typed; choosing another distribution may replace them.
 const offered = new Set(['', ...Object.values(defaultParams), ...EXAMPLES.map((example) => example.form.params ?? '')]);
 
+/** The result as v4.9.22 also showed it: the numbers, and what they were computed from. */
+function rawResult({ op, dist, params }: StatConfig, { columns, rows }: StatResult): string {
+  const result = columns
+    ? rows.map((row) => Object.fromEntries(columns.map((column, i) => [column, row[i]])))
+    : Object.fromEntries(rows.map(([name, value]) => [name, value]));
+  return JSON.stringify({ operation: op, dist, params, result }, null, 2);
+}
+
 export default function StatisticsPanel({ theme, layoutKey }: { theme: 'light' | 'dark'; layoutKey: string }) {
   const [form, setForm] = useState<Form>({ op: 'summary', dist: 'normal', params: defaultParams.normal, data: '1, 2, 3, 5, 8, 13, 21' });
   const [inserted, setInserted] = useState('');
@@ -143,6 +151,11 @@ export default function StatisticsPanel({ theme, layoutKey }: { theme: 'light' |
       </p>
       {outcome.result ? (
         <StatisticsResult result={outcome.result} sourceId="statistics-panel" lessonId="tools" sectionId="statistics" theme={theme} layoutKey={layoutKey} />
+      ) : null}
+      {outcome.result && outcome.config ? (
+        <pre className="guide-code" aria-label="Raw result" tabIndex={0}>
+          {rawResult(outcome.config, outcome.result)}
+        </pre>
       ) : null}
       {outcome.result && outcome.config ? (
         <div className="tool-actions">
