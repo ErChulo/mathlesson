@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { PlotlySource } from '../../renderers/plotly/plotlyAdapter';
 import Exploration from './Exploration';
@@ -51,10 +51,42 @@ describe('exploration', () => {
     expect(shape().includes('NaN')).toBe(false);
   });
 
-  it('says so for a formula it cannot read', () => {
-    render(<Exploration attributes={{ 'data-explore': '2d', 'data-title': 'Mine', 'data-fn': '(x) => alert(x)' }} {...context} />);
+  const answer = (data: unknown, source = document.querySelector('iframe')!.contentWindow) => act(() => void window.dispatchEvent(new MessageEvent('message', { data, source })));
 
-    expect(screen.getByRole('note')).toHaveTextContent('Mine');
+  it('computes a formula it cannot read in the sandbox, and draws the answer', async () => {
+    plotted.length = 0;
+    render(<Exploration attributes={{ 'data-explore': '2d', 'data-title': 'Steps', 'data-params': params, 'data-fn': '(x,p) => { return p.A * x }', 'data-xrange': '[0,1]' }} {...context} />);
+
+    expect(document.querySelector('iframe')!.getAttribute('sandbox')).toBe('allow-scripts');
+    expect(screen.getByText('Drawing the chart…')).toBeInTheDocument();
+    expect(plotted).toHaveLength(0);
+
+    answer({ done: [Array.from({ length: 300 }, (_, i) => (i === 0 ? null : 7))] });
+    await waitFor(() => expect(screen.getByTestId('plot')).toBeInTheDocument());
+    expect(ys().at(-1)).toBe(7);
+    expect(ys()[0]).toBeNull();
+    expect(document.querySelector('iframe')).toBeNull();
+
+    // A moved slider is computed again, and the old curve stays until the answer comes.
+    fireEvent.change(screen.getByRole('slider', { name: /Amplitude A/ }), { target: { value: '3' } });
+    expect(screen.getByTestId('plot')).toBeInTheDocument();
+    answer({ done: [Array.from({ length: 300 }, () => 9)] });
+    await waitFor(() => expect(ys().at(-1)).toBe(9));
+  });
+
+  it('says what the sandbox reports, and takes no answer of the wrong shape', async () => {
+    render(<Exploration attributes={{ 'data-explore': '2d', 'data-title': 'Mine', 'data-fn': '(x) => { throw 1 }' }} {...context} />);
+
+    answer({ done: '<b>forged</b>' });
+
+    expect(await screen.findByRole('note')).toHaveTextContent('Mine');
     expect(screen.queryByTestId('plot')).not.toBeInTheDocument();
+  });
+
+  it('says so for a formula that is not JavaScript', () => {
+    render(<Exploration attributes={{ 'data-explore': '2d', 'data-title': 'Broken', 'data-fn': '(x) => (' }} {...context} />);
+
+    expect(screen.getByRole('note')).toHaveTextContent('Broken');
+    expect(document.querySelector('iframe')).toBeNull();
   });
 });

@@ -122,10 +122,8 @@ const DIAGRAM = /^(flowchart|graph|sequenceDiagram|classDiagram|stateDiagram-v2|
 const verdict = (ok: boolean, good: string, bad: string) => ({ ok, message: ok ? good : bad });
 
 /** A script the app cannot read is not a mistake: it runs in the sandbox, which is not tried here. */
-const scriptFailure = (cause: unknown) =>
-  cause instanceof Unsupported
-    ? { ok: true, message: 'Runs as JavaScript in the sandbox; it is not checked here.' }
-    : { ok: false, message: (cause as Error).message };
+const SANDBOXED = { ok: true, message: 'Runs as JavaScript in the sandbox; it is not checked here.' };
+const scriptFailure = (cause: unknown) => (cause instanceof Unsupported ? SANDBOXED : { ok: false, message: (cause as Error).message });
 
 export function validateCode(type: CodeType, code: string): { ok: boolean; message: string } {
   if (!code.trim()) return { ok: false, message: 'Block is empty.' };
@@ -135,8 +133,9 @@ export function validateCode(type: CodeType, code: string): { ok: boolean; messa
       return verdict(DIAGRAM.test(code.trim().split(/\s+/)[0]), 'Mermaid block passes basic validation.', 'Mermaid should start with a valid diagram keyword.');
     case 'plotly': {
       const attributes = Object.fromEntries([...(element?.attributes ?? [])].map((a) => [a.name, a.value]));
-      const readable = Boolean(attributes['data-fn']) && readExploration(attributes) !== null;
-      return verdict(readable, 'Plotly widget passes basic validation.', 'Plotly widget needs data-explore and a data-fn formula that can be read.');
+      const widget = attributes['data-fn'] ? readExploration(attributes) : null;
+      if (widget && !widget.evaluate) return SANDBOXED;
+      return verdict(widget !== null, 'Plotly widget passes basic validation.', 'Plotly widget needs data-explore and a data-fn function.');
     }
     case 'jsxgraph': {
       // A whole element, or the script of one.

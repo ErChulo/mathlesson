@@ -7,6 +7,7 @@ import { librariesFor } from './libraries';
 export type Job =
   | { kind: 'table'; code: string; isFunction: boolean }
   | { kind: 'chart'; code: string }
+  | { kind: 'sample'; code: string; surface: boolean; xs: number[]; ys: number[]; params: Record<string, number> }
   | { kind: 'board'; code: string; height: number; colors: { text: string; muted: string } };
 
 export type Reply = { done: unknown } | { error: string };

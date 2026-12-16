@@ -44,6 +44,21 @@
     post({ done: JSON.parse(JSON.stringify(drawn, plain)) });
   }
 
+  // The values of an exploration's formula. A point that throws is a gap on a curve and 0 on a
+  // surface, as in v4.9.22.
+  function sample({ code, surface, xs, ys, params }) {
+    const fn = evaluate(`(${code}\n)`);
+    const at = (x, y) => {
+      try {
+        const z = surface ? fn(x, y, params) : fn(x, params);
+        return Number.isFinite(z) ? z : null;
+      } catch {
+        return surface ? 0 : null;
+      }
+    };
+    post({ done: ys.map((y) => xs.map((x) => at(x, y))) });
+  }
+
   function board({ code, height, colors }) {
     document.body.style.color = colors.text;
     document.body.style.font = '14px system-ui, sans-serif';
@@ -81,7 +96,7 @@
 
   window.__run = (job) => {
     try {
-      ({ table, chart, board })[job.kind](job);
+      ({ table, chart, sample, board })[job.kind](job);
     } catch (error) {
       fail(error);
     }

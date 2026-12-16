@@ -77,7 +77,7 @@ describe('block editing (AUTH-007)', () => {
     expect(content().value).toContain('data-answer="2"');
 
     type('Insert', 'explore-2d');
-    type('Function', '(x,p) => fetch(x)');
+    type('Function', '(x,p) => fetch(');
     click('Insert block');
     expect(screen.getByRole('alert')).toHaveTextContent(/function/);
     expect(content().value).not.toContain('fetch');

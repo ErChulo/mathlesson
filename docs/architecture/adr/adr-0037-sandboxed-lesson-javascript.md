@@ -38,6 +38,6 @@ single file inherits the app's Content-Security-Policy, so it runs code only if 
 - A script that never ends can freeze the page, as in v4.9.22. The 15 second limit cannot stop it where the
   browser gives the frame no process of its own.
 - Arquero and a second copy of JSXGraph are in the build, as text.
-- Not covered: a chart function that handles its own events is drawn without them; an exploration formula
-  (`data-fn`) is still read, not run.
+- An exploration formula (`data-fn`) the app cannot read is computed in the same way, in a hidden frame that returns only numbers. The app draws them.
+- Not covered: a chart function that handles its own events is drawn without them.
 - Editor and author checks report syntax errors and faults they can see; they do not try sandbox scripts.
