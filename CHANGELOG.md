@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- The 3D surface zooms (wheel, pinch, + and −), tells the values under the pointer, and draws contour lines and numbered axes, as v4.9.22 did.
 - Narration kept on another website (https) plays again, as in v4.9.22. The site is contacted only when you press Play, and its name is shown (ADR-0035).
 - The lesson editor shows line numbers, colors HTML, LaTeX and code, matches brackets and indents with Tab, as v4.9.22 did with CodeMirror. It is a small editor of our own: CodeMirror does not fit the size limit.
 - "My notes" opens and closes on a wide screen, and a math answer field on an upright phone suggests turning it, with "Dismiss", as in v4.9.22.

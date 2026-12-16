@@ -1500,6 +1500,35 @@ select:focus-visible {
   stroke-width: 0.004;
 }
 
+.surface .surface-contour {
+  fill: none;
+  pointer-events: none;
+  stroke: var(--color-text);
+  stroke-width: 0.006;
+}
+
+.surface-axis {
+  pointer-events: none;
+}
+
+.surface-axis polyline {
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 0.008;
+}
+
+.surface-axis text {
+  dominant-baseline: middle;
+  fill: var(--color-text);
+  font-size: var(--font-size-axis);
+  text-anchor: middle;
+}
+
+.surface-point {
+  fill: var(--color-warning);
+  pointer-events: none;
+}
+
 .surface-scale {
   font-size: var(--font-size-caption);
 }

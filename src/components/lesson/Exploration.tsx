@@ -89,7 +89,7 @@ function SurfaceOf({ spec, values }: { spec: Spec; values: Values }) {
 
   return (
     <>
-      <Surface heights={heights} label={spec.title} />
+      <Surface heights={heights} xrange={spec.xrange} yrange={spec.yrange} label={spec.title} />
       <p className="surface-scale">
         x {spec.xrange.join(' to ')} · y {spec.yrange.join(' to ')} · highest |z| {peak.toFixed(2)}
       </p>
