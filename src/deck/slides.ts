@@ -9,23 +9,34 @@ export type Slide = { html: string; label: string; visual: boolean; /** Split by
 /** Score points one slide holds: characters of text, plus extra for what takes more room. */
 const ROOM = 1220;
 const VISUAL =
-  'table, [data-plot], .plot, [data-explore], .explore-widget, .jsx-wrap, .jxgbox, pre.mermaid, .mermaid-wrap, .svg-wrap, svg, .aq-wrap, .stat-block, .manim-slot, video, canvas';
+  'table, [data-plot], .plot, [data-explore], .explore-widget, .jsx-wrap, .jxgbox, pre.mermaid, .mermaid-wrap, .svg-wrap, svg, .aq-wrap, .stat-block, .manim-slot, .ml-grid, video, canvas';
 const HEADING = 'h1, h2, h3, h4';
 
 type Block = { node: Node; element: Element | null; visual: boolean; heading: boolean; score: number };
 
 const has = (element: Element, selector: string) => element.matches(selector) || element.querySelector(selector) !== null;
 
+/** How much of a slide a block takes, counted as v4.9.22 counted it: over the block's HTML. */
+function score(html: string): number {
+  const count = (pattern: RegExp) => html.match(pattern)?.length ?? 0;
+  const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  return (
+    text.length +
+    count(/<tr\b/gi) * 70 +
+    count(/<table\b/gi) * 160 +
+    count(/\$\$|\\\(|\\\[|class=["'][^"']*katex-display/gi) * 65 +
+    count(/class=["'][^"']*callout/gi) * 160
+  );
+}
+
 function toBlock(node: Node): Block {
   const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : null;
-  const text = (node.textContent ?? '').trim();
-  const count = (selector: string) => element?.querySelectorAll(selector).length ?? 0;
   return {
     node,
     element,
     visual: element !== null && has(element, VISUAL),
     heading: element !== null && element.matches(HEADING),
-    score: text.length + count('tr') * 70 + count('table') * 160 + (element && has(element, '.callout') ? 160 : 0) + (/\$\$|\\\[/.test(text) ? 65 : 0),
+    score: score(element ? element.outerHTML : escapeText(node.textContent ?? '')),
   };
 }
 

@@ -24,6 +24,20 @@ describe('slide breaks (v4.9.22 rules)', () => {
     expect(slides[1].label).toBe('The curve');
   });
 
+  // v4.9.22 gives 65 points to each formula and 160 to each element with "callout" in its class.
+  it.each([
+    ['inline formulas', `<p>${'x'.repeat(200)} ${'\\(a\\) '.repeat(6)}</p>`],
+    ['a callout and its tag', `<div class="callout thm"><div class="callout-tag">T</div>${'x'.repeat(320)}</div>`],
+  ])('counts %s toward a full slide, as v4.9.22 did', (_, block) => {
+    expect(sectionSlides(block + block)).toHaveLength(2);
+  });
+
+  it('gives a grid layout its own slide, as v4.9.22 did', () => {
+    const slides = sectionSlides('<p>intro</p><div class="ml-grid cols-2"><div class="ml-grid-cell">a</div></div><p>after</p>');
+
+    expect(slides.map((slide) => slide.visual)).toEqual([false, true, false]);
+  });
+
   it('keeps loose text, escaped', () => {
     expect(sectionSlides('a &lt;b&gt; c')[0].html).toBe('a &lt;b&gt; c');
   });
