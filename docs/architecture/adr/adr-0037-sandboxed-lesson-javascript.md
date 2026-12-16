@@ -34,6 +34,7 @@ single file inherits the app's Content-Security-Policy, so it runs code only if 
   notes or answers.
 - The app lost a layer of defense: if a fault let lesson content reach code evaluation in the app itself,
   the policy would no longer stop it.
+- The offline file is now 11,467 KiB, over the old limit of 10,483 KiB, mainly because Arquero and JSXGraph are packed a second time as text for the frame. The maintainer approved the higher size limits on 2026-12-16 (`perf-budget.json` log). The web build loads these files only when a lesson needs the frame.
 - A script that never ends can freeze the page, as in v4.9.22. The 15 second limit cannot stop it where the
   browser gives the frame no process of its own.
 - Arquero and a second copy of JSXGraph are in the build, as text.
