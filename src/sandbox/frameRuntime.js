@@ -20,29 +20,91 @@
     post({ done: result === null || result === undefined ? '' : String(result) });
   }
 
-  // `Plotly` only notes what it was asked to draw; the app draws it with its own Plotly.
+  // `Plotly` only notes what it was asked to draw; the app draws it with its own Plotly. A function
+  // that handles the chart's events keeps this frame: the app sends each event here (`__event`), the
+  // handlers change the chart, and the app draws it again.
+  let chartState;
+
   function chart({ code }) {
-    let drawn;
     const list = (value) => (Array.isArray(value) ? value : [value]);
-    const draw = (_, data = [], layout = {}, config = {}) => {
-      drawn = { traces: list(data), layout, config };
+    const element = document.body.appendChild(document.createElement('div'));
+    const state = (chartState = { drawn: undefined, handlers: {}, element });
+    // "marker.color" and "shapes[0].x0" name a place inside, as in Plotly.
+    const put = (target, path, value) => {
+      const keys = path.replace(/\[(\d+)\]/g, '.$1').split('.');
+      const last = keys.pop();
+      let at = target;
+      for (const key of keys) at = at[key] ??= {};
+      at[last] = value;
     };
+    const relayout = (update) => {
+      for (const [path, value] of Object.entries(update || {})) put(state.drawn.layout, path, value);
+    };
+    // As Plotly.restyle: a list gives each chosen trace its own value.
+    const restyle = (update, chosen) => {
+      const traces = chosen === undefined ? state.drawn.traces.map((_, i) => i) : list(chosen);
+      for (const [path, value] of Object.entries(update || {})) {
+        traces.forEach((trace, i) => {
+          if (state.drawn.traces[trace]) put(state.drawn.traces[trace], path, Array.isArray(value) ? value[i % value.length] : value);
+        });
+      }
+    };
+    // Every call answers with a promise of the element, since scripts chain `.then` on them.
+    const call = (change) => (_, ...rest) => {
+      change(...rest);
+      element.data = state.drawn?.traces;
+      element.layout = state.drawn?.layout;
+      return Promise.resolve(element);
+    };
+    const draw = call((data = [], layout = {}, config = {}) => {
+      state.drawn = { traces: list(data), layout, config };
+    });
     const methods = {
       newPlot: draw,
       react: draw,
       plot: draw,
-      addTraces: (_, traces) => void drawn?.traces.push(...list(traces)),
-      relayout: (_, update) => void (drawn && Object.assign(drawn.layout, update)),
+      addTraces: call((traces) => state.drawn?.traces.push(...list(traces))),
+      deleteTraces: call((chosen) => {
+        const gone = new Set(list(chosen).map((i) => (i < 0 ? state.drawn.traces.length + i : i)));
+        state.drawn.traces = state.drawn.traces.filter((_, i) => !gone.has(i));
+      }),
+      restyle: call((update, chosen) => state.drawn && restyle(update, chosen)),
+      relayout: call((update) => state.drawn && relayout(update)),
+      update: call((traces, layout, chosen) => state.drawn && (restyle(traces, chosen), relayout(layout))),
     };
-    window.Plotly = new Proxy(methods, { get: (target, name) => target[name] ?? (() => {}) });
-    const element = document.body.appendChild(document.createElement('div'));
+    window.Plotly = new Proxy(methods, { get: (target, name) => target[name] ?? (() => Promise.resolve(element)) });
+    element.on = (name, handler) => {
+      (state.handlers[name] ??= []).push(handler);
+      return element;
+    };
     const layout = { font: {}, margin: {}, xaxis: {}, yaxis: {}, legend: {} };
     evaluate(`(${code}\n)`)(layout, element);
-    if (!drawn) throw new Error('The chart function draws nothing: it has to call Plotly.newPlot.');
+    // After any `.then` of the script has run.
+    setTimeout(() => {
+      if (!state.drawn) return fail(new Error('The chart function draws nothing: it has to call Plotly.newPlot.'));
+      report();
+    });
+  }
+
+  function report() {
+    const { drawn, handlers, element } = chartState;
+    // What the script wrote beside the chart, or into its element.
+    const beside = [...document.body.children].filter((child) => child !== element && child.tagName !== 'SCRIPT');
+    const notes = (element.innerHTML + beside.map((child) => child.outerHTML).join('')).slice(0, 20000);
     // JSON leaves out functions and elements, and turns typed arrays into plain objects.
     const plain = (_, value) => (ArrayBuffer.isView(value) ? Array.from(value) : value);
-    post({ done: JSON.parse(JSON.stringify(drawn, plain)) });
+    post({ done: JSON.parse(JSON.stringify({ ...drawn, events: Object.keys(handlers), notes }, plain)) });
   }
+
+  window.__event = (name, data) => {
+    try {
+      for (const point of data.points ?? []) point.data = point.fullData = chartState.drawn.traces[point.curveNumber];
+      for (const handler of chartState.handlers[name] ?? []) handler(data);
+      setTimeout(report);
+    } catch (error) {
+      fail(error);
+    }
+  };
 
   // The values of an exploration's formula. A point that throws is a gap on a curve and 0 on a
   // surface, as in v4.9.22.

@@ -83,6 +83,38 @@ for (const target of targetIds) {
       await expect(page.locator('iframe')).toHaveCount(0);
     });
 
+    test('a chart that handles its own click redraws and writes under it (ADR-0037)', async ({ page }) => {
+      await openApp(page, target);
+      await openNavigation(page);
+      const plot = `(L, el) => {
+        const note = document.createElement('p'); el.parentNode.appendChild(note);
+        Plotly.newPlot(el, [{ x: [1, 2, 3], y: [1, 2, 3], mode: 'markers', marker: { size: 24 } }], L).then(() => {
+          el.on('plotly_click', (event) => {
+            const point = event.points[0];
+            note.innerHTML = 'Picked ' + point.x + ' of ' + point.data.x.length + '<a href="javascript:alert(1)">bad link</a>';
+            Plotly.restyle(el, { 'marker.color': 'rgb(0, 128, 0)' }, [0]);
+            Plotly.relayout(el, { 'xaxis.title.text': 'picked' });
+          });
+        });
+      }`;
+      const lesson = { title: 'Click', quiz: [], plots: { pick: plot }, sections: [{ id: 's1', label: 'Click', content: '<div class="plot" data-plot="pick"></div>' }] };
+      await page.getByLabel('Lesson files to import').setInputFiles({ name: 'click.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(lesson)) });
+      await expect(page.locator('.breadcrumb')).toContainText('Click');
+      await page.keyboard.press('Escape');
+      const content = page.locator('.lesson-content');
+      const point = content.locator('.scatterlayer .point').nth(1);
+      await expect(point).toBeVisible();
+      await point.scrollIntoViewIfNeeded();
+      const box = (await point.boundingBox())!;
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.mouse.up();
+      await expect(content.getByText('Picked 2 of 3')).toBeVisible();
+      await expect(content.locator('.xtitle')).toHaveText('picked');
+      await expect(content.locator('.scatterlayer .point').first()).toHaveCSS('fill', 'rgb(0, 128, 0)');
+      await expect(content.locator('a[href^="javascript"]')).toHaveCount(0);
+    });
+
     test('a lesson script has no network', async ({ page, guard }) => {
       // The refusal itself is a Content-Security-Policy message.
       guard.expectViolations();

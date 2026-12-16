@@ -17,9 +17,11 @@ type PlotlyBlockProps = {
   theme: RendererContext['theme'];
   layoutKey: string;
   adapter?: typeof plotlyAdapter;
+  /** Called with the chart's element each time it has been drawn, to listen to its events. */
+  onDrawn?: (chart: HTMLElement) => void;
 };
 
-export function PlotlyBlock({ source, lessonId, sectionId, theme, layoutKey, adapter = plotlyAdapter }: PlotlyBlockProps) {
+export function PlotlyBlock({ source, lessonId, sectionId, theme, layoutKey, adapter = plotlyAdapter, onDrawn }: PlotlyBlockProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const lifecycleRef = useRef<RendererLifecycleInstance<PlotlyInstance> | null>(null);
   const requestIdRef = useRef(0);
@@ -74,6 +76,7 @@ export function PlotlyBlock({ source, lessonId, sectionId, theme, layoutKey, ada
         if (cancelled || requestIdRef.current !== requestId) return;
         lifecycleRef.current = createLifecycleInstance(adapter.id, sourceKey, instance);
         setDiagnostics([...validation.diagnostics, ...nextDiagnostics]);
+        if (instance.mounted) onDrawn?.(container);
       })
       .catch(() => {
         if (!cancelled && requestIdRef.current === requestId) setDiagnostics([...validation.diagnostics, ...nextDiagnostics]);
@@ -82,7 +85,7 @@ export function PlotlyBlock({ source, lessonId, sectionId, theme, layoutKey, ada
     return () => {
       cancelled = true;
     };
-  }, [adapter, layoutKey, lessonId, sectionId, source, theme]);
+  }, [adapter, layoutKey, lessonId, onDrawn, sectionId, source, theme]);
 
   // The page can narrow or widen with no change of props, as when the notes page slides.
   useEffect(() => {

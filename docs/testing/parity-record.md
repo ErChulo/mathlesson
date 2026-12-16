@@ -35,7 +35,7 @@ every state.
 | G14 | Saved progress, notes, quiz answers and imported lessons (`ml_*` keys) | **Built 2026-12-15** (`legacyData.test.ts`, `storageKeys.test.tsx`). Also checked by hand: a note, done and visited marks and two quiz answers made in the v4.9.22 file appeared in the offline build (scores, student copies and imported lessons only in tests). Works only where the two share storage | Inventory |
 | G15 | Narration from another website | **Built 2026-12-15** (`Narration.test.tsx`): https only, contacted on Play. Not tried against a real site | Inventory |
 | G16 | 3D surface zoom, hover values, contours, numbered axes | **Built 2026-12-15** (`Surface.test.tsx`). Drawn by the app, not Plotly; pinch not tried on a real phone | Inventory |
-| G17 | Lesson JavaScript (tables, charts, boards) | Differs (narrowed): runs, in a sandboxed frame (ADR-0037; `e2e/sandbox.e2e.ts`). Exploration formulas run too. A chart's own event handlers still do not run | Test |
+| G17 | Lesson JavaScript (tables, charts, boards) | **Built 2026-12-16**, in a sandboxed frame (ADR-0037; `e2e/sandbox.e2e.ts`), including exploration formulas and a chart's own event handlers. A script cannot reach the lesson page around it | Test |
 | G18 | Where a slide deck splits a section | **Built 2026-12-16** (`slides.test.ts`); the demo lesson's two decks then had the same 23 slides, paged through in both | Compared |
 
 "Compared" was seen in both running apps. "Source" was read in the legacy source and checked against

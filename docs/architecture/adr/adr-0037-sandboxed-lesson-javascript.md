@@ -39,5 +39,5 @@ single file inherits the app's Content-Security-Policy, so it runs code only if 
   browser gives the frame no process of its own.
 - Arquero and a second copy of JSXGraph are in the build, as text.
 - An exploration formula (`data-fn`) the app cannot read is computed in the same way, in a hidden frame that returns only numbers. The app draws them.
-- Not covered: a chart function that handles its own events is drawn without them.
+- A chart function that registers handlers (`el.on('plotly_click', …)`) keeps its frame while it is on screen. The app, which draws the chart, sends each event to it as plain values; the handlers change the chart or write beside it, and the app draws the result, cleaned like lesson content. No second copy of Plotly is needed. A handler cannot reach the lesson around the chart.
 - Editor and author checks report syntax errors and faults they can see; they do not try sandbox scripts.
