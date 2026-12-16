@@ -37,13 +37,17 @@
       "nerdamer": {
         "maxBytes": 635904,
         "maxGzipBytes": 190464
+      },
+      "mathjs": {
+        "maxBytes": 784384,
+        "maxGzipBytes": 222208
       }
     },
     "initialGzipBytes": 93184
   },
   "offline": {
-    "totalBytes": 12329984,
-    "totalGzipBytes": 4023296
+    "totalBytes": 13262848,
+    "totalGzipBytes": 4263936
   },
   "runtime": {
     "firstHeadingMedianMs": 1900
@@ -307,6 +311,34 @@
       "from": 3499008,
       "to": 4023296,
       "reason": "ADR-0037: lesson JavaScript in a sandboxed frame (Arquero, JSXGraph and the frame script packed for the frame), build + 5%, rounded up to the next KiB. Approved by the maintainer on 2026-12-16."
+    },
+    {
+      "date": "2026-12-16",
+      "key": "web.chunks.mathjs.maxBytes",
+      "from": null,
+      "to": 784384,
+      "reason": "ADR-0023: math.js 15.3.0 for the calculator (units, matrices, Simplify and Substitute as in v4.9.22), CI-measured build of pull request 112 + 5%, rounded up to the next KiB. Approved by the maintainer on 2026-12-16."
+    },
+    {
+      "date": "2026-12-16",
+      "key": "web.chunks.mathjs.maxGzipBytes",
+      "from": null,
+      "to": 222208,
+      "reason": "ADR-0023: math.js 15.3.0 for the calculator (units, matrices, Simplify and Substitute as in v4.9.22), CI-measured build of pull request 112 + 5%, rounded up to the next KiB. Approved by the maintainer on 2026-12-16."
+    },
+    {
+      "date": "2026-12-16",
+      "key": "offline.totalBytes",
+      "from": 12329984,
+      "to": 13262848,
+      "reason": "ADR-0023: math.js 15.3.0 for the calculator (units, matrices, Simplify and Substitute as in v4.9.22), CI-measured build of pull request 112 + 5%, rounded up to the next KiB. Approved by the maintainer on 2026-12-16."
+    },
+    {
+      "date": "2026-12-16",
+      "key": "offline.totalGzipBytes",
+      "from": 4023296,
+      "to": 4263936,
+      "reason": "ADR-0023: math.js 15.3.0 for the calculator (units, matrices, Simplify and Substitute as in v4.9.22), CI-measured build of pull request 112 + 5%, rounded up to the next KiB. Approved by the maintainer on 2026-12-16."
     }
   ]
 }
