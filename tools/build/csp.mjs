@@ -13,7 +13,8 @@ const shared = [
   ['style-src', ["'unsafe-inline'"]],
   ['img-src', ["'self'", 'data:']],
   ['font-src', ["'self'", 'data:']],
-  ['media-src', ["'self'", 'data:']],
+  // https: is for narration kept on another website (ADR-0035).
+  ['media-src', ["'self'", 'data:', 'https:']],
   ['connect-src', ["'none'"]],
   ['object-src', ["'none'"]],
   ['base-uri', ["'none'"]],

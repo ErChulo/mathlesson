@@ -1,6 +1,6 @@
 # ADR-0015: Content Security Policy For Both Delivery Targets
 
-Status: Accepted
+Status: Accepted; `media-src` amended by ADR-0035
 
 Date: 2026-12-04
 

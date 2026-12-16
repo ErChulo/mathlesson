@@ -48,3 +48,4 @@ These ADRs capture proposed Phase 0 decisions for the MathLesson React migration
 | [ADR-0032](adr-0032-chart-and-board-code.md) | Accepted | Lesson chart functions and board code are read and drawn, never run |
 | [ADR-0033](adr-0033-impeccable-for-claude-code.md) | Accepted | The Impeccable skill for Claude Code leads the visual redesign |
 | [ADR-0034](adr-0034-open-notebook.md) | Accepted | The interface is an open notebook with a sliding notes page |
+| [ADR-0035](adr-0035-narration-from-other-sites.md) | Accepted | Narration may come from another website over https, contacted only on Play |

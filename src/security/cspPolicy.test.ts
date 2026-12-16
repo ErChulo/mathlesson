@@ -10,11 +10,11 @@ const root = process.cwd();
 
 const expectedWeb =
   "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; " +
-  "media-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
+  "media-src 'self' data: https:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
 
 const expectedOffline = (hashes: string[]) =>
   `default-src 'none'; script-src ${hashes.map((h) => `'${h}'`).join(' ')}; style-src 'unsafe-inline'; img-src 'self' data:; ` +
-  "font-src 'self' data:; media-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";
+  "font-src 'self' data:; media-src 'self' data: https:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";
 
 const page = (body: string) => `<!doctype html>\n<html>\n  <head>\n    <meta charset="UTF-8" />\n    <title>t</title>\n    ${body}\n  </head>\n  <body></body>\n</html>\n`;
 
