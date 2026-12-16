@@ -31,6 +31,8 @@ export default function SectionNotes({ text, onChange, position, onPosition }: P
   /** A position shown but not stored: during a drag, or to uncover what has focus. */
   const [peek, setPeek] = useState<number | null>(null);
   const [raised, setRaised] = useState(STRIP);
+  // "My notes" opens and closes (v4.9.22). It starts open: the page is there to be written on.
+  const [open, setOpen] = useState(true);
 
   const host = () => root.current?.closest<HTMLElement>('.content') ?? null;
   const two = box.width >= TWO_PAGES;
@@ -182,28 +184,40 @@ export default function SectionNotes({ text, onChange, position, onPosition }: P
       ) : null}
       <section className="notes-sheet" aria-label="Section notes" onFocus={onNotesFocus}>
         <div className="notes-page">
-          <p className="field-label">My notes</p>
-          <textarea
-            ref={field}
-            aria-label="My notes"
-            className="section-notes"
-            placeholder="Write your notes here — plain text, LaTeX preserved."
-            value={text}
-            onChange={(event) => onChange(event.target.value)}
-          />
-          <div className="notes-meta">
-            <span>{text.length ? `${text.length} chars` : 'Start typing to save automatically'}</span>
-            <button
-              data-tip="clear-notes"
-              type="button"
-              aria-label="Clear notes"
-              onClick={() => {
-                if (text.trim() && window.confirm('Clear notes for this section?')) onChange('');
-              }}
-            >
-              Clear
-            </button>
-          </div>
+          <p className="field-label">
+            {two ? (
+              <button data-tip="toggle-notes" type="button" className="notes-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+                My notes
+              </button>
+            ) : (
+              'My notes'
+            )}
+          </p>
+          {two && !open ? null : (
+            <>
+            <textarea
+              ref={field}
+              aria-label="My notes"
+              className="section-notes"
+              placeholder="Write your notes here — plain text, LaTeX preserved."
+              value={text}
+              onChange={(event) => onChange(event.target.value)}
+            />
+            <div className="notes-meta">
+              <span>{text.length ? `${text.length} chars` : 'Start typing to save automatically'}</span>
+              <button
+                data-tip="clear-notes"
+                type="button"
+                aria-label="Clear notes"
+                onClick={() => {
+                  if (text.trim() && window.confirm('Clear notes for this section?')) onChange('');
+                }}
+              >
+                Clear
+              </button>
+            </div>
+            </>
+          )}
         </div>
       </section>
     </div>

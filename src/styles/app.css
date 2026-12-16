@@ -811,6 +811,45 @@ select:focus-visible {
   width: 100%;
 }
 
+/* "My notes" reads as the page's label; the mark says it opens and closes. */
+.notes-toggle {
+  background: none;
+  border-color: transparent;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  /* The text sits where the plain label did. */
+  padding: 0;
+}
+
+.notes-toggle::after {
+  content: ' ▾';
+}
+
+.notes-toggle[aria-expanded='false']::after {
+  content: ' ▸';
+}
+
+.rotate-hint {
+  align-items: center;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  gap: var(--space-inset);
+  left: var(--space-inset);
+  padding: var(--space-field-y) var(--space-field-x);
+  position: fixed;
+  right: var(--space-inset);
+  top: var(--space-inset);
+  z-index: var(--z-overlay);
+}
+
+.rotate-hint p {
+  margin: 0;
+}
+
 .section-mark {
   margin-left: var(--space-inline-sm);
 }
