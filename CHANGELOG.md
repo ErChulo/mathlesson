@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0-rc.12] - 2026-12-16
+
+Fourteenth release candidate for testing: the features of v4.9.22 that were still missing or reduced. Parity is not claimed: [what was compared](docs/testing/parity-record.md) is recorded, and nothing was tried on a real iPhone. The single file is now about 12.6 MB. A single-file download is attached to the GitHub release.
+
 ### Added
 
 - A lesson's own JavaScript for tables, charts and boards runs, in a sandboxed frame that cannot reach your lessons, notes or answers and has no network. For this the security policy now allows `'unsafe-eval'` (ADR-0037). This includes the formula of an exploration with sliders, and a chart's own click and hover handlers.
