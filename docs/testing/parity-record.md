@@ -36,6 +36,7 @@ every state.
 | G15 | Narration from another website | **Built 2026-12-15** (`Narration.test.tsx`): https only, contacted on Play. Not tried against a real site | Inventory |
 | G16 | 3D surface zoom, hover values, contours, numbered axes | **Built 2026-12-15** (`Surface.test.tsx`). Drawn by the app, not Plotly; pinch not tried on a real phone | Inventory |
 | G17 | Lesson JavaScript (tables, charts, boards) | Differs (narrowed): runs, in a sandboxed frame (ADR-0037; `e2e/sandbox.e2e.ts`). Exploration formulas run too. A chart's own event handlers still do not run | Test |
+| G18 | Where a slide deck splits a section | **Built 2026-12-16** (`slides.test.ts`); the demo lesson's two decks then had the same 23 slides, paged through in both | Compared |
 
 "Compared" was seen in both running apps. "Source" was read in the legacy source and checked against
 the React source. "Inventory" comes from the [control inventory](../migration/control-inventory.md)
@@ -49,6 +50,7 @@ and was not re-run.
 | Quiz submitted empty | Score, verdict, per-question badges and feedback text |
 | Statistics | Every value of the descriptive, distribution, regression and life-table results on the default data (one exception below); seeded normal, exponential and Poisson simulations |
 | Calculator operations | The same nine are offered |
+| Importing lesson files (2026-12-16) | The same file twice, the same title with new text, broken JSON, missing sections or title, a list of lessons, a good and a broken file together: the same ones are imported, skipped and refused. v4.9.22 also imports a lesson with no sections, after an error alert |
 | Answer checking | Earlier, ADR-0019 |
 
 ## Differences that are not gaps

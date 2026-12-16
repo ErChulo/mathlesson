@@ -20,6 +20,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Ctrl+P (Cmd+P) prints the whole lesson, as in v4.9.22: every section is laid out, then the print dialog opens. The browser's own Print menu still prints only what is on screen.
 - The calculator follows v4.9.22 again: "LaTeX preview" gives the LaTeX source, "Simplify" ignores the substitutions, and "Substitute values" with nothing to put in evaluates the expression.
 
+### Fixed
+
+- A slide deck and the slide planner split a section where v4.9.22 did: inline formulas and callouts count toward a full slide, and a grid layout gets its own slide. The demo lesson's deck now has the same 23 slides.
+
 ### Changed
 
 - Hovering a button colors its border only; the outline is for keyboard focus.
