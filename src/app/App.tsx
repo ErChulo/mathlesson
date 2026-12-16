@@ -308,7 +308,7 @@ export function App() {
 
         {student ? (
           <Suspense fallback={null}>
-            <StudentControls lessonKey={lessonKey} open={(id) => setActivePanelId(isLessonPanelId(id) ? id : TOC_ID)} />
+            <StudentControls lessonKey={lessonKey} title={lesson.title} open={(id) => setActivePanelId(isLessonPanelId(id) ? id : TOC_ID)} />
           </Suspense>
         ) : (
           <>

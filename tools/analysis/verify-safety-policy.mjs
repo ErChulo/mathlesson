@@ -21,8 +21,8 @@ const htmlInjectionAllowlist = new Set([
   'src/renderers/svg/svgAdapter.ts',
 ]);
 
-// Browser storage key names live in one module (audit E1).
-const storageKeyModule = new Set(['src/app/storageKeys.ts']);
+// Browser storage key names live in these modules (audit E1; the second holds v4.9.22's, ADR-0036).
+const storageKeyModule = new Set(['src/app/storageKeys.ts', 'src/app/legacyKeys.ts']);
 
 function rel(path) {
   return relative(root, path).replaceAll('\\', '/');

@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { storageKeys, storagePrefix } from '../../app/storageKeys';
 import type { ImportedLesson } from '../../lessons/importedLessons';
+import { readLegacyData } from '../../lessons/legacyData';
 import { canStore, newLessonKey, removeLessonState } from '../../lessons/savedLessons';
 import type { Lesson } from '../../lessons/types';
 
@@ -28,6 +29,10 @@ const plural = (count: number, word: string) => `${count} ${word}${count === 1 ?
 
 export default function LessonFiles({ lessonKey, lesson, imported, onChange }: LessonFilesProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
+  // What v4.9.22 saved in this browser shows up here, once.
+  useEffect(() => {
+    if (readLegacyData(window.localStorage)) window.location.reload();
+  }, []);
   const [report, setReport] = useState<{ summary: string; errors: string[] } | null>(null);
   const isImported = imported.some((entry) => entry.key === lessonKey);
   const tools = () => import('../../lessons/importExport');
