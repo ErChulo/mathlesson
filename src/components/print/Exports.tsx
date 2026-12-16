@@ -7,7 +7,7 @@ import { appDocument } from '../../export/appDocument';
 import { buildStudentPage } from '../../export/studentPage';
 import { deckWarnings, studentWarnings } from '../../export/warnings';
 import { builtinLessons } from '../../lessons/builtin';
-import { downloadFile, exportPayload, filenameStem } from '../../lessons/importExport';
+import { deckFilename, downloadFile, exportPayload, studentFilename } from '../../lessons/importExport';
 import type { Lesson } from '../../lessons/types';
 
 export function Exports({ lessonKey, lesson }: { lessonKey: string; lesson: Lesson }) {
@@ -17,14 +17,14 @@ export function Exports({ lessonKey, lesson }: { lessonKey: string; lesson: Less
   const tools = useMemo(() => toolInventory(lesson), [lesson]);
   const count = 1 + plan.reduce((sum, section) => sum + section.slides.length, 0) + lesson.quiz.length + (deckWarnings(lesson).length ? 1 : 0);
 
-  async function download(name: string, dataId: string, suffix: string) {
+  async function download(name: string, dataId: string, filename: (title: string) => string) {
     setStatus('Preparing…');
     const deck = dataId === DECK_DATA_ID;
     setDiagnostics({ title: `${name} diagnostics`, items: deck ? deckWarnings(lesson) : studentWarnings(lesson) });
     try {
       const builtIn = Object.hasOwn(builtinLessons, lessonKey);
       const page = buildStudentPage(await appDocument(), exportPayload(lesson, { key: lessonKey, builtIn }), dataId);
-      downloadFile(page, 'text/html', `${filenameStem(lesson.title)}_${suffix}.html`);
+      downloadFile(page, 'text/html', filename(lesson.title));
       setStatus(`${name} downloaded.`);
     } catch (cause) {
       setStatus((cause as Error).message);
@@ -39,7 +39,7 @@ export function Exports({ lessonKey, lesson }: { lessonKey: string; lesson: Less
         tools.
       </p>
       <div className="tool-actions">
-        <button data-tip="student-copy" type="button" onClick={() => void download('Student copy', STUDENT_DATA_ID, 'student')}>
+        <button data-tip="student-copy" type="button" onClick={() => void download('Student copy', STUDENT_DATA_ID, studentFilename)}>
           Download student copy
         </button>
       </div>
@@ -50,7 +50,7 @@ export function Exports({ lessonKey, lesson }: { lessonKey: string; lesson: Less
         overview.
       </p>
       <div className="tool-actions">
-        <button data-tip="slide-deck" type="button" onClick={() => void download('Slide deck', DECK_DATA_ID, 'slides')}>
+        <button data-tip="slide-deck" type="button" onClick={() => void download('Slide deck', DECK_DATA_ID, deckFilename)}>
           Download slide deck
         </button>
       </div>

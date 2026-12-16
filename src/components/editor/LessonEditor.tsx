@@ -51,6 +51,17 @@ export default function LessonEditor({ lessonKey, lesson, figuresKey, imported, 
   const preview = useSettled(section.content);
   const dirty = isDirty(draft);
 
+  // Escape closes the editor (v4.9.22), back to the section being edited. The draft is kept.
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== 'Escape' || event.defaultPrevented || document.querySelector('.tooltip, dialog[open]')) return;
+      const edited = lesson.sections.find((one) => one.id === section.id) ?? lesson.sections[0];
+      onShow(lessonKey, edited.id);
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lesson, lessonKey, onShow, section.id]);
+
   const setSection = (section: number) => setStored((current) => ({ ...(current ?? initial), section }));
   const change = (next: Partial<Lesson>) => {
     setStored((current) => {

@@ -13,7 +13,7 @@ for (const target of targetIds) {
     const download = page.waitForEvent('download', { timeout: 60_000 });
     await page.getByRole('button', { name: 'Download student copy' }).click();
     const file = await download;
-    expect(file.suggestedFilename()).toBe('Framework_Demo_student.html');
+    expect(file.suggestedFilename()).toMatch(/^Framework_Demo\.v[\w.-]+\.html$/);
 
     const path = testInfo.outputPath('student.html');
     await file.saveAs(path);
