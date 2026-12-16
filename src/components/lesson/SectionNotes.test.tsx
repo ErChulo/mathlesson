@@ -148,3 +148,22 @@ describe('the note itself', () => {
     expect(onChange).toHaveBeenCalledWith('');
   });
 });
+
+describe('"My notes" opens and closes (v4.9.22)', () => {
+  it('folds the note away and brings it back with its text', () => {
+    sheet({ text: 'kept' });
+    const toggle = screen.getByRole('button', { name: 'My notes' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('textbox', { name: 'My notes' })).not.toBeInTheDocument();
+    fireEvent.click(toggle);
+    expect(screen.getByRole('textbox', { name: 'My notes' })).toHaveValue('kept');
+  });
+
+  it('leaves the note alone on one page, where the sheet itself opens and closes', () => {
+    sheet({ width: 400 });
+    expect(screen.queryByRole('button', { name: 'My notes' })).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'My notes' })).toBeInTheDocument();
+  });
+});

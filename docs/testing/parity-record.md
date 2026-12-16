@@ -27,11 +27,11 @@ every state.
 | G6 | Escape, or a click outside, closes the editor | **Built 2026-12-15** (`editor.test.tsx`): Escape returns to the section being edited. There is no "outside" to click on a page | Source |
 | G7 | Downloads are named `Title.v4.9.22.html` (student) and `title.reveal.html` (deck) | **Built 2026-12-15** (`importExport.test.ts`, `student.e2e.ts`, `deck.e2e.ts`), with this app's version number | Compared |
 | G8 | The Stress Test Runner page has "My Notes" | **Built 2026-12-15** (`devPanels.test.tsx`), kept per lesson | Compared |
-| G9 | "My Notes" opens and closes | Always open | Inventory |
+| G9 | "My Notes" opens and closes | **Built 2026-12-15** (`SectionNotes.test.tsx`). It starts open, where v4.9.22 started closed: the notes page is part of the approved design | Inventory |
 | G10 | All quiz questions on one deck slide | **Built 2026-12-15** (`slides.test.ts`) | Inventory |
 | G11 | "Scan Active Lesson" in the three planners | **Built 2026-12-15** (`print.test.tsx`). Plans were already current; the button reports and opens them | Compared |
 | G12 | "Rebuild Section HTML" in the structured builder | **Built 2026-12-15** (`editorBlocks.test.tsx`) | Inventory |
-| G13 | Rotate-your-phone hint with "Dismiss" | Dropped | Inventory |
+| G13 | Rotate-your-phone hint with "Dismiss" | **Built 2026-12-15** (`RotateHint.test.tsx`); not tried on a real phone | Inventory |
 | G14 | Saved progress, notes, quiz answers and imported lessons (`ml_*` keys) | Not read (ADR-0018) | Inventory |
 | G15 | Narration from another website | Not loaded | Inventory |
 | G16 | 3D surface zoom, hover values, contours, numbered axes | Not there (ADR-0022) | Inventory |

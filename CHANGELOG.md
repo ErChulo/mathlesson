@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- "My notes" opens and closes on a wide screen, and a math answer field on an upright phone suggests turning it, with "Dismiss", as in v4.9.22.
 - "Scan Active Lesson" in the three planners and "Rebuild section HTML" in block editing, as in v4.9.22.
 - A slide deck puts the whole quiz on one slide, as v4.9.22 did.
 - Escape closes the lesson editor, and the stress test page has "My Notes", as in v4.9.22.
