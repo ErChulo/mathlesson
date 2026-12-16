@@ -3,15 +3,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Lesson } from '../../lessons/types';
 import { printPlan } from '../../print/printPlan';
-import { LessonContent } from '../lesson/LessonContent';
 import { Exports } from './Exports';
-
-const PRESETS = {
-  portrait: { label: 'Portrait', page: 'size: A4 portrait; margin: 0.8in 0.7in 0.85in' },
-  landscape: { label: 'Landscape', page: 'size: A4 landscape; margin: 0.65in 0.6in 0.7in' },
-  compact: { label: 'Compact', page: 'size: A4 portrait; margin: 0.58in 0.52in 0.64in' },
-};
-type Preset = keyof typeof PRESETS;
+import { choosePreset, chosenPreset, PRESETS, type Preset } from './presets';
+import { onPaper, PrintView } from './PrintView';
 
 export type PrintPanelProps = {
   /** The top bar's Print button asked for the print view. */
@@ -20,14 +14,8 @@ export type PrintPanelProps = {
   lessonKey: string; lesson: Lesson; figuresKey: string; theme: 'light' | 'dark';
 };
 
-/** Paper is light, and only the print view goes on it. */
-function onPaper(on: boolean, theme: string) {
-  document.documentElement.dataset.theme = on ? 'light' : theme;
-  document.documentElement.classList.toggle('printing-lesson', on);
-}
-
 export default function PrintPanel({ lessonKey, lesson, figuresKey, theme, printAsked, onPrintShown }: PrintPanelProps) {
-  const [preset, setPreset] = useState<Preset>('portrait');
+  const [preset, setPreset] = useState<Preset>(chosenPreset);
   // The lesson being viewed; choosing another closes the view.
   const [viewOf, setViewOf] = useState<string | null>(null);
   const open = viewOf === lessonKey;
@@ -60,7 +48,10 @@ export default function PrintPanel({ lessonKey, lesson, figuresKey, theme, print
         <div className="tool-form">
           <label>
             Page
-            <select className="answer-input" value={preset} onChange={(event) => setPreset(event.target.value as Preset)}>
+            <select className="answer-input" value={preset} onChange={(event) => {
+              choosePreset(event.target.value as Preset);
+              setPreset(event.target.value as Preset);
+            }}>
               {Object.entries(PRESETS).map(([id, { label }]) => (
                 <option key={id} value={id}>
                   {label}
@@ -121,24 +112,7 @@ export default function PrintPanel({ lessonKey, lesson, figuresKey, theme, print
         <Exports lessonKey={lessonKey} lesson={lesson} />
       </div>
 
-      {open ? (
-        <section className={`print-view preset-${preset}`} aria-label="Print view">
-          <style>{`@page { ${PRESETS[preset].page}; }`}</style>
-          {lesson.sections.map((section) => (
-            <div key={section.id} className="print-section">
-              <LessonContent
-                content={section.content}
-                figuresKey={figuresKey}
-                tables={lesson.tables} plots={lesson.plots}
-                lessonId="print"
-                sectionId={section.id}
-                theme="light"
-                layoutKey={preset}
-              />
-            </div>
-          ))}
-        </section>
-      ) : null}
+      {open ? <PrintView lesson={lesson} figuresKey={figuresKey} /> : null}
     </>
   );
 }
