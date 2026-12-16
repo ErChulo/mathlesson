@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- A lesson's own JavaScript for tables, charts and boards runs, in a sandboxed frame that cannot reach your lessons, notes or answers and has no network. For this the security policy now allows `'unsafe-eval'` (ADR-0037). This includes the formula of an exploration with sliders.
+- A lesson's own JavaScript for tables, charts and boards runs, in a sandboxed frame that cannot reach your lessons, notes or answers and has no network. For this the security policy now allows `'unsafe-eval'` (ADR-0037). This includes the formula of an exploration with sliders, and a chart's own click and hover handlers.
 - Progress, notes, quiz answers and imported lessons saved in v4.9.22 are copied into the app on the first start, where the browser shares storage between the two. The old data is left as it was (ADR-0036).
 - The 3D surface zooms (wheel, pinch, + and −), tells the values under the pointer, and draws contour lines and numbered axes, as v4.9.22 did.
 - Narration kept on another website (https) plays again, as in v4.9.22. The site is contacted only when you press Play, and its name is shown (ADR-0035).

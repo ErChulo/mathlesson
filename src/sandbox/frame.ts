@@ -47,18 +47,26 @@ export function runInFrame(frame: HTMLIFrameElement, job: Job, reply: (result: R
   };
 }
 
-/** Runs a job in a frame that is never shown, then removes it. */
-export function runHidden(job: Job, reply: (result: Reply) => void): () => void {
+/** A frame that is never shown, and stays until closed, for a script that has more to do later. */
+export function openHidden(job: Job, reply: (result: Reply) => void): { send(source: string): void; close(): void } {
   const frame = document.createElement('iframe');
   frame.hidden = true;
-  const remove = (stop: () => void) => {
-    stop();
-    frame.remove();
-  };
   document.body.append(frame);
-  const stop: () => void = runInFrame(frame, job, (result) => {
-    remove(stop);
+  const stop = runInFrame(frame, job, reply);
+  return {
+    send: (source) => frame.contentWindow?.postMessage(source, '*'),
+    close: () => {
+      stop();
+      frame.remove();
+    },
+  };
+}
+
+/** Runs a job in a frame that is never shown, then removes it. */
+export function runHidden(job: Job, reply: (result: Reply) => void): () => void {
+  const frame = openHidden(job, (result) => {
+    frame.close();
     reply(result);
   });
-  return () => remove(stop);
+  return frame.close;
 }
