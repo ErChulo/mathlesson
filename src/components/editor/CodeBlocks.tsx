@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CodeArea } from './CodeArea';
 import { CODE_TYPES, codeExample, codeHelp, duplicateBlock, findCodeBlocks, removeBlock, replaceBlock, validateCode, type CodeBlock, type CodeType } from '../../editor/codeBlocks';
 import type { LessonSection } from '../../lessons/types';
 
@@ -83,10 +84,7 @@ export function CodeBlocks({ sections, onChange }: { sections: LessonSection[]; 
       {block ? (
         <>
           <p>{codeHelp[block.type]}</p>
-          <label>
-            {`${CODE_TYPES[block.type].label} source`}
-            <textarea className="section-notes editor-code" rows={8} spellCheck={false} autoCapitalize="none" value={code} onChange={(event) => setCode(event.target.value)} />
-          </label>
+          <CodeArea label={`${CODE_TYPES[block.type].label} source`} language="code" rows={8} value={code} onChange={setCode} />
           <div className="tool-actions">
             <button data-tip="validate-code" type="button" onClick={() => validate(block.type, code)}>
               Validate

@@ -38,3 +38,18 @@ test('a two-column grid puts its cells side by side on a wide screen', async ({ 
   expect(second!.x).toBeGreaterThan(first!.x + first!.width - 1);
   expect(Math.abs(second!.y - first!.y)).toBeLessThan(2);
 });
+
+test('the colored copy in the source editor wraps exactly as the text being typed', async ({ page }) => {
+  await openApp(page, targetIds[0]);
+  await openNavigation(page);
+  await page.getByRole('button', { name: 'Advanced panels' }).click();
+  await openNavigation(page);
+  await page.getByRole('button', { name: 'Lesson editor' }).click();
+  await page.getByRole('button', { name: 'New lesson' }).click();
+  const source = page.getByRole('textbox', { name: 'Content (HTML and LaTeX)' });
+  await source.fill(`<p class="long">${'words that wrap $x^2$ '.repeat(60)}</p>\n<!-- ${'x'.repeat(300)} -->\n\ttabbed\n`.repeat(4));
+
+  const [shown, typed, visible] = await source.evaluate((area) => [area.previousElementSibling!.scrollHeight, area.scrollHeight, area.clientHeight]);
+  expect(Math.abs(shown! - typed!)).toBeLessThanOrEqual(1);
+  expect(typed! - visible!).toBeLessThanOrEqual(1);
+});
