@@ -35,6 +35,8 @@ export function initialChunks(chunks) {
 export function classifyChunk(chunk) {
   if (chunk.isEntry) return 'entry';
   if (chunk.packages.includes(NAMED_LAZY.plotly)) return 'plotly';
+  // The text of JSXGraph that the sandboxed frame is sent (ADR-0037), not the app's own chunk.
+  if (chunk.name === 'jsxgraphcore') return 'jsxgraphFrame';
   if (chunk.packages.includes(NAMED_LAZY.jsxgraph)) return 'jsxgraph';
   if (chunk.packages.includes(NAMED_LAZY.nerdamer)) return 'nerdamer';
   // Before katex: the MathLive chunk also imports KaTeX's stylesheet.

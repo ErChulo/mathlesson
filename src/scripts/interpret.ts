@@ -4,7 +4,7 @@ import type { Node } from 'acorn';
 import { globals } from './library';
 import type { Group } from './table';
 import { Aggregate } from './table';
-import { fitsItems, fitsText, isRecord, LIMITS, Native, propertyName, record, TableScriptError, toText, unsupported, type Record_ } from './values';
+import { fitsItems, fitsText, isRecord, LIMITS, Native, propertyName, record, TableScriptError, toText, unsupported, type Record_, Unsupported } from './values';
 import { memberOf } from './members';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -376,7 +376,7 @@ export class Interpreter {
         return node.value;
       case 'Identifier': {
         const binding = scope.find(node.name);
-        if (!binding) throw new TableScriptError(`"${node.name}" is not available to lesson scripts.`);
+        if (!binding) throw new Unsupported(`"${node.name}" is not available to lesson scripts.`);
         return binding.value;
       }
       case 'TemplateLiteral': {

@@ -28,6 +28,7 @@
   },
   "dependencies": {
     "acorn": "8.19.2",
+    "arquero": "8.0.3",
     "dompurify": "3.5.1",
     "jstat": "1.9.6",
     "jsxgraph": "1.14.4",

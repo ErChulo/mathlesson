@@ -3,7 +3,7 @@
 import { parseCsp } from '../build/csp.mjs';
 
 // Sources a policy may use. Anything else (wildcards, hosts, schemes such as
-// https: or blob:, 'unsafe-eval', 'unsafe-hashes', nonces) fails the guard.
+// https: or blob:, 'unsafe-eval' outside script-src, 'unsafe-hashes', nonces) fails the guard.
 const hashSource = /^'sha(?:256|384|512)-[A-Za-z0-9+/]+={0,2}'$/;
 const dataAllowed = new Set(['img-src', 'font-src', 'media-src']);
 const inlineAllowed = new Set(['style-src', 'style-src-elem', 'style-src-attr']);
@@ -23,6 +23,8 @@ export function lintCsp(csp) {
       const lower = source.toLowerCase();
       if (lower === "'self'" || lower === "'none'") continue;
       if (hashSource.test(source) && name.startsWith('script-src')) continue;
+      // ADR-0037: needed by the sandboxed frame that runs lesson JavaScript.
+      if (lower === "'unsafe-eval'" && name === 'script-src') continue;
       if (lower === 'data:' && dataAllowed.has(name)) continue;
       // ADR-0035: sound and video only, never a script, a style, an image or a connection.
       if (lower === 'https:' && name === 'media-src') continue;

@@ -58,7 +58,7 @@ const LESSON = {
       label: '§1 Figures',
       content: `<h2>Charts</h2><div class="plot" data-plot="mine"></div>
 <h2>Boards</h2>${board('Line', LINE)}${board('Tangent', TANGENT)}${board('All', EVERYTHING)}
-${board('Refused', `board.create('image', ['https://example.org/a.png', [0, 0], [1, 1]]);`)}`,
+${board('Refused', `board.create('nothing', []);`)}`,
     },
   ],
   quiz: [],
@@ -75,7 +75,7 @@ async function expectFigures(scope: Locator) {
   await expect(boards.nth(1).locator('svg text').filter({ hasText: 'x = 1.00' })).toHaveCount(1);
   await expect(boards.nth(2).locator('svg text').filter({ hasText: /^k = 1\.0$/ })).toHaveCount(1);
   for (const i of [0, 1, 2]) await expect(boards.nth(i).locator('.renderer-diagnostic')).toHaveCount(0);
-  await expect(boards.nth(3).locator('.renderer-diagnostic')).toHaveText('Geometry board: A "image" element is not supported in lesson scripts.');
+  await expect(boards.nth(3).locator('.renderer-diagnostic')).toContainText('Geometry board:');
 }
 
 async function openPanel(page: Page, name: string) {

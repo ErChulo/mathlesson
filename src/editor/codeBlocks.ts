@@ -1,7 +1,7 @@
 // The Code Blocks tab of v4.9.22: the blocks of a lesson that have source of their own, and what can
 // be done with one. Sections are parsed in an inert document; nothing in them runs.
 import { checkBoardScript } from '../scripts/board';
-import { runTableScript } from '../scripts/run';
+import { runTableScript, Unsupported } from '../scripts/run';
 import { ARQUERO_EXAMPLE, BOARD_CODE } from './snippets';
 import { readExploration } from '../explore/exploration';
 import type { LessonSection } from '../lessons/types';
@@ -121,6 +121,12 @@ const DIAGRAM = /^(flowchart|graph|sequenceDiagram|classDiagram|stateDiagram-v2|
 
 const verdict = (ok: boolean, good: string, bad: string) => ({ ok, message: ok ? good : bad });
 
+/** A script the app cannot read is not a mistake: it runs in the sandbox, which is not tried here. */
+const scriptFailure = (cause: unknown) =>
+  cause instanceof Unsupported
+    ? { ok: true, message: 'Runs as JavaScript in the sandbox; it is not checked here.' }
+    : { ok: false, message: (cause as Error).message };
+
 export function validateCode(type: CodeType, code: string): { ok: boolean; message: string } {
   if (!code.trim()) return { ok: false, message: 'Block is empty.' };
   const element = parse(code).firstElementChild;
@@ -143,7 +149,7 @@ export function validateCode(type: CodeType, code: string): { ok: boolean; messa
         checkBoardScript(script!);
         return { ok: true, message: 'Board code can be drawn.' };
       } catch (cause) {
-        return { ok: false, message: (cause as Error).message };
+        return scriptFailure(cause);
       }
     }
     case 'arquero':
@@ -151,7 +157,7 @@ export function validateCode(type: CodeType, code: string): { ok: boolean; messa
         const returned = runTableScript(code).trim() !== '';
         return verdict(returned, 'Arquero block returns a table.', 'Arquero block should return HTML: end with return renderAqTable(tbl, "Title").');
       } catch (cause) {
-        return { ok: false, message: (cause as Error).message };
+        return scriptFailure(cause);
       }
     case 'manim':
       return verdict(Boolean(parse(code).querySelector('video')), 'Manim video block passes basic validation.', 'Manim block should include a video element.');
@@ -176,8 +182,8 @@ export function codeExample(type: CodeType): string {
 export const codeHelp: Record<CodeType, string> = {
   mermaid: 'Edit only the diagram body. Valid starts include flowchart TD, stateDiagram-v2, sequenceDiagram, classDiagram and graph LR.',
   plotly: 'Edit the whole explore-widget HTML. It needs data-explore, data-title, data-params, data-fn and ranges.',
-  jsxgraph: 'Edit the board code, or a board block that names a built-in board in data-init. The app reads the code and draws the board; it is not run.',
-  arquero: 'Write the table with aq and end with return renderAqTable(tbl, "Title"). The app reads and computes it; it is not run.',
+  jsxgraph: 'Edit the board code, or a board block that names a built-in board in data-init. Code the app cannot draw itself runs in a sandbox that cannot reach your lessons or notes.',
+  arquero: 'Write the table with aq and end with return renderAqTable(tbl, "Title"). Code the app cannot compute itself runs in a sandbox that cannot reach your lessons or notes.',
   manim: 'Edit the whole block: a manim-slot with a manim-header and a video.',
   svg: 'Edit the whole svg or svg-wrap HTML. A viewBox lets it scale.',
 };

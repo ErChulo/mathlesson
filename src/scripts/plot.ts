@@ -52,6 +52,25 @@ export function runPlotFunction(source: string): PlotSpec {
     run.invoke(functionFrom(run, source, 'chart'), [themed, element]);
     if (!drawn) throw new TableScriptError('The chart function draws nothing: it has to call Plotly.newPlot.');
 
+    return toPlotSpec(drawn);
+  });
+}
+
+type Drawn = { traces: unknown; layout: unknown; config: unknown };
+
+/** The sandbox's plain objects as the reader's records, which have no prototype. */
+function asRecords(value: unknown, depth = 0): unknown {
+  if (depth > 12) throw new TableScriptError('The chart holds too much data.');
+  if (Array.isArray(value)) return value.map((item) => asRecords(item, depth + 1));
+  if (typeof value !== 'object' || value === null) return value;
+  return Object.assign(record(), Object.fromEntries(Object.entries(value).map(([key, item]) => [key, asRecords(item, depth + 1)])));
+}
+
+/** What a chart function asked for in the sandbox, as data fit for the chart adapter. */
+export const toPlotSpecFromSandbox = (asked: unknown) => toPlotSpec(asRecords(asked) as Drawn);
+
+function toPlotSpec(asked: Drawn): PlotSpec {
+  const drawn = { traces: tracesOf(asked.traces), layout: objectOf(asked.layout), config: objectOf(asked.config) };
     const copy = copier();
     const layout = copy(drawn.layout) as Record<string, unknown>;
     for (const [key, value] of Object.entries(layout)) {
@@ -59,5 +78,4 @@ export function runPlotFunction(source: string): PlotSpec {
     }
     const config = Object.fromEntries(Object.entries(drawn.config).filter(([key]) => CONFIG.includes(key)));
     return { data: copy(drawn.traces) as PlotSpec['data'], layout, config: copy(Object.assign(record(), config)) as PlotSpec['config'] };
-  });
 }

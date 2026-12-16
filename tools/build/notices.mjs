@@ -141,6 +141,9 @@ function vendoredNotices(overridesDir, hostKey) {
   );
 }
 
+/** Prebuilt files that hold other packages, which no chunk names (ADR-0037). */
+const PACKED_INSIDE = { 'node_modules/arquero': ['node_modules/@uwdata/flechette', 'node_modules/acorn'] };
+
 /** One notice per bundled package version, plus bundled fonts and the code vendored in Plotly. */
 export function collectNotices({ root, packageDirs, overridesDir }) {
   const overrides = readJson(join(overridesDir, 'manifest.json'));
@@ -154,7 +157,8 @@ export function collectNotices({ root, packageDirs, overridesDir }) {
   // Font files kept in src/styles/fonts are in every build, so no chunk names them.
   for (const font of overrides.bundledFonts) addFont(font, font.version);
 
-  for (const packageDir of packageDirs) {
+  const inside = packageDirs.flatMap((dir) => PACKED_INSIDE[dir] ?? []);
+  for (const packageDir of [...packageDirs, ...inside]) {
     const notice = packageNotice(join(root, packageDir), overrides, overridesDir);
     add(notice);
     const key = `${notice.name}@${notice.version}`;

@@ -45,7 +45,8 @@ describe('code blocks (v4.9.22 Code Blocks tab)', () => {
     ['jsxgraph', '<div class="jxgbox" data-init="mine"></div>', false],
     ['arquero', 'return renderAqTable(aq.table({x:[1]}))', true],
     ['arquero', 'const x = 1;', false],
-    ['arquero', 'return fetch("x")', false],
+    ['arquero', 'return fetch("x")', true], // valid JavaScript: the sandbox runs it, with no network (ADR-0037)
+    ['arquero', 'return (', false],
     ['manim', '<div class="manim-slot"></div>', false],
     ['manim', '<div class="manim-slot"><video src="a.mp4"></video></div>', true],
     ['svg', '<svg viewBox="0 0 1 1"></svg>', true],

@@ -1,6 +1,6 @@
 # ADR-0010: Canonical Source And Executable Content Policy
 
-Status: Accepted
+Status: Accepted; the rule that lesson scripts never execute is replaced by ADR-0037
 
 Date: 2026-07-25
 

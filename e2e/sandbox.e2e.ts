@@ -1,0 +1,80 @@
+import { expect, openApp, openNavigation, targetIds, test } from './support/fixtures';
+
+// Lesson JavaScript that the app's own script reader cannot handle (a class, the real Arquero,
+// a slider's events) runs in a sandboxed frame (ADR-0037).
+const TABLE = `class Row { constructor(n) { this.n = n; } }
+const rows = [1, 2, 3].map(n => new Row(n));
+const t = aq.from(rows).derive({ cube: d => d.n * d.n * d.n });
+return renderAqTable(t, "Cubes");`;
+// It reports what it can reach: none of the app's storage or page.
+const PROBE = `class Probe {}
+const can = (f) => { try { f(); return 'readable'; } catch (e) { return 'blocked'; } };
+return '<p>storage ' + can(() => localStorage.length) + ', app ' + can(() => parent.document.title) + '</p><img alt="" onerror="document.title=1">';`;
+const BOARD = `class Maker { point() { return board.create('point', [1, 1], {name: 'Sandboxed'}); } }
+new Maker().point();`;
+const PLOT = `(L, el) => { class S { y(x) { return x * x; } } const s = new S(); Plotly.newPlot(el, [{ x: [1, 2, 3], y: [1, 2, 3].map(x => s.y(x)), name: 'squares' }], L); }`;
+
+const LESSON = {
+  title: 'Script Lesson',
+  sections: [
+    {
+      id: 's1',
+      label: '§1 Scripts',
+      content: `<h2>Scripts</h2>
+<div class="aq-wrap" data-aq-title="Cubes"><script type="text/arquero">${TABLE}</script></div>
+<div class="aq-wrap" data-aq-title="Reach"><script type="text/arquero">${PROBE}</script></div>
+<div class="jsx-wrap" data-title="Mine" style="height:300px;"><script type="text/jsxgraph">${BOARD}</script></div>
+<div class="plot" data-plot="mine"></div>`,
+    },
+  ],
+  quiz: [],
+  plots: { mine: PLOT },
+};
+
+for (const target of targetIds) {
+  test.describe(`sandboxed lesson scripts ${target}`, () => {
+    test('a table, a board and a chart run, and reach nothing of the app', async ({ page }) => {
+      await openApp(page, target);
+      await openNavigation(page);
+      await page.getByLabel('Lesson files to import').setInputFiles({ name: 'scripts.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(LESSON)) });
+      await expect(page.locator('.breadcrumb')).toContainText('Scripts');
+      const content = page.locator('.lesson-content');
+
+      await expect(content.getByRole('cell', { name: '27.00' })).toBeVisible();
+      await expect(content.getByText('storage blocked, app blocked')).toBeVisible();
+      await expect(content.locator('img[onerror]')).toHaveCount(0);
+      await expect(content.frameLocator('iframe[title="Mine"]').getByText('Sandboxed')).toBeVisible();
+      await expect(content.locator('iframe[title="Mine"]')).toHaveAttribute('sandbox', 'allow-scripts');
+      await expect(content.locator('.plotly-block .main-svg').first()).toBeVisible();
+      await expect(content.locator('.unsupported-block')).toHaveCount(0);
+    });
+
+    test('a sandboxed board takes the theme: see-through, with light text on dark', async ({ page }) => {
+      await openApp(page, target);
+      await openNavigation(page);
+      await page.getByLabel('Lesson files to import').setInputFiles({ name: 'scripts.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(LESSON)) });
+      await expect(page.locator('.breadcrumb')).toContainText('Scripts');
+      if ((await page.locator('html').getAttribute('data-theme')) !== 'dark') await page.getByRole('button', { name: 'Dark theme' }).click();
+      const frame = page.locator('iframe[title="Mine"]');
+      // A frame whose color scheme differs from its page is painted opaque.
+      await expect(frame).toHaveCSS('color-scheme', 'normal');
+      const text = await page.locator('.lesson-content h2').first().evaluate(() => getComputedStyle(document.body).color);
+      const label = page.frameLocator('iframe[title="Mine"]').getByText('Sandboxed');
+      await expect(label).toHaveCSS('color', text);
+    });
+
+    test('a lesson script has no network', async ({ page, guard }) => {
+      // The refusal itself is a Content-Security-Policy message.
+      guard.expectViolations();
+      await openApp(page, target);
+      await openNavigation(page);
+      const code = `class Ask {}
+board.create('point', [0, 0], {name: 'waiting'});
+fetch('https://example.org/').then(() => board.create('text', [0, 2, 'network open']), () => board.create('text', [0, 2, 'network blocked']));`;
+      const lesson = { title: 'Net', quiz: [], sections: [{ id: 's1', label: 'Net', content: `<div class="jsx-wrap" data-title="Net" style="height:260px;"><script type="text/jsxgraph">${code}</script></div>` }] };
+      await page.getByLabel('Lesson files to import').setInputFiles({ name: 'net.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(lesson)) });
+      await expect(page.locator('.lesson-content').frameLocator('iframe[title="Net"]').getByText('network blocked')).toBeVisible();
+      expect(guard.requests.filter((url) => url.includes('example.org'))).toEqual([]);
+    });
+  });
+}

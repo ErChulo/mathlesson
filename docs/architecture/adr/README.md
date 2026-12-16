@@ -23,7 +23,7 @@ These ADRs capture proposed Phase 0 decisions for the MathLesson React migration
 | [ADR-0007](adr-0007-local-agent-skills-and-tool-provenance.md) | Proposed | Project-local skills, lockfile, and security notes |
 | [ADR-0008](adr-0008-mathweaver-provenance-boundary.md) | Proposed | Defer MathWeaver inspection until after parity |
 | [ADR-0009](adr-0009-renderer-adapter-contract.md) | Proposed | Renderer adapter contract, lifecycle, fixtures, and test gates |
-| [ADR-0010](adr-0010-canonical-source-and-executable-content-policy.md) | Accepted | Canonical source ownership, DOM non-canonical enforcement, and executable content policy |
+| [ADR-0010](adr-0010-canonical-source-and-executable-content-policy.md) | Accepted; partly replaced by ADR-0037 | Canonical source ownership, DOM non-canonical enforcement, and executable content policy |
 | [ADR-0011](adr-0011-renderer-bundle-budget-policy.md) | Accepted (budgets replaced by G6) | Renderer dynamic-import budget policy and bundle reporting; limits now in `perf-budget.json` |
 | [ADR-0012](adr-0012-delivery-targets.md) | Accepted | Two delivery targets from one tree: offline single HTML file (primary invariant) and web build for Vercel |
 | [ADR-0013](adr-0013-behavioral-parity.md) | Accepted | Parity with v4.9.22 means behavioral parity; visual redesign is allowed |
@@ -50,3 +50,4 @@ These ADRs capture proposed Phase 0 decisions for the MathLesson React migration
 | [ADR-0034](adr-0034-open-notebook.md) | Accepted | The interface is an open notebook with a sliding notes page |
 | [ADR-0035](adr-0035-narration-from-other-sites.md) | Accepted | Narration may come from another website over https, contacted only on Play |
 | [ADR-0036](adr-0036-read-v4922-saved-data.md) | Accepted | What v4.9.22 saved is copied once and never changed |
+| [ADR-0037](adr-0037-sandboxed-lesson-javascript.md) | Accepted | Lesson JavaScript the app cannot read runs in a sandboxed frame; the policy allows `'unsafe-eval'` |

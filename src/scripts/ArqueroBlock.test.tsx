@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { LessonContent } from '../components/lesson/LessonContent';
 
@@ -24,11 +24,21 @@ describe('table blocks in a lesson (v4.9.22)', () => {
     expect(await screen.findByRole('cell', { name: '55' })).toBeInTheDocument();
   });
 
-  it('cleans what a script builds, and says what it cannot read', async () => {
+  it('cleans what a script builds, and hands what it cannot read to the sandbox', async () => {
     const { container } = show(block('return "<img src=x onerror=alert(1)><p>kept</p>";') + block('return fetch("x");'));
     expect(await screen.findByText('kept')).toBeInTheDocument();
     expect(container.querySelector('[onerror]')).toBeNull();
-    expect(await screen.findByText(/"fetch" is not available/)).toBeInTheDocument();
+    expect(await screen.findByText('Running the script…')).toBeInTheDocument();
+    const frame = document.querySelector('iframe')!;
+    expect(frame.getAttribute('sandbox')).toBe('allow-scripts');
+    // A message from anywhere but that frame is ignored.
+    act(() => void window.dispatchEvent(new MessageEvent('message', { data: { done: '<p>forged</p>' }, source: window })));
+    expect(screen.queryByText('forged')).toBeNull();
+    // What the frame sends back is cleaned like any lesson content.
+    act(() => void window.dispatchEvent(new MessageEvent('message', { data: { done: '<p>from the frame</p><img src=x onerror=alert(1)>' }, source: frame.contentWindow })));
+    expect(await screen.findByText('from the frame')).toBeInTheDocument();
+    expect(container.querySelector('[onerror]')).toBeNull();
+    expect(document.querySelector('iframe')).toBeNull();
   });
 
   it('says when a block has no code', async () => {

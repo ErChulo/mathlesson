@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { findProblems } from '../authoring/problems';
 import { LessonContent } from '../components/lesson/LessonContent';
@@ -12,7 +12,13 @@ const show = (content: string, plots?: unknown) =>
 describe('a lesson chart or board that cannot be drawn', () => {
   it('says why, for a chart', async () => {
     show('<div data-plot="c"></div>', { c: '(L, el) => fetch("https://example.org")' });
-    expect(await screen.findByRole('note')).toHaveTextContent('Chart: "fetch" is not available to lesson scripts.');
+    const frame = await waitFor(() => {
+      expect(document.querySelector('iframe')).not.toBeNull();
+      return document.querySelector('iframe')!;
+    });
+    // The app's reader cannot run it, so the sandbox does; its failure is shown.
+    act(() => void window.dispatchEvent(new MessageEvent('message', { data: { error: 'Failed to fetch' }, source: frame.contentWindow })));
+    expect(await screen.findByRole('note')).toHaveTextContent('Chart: Failed to fetch');
   });
 
   it('is reported to the author, and one that can be drawn is not', () => {
@@ -32,14 +38,15 @@ describe('a lesson chart or board that cannot be drawn', () => {
     };
     expect(findProblems(lesson as unknown as Lesson, '').map((problem) => problem.message)).toEqual([
       'Chart: The chart function draws nothing: it has to call Plotly.newPlot.',
-      'Geometry board: A "image" element is not supported in lesson scripts.',
     ]);
   });
 
   it.each([
     ["board.create('point', [1, 1]);", true],
     ['<div class="jsx-wrap"><script type="text/jsxgraph">board.create("point", [1, 1]);</script></div>', true],
-    ['window.location = "x";', false],
+    // Valid JavaScript the app cannot draw: the sandbox runs it (ADR-0037).
+    ['window.location = "x";', true],
+    ['board.create(', false],
     ['<div class="jsx-wrap"></div>', false],
   ])('validates board code %s', (code, ok) => expect(validateCode('jsxgraph', code).ok).toBe(ok));
 });

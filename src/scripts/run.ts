@@ -4,9 +4,9 @@
 import { parse } from 'acorn';
 import { Closure, Interpreter } from './interpret';
 import { Table } from './table';
-import { LIMITS, TableScriptError, toText, unsupported } from './values';
+import { LIMITS, TableScriptError, toText, unsupported, Unsupported } from './values';
 
-export { Table, TableScriptError };
+export { Table, TableScriptError, Unsupported };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function syntax(code: string): any {
