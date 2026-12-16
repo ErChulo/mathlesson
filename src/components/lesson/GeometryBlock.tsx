@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { mobileMediaQuery } from '../../design/breakpoints';
 import { readRendererPalette } from '../../design/tokens';
 import type { BoardName } from '../../renderers/jsxgraph/boardNames';
 import type { RendererContext } from '../../renderers/core/types';
-import { runBoardScript, type ScriptBoard } from '../../scripts/board';
+import { checkBoardScript, runBoardScript, type ScriptBoard } from '../../scripts/board';
+import SandboxBoard from './SandboxBoard';
 import { jsxgraphAdapter, type JsxGraphInstance } from '../../renderers/jsxgraph/jsxgraphAdapter';
 
 /** The boards' colors, from the design tokens. Kept here, out of the initial chunk. */
@@ -31,7 +32,24 @@ type GeometryBlockProps = {
   theme: RendererContext['theme'];
 };
 
-export function GeometryBlock({ board, code, title, height, sourceId, lessonId, sectionId, theme }: GeometryBlockProps) {
+/** Whether the app's own reader can take this board; if not, it runs in the sandbox (ADR-0037). */
+function readable(code: string) {
+  try {
+    checkBoardScript(code);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function GeometryBlock(props: GeometryBlockProps) {
+  const { code, title, height, theme } = props;
+  const sandboxed = useMemo(() => code !== undefined && code.trim() !== '' && !readable(code), [code]);
+  // A new script or theme starts a new frame.
+  return sandboxed ? <SandboxBoard key={`${theme}\n${code}`} code={code!} title={title} height={height} /> : <DrawnBoard {...props} />;
+}
+
+function DrawnBoard({ board, code, title, height, sourceId, lessonId, sectionId, theme }: GeometryBlockProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [notice, setNotice] = useState('');
 

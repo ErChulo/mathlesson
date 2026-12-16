@@ -58,7 +58,7 @@ const LESSON = {
       label: '§1 Figures',
       content: `<h2>Charts</h2><div class="plot" data-plot="mine"></div>
 <h2>Boards</h2>${board('Line', LINE)}${board('Tangent', TANGENT)}${board('All', EVERYTHING)}
-${board('Refused', `board.create('image', ['https://example.org/a.png', [0, 0], [1, 1]]);`)}`,
+${board('Refused', `board.create('nothing', []);`)}`,
     },
   ],
   quiz: [],
@@ -75,7 +75,7 @@ async function expectFigures(scope: Locator) {
   await expect(boards.nth(1).locator('svg text').filter({ hasText: 'x = 1.00' })).toHaveCount(1);
   await expect(boards.nth(2).locator('svg text').filter({ hasText: /^k = 1\.0$/ })).toHaveCount(1);
   for (const i of [0, 1, 2]) await expect(boards.nth(i).locator('.renderer-diagnostic')).toHaveCount(0);
-  await expect(boards.nth(3).locator('.renderer-diagnostic')).toHaveText('Geometry board: A "image" element is not supported in lesson scripts.');
+  await expect(boards.nth(3).locator('.renderer-diagnostic')).toContainText('Geometry board:');
 }
 
 async function openPanel(page: Page, name: string) {
@@ -141,14 +141,22 @@ for (const target of targetIds) {
     await page.goto(deck);
     const current = page.locator('.reveal .slides > section.present');
     await expect(current.getByRole('heading', { name: 'Figure Lesson' })).toBeVisible();
-    // Each slide is drawn when first shown and stays drawn, so walk to the end and then count.
+    // A slide is filled when first shown, but a board is only made while its slide is on screen. So flip
+    // to the end without waiting, as a quick reader would, then return to each board's slide.
     const total = await page.locator('.reveal .slides > section').count();
-    for (let i = 1; i < total; i += 1) {
-      await page.keyboard.press('ArrowRight');
-      await expect(current.locator('[data-ml-slot]:empty')).toHaveCount(0);
+    for (let i = 1; i < total; i += 1) await page.keyboard.press('ArrowRight');
+    const sections = page.locator('.reveal .slides > section');
+    await expect(sections.locator('.geometry-board')).toHaveCount(4);
+    for (let i = 0; i < total; i += 1) {
+      const boards = sections.nth(i).locator('.geometry-board');
+      if (!(await boards.count())) continue;
+      await page.evaluate((index) => { window.location.hash = `#/${index}`; }, i);
+      // Drawn here, or (the refused one) in its sandbox frame.
+      for (const board of await boards.all()) await expect(board.locator('svg, iframe').first()).toBeAttached();
     }
     const drawn = page.locator('.reveal .slides');
-    await expect(drawn.locator('.geometry-board svg')).not.toHaveCount(0);
+    await expect(drawn.locator('.geometry-board svg')).toHaveCount(3);
+    await expect(drawn.locator('.geometry-board iframe')).toHaveCount(1);
     await expect(drawn.locator('.geometry-board')).toHaveCount(4);
     await expect(drawn.locator('.js-plotly-plot')).toHaveCount(1);
     expect(guard.requests.filter((url) => url.includes('example.org'))).toEqual([]);

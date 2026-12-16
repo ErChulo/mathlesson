@@ -2,7 +2,10 @@
 // prototype, so nothing it reaches leads to the program around it.
 export class TableScriptError extends Error {}
 
-export const unsupported = (what: string) => new TableScriptError(`${what} is not supported in lesson scripts.`);
+/** Something the app's reader cannot do. It is not a mistake in the lesson: the sandbox runs it (ADR-0037). */
+export class Unsupported extends TableScriptError {}
+
+export const unsupported = (what: string) => new Unsupported(`${what} is not supported in lesson scripts.`);
 
 export const LIMITS = { code: 20_000, steps: 30_000_000, stepsPerCall: 100_000, items: 20_000, text: 1_000_000, depth: 150 };
 

@@ -16,7 +16,7 @@ const LESSON = {
       content: `<h2>Scores</h2>
 <div class="aq-wrap" data-aq-title="By department"><script type="text/arquero">${BLOCK}</script></div>
 <div id="squares-wrap"></div>
-<div class="aq-wrap" data-aq-title="Refused"><script type="text/arquero">return window.fetch("https://example.org/");</script></div>`,
+<div class="aq-wrap" data-aq-title="Refused"><script type="text/arquero">class Fault {} throw new Error("deliberate fault");</script></div>`,
     },
   ],
   quiz: [],
@@ -30,7 +30,7 @@ async function expectTables(scope: Locator) {
   await expect(scope.getByRole('table')).toHaveCount(2);
   expect(await rows(scope.getByRole('table').nth(0))).toEqual([['dept', 'avg'], ['CS', '94.00'], ['Math', '89.50']]);
   expect(await rows(scope.getByRole('table').nth(1))).toEqual([['n', 'square'], ['2.00', '4.00'], ['3.00', '9.00']]);
-  await expect(scope.getByText('"fetch" is not available')).toBeVisible();
+  await expect(scope.getByText('deliberate fault')).toBeVisible();
 }
 
 async function openPanel(page: Page, name: string) {
@@ -89,7 +89,7 @@ for (const target of targetIds) {
       await expect(current.locator('[data-ml-slot]:empty')).toHaveCount(0);
       seen.push(await current.innerText());
     }
-    for (const text of ['Average score', '89.50', 'Squares', '"fetch" is not available']) expect(seen.join('\n')).toContain(text);
+    for (const text of ['Average score', '89.50', 'Squares', 'deliberate fault']) expect(seen.join('\n')).toContain(text);
     expect(guard.requests.filter((url) => url.includes('example.org'))).toEqual([]);
   });
 

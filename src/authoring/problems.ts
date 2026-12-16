@@ -1,7 +1,7 @@
 // What in a lesson will not show or cannot be graded, found with the player's own readers.
 import { checkBoardScript } from '../scripts/board';
 import { runPlotFunction } from '../scripts/plot';
-import { runTableFunction, runTableScript } from '../scripts/run';
+import { runTableFunction, runTableScript, Unsupported } from '../scripts/run';
 import { prepareSection } from '../components/lesson/prepareSection';
 import { readExploration } from '../explore/exploration';
 import type { Lesson, QuizQuestion } from '../lessons/types';
@@ -20,7 +20,7 @@ function sectionProblems(content: string, figuresKey: string, tables: unknown, p
       try {
         read();
       } catch (cause) {
-        messages.push(`${slot.kind === 'board' ? 'Geometry board' : 'Chart'}: ${(cause as Error).message}`);
+        if (!(cause instanceof Unsupported)) messages.push(`${slot.kind === 'board' ? 'Geometry board' : 'Chart'}: ${(cause as Error).message}`);
       }
     }
     if (slot.kind === 'arquero') {
@@ -28,7 +28,7 @@ function sectionProblems(content: string, figuresKey: string, tables: unknown, p
         if (slot.isFunction) runTableFunction(slot.code);
         else runTableScript(slot.code);
       } catch (cause) {
-        messages.push(`Arquero table: ${(cause as Error).message}`);
+        if (!(cause instanceof Unsupported)) messages.push(`Arquero table: ${(cause as Error).message}`);
       }
     }
     if (slot.kind === 'unsupported') messages.push(`${slot.label} is not available in this version.`);

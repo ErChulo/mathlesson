@@ -1398,6 +1398,14 @@ select:focus-visible {
 }
 
 /* No border or padding here: JSXGraph sets this element's size. */
+.sandbox-board {
+  /* Matching the frame's document keeps it see-through in the dark theme. */
+  color-scheme: normal;
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
 .jxgbox {
   background: var(--color-surface);
   overflow: hidden;

@@ -191,3 +191,11 @@ describe('budget log: every limit change has a written reason (G6)', () => {
     expect(real.web.chunks.plotly.maxGzipBytes).toBeLessThan(400_000);
   });
 });
+
+// ADR-0037: the frame's copy of JSXGraph is text, beside the chunk the app itself draws with.
+describe('the sandbox copy of JSXGraph', () => {
+  it('has its own limit, apart from the app chunk', () => {
+    const copy = { file: 'jsxgraphcore.js', name: 'jsxgraphcore', isEntry: false, imports: [], dynamicImports: [], packages: ['jsxgraph'], bytes: 1, gzipBytes: 1 };
+    expect(classifyChunk(copy)).toBe('jsxgraphFrame');
+  });
+});

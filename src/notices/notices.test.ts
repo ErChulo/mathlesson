@@ -65,6 +65,14 @@ describe('(a) every bundled package has a notice', () => {
   });
 });
 
+// ADR-0037: arquero.min.js is bundled as text, with these packed inside it.
+describe('libraries packed inside a bundled file', () => {
+  it('lists what arquero.min.js holds along with Arquero', () => {
+    const text = renderNotices(collectNotices({ root: process.cwd(), packageDirs: ['node_modules/arquero'], overridesDir }));
+    for (const name of ['arquero@', '@uwdata/flechette@', 'acorn@']) expect(text).toContain(`PACKAGE: ${name}`);
+  });
+});
+
 describe('(b) license allowlist', () => {
   it.each(['MIT', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', 'Apache-2.0', 'MPL-2.0', '0BSD', '(MPL-2.0 OR Apache-2.0)'])('allows %s', (id) => {
     expect(licenseAllowed(id)).toBe(true);

@@ -2,6 +2,8 @@
 // This module is the single source of truth: vite.config.ts injects the offline
 // meta tag from it, vercel.json must match it, and the safety guard lints it.
 import { createHash } from 'node:crypto';
+// The one script of the sandboxed frame for lesson JavaScript (ADR-0037).
+import boot from '../../src/sandbox/boot.json' with { type: 'json' };
 
 /** @typedef {'web' | 'offline'} CspTarget */
 
@@ -33,14 +35,17 @@ export function cspDirectives(target, { scriptHashes = [] } = {}) {
   const directives = shared.map(([name, sources]) => [name, [...sources]]);
   const get = (name) => directives.find(([n]) => n === name)[1];
 
+  // ADR-0037: lesson JavaScript runs in a sandboxed frame, which inherits this policy. 'unsafe-eval'
+  // is what lets it run there; the app's own source never evaluates text (the safety guard).
+  const frame = [`'${sha256Source(boot.script)}'`, "'unsafe-eval'"];
   if (target === 'web') {
-    get('script-src').push("'self'");
+    get('script-src').push("'self'", ...frame);
     get('style-src').unshift("'self'");
     // frame-ancestors is ignored in a <meta> policy, so only the header carries it.
     directives.push(['frame-ancestors', ["'none'"]]);
   } else {
     if (scriptHashes.length === 0) throw new Error('Offline CSP needs at least one inline script hash.');
-    get('script-src').push(...scriptHashes.map((hash) => `'${hash}'`));
+    get('script-src').push(...scriptHashes.map((hash) => `'${hash}'`), ...frame);
   }
 
   return directives;

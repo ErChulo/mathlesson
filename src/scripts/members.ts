@@ -2,7 +2,7 @@
 // tables. No host object or method is ever handed over.
 import type { Interpreter } from './interpret';
 import { Table } from './table';
-import { fitsItems, fitsText, isRecord, Host, Native, TableScriptError, toText, unsupported } from './values';
+import { fitsItems, fitsText, isRecord, Host, Native, TableScriptError, toText, unsupported, Unsupported } from './values';
 
 const native = (call: (args: unknown[]) => unknown) => new Native(call);
 /** How JavaScript orders text when no comparison is given. */
@@ -146,12 +146,12 @@ export function memberOf(run: Interpreter, object: unknown, name: string): unkno
     throw new TableScriptError(`Cannot read "${name}" of ${object}. In rollup, columns belong inside an aggregate such as aq.op.sum.`);
   }
   if (object instanceof Native) {
-    if (!object.members.has(name)) throw new TableScriptError(`"${name}" is not available to lesson scripts.`);
+    if (!object.members.has(name)) throw new Unsupported(`"${name}" is not available to lesson scripts.`);
     return object.members.get(name);
   }
   if (object instanceof Host) {
     const found = object.member(name);
-    if (found === undefined) throw new TableScriptError(`"${name}" is not available to lesson scripts.`);
+    if (found === undefined) throw new Unsupported(`"${name}" is not available to lesson scripts.`);
     return found;
   }
   if (isRecord(object)) return Object.hasOwn(object, name) ? object[name] : undefined;

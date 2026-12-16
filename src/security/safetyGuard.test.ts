@@ -47,7 +47,7 @@ describe('safety policy guard: CSP (ADR-0015)', () => {
   });
 
   it.each([
-    ['unsafe-eval in script-src', good.replace("script-src 'self'", "script-src 'self' 'unsafe-eval'")],
+    ['unsafe-eval in style-src', good.replace("style-src 'self'", "style-src 'self' 'unsafe-eval'")],
     ['wasm-unsafe-eval', good.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'")],
     ['wildcard script source', good.replace("script-src 'self'", 'script-src *')],
     ['wildcard image source', good.replace("img-src 'self' data:", 'img-src *')],
@@ -69,8 +69,21 @@ describe('safety policy guard: CSP (ADR-0015)', () => {
     expect(result.stderr).toContain('vercel.json');
   });
 
-  it("rejects 'unsafe-eval' added to the policy module", () => {
-    const module = `export const cspHeader = () => ${JSON.stringify(good.replace("script-src 'self'", "script-src 'self' 'unsafe-eval'"))};\n`;
+  // ADR-0037: the frame for lesson JavaScript needs it for scripts, and nowhere else.
+  it("accepts 'unsafe-eval' in script-src", () => {
+    expect(runGuard('vercel.json', vercel(good.replace("script-src 'self'", "script-src 'self' 'unsafe-eval'"))).status).toBe(0);
+  });
+
+  it.each([
+    ['src/sandbox/frameRuntime.js', 0],
+    ['src/sandbox/frame.ts', 1],
+    ['src/scripts/run.ts', 1],
+  ])('allows eval in %s only if it runs in the sandbox', (file, status) => {
+    expect(runGuard(file, "export const run = (code) => eval(code);\n").status).toBe(status);
+  });
+
+  it("rejects 'unsafe-eval' outside script-src in the policy module", () => {
+    const module = `export const cspHeader = () => ${JSON.stringify(good.replace("style-src 'self'", "style-src 'self' 'unsafe-eval'"))};\n`;
     const result = runGuard('tools/build/csp.mjs', module);
     expect(result.status).toBe(1);
     expect(result.stderr).toContain("'unsafe-eval' is forbidden");
