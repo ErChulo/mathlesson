@@ -54,6 +54,7 @@ and was not re-run.
 | Student copy of the demo lesson, first screen (2026-12-16) | Same headings, formula count and study controls. The 3D surface is drawn by the app, not Plotly |
 | Narration, audio and video (2026-12-16) | The demo lesson's media section, and an imported lesson with narration and a video. The app uses the browser's audio controls, and shows no narration bar for a lesson without narration |
 | Phone size, iPhone 13 emulation (2026-12-16) | Every drawer entry of v4.9.22 has a counterpart (the two authoring panels are the editor's block editing, see the control inventory); Calculator, Statistics, editor and exports pages do not scroll sideways |
+| Later sections of the two student copies (2026-12-16) | Same headings, table, geometry boards and diagrams; a dragged board point moves in both |
 | Answer checking | Earlier, ADR-0019 |
 
 ## Differences that are not gaps
@@ -73,7 +74,5 @@ a phone or school computer.
 
 ## Not checked
 
-The later sections of the two student copies. Dragging on a board in v4.9.22: it drew nothing for
-the imported test board, so only the app was seen to move a point. Touch, rotation and a real phone.
-Where automated tests cover these, see the older [record](parity-results-v0.3.0-rc.1.md); tests are
-not a comparison with v4.9.22.
+Touch, rotation and a real phone. Where automated tests cover these, see the older
+[record](parity-results-v0.3.0-rc.1.md); tests are not a comparison with v4.9.22.
