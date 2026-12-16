@@ -32,7 +32,7 @@ every state.
 | G11 | "Scan Active Lesson" in the three planners | **Built 2026-12-15** (`print.test.tsx`). Plans were already current; the button reports and opens them | Compared |
 | G12 | "Rebuild Section HTML" in the structured builder | **Built 2026-12-15** (`editorBlocks.test.tsx`) | Inventory |
 | G13 | Rotate-your-phone hint with "Dismiss" | **Built 2026-12-15** (`RotateHint.test.tsx`); not tried on a real phone | Inventory |
-| G14 | Saved progress, notes, quiz answers and imported lessons (`ml_*` keys) | Not read (ADR-0018) | Inventory |
+| G14 | Saved progress, notes, quiz answers and imported lessons (`ml_*` keys) | **Built 2026-12-15** (`legacyData.test.ts`, `storageKeys.test.tsx`). Also checked by hand: a note, done and visited marks and two quiz answers made in the v4.9.22 file appeared in the offline build (scores, student copies and imported lessons only in tests). Works only where the two share storage | Inventory |
 | G15 | Narration from another website | **Built 2026-12-15** (`Narration.test.tsx`): https only, contacted on Play. Not tried against a real site | Inventory |
 | G16 | 3D surface zoom, hover values, contours, numbered axes | **Built 2026-12-15** (`Surface.test.tsx`). Drawn by the app, not Plotly; pinch not tried on a real phone | Inventory |
 | G17 | Lesson JavaScript (tables, charts, boards) | A supported subset only (ADR-0010, ADR-0031, ADR-0032) | Inventory |
