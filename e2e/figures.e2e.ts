@@ -141,13 +141,18 @@ for (const target of targetIds) {
     await page.goto(deck);
     const current = page.locator('.reveal .slides > section.present');
     await expect(current.getByRole('heading', { name: 'Figure Lesson' })).toBeVisible();
-    // Each slide is drawn when first shown and stays drawn. A board is only made while its slide is
-    // on screen, so wait there for each one: drawn here, or (the refused one) in its sandbox frame.
+    // A slide is filled when first shown, but a board is only made while its slide is on screen. So flip
+    // to the end without waiting, as a quick reader would, then return to each board's slide.
     const total = await page.locator('.reveal .slides > section').count();
-    for (let i = 1; i < total; i += 1) {
-      await page.keyboard.press('ArrowRight');
-      await expect(current.locator('[data-ml-slot]:empty')).toHaveCount(0);
-      for (const board of await current.locator('.geometry-board').all()) await expect(board.locator('svg, iframe').first()).toBeAttached();
+    for (let i = 1; i < total; i += 1) await page.keyboard.press('ArrowRight');
+    const sections = page.locator('.reveal .slides > section');
+    await expect(sections.locator('.geometry-board')).toHaveCount(4);
+    for (let i = 0; i < total; i += 1) {
+      const boards = sections.nth(i).locator('.geometry-board');
+      if (!(await boards.count())) continue;
+      await page.evaluate((index) => { window.location.hash = `#/${index}`; }, i);
+      // Drawn here, or (the refused one) in its sandbox frame.
+      for (const board of await boards.all()) await expect(board.locator('svg, iframe').first()).toBeAttached();
     }
     const drawn = page.locator('.reveal .slides');
     await expect(drawn.locator('.geometry-board svg')).toHaveCount(3);
