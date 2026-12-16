@@ -184,13 +184,15 @@ export default function SectionNotes({ text, onChange, position, onPosition }: P
       ) : null}
       <section className="notes-sheet" aria-label="Section notes" onFocus={onNotesFocus}>
         <div className="notes-page">
-          {two ? (
-            <button data-tip="toggle-notes" type="button" className="field-label notes-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-              My notes
-            </button>
-          ) : (
-            <p className="field-label">My notes</p>
-          )}
+          <p className="field-label">
+            {two ? (
+              <button data-tip="toggle-notes" type="button" className="notes-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+                My notes
+              </button>
+            ) : (
+              'My notes'
+            )}
+          </p>
           {two && !open ? null : (
             <>
             <textarea

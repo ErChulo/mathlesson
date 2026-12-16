@@ -815,6 +815,11 @@ select:focus-visible {
 .notes-toggle {
   background: none;
   border-color: transparent;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  /* The text sits where the plain label did. */
+  padding: 0;
 }
 
 .notes-toggle::after {
