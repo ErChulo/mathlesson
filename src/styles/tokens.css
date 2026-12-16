@@ -131,6 +131,8 @@
   --sheet-right: 0px;
   /* What always shows of a tucked-away page. SectionNotes.tsx uses the same 56px. */
   --layout-strip: 3.5rem;
+  /* Room for line numbers in the source editor. */
+  --layout-gutter: 3.25rem;
   --layout-notes-top: 6rem;
   --layout-notes-height: 60vh;
   --layout-notes-min: 15rem;
@@ -238,6 +240,7 @@
   --color-accent-strong: #e88b94;
   --color-on-accent: #200b10;
   --color-warning: #fbbf24;
+  --color-code-string: #8fd6a8;
   --color-focus-ring: #9cc4ff;
   --color-backdrop: #0000008c;
   --shadow-lg: 0 18px 40px #00000073;
@@ -268,6 +271,7 @@
   --color-accent-strong: #6f222b;
   --color-on-accent: #ffffff;
   --color-warning: #7a3a08;
+  --color-code-string: #1d5c38;
   --color-focus-ring: #1148a0;
   --color-backdrop: #0000008c;
   --shadow-lg: 0 18px 40px #141c3340;
@@ -288,6 +292,7 @@
   --color-accent: #f0a9b0;
   --color-on-accent: #200b10;
   --color-warning: #fbbf24;
+  --color-code-string: #8fd6a8;
   --color-border: #ffffff3d;
   --color-surface: #2a3552;
   --color-surface-raised: #ffffff14;

@@ -20,7 +20,7 @@ every state.
 | # | v4.9.22 | React app today | How found |
 | --- | --- | --- | --- |
 | G1 | The browser's own Print (Ctrl+P) prints every section, with the chosen print preset | **Built 2026-12-15** for the keyboard shortcut (`printKey.test.tsx`, `print.e2e.ts`). The browser's Print menu still prints only the screen: it cannot wait for charts to draw | Compared |
-| G2 | Code editor (CodeMirror) with syntax highlighting and line numbers for section HTML and block code | Plain text areas | Compared |
+| G2 | Code editor (CodeMirror) with syntax highlighting and line numbers for section HTML and block code | **Built 2026-12-15** (`CodeArea.test.tsx`, `editor.e2e.ts`). Our own editor, not CodeMirror: CodeMirror 5 is 76 KB compressed, with about 12 KB of budget left. Colors follow the app theme, not v4.9.22's dark one | Compared |
 | G3 | Calculator "LaTeX" gives the LaTeX source | **Built 2026-12-15** (`calculate.test.ts`) | Compared |
 | G4 | Calculator "Substitute" with no substitutions still evaluates; "Simplify" ignores the substitutions field | **Built 2026-12-15** (`calculate.test.ts`). v4.9.22 also showed a second engine's answer, math.js; not carried over | Compared |
 | G5 | Statistics shows the raw result as JSON under the table | **Built 2026-12-15** (`StatisticsPanel.test.tsx`): operation, parameters as typed and the table's values. The normalized parameters v4.9.22 listed, such as the binomial variance, are not there | Compared |

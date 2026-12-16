@@ -6,6 +6,7 @@ import { moved, replaced, without } from '../../editor/draft';
 import { splitBlocks } from '../../editor/segments';
 import { parseBlocks } from '../../lessons/blocks';
 import { BlockRecordFields } from './BlockRecordFields';
+import { CodeArea } from './CodeArea';
 import { InsertBar } from './InsertBar';
 
 function describe(source: string): string {
@@ -18,7 +19,7 @@ function describe(source: string): string {
 export function SectionContent({ content, onChange }: { content: string; onChange: (content: string) => void }) {
   const [byBlock, setByBlock] = useState(false);
   const [at, setAt] = useState(0);
-  const areaRef = useRef<HTMLTextAreaElement | null>(null);
+  const whole = useRef<HTMLDivElement | null>(null);
   const blocks = byBlock ? splitBlocks(content) : [];
   const index = Math.min(at, blocks.length - 1);
   const block = blocks[index];
@@ -29,7 +30,7 @@ export function SectionContent({ content, onChange }: { content: string; onChang
   function insert(html: string) {
     if (!byBlock) {
       // At the cursor; a field that never had one appends.
-      const area = areaRef.current;
+      const area = whole.current?.querySelector('textarea');
       onChange(insertAt(content, area && area.selectionStart > 0 ? area.selectionStart : content.length, html));
     } else {
       write(blocks.length ? [...blocks.slice(0, index), lines[index], html, ...blocks.slice(index + 1)] : [html]);
@@ -73,17 +74,7 @@ export function SectionContent({ content, onChange }: { content: string; onChang
             <p>This section is empty. Insert a block below.</p>
           ) : (
             <>
-              <label>
-                Block source
-                <textarea
-                  className="section-notes editor-code"
-                  rows={8}
-                  spellCheck={false}
-                  autoCapitalize="none"
-                  value={block}
-                  onChange={(event) => write(replaced(blocks, index, event.target.value))}
-                />
-              </label>
+              <CodeArea label="Block source" language="html" rows={8} value={block} onChange={(next) => write(replaced(blocks, index, next))} />
               <div className="tool-actions">
                 <button
                   data-tip="block-up"
@@ -119,18 +110,9 @@ export function SectionContent({ content, onChange }: { content: string; onChang
           )}
         </>
       ) : (
-        <label>
-          Content (HTML and LaTeX)
-          <textarea
-            ref={areaRef}
-            className="section-notes editor-code"
-            rows={12}
-            spellCheck={false}
-            autoCapitalize="none"
-            value={content}
-            onChange={(event) => onChange(event.target.value)}
-          />
-        </label>
+        <div ref={whole}>
+          <CodeArea label="Content (HTML and LaTeX)" language="html" rows={12} value={content} onChange={onChange} />
+        </div>
       )}
       <InsertBar onInsert={insert} />
     </>
