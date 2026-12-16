@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createFakeMathLive } from '../../test/fakeMathLive';
 import { testPaletteA } from '../../test/palettes';
 import type { AdapterDiagnostic, RendererContext } from '../core/types';
@@ -47,6 +47,20 @@ const press = (element: Element) => {
 };
 
 describe('MathLive adapter', () => {
+  it('falls back to a text field even when the page is gone by the time loading fails', async () => {
+    const container = window.document.createElement('div');
+    const adapter = createMathLiveAdapter(() => {
+      vi.stubGlobal('document', undefined);
+      return Promise.reject(new Error('gone'));
+    });
+    try {
+      await adapter.mount({ source, container, context });
+      expect(container.querySelector('input')).not.toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('mounts a named field with the manual keyboard policy, and opens nothing', async () => {
     const { field, keyboard } = await mount();
 

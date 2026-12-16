@@ -33,8 +33,9 @@ export type MathLiveInstance = {
 
 const KEYBOARD = '.ML__keyboard, math-virtual-keyboard';
 
-function textInput(source: MathLiveSource): HTMLInputElement {
-  const input = document.createElement('input');
+/** `owner` is the container's document: loading can end after the page that asked has gone. */
+function textInput(source: MathLiveSource, owner: Document): HTMLInputElement {
+  const input = owner.createElement('input');
   input.type = 'text';
   input.autocomplete = 'off';
   input.spellcheck = false;
@@ -129,7 +130,7 @@ function validate(source: unknown): AdapterValidation<MathLiveSource> {
 export function createMathLiveAdapter(load: () => Promise<MathLiveRuntime>) {
   async function mount({ source, container, context }: { source: MathLiveSource; container: HTMLElement; context: RendererContext }) {
     const fallback = () => {
-      const input = textInput(source);
+      const input = textInput(source, container.ownerDocument);
       container.replaceChildren(input);
       input.value = source.value ?? '';
       input.addEventListener('input', () => source.onInput?.(input.value));
