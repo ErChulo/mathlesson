@@ -15,4 +15,4 @@ Date: 2026-12-12. Status: accepted.
 
 ## What differs from v4.9.22
 
-No zoom, hover values or contour lines on the surface, and no numbered axes: the ranges and the highest value are written under it. A lesson formula that used other JavaScript no longer works.
+Amended 2026-12-15: the SVG drawing now has zoom, the values under the pointer, contour lines of equal height and numbered axes, still with no added dependency. A lesson formula that used other JavaScript no longer works.

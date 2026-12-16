@@ -34,7 +34,7 @@ every state.
 | G13 | Rotate-your-phone hint with "Dismiss" | **Built 2026-12-15** (`RotateHint.test.tsx`); not tried on a real phone | Inventory |
 | G14 | Saved progress, notes, quiz answers and imported lessons (`ml_*` keys) | Not read (ADR-0018) | Inventory |
 | G15 | Narration from another website | **Built 2026-12-15** (`Narration.test.tsx`): https only, contacted on Play. Not tried against a real site | Inventory |
-| G16 | 3D surface zoom, hover values, contours, numbered axes | Not there (ADR-0022) | Inventory |
+| G16 | 3D surface zoom, hover values, contours, numbered axes | **Built 2026-12-15** (`Surface.test.tsx`). Drawn by the app, not Plotly; pinch not tried on a real phone | Inventory |
 | G17 | Lesson JavaScript (tables, charts, boards) | A supported subset only (ADR-0010, ADR-0031, ADR-0032) | Inventory |
 
 "Compared" was seen in both running apps. "Source" was read in the legacy source and checked against

@@ -133,6 +133,8 @@
   --layout-strip: 3.5rem;
   /* Room for line numbers in the source editor. */
   --layout-gutter: 3.25rem;
+  /* In the 3D drawing's own units, not pixels. */
+  --font-size-axis: 0.11px;
   --layout-notes-top: 6rem;
   --layout-notes-height: 60vh;
   --layout-notes-min: 15rem;
