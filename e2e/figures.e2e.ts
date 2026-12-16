@@ -141,14 +141,17 @@ for (const target of targetIds) {
     await page.goto(deck);
     const current = page.locator('.reveal .slides > section.present');
     await expect(current.getByRole('heading', { name: 'Figure Lesson' })).toBeVisible();
-    // Each slide is drawn when first shown and stays drawn, so walk to the end and then count.
+    // Each slide is drawn when first shown and stays drawn. A board is only made while its slide is
+    // on screen, so wait there for each one: drawn here, or (the refused one) in its sandbox frame.
     const total = await page.locator('.reveal .slides > section').count();
     for (let i = 1; i < total; i += 1) {
       await page.keyboard.press('ArrowRight');
       await expect(current.locator('[data-ml-slot]:empty')).toHaveCount(0);
+      for (const board of await current.locator('.geometry-board').all()) await expect(board.locator('svg, iframe').first()).toBeAttached();
     }
     const drawn = page.locator('.reveal .slides');
-    await expect(drawn.locator('.geometry-board svg')).not.toHaveCount(0);
+    await expect(drawn.locator('.geometry-board svg')).toHaveCount(3);
+    await expect(drawn.locator('.geometry-board iframe')).toHaveCount(1);
     await expect(drawn.locator('.geometry-board')).toHaveCount(4);
     await expect(drawn.locator('.js-plotly-plot')).toHaveCount(1);
     expect(guard.requests.filter((url) => url.includes('example.org'))).toEqual([]);
