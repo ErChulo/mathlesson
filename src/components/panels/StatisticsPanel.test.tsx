@@ -38,6 +38,24 @@ describe('statistics panel', () => {
     expect(screen.queryByRole('table')).toBeNull();
   });
 
+  it.each([
+    ['normal', 'mean=2, variance=9', { mean: 2, sd: 3, variance: 9 }],
+    ['poisson', 'mean=4', { lambda: 4, mean: 4, variance: 4, sd: 2 }],
+    ['exponential', 'mean=4', { lambda: 0.25, mean: 4, rate: 0.25 }],
+    ['binomial', 'n=10, p=0.3', { n: 10, prob: 0.3, p: 0.3, mean: 3, variance: 2.1 }],
+    ['gamma', 'shape=2, scale=3', { shape: 2, scale: 3, rate: 1 / 3, mean: 6, variance: 18 }],
+  ])('lists the normalized %s parameters in the raw result (v4.9.22)', (dist, typed, normalized) => {
+    render(<StatisticsPanel theme="light" layoutKey="a" />);
+    for (const op of ['distribution', 'simulation']) {
+      choose('Operation', op);
+      choose('Distribution', dist);
+      choose('Parameters', typed);
+      run();
+      const listed = JSON.parse(screen.getByLabelText('Raw result').textContent!).normalizedParams;
+      for (const [name, value] of Object.entries(normalized)) expect(listed[name]).toBeCloseTo(value, 10);
+    }
+  });
+
   it('shows the raw result under the table, with the parameters used (v4.9.22)', () => {
     render(<StatisticsPanel theme="light" layoutKey="a" />);
     choose('Operation', 'distribution');

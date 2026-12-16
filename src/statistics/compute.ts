@@ -22,7 +22,7 @@ export type Distribution = keyof typeof distributionNames;
 export type Params = Record<string, number | string>;
 export type StatConfig = { op: Operation; dist: Distribution; params: Params; data: string };
 export type Trace = { type: 'scatter' | 'bar'; mode?: string; name: string; x: number[]; y: number[] };
-export type StatResult = { title: string; columns?: string[]; rows: Array<Array<string | number>>; plot?: Trace[] };
+export type StatResult = { title: string; columns?: string[]; rows: Array<Array<string | number>>; plot?: Trace[]; normalizedParams?: Params };
 
 export const defaultParams: Record<Distribution, string> = {
   normal: 'mean=0, sd=1, x=1.96, p=0.975, n=1000, seed=123',
@@ -83,6 +83,8 @@ function require_(condition: boolean, message: string): asserts condition {
 
 type Model = {
   interpreted: string;
+  /** The parameters under their standard names, as v4.9.22 listed them in the raw result. */
+  normalized: Record<string, number>;
   unused: string[];
   discrete: boolean;
   density(x: number): number;
@@ -146,6 +148,7 @@ function model(dist: Distribution, params: Params): Model {
     );
     return done({
       interpreted: `Normal mean = ${m}, sd = ${sd}`,
+      normalized: { mean: m, sd, variance: sd * sd },
       discrete: false,
       density: (x) => jStat.normal.pdf(x, m, sd),
       cdf: (x) => jStat.normal.cdf(x, m, sd),
@@ -162,6 +165,7 @@ function model(dist: Distribution, params: Params): Model {
     );
     return done({
       interpreted: `Exponential λ = ${round(lambda)}; mean = ${round(1 / lambda)}`,
+      normalized: { lambda, mean: 1 / lambda, rate: lambda },
       discrete: false,
       density: (x) => jStat.exponential.pdf(x, lambda),
       cdf: (x) => jStat.exponential.cdf(x, lambda),
@@ -189,6 +193,7 @@ function model(dist: Distribution, params: Params): Model {
     positive(scale, 'scale');
     return done({
       interpreted: `Gamma shape = ${round(shape)}, scale = ${round(scale)}; mean = ${round(shape * scale)}`,
+      normalized: { shape, scale, rate: 1 / scale, mean: shape * scale, variance: shape * scale * scale },
       discrete: false,
       density: (x) => jStat.gamma.pdf(x, shape, scale),
       cdf: (x) => (x <= 0 ? 0 : jStat.gamma.cdf(x, shape, scale)),
@@ -204,6 +209,7 @@ function model(dist: Distribution, params: Params): Model {
     const probability = Math.max(0, Math.min(1, has(...MEAN) ? read(MEAN, trials / 2) / trials : read(['prob', 'probability', 'p'], 0.5)));
     return done({
       interpreted: `Binomial n = ${trials}, p = ${round(probability)}; mean = ${round(trials * probability)}`,
+      normalized: { n: trials, prob: probability, p: probability, mean: trials * probability, variance: trials * probability * (1 - probability) },
       discrete: true,
       density: (k) => (k < 0 || k > trials ? 0 : jStat.binomial.pdf(k, trials, probability)),
       cdf: (k) => (k < 0 ? 0 : k >= trials ? 1 : jStat.binomial.cdf(k, trials, probability)),
@@ -222,6 +228,7 @@ function model(dist: Distribution, params: Params): Model {
     const spread = 4 * Math.sqrt(lambda);
     return done({
       interpreted: `Poisson λ = ${lambda}; E[X] = ${lambda}; SD = ${round(Math.sqrt(lambda))}`,
+      normalized: { lambda, mean: lambda, variance: lambda, sd: Math.sqrt(lambda) },
       discrete: true,
       density: (k) => (k < 0 ? 0 : jStat.poisson.pdf(k, lambda)),
       cdf: (k) => (k < 0 ? 0 : jStat.poisson.cdf(k, lambda)),
@@ -367,6 +374,7 @@ export function compute({ op, dist, params, data }: StatConfig): StatResult {
     const quantile = m.quantile ? m.quantile(p) : 'discrete';
     return {
       title,
+      normalizedParams: { ...params, ...m.normalized },
       rows: [
         ['distribution', dist],
         ['interpreted', m.interpreted],
@@ -391,6 +399,7 @@ export function compute({ op, dist, params, data }: StatConfig): StatResult {
   const values = Array.from({ length: n }, () => m.sample(random));
   return {
     title,
+    normalizedParams: { ...params, ...m.normalized },
     rows: [
       ['distribution', dist],
       ['interpreted', m.interpreted],
