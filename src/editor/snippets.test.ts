@@ -25,11 +25,12 @@ describe('insert snippets', () => {
     expect(slot.kind).toBe('explore');
     const read = readExploration((slot as { attributes: Record<string, string> }).attributes);
     expect(read?.title).toBe(`Waves "of" <x> & 'y'`);
-    expect(read?.evaluate(Math.PI / 2, 0, { a: 2 })).toBeCloseTo(2);
+    expect(read?.evaluate!(Math.PI / 2, 0, { a: 2 })).toBeCloseTo(2);
   });
 
-  it('refuses a function the app would not run', () => {
-    expect(() => explorationHtml({ kind: '2d', title: 't', fn: '(x,p) => alert(1)', params: '', xmin: -1, xmax: 1 })).toThrow(/function/);
+  it('refuses what is not a function, and takes one for the sandbox', () => {
+    expect(() => explorationHtml({ kind: '2d', title: 't', fn: '(x,p) => (', params: '', xmin: -1, xmax: 1 })).toThrow(/function/);
+    expect(explorationHtml({ kind: '2d', title: 't', fn: '(x,p) => Math.pow(x, 2)', params: '', xmin: -1, xmax: 1 })).toContain('Math.pow');
     expect(() => explorationHtml({ kind: '2d', title: 't', fn: '(x,p) => x', params: 'a, b', xmin: -1, xmax: 1 })).toThrow(/parameter/);
   });
 

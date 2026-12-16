@@ -63,6 +63,26 @@ for (const target of targetIds) {
       await expect(label).toHaveCSS('color', text);
     });
 
+    test('an exploration formula the app cannot read is computed in the sandbox, and reaches nothing', async ({ page }) => {
+      await openApp(page, target);
+      await openNavigation(page);
+      // The second curve is flat at 1 only if both the storage and the app's page refuse it.
+      const reach = `(x,p) => { let n = 0; try { localStorage.length; } catch { n += 0.5; } try { parent.document.title; } catch { n += 0.5; } return n * p.k; }`;
+      const widget = `<div class="explore-widget" data-explore="2d" data-title="Reach" data-params='[{"id":"k","label":"Scale","min":1,"max":5,"step":1,"value":1}]' data-fn="${reach}"></div>`;
+      const lesson = { title: 'Curve', quiz: [], sections: [{ id: 's1', label: 'Curve', content: widget }] };
+      await page.getByLabel('Lesson files to import').setInputFiles({ name: 'curve.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(lesson)) });
+      await expect(page.locator('.breadcrumb')).toContainText('Curve');
+      // At phone size the drawer covers the lesson until it is closed.
+      await page.keyboard.press('Escape');
+      const chart = page.locator('.exploration .js-plotly-plot');
+      await expect(chart).toBeVisible();
+      const top = () => chart.evaluate((el) => Math.max(...(el as unknown as { data: { y: number[] }[] }).data[0].y));
+      await expect.poll(top).toBe(1);
+      await page.getByRole('slider', { name: /Scale/ }).fill('4');
+      await expect.poll(top).toBe(4);
+      await expect(page.locator('iframe')).toHaveCount(0);
+    });
+
     test('a lesson script has no network', async ({ page, guard }) => {
       // The refusal itself is a Content-Security-Policy message.
       guard.expectViolations();

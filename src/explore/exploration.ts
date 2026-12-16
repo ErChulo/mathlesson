@@ -1,6 +1,7 @@
 // The data of an interactive exploration (v4.9.22 data-explore widgets). v4.9.22 ran data-fn as
-// JavaScript. Here the arrow function is translated into the math the answer parser reads, and
-// parsed; lesson text is never executed (ADR-0010, ADR-0022).
+// JavaScript. Here an arrow function of plain math is translated into what the answer parser reads;
+// any other function is left to the sandbox (ADR-0022, ADR-0037). Nothing is executed here.
+import { parse } from 'acorn';
 import { parseMath } from '../quiz/parseMath';
 
 export type ExplorationParam = { id: string; label: string; min: number; max: number; step: number; value: number };
@@ -13,7 +14,10 @@ export type Exploration = {
   yrange: [number, number];
   xlabel: string;
   ylabel: string;
-  evaluate(x: number, y: number, params: Record<string, number>): number;
+  /** data-fn as written, for the sandbox. */
+  source: string;
+  /** Null when the app cannot read the formula. */
+  evaluate: ((x: number, y: number, params: Record<string, number>) => number) | null;
 };
 
 /** Single names the parser reads as variables, to stand in for parameter ids of any length. */
@@ -21,7 +25,8 @@ const PLACEHOLDERS = ['alpha', 'beta', 'gamma', 'delta', 'epsilon', 'theta', 'la
 const MATH: Record<string, string> = { sin: 'sin', cos: 'cos', tan: 'tan', asin: 'arcsin', acos: 'arccos', atan: 'arctan', exp: 'exp', sqrt: 'sqrt', log: 'ln', log10: 'log' };
 const ARROW = /^\s*\(\s*x\s*,\s*(?:y\s*,\s*)?p\s*\)\s*=>([^;{}]+)$/;
 
-function compile(source: string, ids: string[]): Exploration['evaluate'] | null {
+function compile(source: string, ids: string[]): Exploration['evaluate'] {
+  if (ids.length > PLACEHOLDERS.length) return null;
   const body = ARROW.exec(source)?.[1];
   if (body === undefined) return null;
   let known = true;
@@ -42,6 +47,16 @@ function compile(source: string, ids: string[]): Exploration['evaluate'] | null 
   const allowed = new Set(['x', 'y', ...PLACEHOLDERS.slice(0, ids.length)]);
   if (!parsed?.variables.every((name) => allowed.has(name))) return null;
   return (x, y, params) => parsed.evaluate({ x, y, ...Object.fromEntries(ids.map((id, i) => [PLACEHOLDERS[i], params[id]])) });
+}
+
+/** Whether the text is one JavaScript expression. Parsing runs none of it. */
+function isExpression(source: string): boolean {
+  try {
+    parse(`(${source}\n)`, { ecmaVersion: 'latest' });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function json(text: string | undefined, fallback: unknown): unknown {
@@ -72,12 +87,13 @@ export function readExploration(attributes: Record<string, string>): Exploration
   if (kind !== '2d' && kind !== '3d') return null;
   const fallbackRange = kind === '2d' ? [-5, 5] : [-3, 3];
   const raw = json(attributes['data-params'], []);
-  const params = Array.isArray(raw) && raw.length <= PLACEHOLDERS.length ? raw.map(param) : null;
+  const params = Array.isArray(raw) ? raw.map(param) : null;
   const xrange = range(json(attributes['data-xrange'], fallbackRange));
   const yrange = range(json(attributes['data-yrange'], fallbackRange));
   if (!params || !params.every((p) => p !== null) || !xrange || !yrange) return null;
-  const evaluate = compile(attributes['data-fn'] ?? '(x,p)=>0', params.map((p) => p!.id));
-  if (!evaluate) return null;
+  const source = attributes['data-fn'] ?? '(x,p)=>0';
+  if (!isExpression(source)) return null;
+  const evaluate = compile(source, params.map((p) => p!.id));
   return {
     kind,
     title: attributes['data-title'] ?? (kind === '2d' ? 'Exploration' : '3D surface'),
@@ -86,6 +102,7 @@ export function readExploration(attributes: Record<string, string>): Exploration
     yrange,
     xlabel: attributes['data-xlabel'] ?? 'x',
     ylabel: attributes['data-ylabel'] ?? 'y',
+    source,
     evaluate,
   };
 }

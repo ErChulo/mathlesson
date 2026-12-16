@@ -4,7 +4,7 @@ Date: 2026-12-12. Status: accepted.
 
 ## Decision
 
-- `data-fn` is translated from an arrow function into the math that the answer parser reads (ADR-0019) and parsed. It is never executed. Arithmetic, powers, the common `Math` functions and `p.name` parameters work. Anything else shows the widget as unavailable.
+- `data-fn` is translated from an arrow function into the math that the answer parser reads (ADR-0019) and parsed. It is never executed. Arithmetic, powers, the common `Math` functions and `p.name` parameters work. Anything else was shown as unavailable; since [ADR-0037](adr-0037-sandboxed-lesson-javascript.md) it is computed in a sandboxed frame.
 - 2D explorations use the shipped Plotly bundle.
 - 3D surfaces are SVG polygons painted back to front, rotated by dragging or with the arrow keys. No dependency is added.
 
