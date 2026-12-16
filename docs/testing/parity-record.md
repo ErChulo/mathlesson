@@ -33,7 +33,7 @@ every state.
 | G12 | "Rebuild Section HTML" in the structured builder | **Built 2026-12-15** (`editorBlocks.test.tsx`) | Inventory |
 | G13 | Rotate-your-phone hint with "Dismiss" | **Built 2026-12-15** (`RotateHint.test.tsx`); not tried on a real phone | Inventory |
 | G14 | Saved progress, notes, quiz answers and imported lessons (`ml_*` keys) | Not read (ADR-0018) | Inventory |
-| G15 | Narration from another website | Not loaded | Inventory |
+| G15 | Narration from another website | **Built 2026-12-15** (`Narration.test.tsx`): https only, contacted on Play. Not tried against a real site | Inventory |
 | G16 | 3D surface zoom, hover values, contours, numbered axes | Not there (ADR-0022) | Inventory |
 | G17 | Lesson JavaScript (tables, charts, boards) | A supported subset only (ADR-0010, ADR-0031, ADR-0032) | Inventory |
 

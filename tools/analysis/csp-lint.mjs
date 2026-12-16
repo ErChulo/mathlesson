@@ -24,6 +24,8 @@ export function lintCsp(csp) {
       if (lower === "'self'" || lower === "'none'") continue;
       if (hashSource.test(source) && name.startsWith('script-src')) continue;
       if (lower === 'data:' && dataAllowed.has(name)) continue;
+      // ADR-0035: sound and video only, never a script, a style, an image or a connection.
+      if (lower === 'https:' && name === 'media-src') continue;
       if (lower === "'unsafe-inline'" && inlineAllowed.has(name)) continue;
 
       let reason = 'is not an allowed source';
