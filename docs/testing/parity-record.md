@@ -1,6 +1,6 @@
 # Parity record: v4.9.22 and the React app
 
-Date: 2026-12-15. React: `main` after v0.4.0-rc.11. Legacy: the preserved file, checksums verified.
+Date: 2026-12-15, extended 2026-12-16. React: `main` after v0.4.0-rc.11. Legacy: the preserved file, checksums verified.
 
 **Requirement (user, 2026-12-15):** every feature of the original is migrated, including the ones
 earlier decisions dropped or reduced. The notebook redesign and where controls sit stay.
@@ -51,6 +51,9 @@ and was not re-run.
 | Statistics | Every value of the descriptive, distribution, regression and life-table results on the default data (one exception below); seeded normal, exponential and Poisson simulations |
 | Calculator operations | The same nine are offered |
 | Importing lesson files (2026-12-16) | The same file twice, the same title with new text, broken JSON, missing sections or title, a list of lessons, a good and a broken file together: the same ones are imported, skipped and refused. v4.9.22 also imports a lesson with no sections, after an error alert |
+| Student copy of the demo lesson, first screen (2026-12-16) | Same headings, formula count and study controls. The 3D surface is drawn by the app, not Plotly |
+| Narration, audio and video (2026-12-16) | The demo lesson's media section, and an imported lesson with narration and a video. The app uses the browser's audio controls, and shows no narration bar for a lesson without narration |
+| Phone size, iPhone 13 emulation (2026-12-16) | Every drawer entry of v4.9.22 has a counterpart (the two authoring panels are the editor's block editing, see the control inventory); Calculator, Statistics, editor and exports pages do not scroll sideways |
 | Answer checking | Earlier, ADR-0019 |
 
 ## Differences that are not gaps
@@ -70,7 +73,7 @@ a phone or school computer.
 
 ## Not checked
 
-Phone-size comparison, import of duplicate or broken files, video and audio playback, the contents of
-the exported student copy and deck beyond their controls and file names, and board behavior under
-dragging. Where automated tests cover these, see the older
-[record](parity-results-v0.3.0-rc.1.md); tests are not a comparison with v4.9.22.
+The later sections of the two student copies. Dragging on a board in v4.9.22: it drew nothing for
+the imported test board, so only the app was seen to move a point. Touch, rotation and a real phone.
+Where automated tests cover these, see the older [record](parity-results-v0.3.0-rc.1.md); tests are
+not a comparison with v4.9.22.
