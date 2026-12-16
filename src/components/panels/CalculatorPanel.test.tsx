@@ -12,7 +12,7 @@ describe('calculator panel', () => {
     fireEvent.change(screen.getByLabelText('Operation'), { target: { value: 'differentiate' } });
     run();
 
-    expect(await screen.findByText('3*x^2')).toBeInTheDocument();
+    expect(await screen.findByText(/engine: Nerdamer[\s\S]*result: 3\*x\^2/)).toBeInTheDocument();
   });
 
   it('loads an example, and says what went wrong', async () => {

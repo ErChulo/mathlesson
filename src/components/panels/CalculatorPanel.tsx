@@ -1,3 +1,4 @@
+import type { MathJsInstance } from 'mathjs';
 import { useState } from 'react';
 import { calculate, operations, type Calculation, type Operation, type Result } from '../../calculator/calculate';
 import { insertIntoDraft } from '../../editor/insert';
@@ -28,6 +29,9 @@ const EXAMPLES: Array<{ name: string; operation: Operation; input: string }> = [
   { name: 'Numeric', operation: 'evaluate', input: 'sqrt(2) + sin(pi/4)' },
 ];
 
+/** Made once: making it takes a while, and the calculator limits it once. */
+let mathjs: MathJsInstance | undefined;
+
 export default function CalculatorPanel() {
   const [form, setForm] = useState<Calculation>({ operation: 'evaluate', input: 'x^2 + 2*x + 1', variable: 'x', substitutions: '' });
   const [result, setResult] = useState<Result | null>(null);
@@ -39,8 +43,8 @@ export default function CalculatorPanel() {
 
   async function run() {
     try {
-      const { default: engine } = await import('nerdamer');
-      setResult(calculate(engine, form));
+      const [{ default: nerdamer }, { create, all }] = await Promise.all([import('nerdamer'), import('mathjs')]);
+      setResult(calculate({ nerdamer, math: (mathjs ??= create(all)) }, form));
       setRan(form);
       setInserted('');
       setStatus('Done.');
@@ -126,7 +130,7 @@ export default function CalculatorPanel() {
             <p>
               <MathText text={`\\[${result.latex}\\]`} />
             </p>
-            <pre>{result.raw}</pre>
+            <pre>{`engine: ${result.engine}\noperation: ${ran.operation}\ninput: ${ran.input}\nresult: ${result.raw}`}</pre>
           </>
         ) : null}
       </div>

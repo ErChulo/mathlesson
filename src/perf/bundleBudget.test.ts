@@ -48,6 +48,7 @@ const budget = {
       mathlive: limit(850 * KiB, 240 * KiB),
       jsxgraph: limit(1100 * KiB, 300 * KiB),
       nerdamer: limit(800 * KiB, 220 * KiB),
+      mathjs: limit(800 * KiB, 220 * KiB),
       other: limit(700 * KiB, 160 * KiB),
     },
     initialGzipBytes: 110 * KiB,
@@ -66,6 +67,7 @@ const goodChunks = (): Chunk[] => [
   chunk({ file: 'mathlive.js', name: 'mathliveRuntime', packages: ['mathlive'], bytes: 800 * KiB, gzipBytes: 220 * KiB }),
   chunk({ file: 'jsxgraph.js', name: 'jsxgraphRuntime', packages: ['jsxgraph'], bytes: 1000 * KiB, gzipBytes: 260 * KiB }),
   chunk({ file: 'nerdamer.js', name: 'bundle', packages: ['nerdamer'], bytes: 700 * KiB, gzipBytes: 200 * KiB }),
+  chunk({ file: 'mathjs.js', name: 'index', packages: ['mathjs'], bytes: 700 * KiB, gzipBytes: 200 * KiB }),
 ];
 
 const offline = { bytes: 5000 * KiB, gzipBytes: 2000 * KiB };
@@ -83,8 +85,8 @@ describe('bundle budget (G6)', () => {
   });
 
   it('classifies chunks by the heavy package they hold', () => {
-    const [entry, shared, katex, plotly, mermaid, flow, mathlive, jsxgraph, nerdamer] = goodChunks();
-    expect([entry, shared, katex, plotly, mermaid, flow, mathlive, jsxgraph, nerdamer].map(classifyChunk)).toEqual([
+    const [entry, shared, katex, plotly, mermaid, flow, mathlive, jsxgraph, nerdamer, mathjs] = goodChunks();
+    expect([entry, shared, katex, plotly, mermaid, flow, mathlive, jsxgraph, nerdamer, mathjs].map(classifyChunk)).toEqual([
       'entry',
       'other',
       'katex',
@@ -94,6 +96,7 @@ describe('bundle budget (G6)', () => {
       'mathlive',
       'jsxgraph',
       'nerdamer',
+      'mathjs',
     ]);
   });
 
@@ -197,5 +200,10 @@ describe('the sandbox copy of JSXGraph', () => {
   it('has its own limit, apart from the app chunk', () => {
     const copy = { file: 'jsxgraphcore.js', name: 'jsxgraphcore', isEntry: false, imports: [], dynamicImports: [], packages: ['jsxgraph'], bytes: 1, gzipBytes: 1 };
     expect(classifyChunk(copy)).toBe('jsxgraphFrame');
+  });
+
+  it('budgets the math.js chunk on its own (ADR-0023)', () => {
+    expect(classifyChunk(chunk({ file: 'index-math.js', name: 'index', packages: ['mathjs', 'decimal.js'], bytes: KiB, gzipBytes: KiB }))).toBe('mathjs');
+    expect(HEAVY_RENDERER_PACKAGES).toContain('mathjs');
   });
 });

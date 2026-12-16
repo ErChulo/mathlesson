@@ -15,6 +15,26 @@
     },
     "khroma@2.1.0": {
       "license": "MIT"
+    },
+    "javascript-natural-sort@0.7.1": {
+      "files": [
+        {
+          "file": "packages/javascript-natural-sort@0.7.1.txt",
+          "sha256": "a4701eb3dad4299acf13c7d41430c04f238383646ef2d42482eb2aaffafa339f",
+          "source": "file-header",
+          "url": "https://registry.npmjs.org/javascript-natural-sort/-/javascript-natural-sort-0.7.1.tgz"
+        }
+      ]
+    },
+    "seedrandom@3.0.5": {
+      "files": [
+        {
+          "file": "packages/seedrandom@3.0.5.txt",
+          "sha256": "e5e734f19e77ba0fb0104120d2888570290bd436affa88ae833156da55c09e3d",
+          "source": "file-header",
+          "url": "https://registry.npmjs.org/seedrandom/-/seedrandom-3.0.5.tgz"
+        }
+      ]
     }
   },
   "fonts": {

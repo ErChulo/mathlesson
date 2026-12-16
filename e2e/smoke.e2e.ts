@@ -255,6 +255,11 @@ for (const target of targetIds) {
       const result = page.getByRole('status', { name: 'Result' });
       await expect(result.locator('pre')).toContainText('cos(x)');
       await expect(result.locator('.katex').first()).toBeVisible();
+      // math.js, for units as v4.9.22 had them.
+      await page.getByLabel('Expression or equation').fill('5 cm to inch');
+      await page.getByLabel('Operation').selectOption('evaluate');
+      await page.getByRole('button', { name: 'Run' }).click();
+      await expect(result.locator('pre')).toContainText('result: 1.9685039370079 inch');
     });
 
     test('statistics: a table and a plot, under the content security policy', async ({ page }) => {
