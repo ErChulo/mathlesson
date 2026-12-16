@@ -37,4 +37,19 @@ describe('statistics panel', () => {
     expect(screen.getByRole('status', { name: 'Result' })).toHaveTextContent('Enter qx values.');
     expect(screen.queryByRole('table')).toBeNull();
   });
+
+  it('shows the raw result under the table, with the parameters used (v4.9.22)', () => {
+    render(<StatisticsPanel theme="light" layoutKey="a" />);
+    choose('Operation', 'distribution');
+    choose('Parameters', 'mean=2, sd=3');
+    run();
+    const raw = JSON.parse(screen.getByLabelText('Raw result').textContent!);
+    expect(raw).toMatchObject({ operation: 'distribution', dist: 'normal', params: { mean: 2, sd: 3 } });
+    expect(raw.result).toHaveProperty('cdf');
+
+    choose('Operation', 'life-table');
+    choose('Data', '0.1, 0.2');
+    run();
+    expect(JSON.parse(screen.getByLabelText('Raw result').textContent!).result[0]).toHaveProperty('lx');
+  });
 });

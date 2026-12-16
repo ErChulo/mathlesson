@@ -36,7 +36,13 @@ export function calculate(engine: typeof nerdamer, { operation, input, variable,
   const text = input.trim();
   if (!text) throw new Error('Enter an expression first.');
   if (text.length > MAX_LENGTH) throw new Error(`The expression is longer than ${MAX_LENGTH} characters.`);
-  if (operation === 'latex' && LOOKS_LIKE_LATEX.test(text)) return { raw: text, latex: text };
+  // The LaTeX of what was typed (v4.9.22): nothing substituted, both sides of an equation kept.
+  if (operation === 'latex') {
+    // Each side on its own: the engine's equations have no LaTeX form.
+    const side = (one: string) => (engine(one) as unknown as Expression).toTeX();
+    const tex = LOOKS_LIKE_LATEX.test(text) ? text : text.split('=').map(side).join('=');
+    return { raw: tex, latex: tex };
+  }
   const by = variable.trim() || 'x';
   if (!NAME.test(by)) throw new Error('The variable must be a name, such as x.');
 
@@ -52,8 +58,8 @@ export function calculate(engine: typeof nerdamer, { operation, input, variable,
     integrate: `integrate(${expression}, ${by})`,
     solve: `solve(${expression}, ${by})`,
   };
-  const values = substitutionsOf(substitutions);
-  if (operation === 'substitute' && !Object.keys(values).length) throw new Error('Enter at least one substitution, such as x=2.');
+  // v4.9.22 simplifies the expression as written, and "substitute" with nothing to put in evaluates it.
+  const values = operation === 'simplify' ? {} : substitutionsOf(substitutions);
   // The package types leave out toTeX on several of its result types.
   const output = engine(call[operation] ?? expression, values) as unknown as Expression;
   if (operation === 'evaluate') {

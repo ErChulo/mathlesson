@@ -6,7 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Statistics shows the raw result as JSON under the table, as v4.9.22 did.
 - Ctrl+P (Cmd+P) prints the whole lesson, as in v4.9.22: every section is laid out, then the print dialog opens. The browser's own Print menu still prints only what is on screen.
+- The calculator follows v4.9.22 again: "LaTeX preview" gives the LaTeX source, "Simplify" ignores the substitutions, and "Substitute values" with nothing to put in evaluates the expression.
 
 ### Changed
 

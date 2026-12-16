@@ -21,9 +21,9 @@ every state.
 | --- | --- | --- | --- |
 | G1 | The browser's own Print (Ctrl+P) prints every section, with the chosen print preset | **Built 2026-12-15** for the keyboard shortcut (`printKey.test.tsx`, `print.e2e.ts`). The browser's Print menu still prints only the screen: it cannot wait for charts to draw | Compared |
 | G2 | Code editor (CodeMirror) with syntax highlighting and line numbers for section HTML and block code | Plain text areas | Compared |
-| G3 | Calculator "LaTeX" gives the LaTeX source | Shows typeset math and a plain expression; no LaTeX source | Compared |
-| G4 | Calculator "Substitute" with no substitutions still evaluates; "Simplify" ignores the substitutions field | "Substitute" asks for a substitution; "Simplify" applies them | Compared |
-| G5 | Statistics shows the raw result as JSON under the table | Table and plot only | Compared |
+| G3 | Calculator "LaTeX" gives the LaTeX source | **Built 2026-12-15** (`calculate.test.ts`) | Compared |
+| G4 | Calculator "Substitute" with no substitutions still evaluates; "Simplify" ignores the substitutions field | **Built 2026-12-15** (`calculate.test.ts`). v4.9.22 also showed a second engine's answer, math.js; not carried over | Compared |
+| G5 | Statistics shows the raw result as JSON under the table | **Built 2026-12-15** (`StatisticsPanel.test.tsx`): operation, parameters as typed and the table's values. The normalized parameters v4.9.22 listed, such as the binomial variance, are not there | Compared |
 | G6 | Escape, or a click outside, closes the editor | The editor is a page; Escape does nothing | Source |
 | G7 | Downloads are named `Title.v4.9.22.html` (student) and `title.reveal.html` (deck) | `Title_student.html` and `Title_slides.html` | Compared |
 | G8 | The Stress Test Runner page has "My Notes" | No notes there | Compared |
@@ -59,9 +59,6 @@ These are places where v4.9.22 is wrong. They are not reproduced.
 - A binomial simulation in v4.9.22 draws only as many samples as the number of trials (10).
 - `solve (x^2-1)/(x-1)` gives 1 and -1 in v4.9.22; 1 is not a solution.
 - The editor's "reset window" and "maximize" buttons are hidden by the legacy file's own style sheet.
-
-To confirm when G5 is built: the binomial distribution's "variance" (2.5) was not found in the
-React table.
 
 ## Needs a person
 

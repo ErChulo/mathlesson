@@ -36,6 +36,18 @@ describe('calculator (v4.9.22 operations)', () => {
 
   it('substitutes values and leaves the rest symbolic (v4.9.22)', () => {
     expect(run('substitute', 'a*x^2 + b', 'x=2').raw).toMatch(/4\*a|a\*4/);
-    expect(() => run('substitute', 'x + 1')).toThrow('Enter at least one substitution');
+  });
+
+  it('evaluates as written when "substitute" has nothing to put in (v4.9.22)', () => {
+    expect(run('substitute', 'x + 1').raw).toBe('1+x');
+  });
+
+  it('leaves the substitutions out of "simplify" (v4.9.22)', () => {
+    expect(run('simplify', 'x^2 + 2*x + 1', 'x=2').raw).not.toBe('9');
+  });
+
+  it('gives the LaTeX source of what was typed (v4.9.22)', () => {
+    expect(run('latex', '(x^2-1)/(x-1)', 'x=2').raw).toBe('\\frac{x^{2}-1}{x-1}');
+    expect(run('latex', 'x^2-4=0').raw).toBe('x^{2}-4=0');
   });
 });
