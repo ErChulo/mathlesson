@@ -33,12 +33,15 @@ function Explorer({ spec, sourceId, theme }: { spec: Spec } & Omit<ExplorationPr
 
   useEffect(() => {
     let cancelled = false;
-    void loadPlotly().then((Plotly) => {
+    const draw = (Plotly: NonNullable<ReturnType<typeof loadPlotly.now>>) => {
       const element = plot.current;
       if (cancelled || !element) return;
       const [data, layout] = spec.kind === '2d' ? curve(spec, values) : surface(spec, values);
       void Plotly.react(element, data, layout, { displayModeBar: false, responsive: true });
-    }, () => !cancelled && setFailed(true));
+    };
+    const loaded = loadPlotly.now();
+    if (loaded) draw(loaded);
+    else loadPlotly().then(draw, () => !cancelled && setFailed(true));
     return () => {
       cancelled = true;
     };

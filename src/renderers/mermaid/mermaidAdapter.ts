@@ -141,8 +141,55 @@ async function resolveMermaidRenderer(renderer: MermaidRendererProvider): Promis
   return isMermaidRenderer(renderer) ? renderer : renderer();
 }
 
-export function createMermaidAdapter(rendererProvider: MermaidRendererProvider): RendererAdapter<MermaidSource, MermaidInstance, MermaidSource> {
-  async function mountMermaid({
+export function createMermaidAdapter(
+  rendererProvider: MermaidRendererProvider,
+): RendererAdapter<MermaidSource, MermaidInstance, MermaidSource> & { prerender(source: MermaidSource, palette: RendererPalette): Promise<void> } {
+  // Sanitized drawings by source, so that one made before can be shown without waiting.
+  const drawn = new Map<string, string>();
+
+  // Mermaid's settings are global, so one drawing at a time. And one drawing per source: Mermaid
+  // removes any element that has the id it is drawing, which would empty a diagram already shown.
+  let queue: Promise<unknown> = Promise.resolve();
+  const pending = new Map<string, Promise<string>>();
+
+  function draw(source: MermaidSource, palette: RendererPalette): Promise<string> {
+    const key = getMermaidSourceKey(source);
+    const running = pending.get(key);
+    if (running) return running;
+    const next = queue.then(() => drawNow(source, palette));
+    queue = next.catch(() => undefined);
+    pending.set(key, next);
+    void queue.then(() => pending.delete(key));
+    return next;
+  }
+
+  async function drawNow(source: MermaidSource, palette: RendererPalette): Promise<string> {
+    const renderer = await resolveMermaidRenderer(rendererProvider);
+    renderer.initialize(createMermaidConfig(source.theme, palette));
+    const result = await renderer.render(source.diagramId, source.source);
+    const svg = sanitizeSvgMarkup(result.svg || '', { allowStyleElement: true });
+    drawn.set(getMermaidSourceKey(source), svg);
+    return svg;
+  }
+
+  function show(source: MermaidSource, container: HTMLElement, renderedSvg: string): MermaidInstance {
+    container.innerHTML = renderedSvg;
+    container.dataset.rendererAdapter = MERMAID_ADAPTER_ID;
+    container.dataset.rendererSourceId = source.sourceId;
+    const instance: MermaidInstance = { adapterId: MERMAID_ADAPTER_ID, source, sourceKey: getMermaidSourceKey(source), renderedSvg };
+    mountedInstances.set(container, instance);
+    return instance;
+  }
+
+  function mountMermaid(input: { source: MermaidSource; container: HTMLElement; context: RendererContext }): MermaidInstance | Promise<MermaidInstance> {
+    const key = getMermaidSourceKey(input.source);
+    const ready = drawn.get(key);
+    // What the container already shows is left as it is.
+    if (ready === undefined || mountedInstances.get(input.container)?.sourceKey === key) return mountNewMermaid(input);
+    return show(input.source, input.container, ready);
+  }
+
+  async function mountNewMermaid({
     source,
     container,
     context,
@@ -185,17 +232,7 @@ export function createMermaidAdapter(rendererProvider: MermaidRendererProvider):
     }
 
     try {
-      const renderer = await resolveMermaidRenderer(rendererProvider);
-      renderer.initialize(createMermaidConfig(source.theme, context.palette));
-      const result = await renderer.render(source.diagramId, source.source);
-      const renderedSvg = sanitizeSvgMarkup(result.svg || '', { allowStyleElement: true });
-      container.innerHTML = renderedSvg;
-      container.dataset.rendererAdapter = MERMAID_ADAPTER_ID;
-      container.dataset.rendererSourceId = source.sourceId;
-
-      const instance: MermaidInstance = { adapterId: MERMAID_ADAPTER_ID, source, sourceKey, renderedSvg };
-      mountedInstances.set(container, instance);
-      return instance;
+      return show(source, container, await draw(source, context.palette));
     } catch (error) {
       context.reportDiagnostic(
         createMermaidDiagnostic('error', 'mermaid-render-error', 'Mermaid could not render this source.', source.source, error),
@@ -221,6 +258,10 @@ export function createMermaidAdapter(rendererProvider: MermaidRendererProvider):
     if (instance.sourceKey === getMermaidSourceKey(source)) return instance;
     unmountMermaid({ instance, container, context });
     return mountMermaid({ source, container, context });
+  }
+
+  async function prerender(source: MermaidSource, palette: RendererPalette): Promise<void> {
+    if (!drawn.has(getMermaidSourceKey(source))) await draw(source, palette);
   }
 
   function exportMermaid({
@@ -249,6 +290,7 @@ export function createMermaidAdapter(rendererProvider: MermaidRendererProvider):
     displayName: 'Mermaid',
     validate: validateMermaid,
     mount: mountMermaid,
+    prerender,
     update: updateMermaid,
     export: exportMermaid,
     unmount: unmountMermaid,

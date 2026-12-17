@@ -16,6 +16,8 @@ for (const target of targetIds) {
     expect(file.suggestedFilename()).toBe('framework_demo.reveal.html');
     const path = testInfo.outputPath('slides.html');
     await file.saveAs(path);
+    // The app prepares to print in the background; its requests are not the deck's.
+    await expect(page.locator('html[data-print-ready]')).toBeAttached({ timeout: 30_000 });
     const before = guard.requests.length;
     await page.goto(pathToFileURL(path).href);
 

@@ -14,8 +14,7 @@ export default function ScriptPlotBlock({ code, title, height, sourceId, theme }
     let cancelled = false;
     let drop = () => {};
     setProblem('');
-    loadPlotly().then(
-      (Plotly) => {
+    const draw = (Plotly: NonNullable<ReturnType<typeof loadPlotly.now>>) => {
         if (cancelled) return;
         // A new element each time, so that no earlier handler stays on it.
         const element = frame.appendChild(document.createElement('div'));
@@ -33,9 +32,10 @@ export default function ScriptPlotBlock({ code, title, height, sourceId, theme }
         } catch (cause) {
           setProblem(`Chart: ${(cause as Error).message}`);
         }
-      },
-      () => setProblem('Chart: the chart library could not load.'),
-    );
+    };
+    const loaded = loadPlotly.now();
+    if (loaded) draw(loaded);
+    else loadPlotly().then(draw, () => setProblem('Chart: the chart library could not load.'));
     return () => {
       cancelled = true;
       drop();

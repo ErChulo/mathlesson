@@ -2,6 +2,7 @@
 // (ADR-0038). A lesson is a program; only its author decides what it does.
 
 import { plotlyLibrary } from '../renderers/plotly/library';
+import { loadable } from './loadable';
 
 type Fn = (...args: unknown[]) => unknown;
 
@@ -37,22 +38,21 @@ export function checkScript(code: string, ...names: string[]): void {
   new Function(...names, code);
 }
 
-let tables: Promise<unknown> | undefined;
-
 /** Makes `aq` and `renderAqTable` the globals lesson scripts expect. */
-export function loadTables() {
-  tables ??= import('arquero').then((aq) => Object.assign(window, { aq, renderAqTable }));
-  return tables;
-}
+export const loadTables = loadable(() => import('arquero').then((aq) => Object.assign(window, { aq, renderAqTable })));
 
-/** The HTML that a table script, or a `tables` function, returns. */
-export async function runTable(code: string, isFunction: boolean): Promise<string> {
-  await loadTables();
+/** The HTML that a table script, or a `tables` function, returns. Arquero must be loaded. */
+export function tableNow(code: string, isFunction: boolean): string {
   const { aq } = window as unknown as { aq: { ColumnTable: new () => never } };
   const result = isFunction ? revive(code)() : new Function('aq', 'renderAqTable', code)(aq, renderAqTable);
   if (result instanceof aq.ColumnTable) return renderAqTable(result);
   return result === null || result === undefined ? '' : String(result);
 }
+
+export const runTable = async (code: string, isFunction: boolean): Promise<string> => {
+  await loadTables();
+  return tableNow(code, isFunction);
+};
 
 type PlotlyLibrary = {
   react(element: HTMLElement, data: unknown[], layout: unknown, config?: unknown): Promise<unknown>;
@@ -61,17 +61,8 @@ type PlotlyLibrary = {
   Plots: { resize(element: HTMLElement): void };
 };
 
-let plotly: Promise<PlotlyLibrary> | undefined;
-
 /** The full Plotly, also as the global that lesson scripts call. */
-export function loadPlotly(): Promise<PlotlyLibrary> {
-  // A load that fails (the page was leaving, or the network) is tried again the next time.
-  plotly ??= (plotlyLibrary() as Promise<PlotlyLibrary>).catch((cause: unknown) => {
-    plotly = undefined;
-    throw cause;
-  });
-  return plotly;
-}
+export const loadPlotly = loadable(() => plotlyLibrary() as Promise<PlotlyLibrary>);
 
 /** Plotly refuses to resize a chart that is not on screen, such as one behind another page. */
 export function resizeShown(Plotly: PlotlyLibrary | undefined, element: HTMLElement) {
@@ -95,14 +86,11 @@ export function plotLayout() {
   };
 }
 
-let boards: Promise<unknown> | undefined;
-
 /** Makes `JXG` the global that board scripts expect. */
-export function loadBoards() {
-  boards ??= import('jsxgraph').then((module) => {
+export const loadBoards = loadable(() =>
+  import('jsxgraph').then((module) => {
     const JXG = (module as { default?: unknown }).default ?? module;
     Object.assign(window, { JXG });
     return JXG;
-  });
-  return boards;
-}
+  }),
+);

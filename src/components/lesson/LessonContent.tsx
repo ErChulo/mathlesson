@@ -1,5 +1,7 @@
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { loadKatex } from '../../renderers/katex/load';
+import { loadable } from '../../scripts/loadable';
 import { runLinkScript } from '../../scripts/native';
 import { prepareSection } from './prepareSection';
 import { focusScrollers } from './scrollFocus';
@@ -9,7 +11,7 @@ import { prepareVideos } from './videoBlocks';
 // it stay out of the initial chunk (gate G6). Not lazy(): React would then show the slots one by one
 // as each block's own code arrives, and the page would jump.
 type SlotViewComponent = typeof import('./SlotView').default;
-let loadedSlotView: SlotViewComponent | undefined;
+export const loadSlotView = loadable(() => import('./SlotView'));
 
 export type LessonContentProps = {
   content: string;
@@ -29,13 +31,12 @@ export function LessonContent({ content, figuresKey, tables, plots, ...context }
   const prepared = useMemo(() => prepareSection(content, figuresKey, tables, plots), [content, figuresKey, tables, plots]);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [hosts, setHosts] = useState<Element[]>([]);
-  const [SlotView, setSlotView] = useState<SlotViewComponent | undefined>(() => loadedSlotView);
+  const [SlotView, setSlotView] = useState<SlotViewComponent | undefined>(() => loadSlotView.now()?.default);
 
   useEffect(() => {
     if (SlotView || !prepared.slots.length) return undefined;
     let cancelled = false;
-    void import('./SlotView').then((module) => {
-      loadedSlotView = module.default;
+    void loadSlotView().then((module) => {
       if (!cancelled) setSlotView(() => module.default);
     });
     return () => {
@@ -52,13 +53,17 @@ export function LessonContent({ content, figuresKey, tables, plots, ...context }
     return () => container.removeEventListener('click', runLinkScript);
   }, [prepared]);
 
-  useEffect(() => {
+  // A layout effect, so that math already loaded is set in the same pass (the Print menu).
+  useLayoutEffect(() => {
     let cancelled = false;
-    void import('../../renderers/katex/katexRuntime').then(({ typesetMath }) => {
+    const typeset = ({ typesetMath }: NonNullable<ReturnType<typeof loadKatex.now>>) => {
       if (cancelled || !containerRef.current) return;
       typesetMath(containerRef.current);
       focusScrollers(containerRef.current);
-    });
+    };
+    const loaded = loadKatex.now();
+    if (loaded) typeset(loaded);
+    else void loadKatex().then(typeset);
     return () => {
       cancelled = true;
     };

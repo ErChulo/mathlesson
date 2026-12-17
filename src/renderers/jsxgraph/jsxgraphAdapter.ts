@@ -1,5 +1,6 @@
 // Geometry boards behind the adapter contract (ADR-0009). A board is created only once its
 // container has a size, because JSXGraph measures it, and follows the container afterwards.
+import { loadable } from '../../scripts/loadable';
 import { createAdapterDiagnostic } from '../core/diagnostics';
 import type { AdapterValidation, RendererAdapter, RendererContext } from '../core/types';
 import { isBoardName, type BoardName } from './boardNames';
@@ -39,11 +40,13 @@ function validate(source: unknown): AdapterValidation<BoardSource> {
   return { ok: false, fallbackSource: source, diagnostics: [diagnostic] };
 }
 
-export function createJsxGraphAdapter(load: () => Promise<JsxGraphRuntime>) {
+export function createJsxGraphAdapter(load: () => JsxGraphRuntime | Promise<JsxGraphRuntime>) {
   async function mount({ source, container, context }: { source: BoardSource; container: HTMLElement; context: RendererContext }): Promise<JsxGraphInstance> {
     let runtime: JsxGraphRuntime;
     try {
-      runtime = await load();
+      const got = load();
+      // Not awaited when already here, so that the board is drawn in the same pass.
+      runtime = got instanceof Promise ? await got : got;
     } catch (cause) {
       context.reportDiagnostic(
         createAdapterDiagnostic({
@@ -114,4 +117,5 @@ export function createJsxGraphAdapter(load: () => Promise<JsxGraphRuntime>) {
   } satisfies RendererAdapter<BoardSource, JsxGraphInstance>;
 }
 
-export const jsxgraphAdapter = createJsxGraphAdapter(async () => (await import('./jsxgraphRuntime')).runtime);
+export const loadBoardRuntime = loadable(async () => (await import('./jsxgraphRuntime')).runtime);
+export const jsxgraphAdapter = createJsxGraphAdapter(() => loadBoardRuntime.now() ?? loadBoardRuntime());

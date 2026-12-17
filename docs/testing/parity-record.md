@@ -44,9 +44,11 @@ and was not re-run.
 
 Lesson HTML is shown as written since 2026-12-17 (`e2e/lesson-scripts.e2e.ts`).
 
+The browser's Print menu prints the whole lesson since 2026-12-17, once the page has had a moment to
+prepare (`e2e/print.e2e.ts`).
+
 Still open (2026-12-17): the security policy blocks images
-and data from the web; the browser's Print menu prints only the screen;
-a control-by-control comparison in every state is not done.
+and data from the web; a control-by-control comparison in every state is not done.
 
 ## Same
 
