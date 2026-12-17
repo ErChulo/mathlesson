@@ -1,26 +1,35 @@
 // The block that draws one slot of a section.
-import { lazy } from 'react';
 import type { LessonContentProps } from './LessonContent';
+import { preloadable } from './preloadable';
 import type { Slot } from './prepareSection';
 
 // Loaded when a section needs them.
-const MermaidBlock = lazy(() => import('../renderers/MermaidBlock').then((m) => ({ default: m.MermaidBlock })));
-const FigureBlock = lazy(() => import('./FigureBlock'));
+const MermaidBlock = preloadable(() => import('../renderers/MermaidBlock').then((m) => m.MermaidBlock));
+const FigureBlock = preloadable(() => import('./FigureBlock').then((m) => m.default));
 // Loaded only for lessons with table scripts, with the parser that reads them.
-const ArqueroBlock = lazy(() => import('./ArqueroBlock'));
-const ScriptPlotBlock = lazy(() => import('./ScriptPlotBlock'));
-
-const ExerciseBlock = lazy(() => import('./ExerciseBlock').then((m) => ({ default: m.ExerciseBlock })));
-
-const GeometryBlock = lazy(() => import('./GeometryBlock').then((m) => ({ default: m.GeometryBlock })));
-
-const DemoAudio = lazy(() => import('./DemoAudio'));
-
-const DemoCanvas = lazy(() => import('./DemoCanvas'));
-
-const Exploration = lazy(() => import('./Exploration'));
+const ArqueroBlock = preloadable(() => import('./ArqueroBlock').then((m) => m.default));
+const ScriptPlotBlock = preloadable(() => import('./ScriptPlotBlock').then((m) => m.default));
+const ExerciseBlock = preloadable(() => import('./ExerciseBlock').then((m) => m.ExerciseBlock));
+const GeometryBlock = preloadable(() => import('./GeometryBlock').then((m) => m.GeometryBlock));
+const DemoAudio = preloadable(() => import('./DemoAudio').then((m) => m.default));
+const DemoCanvas = preloadable(() => import('./DemoCanvas').then((m) => m.default));
+const Exploration = preloadable(() => import('./Exploration').then((m) => m.default));
 // Loaded only for lessons with statistics blocks.
-const StatisticsBlock = lazy(() => import('./StatisticsBlock'));
+const StatisticsBlock = preloadable(() => import('./StatisticsBlock').then((m) => m.default));
+
+/** The code of each kind of block, to fetch before it is needed. */
+export const blockLoaders: Partial<Record<Slot['kind'], () => Promise<unknown>>> = {
+  mermaid: MermaidBlock.preload,
+  figure: FigureBlock.preload,
+  arquero: ArqueroBlock.preload,
+  'script-plot': ScriptPlotBlock.preload,
+  exercise: ExerciseBlock.preload,
+  board: GeometryBlock.preload,
+  'demo-audio': DemoAudio.preload,
+  'demo-canvas': DemoCanvas.preload,
+  explore: Exploration.preload,
+  statistics: StatisticsBlock.preload,
+};
 
 export default function SlotView({
   slot,

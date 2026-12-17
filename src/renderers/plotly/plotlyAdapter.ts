@@ -1,4 +1,4 @@
-import { plotlyLibrary } from './library';
+import { loadPlotly } from '../../scripts/native';
 import { createAdapterDiagnostic, getSourceExcerpt } from '../core/diagnostics';
 import type { AdapterDiagnostic, AdapterValidation, ExportTarget, RendererAdapter, RendererContext, RendererPalette } from '../core/types';
 
@@ -269,7 +269,8 @@ function isPlotlyRenderer(renderer: PlotlyRendererProvider): renderer is PlotlyR
   return typeof renderer === 'object' && renderer !== null && 'newPlot' in renderer;
 }
 
-async function resolvePlotlyRenderer(renderer: PlotlyRendererProvider): Promise<PlotlyRenderer> {
+/** The renderer itself when it is already here, so that a chart can be drawn in the same pass. */
+function resolvePlotlyRenderer(renderer: PlotlyRendererProvider): PlotlyRenderer | Promise<PlotlyRenderer> {
   return isPlotlyRenderer(renderer) ? renderer : renderer();
 }
 
@@ -296,7 +297,8 @@ async function renderInitialPlotly(
   rendererProvider: PlotlyRendererProvider,
 ): Promise<PlotlyInstance> {
   try {
-    const renderer = await resolvePlotlyRenderer(rendererProvider);
+    const got = resolvePlotlyRenderer(rendererProvider);
+    const renderer = got instanceof Promise ? await got : got;
     if (mountedInstances.get(container) !== instance) return instance;
 
     await renderer.newPlot(container, instance.source.data, createPlotlyLayout(instance.source, context), createPlotlyConfig(instance.source));
@@ -474,11 +476,4 @@ export function createPlotlyAdapter(rendererProvider: PlotlyRendererProvider): R
   };
 }
 
-let plotlyRendererPromise: Promise<PlotlyRenderer> | null = null;
-
-function loadPlotlyRenderer(): Promise<PlotlyRenderer> {
-  plotlyRendererPromise ??= plotlyLibrary() as Promise<PlotlyRenderer>;
-  return plotlyRendererPromise;
-}
-
-export const plotlyAdapter = createPlotlyAdapter(loadPlotlyRenderer);
+export const plotlyAdapter = createPlotlyAdapter(() => (loadPlotly.now() as PlotlyRenderer | undefined) ?? (loadPlotly() as unknown as Promise<PlotlyRenderer>));

@@ -1,6 +1,6 @@
 // A table that a lesson makes with a script: an Arquero block, or one of its `tables` functions.
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { runTable } from '../../scripts/native';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { loadTables, tableNow } from '../../scripts/native';
 import { typesetMath } from '../../renderers/katex/katexRuntime';
 import { focusScrollers } from './scrollFocus';
 
@@ -11,16 +11,20 @@ export default function ArqueroBlock({ code, isFunction, title }: Props) {
   const [built, setBuilt] = useState<Built | null>(null);
   const bodyRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
+  // A layout effect, so that a table is there at once when Arquero already is (the Print menu).
+  useLayoutEffect(() => {
     let current = true;
-    const done = (next: Built) => current && setBuilt(next);
-    if (!code.trim()) done({ code, problem: 'No Arquero code supplied.' });
-    else {
-      runTable(code, Boolean(isFunction)).then(
-        (html) => done({ code, html }),
-        (cause: Error) => done({ code, problem: `Arquero table: ${cause.message}` }),
-      );
-    }
+    const build = () => {
+      if (!current) return;
+      try {
+        setBuilt({ code, html: tableNow(code, Boolean(isFunction)) });
+      } catch (cause) {
+        setBuilt({ code, problem: `Arquero table: ${(cause as Error).message}` });
+      }
+    };
+    if (!code.trim()) setBuilt({ code, problem: 'No Arquero code supplied.' });
+    else if (loadTables.now()) build();
+    else loadTables().then(build, (cause: Error) => current && setBuilt({ code, problem: `Arquero table: ${cause.message}` }));
     return () => {
       current = false;
     };

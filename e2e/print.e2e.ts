@@ -71,3 +71,56 @@ for (const target of targetIds) {
     await expect(page.locator('.print-view')).toHaveCount(0);
   });
 }
+
+// The browser's Print menu gives the page one `beforeprint` event and takes the picture at once
+// (v4.9.22 drew every panel there). So the whole lesson is read back in the same task.
+const EVERY_KIND = {
+  title: 'Every Kind',
+  quiz: [],
+  plots: { mine: `(L, el) => Plotly.newPlot(el, [{ x: [1, 2], y: [3, 4] }], L)` },
+  sections: [
+    { id: 'a', label: 'Text', content: '<h2>Text</h2><p>Area $\\pi r^2$</p>' },
+    {
+      id: 'b',
+      label: 'Scripts',
+      content: `<div class="aq-wrap" data-aq-title="Cubes"><script type="text/arquero">return renderAqTable(aq.table({ n: [3] }).derive({ c: d => d.n * d.n * d.n }))</script></div>
+<div class="jsx-wrap" data-title="Mine" style="height:300px"><script type="text/jsxgraph">board.create('point', [1, 1], { name: 'Scripted' })</script></div>
+<div class="plot" data-plot="mine"></div>
+<div class="explore-widget" data-explore="2d" data-title="Line" data-fn="(x,p) => x" data-params="[]"></div>
+<pre class="mermaid">flowchart LR
+ A-->B</pre>
+<div class="stat-block" data-stat-type="distribution" data-stat-config='{"op":"distribution","dist":"binomial","params":"n=10, p=0.5"}'></div>`,
+    },
+  ],
+};
+
+for (const target of targetIds) {
+  test(`Print menu ${target}: the whole lesson is drawn within the beforeprint event`, async ({ page, isMobile }) => {
+    await openApp(page, target);
+    await openNavigation(page);
+    await page.getByLabel('Lesson files to import').setInputFiles({ name: 'every.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(EVERY_KIND)) });
+    await expect(page.locator('.breadcrumb')).toContainText('Text');
+    if (isMobile) await page.keyboard.press('Escape');
+    // What the lesson needs is fetched and run in the background.
+    await expect(page.locator('html[data-print-ready]')).toBeAttached({ timeout: 30_000 });
+    const printed = await page.evaluate(() => {
+      window.dispatchEvent(new Event('beforeprint'));
+      const view = document.querySelector('.print-view')!;
+      const count = (selector: string) => view?.querySelectorAll(selector).length ?? 0;
+      return {
+        sections: count('.print-section'),
+        math: count('.katex'),
+        cell: [...(view?.querySelectorAll('td') ?? [])].some((td) => td.textContent === '27.00'),
+        board: count('.jxgbox svg'),
+        charts: count('.js-plotly-plot'),
+        diagram: count('.mermaid-block svg'),
+        light: document.documentElement.dataset.theme,
+      };
+    });
+    expect(printed).toEqual({ sections: 2, math: expect.any(Number), cell: true, board: 1, charts: 3, diagram: 1, light: 'light' });
+    expect(printed.math).toBeGreaterThan(0);
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    await expect(page.locator('.print-view')).toHaveCount(0);
+    await expect(page.locator('html')).not.toHaveClass(/printing/);
+  });
+}

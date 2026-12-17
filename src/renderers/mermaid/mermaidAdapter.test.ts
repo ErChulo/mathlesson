@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { testPaletteA, testPaletteB } from '../../test/palettes';
 import type { AdapterDiagnostic, RendererContext } from '../core/types';
 import {
@@ -193,3 +193,21 @@ describe('Mermaid theme from design tokens (gate G5)', () => {
     expect(calls.initialize[0]).toMatchObject({ fontFamily: testPaletteB.fontFamily, themeVariables: { textColor: testPaletteB.text } });
   });
 });
+
+describe('drawing ahead of the Print menu', () => {
+  it('draws one source once, and then shows it at once', async () => {
+    const render = vi.fn(async () => ({ svg: '<svg><g></g></svg>' }));
+    const adapter = createMermaidAdapter({ initialize: () => undefined, render });
+    const source = { sourceId: 'p', diagramId: 'p', source: 'flowchart LR\n A-->B', theme: 'light' as const };
+    const container = document.createElement('div');
+    const context = { reportDiagnostic: () => undefined, isVisible: true, palette: testPaletteA } as never;
+
+    await Promise.all([adapter.prerender(source, testPaletteA), adapter.prerender(source, testPaletteA)]);
+    const shown = adapter.mount({ source, container, context });
+
+    expect(render).toHaveBeenCalledTimes(1);
+    expect(shown).not.toBeInstanceOf(Promise);
+    expect(container.querySelector('svg')).not.toBeNull();
+  });
+});
+

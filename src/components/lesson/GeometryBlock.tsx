@@ -64,8 +64,8 @@ export function GeometryBlock({ board, code, title, height, sourceId, lessonId, 
             const { JXG } = window as unknown as { JXG: unknown };
             new Function('board', 'JXG', 'wrap', code)(made, JXG, container.parentElement);
           };
-    void (code === undefined ? Promise.resolve() : loadBoards())
-      .then(() => jsxgraphAdapter.mount({ source: { sourceId, board, draw, title, height, colors: readBoardColors() }, container, context }))
+    const mount = () => jsxgraphAdapter.mount({ source: { sourceId, board, draw, title, height, colors: readBoardColors() }, container, context });
+    void (code === undefined || loadBoards.now() ? Promise.resolve(mount()) : loadBoards().then(mount))
       .then((instance) => {
         if (cancelled) jsxgraphAdapter.unmount({ instance, container, context });
         else mounted = instance;
