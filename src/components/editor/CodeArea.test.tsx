@@ -1,58 +1,45 @@
-// v4.9.22 edited section HTML and code blocks with line numbers, coloring, two-space indents and
-// bracket matching.
-import { fireEvent, render, screen } from '@testing-library/react';
+// v4.9.22 edited section HTML and code blocks in CodeMirror 5 with the material-darker theme.
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { useState } from 'react';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+import type { Editor as CodeMirrorEditor } from 'codemirror';
 import { CodeArea } from './CodeArea';
 
+vi.unmock('./codeMirrorRuntime');
+
+// jsdom measures nothing. Set before anything runs, and kept: CodeMirror also measures on timers.
+beforeAll(() => {
+  const box = { top: 0, left: 0, right: 0, bottom: 0, width: 0, height: 0 };
+  Object.assign(Range.prototype, { getBoundingClientRect: () => box, getClientRects: () => Object.assign([box], { item: () => box }) });
+});
+
+const changed = vi.fn();
 function Editor({ start, language = 'html' }: { start: string; language?: 'html' | 'code' }) {
   const [value, setValue] = useState(start);
-  return <CodeArea label="Source" language={language} rows={4} value={value} onChange={setValue} />;
+  return <CodeArea label="Source" language={language} rows={4} value={value} onChange={(next) => (changed(next), setValue(next))} />;
 }
-const area = () => screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Source' });
-const lines = (view: HTMLElement) => [...view.querySelectorAll('.code-line')].map((line) => line.textContent);
-const colored = (view: HTMLElement, kind: string) => [...view.querySelectorAll(`.tok-${kind}`)].map((token) => token.textContent);
+async function editor(container: HTMLElement) {
+  await waitFor(() => expect(container.querySelector('.CodeMirror')).not.toBeNull());
+  return (container.querySelector('.CodeMirror') as HTMLElement & { CodeMirror: CodeMirrorEditor }).CodeMirror;
+}
 
 describe('the code editor', () => {
-  it('numbers every line, empty ones and the last one included', () => {
-    const { container } = render(<Editor start={'a\n\nb\n'} />);
-    expect(lines(container)).toEqual(['a\n', '\n', 'b\n', '\n']);
+  it('is CodeMirror, set up as v4.9.22 set it up', async () => {
+    const { container } = render(<Editor start={'<p>a</p>'} />);
+    const cm = await editor(container);
+    for (const [option, value] of Object.entries({ mode: 'htmlmixed', theme: 'material-darker', lineNumbers: true, lineWrapping: true, indentUnit: 2, tabSize: 2, matchBrackets: true })) {
+      expect(cm.getOption(option as 'mode'), option).toBe(value);
+    }
+    expect(screen.getByText('HTML + LaTeX source · syntax highlighting on')).toBeInTheDocument();
+    expect(cm.getValue()).toBe('<p>a</p>');
   });
 
-  it('colors HTML and LaTeX, and leaves an apostrophe in prose alone', () => {
-    const source = '<!-- note\n2 -->\n<p class="x">Euler\'s $e^{i\\pi}$ isn\'t</p>';
-    const { container } = render(<Editor start={source} />);
-    expect(colored(container, 'comment')).toEqual(['<!-- note', '2 -->']);
-    expect(colored(container, 'tag')).toEqual(['<p', '>', '</p', '>']);
-    expect(colored(container, 'name')).toEqual(['class']);
-    expect(colored(container, 'string')).toEqual(['"x"']);
-    expect(colored(container, 'math')).toEqual(['$e^{i\\pi}$']);
-    expect(lines(container).join('')).toBe(`${source}\n`);
-  });
-
-  it('colors code blocks as code', () => {
-    const { container } = render(<Editor language="code" start={"const a = 'x'; // 2\nreturn 2.5;"} />);
-    expect(colored(container, 'keyword')).toEqual(['const', 'return']);
-    expect(colored(container, 'string')).toEqual(["'x'"]);
-    expect(colored(container, 'comment')).toEqual(['// 2']);
-    expect(colored(container, 'number')).toEqual(['2.5']);
-  });
-
-  it('indents two spaces on Tab, leaves Shift+Tab to move away, and keeps the indent on Enter', () => {
-    render(<Editor start="  ab" />);
-    area().setSelectionRange(4, 4);
-    fireEvent.keyDown(area(), { key: 'Tab' });
-    expect(area()).toHaveValue('  ab  ');
-    expect(area().selectionStart).toBe(6);
-    expect(fireEvent.keyDown(area(), { key: 'Tab', shiftKey: true })).toBe(true);
-    fireEvent.keyDown(area(), { key: 'Enter' });
-    expect(area()).toHaveValue('  ab  \n  ');
-  });
-
-  it('marks the bracket that matches the one by the cursor', () => {
-    const { container } = render(<Editor language="code" start="f(a[0])" />);
-    area().setSelectionRange(2, 2);
-    fireEvent.select(area());
-    expect(colored(container, 'bracket')).toEqual(['(', ')']);
+  it('colors code blocks as JavaScript and reports what is typed', async () => {
+    const { container } = render(<Editor language="code" start="return 1;" />);
+    const cm = await editor(container);
+    expect(cm.getOption('mode')).toBe('javascript');
+    act(() => cm.setValue('return 2;'));
+    expect(changed).toHaveBeenLastCalledWith('return 2;');
+    expect(cm.getValue()).toBe('return 2;');
   });
 });
