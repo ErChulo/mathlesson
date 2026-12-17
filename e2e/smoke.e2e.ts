@@ -113,10 +113,11 @@ for (const target of targetIds) {
 
       const size = page.viewportSize()!;
       await page.setViewportSize({ width: size.height, height: size.width });
-      const box = (await tangent.boundingBox())!;
       // The board has to have followed, both ways: turned to landscape it grows, and a drag placed
-      // by the box would miss the point while the drawing is still the narrow one.
-      await expect.poll(async () => Math.abs((await tangent.locator('svg').boundingBox())!.width - box.width)).toBeLessThanOrEqual(3);
+      // by the box would miss the point while the drawing is still the narrow one. Both are measured
+      // together, because the page is still settling just after the turn.
+      const behind = async () => Math.abs((await tangent.locator('svg').boundingBox())!.width - (await tangent.boundingBox())!.width);
+      await expect.poll(behind).toBeLessThanOrEqual(3);
 
       // P starts at (1, f(1) = 0.1) on a board from -5 to 5.
       await tangent.scrollIntoViewIfNeeded();
