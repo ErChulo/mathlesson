@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import prompt from '../../authoring/lessonPrompt.txt?raw';
 
-const PROMPT_FILE = 'prompt-for-JSON-lesson-v1.8.txt';
+const PROMPT_FILE = 'prompt-for-JSON-lesson-v1.9.txt';
 
 const shape = `{
   "schemaVersion": "mathlesson.lesson.v1",
@@ -15,13 +15,13 @@ const shape = `{
 const blocks: Array<[string, string]> = [
   ['Callouts', '<div class="callout def"> with a <div class="callout-tag">. Kinds: def, thm, id, rmk, ex, prf, exr.'],
   ['Grids', '<div class="ml-grid grid-2"> or grid-3, with one <div class="ml-grid-cell"> per column.'],
-  ['Explorations', '<div class="explore-widget" data-explore="2d" data-fn="(x,p) => …" data-params=\'[…]\'>. The function is arithmetic only; 3d takes (x,y,p).'],
+  ['Explorations', '<div class="explore-widget" data-explore="2d" data-fn="(x,p) => …" data-params=\'[…]\'>. The function is JavaScript; 3d takes (x,y,p).'],
   ['Diagrams', '<pre class="mermaid"> with a Mermaid diagram.'],
-  ['Geometry', '<div class="jsx-wrap"> with a <script type="text/jsxgraph"> that calls board.create, or data-init="circleTheoremBoard" or derivativeBoard. The code is read and drawn, not run.'],
-  ['Charts from a function', '<div data-plot="name">, with plots.name in the lesson file as "(L, el) => Plotly.newPlot(el, data, layout)". Scatter, bar and pie. The function is read, not run.'],
-  ['Tables from data', '<div class="aq-wrap"> with a <script type="text/arquero"> that ends with return renderAqTable(tbl, "Title"). The script is read and computed, not run.'],
+  ['Geometry', '<div class="jsx-wrap"> with a <script type="text/jsxgraph"> that calls board.create, or data-init="circleTheoremBoard" or derivativeBoard. The code runs with board and JXG.'],
+  ['Charts from a function', '<div data-plot="name">, with plots.name in the lesson file as "(L, el) => Plotly.newPlot(el, data, layout)". The function is JavaScript and draws with Plotly.'],
+  ['Tables from data', '<div class="aq-wrap"> with a <script type="text/arquero"> that ends with return renderAqTable(tbl, "Title"). The script runs with aq and renderAqTable.'],
   ['Statistics', 'A block inserted from the Statistics panel, which keeps its settings in data-stat-config.'],
-  ['Pictures and video', 'Inline <svg>, or <video controls> with a file that sits next to the app. Addresses on other sites are removed.'],
+  ['Pictures and video', 'Inline <svg>, or <video controls> with a file that sits next to the app. Pictures from other sites are blocked.'],
   ['Exercises', '<div class="exercise-widget" data-type="math" data-answer="2x" data-hint="…"> with a <div class="exercise-prompt">.'],
 ];
 
@@ -65,8 +65,8 @@ export default function GuidePanel() {
 
       <h2>Section content</h2>
       <p>
-        Content is HTML. Math goes between $…$ or \(…\) inside a line, and between $$…$$ or \[…\] on its own line. Lessons run no JavaScript: scripts and event
-        handlers are removed.
+        Content is HTML. Math goes between $…$ or \(…\) inside a line, and between $$…$$ or \[…\] on its own line. The HTML is shown as written, with its styles, controls and
+        event handlers. A plain script tag does not run; use the blocks below. A lesson can run code, so import lessons only from people you trust.
       </p>
       <dl>
         {blocks.map(([name, how]) => (
@@ -85,7 +85,7 @@ export default function GuidePanel() {
         device.
       </p>
 
-      <h2>Prompt library: lesson generator v1.8</h2>
+      <h2>Prompt library: lesson generator v1.9</h2>
       <div className="tool-actions">
         <button data-tip="copy-prompt" type="button" onClick={() => void copy()}>
           Copy prompt

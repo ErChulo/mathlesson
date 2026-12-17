@@ -16,3 +16,8 @@ The lesson planner keeps the v4.9.22 roles, density and suggested edits. Its dia
 - A section's role comes from its visible text and blocks. v4.9.22 searched the HTML, so a class name such as `quiz-meta` made a section "Practice".
 - Counts come from the parsed document, so a wrapper and what it wraps count once.
 - There are no separate schema-migration reports beyond the import diagnostics.
+
+## Update, 2026-12-17
+
+Lesson JavaScript runs in the page (ADR-0038), so prompt v1.9 drops every limit v1.6 to v1.8 placed on
+generated scripts and keeps their examples.

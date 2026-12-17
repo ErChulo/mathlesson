@@ -11,7 +11,7 @@ export type Problem = { where: string; message: string };
 function sectionProblems(content: string, figuresKey: string, tables: unknown, plots: unknown): string[] {
   const messages: string[] = [];
   const { body } = new DOMParser().parseFromString(`<body>${content}`, 'text/html');
-  if (body.querySelector('script:not([type^="text/x-"]):not([type="text/arquero"]):not([type="text/jsxgraph"])')) messages.push('It holds a script. Lesson scripts are not run.');
+  if (body.querySelector('script:not([type^="text/x-"]):not([type="text/arquero"]):not([type="text/jsxgraph"])')) messages.push('It holds a plain script tag, which does not run. Use a chart, table or board block.');
   for (const slot of prepareSection(content, figuresKey, tables, plots).slots) {
     // Only the spelling is checked: a script is not run here.
     const script =

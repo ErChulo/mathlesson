@@ -5,13 +5,15 @@ import { readExploration } from '../explore/exploration';
 import prompt from './lessonPrompt.txt?raw';
 
 describe('lesson generator prompt (AUTH-009)', () => {
-  it('asks for no script but the ones the app runs', () => {
-    expect(prompt).not.toMatch(/<script(?! type="text\/(arquero|jsxgraph)")/i);
-    expect(prompt).toContain('Prompt version: v1.8');
+  // Lesson JavaScript runs in the page (ADR-0038): the prompt must not hold lessons back.
+  it('claims no limit the app no longer has', () => {
+    expect(prompt).toContain('Prompt version: v1.9');
+    expect(prompt).not.toMatch(/runs no lesson JavaScript|never runs|read, not run|does not run it|only this subset|scatter, bar and pie only|one arithmetic expression|no event handler/i);
+    expect(prompt).toContain('- `plots` may be `{}` unless you define Plotly registry functions.');
   });
 
   it('shows a chart function the app can read', () => {
-    const example = /"plots": (\{[\s\S]*?\n\})/.exec(prompt)?.[1] ?? '';
+    const example = /"plots": (\{\n[\s\S]*?\n\})/.exec(prompt)?.[1] ?? '';
     const [source] = Object.values(JSON.parse(example) as Record<string, string>);
 
     const drawn: { y: number[] }[] = [];
