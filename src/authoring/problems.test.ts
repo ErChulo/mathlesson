@@ -14,7 +14,7 @@ const found = (content: string, quiz?: QuizQuestion[]) => findProblems(lesson(co
 
 describe('lesson diagnostics', () => {
   it.each([
-    ['a script', '<script>x()</script>', /scripts are not run/i],
+    ['a script', '<script>x()</script>', /plain script tag, which does not run/i],
     ['a plot function registry', '<div data-plot="mine"></div>', /not available/],
     ['an exploration it cannot read', '<div data-explore="2d" data-fn="(x,p) => ("></div>', /cannot be drawn/],
     ['a statistics block without data', '<div class="stat-block" data-stat-type="summary" data-stat-config="{}"></div>', /numeric data/],
