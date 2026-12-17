@@ -61,7 +61,7 @@ const goodChunks = (): Chunk[] => [
   chunk({ file: 'index.js', isEntry: true, imports: ['shared.js'], dynamicImports: ['katex.js', 'plotly.js', 'mermaid.core.js'], packages: ['react', 'react-dom'], bytes: 200 * KiB, gzipBytes: 60 * KiB }),
   chunk({ file: 'shared.js', packages: ['scheduler'] }),
   chunk({ file: 'katex.js', name: 'katexRuntime', packages: ['katex'], bytes: 260 * KiB, gzipBytes: 70 * KiB }),
-  chunk({ file: 'plotly.js', name: 'plotly-basic.min', packages: ['plotly.js-basic-dist-min'], bytes: 1000 * KiB, gzipBytes: 330 * KiB }),
+  chunk({ file: 'plotly.js', name: 'plotly.min', packages: ['plotly.js-dist-min'], bytes: 1000 * KiB, gzipBytes: 330 * KiB }),
   chunk({ file: 'mermaid.core.js', name: 'mermaid.core', packages: ['mermaid', 'dompurify'], dynamicImports: ['flow.js'], bytes: 640 * KiB, gzipBytes: 155 * KiB }),
   chunk({ file: 'flow.js', name: 'flowDiagram', packages: ['mermaid'] }),
   chunk({ file: 'mathlive.js', name: 'mathliveRuntime', packages: ['mathlive'], bytes: 800 * KiB, gzipBytes: 220 * KiB }),
@@ -145,7 +145,7 @@ describe('bundle budget (G6)', () => {
 
   it('fails when two chunks claim the same named budget', () => {
     const chunks = goodChunks();
-    chunks.push(chunk({ file: 'plotly2.js', packages: ['plotly.js-basic-dist-min'] }));
+    chunks.push(chunk({ file: 'plotly2.js', packages: ['plotly.js-dist-min'] }));
     expect(checkBudget({ chunks, offline, budget }).join('\n')).toContain('more than one plotly chunk');
   });
 });
@@ -188,20 +188,15 @@ describe('budget log: every limit change has a written reason (G6)', () => {
     expect(checkBudgetLog(real)).toEqual([]);
   });
 
-  it('the real perf-budget.json stays inside the audit G6 ceilings (entry < 250 KB, Plotly < 400 KB gzip)', () => {
+  it('the real perf-budget.json stays inside the audit G6 ceilings (entry < 250 KB; Plotly < 1.3 MB since ADR-0038)', () => {
     const real = JSON.parse(readFileSync(join(process.cwd(), 'perf-budget.json'), 'utf8'));
     expect(real.web.chunks.entry.maxGzipBytes).toBeLessThan(250_000);
-    expect(real.web.chunks.plotly.maxGzipBytes).toBeLessThan(400_000);
+    // The audit's 400 KB was for a cut-down Plotly; v4.9.22 loaded the full one, and so does the app.
+    expect(real.web.chunks.plotly.maxGzipBytes).toBeLessThan(1_300_000);
   });
 });
 
-// ADR-0037: the frame's copy of JSXGraph is text, beside the chunk the app itself draws with.
-describe('the sandbox copy of JSXGraph', () => {
-  it('has its own limit, apart from the app chunk', () => {
-    const copy = { file: 'jsxgraphcore.js', name: 'jsxgraphcore', isEntry: false, imports: [], dynamicImports: [], packages: ['jsxgraph'], bytes: 1, gzipBytes: 1 };
-    expect(classifyChunk(copy)).toBe('jsxgraphFrame');
-  });
-
+describe('the calculator engine', () => {
   it('budgets the math.js chunk on its own (ADR-0023)', () => {
     expect(classifyChunk(chunk({ file: 'index-math.js', name: 'index', packages: ['mathjs', 'decimal.js'], bytes: KiB, gzipBytes: KiB }))).toBe('mathjs');
     expect(HEAVY_RENDERER_PACKAGES).toContain('mathjs');

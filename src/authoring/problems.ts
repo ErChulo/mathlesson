@@ -1,7 +1,5 @@
 // What in a lesson will not show or cannot be graded, found with the player's own readers.
-import { checkBoardScript } from '../scripts/board';
-import { runPlotFunction } from '../scripts/plot';
-import { runTableFunction, runTableScript, Unsupported } from '../scripts/run';
+import { checkScript } from '../scripts/native';
 import { prepareSection } from '../components/lesson/prepareSection';
 import { readExploration } from '../explore/exploration';
 import type { Lesson, QuizQuestion } from '../lessons/types';
@@ -15,20 +13,20 @@ function sectionProblems(content: string, figuresKey: string, tables: unknown, p
   const { body } = new DOMParser().parseFromString(`<body>${content}`, 'text/html');
   if (body.querySelector('script:not([type^="text/x-"]):not([type="text/arquero"]):not([type="text/jsxgraph"])')) messages.push('It holds a script. Lesson scripts are not run.');
   for (const slot of prepareSection(content, figuresKey, tables, plots).slots) {
-    const read = slot.kind === 'board' && slot.code !== undefined ? () => checkBoardScript(slot.code!) : slot.kind === 'script-plot' ? () => runPlotFunction(slot.code) : undefined;
-    if (read) {
+    // Only the spelling is checked: a script is not run here.
+    const script =
+      slot.kind === 'board' && slot.code !== undefined
+        ? { what: 'Geometry board', code: slot.code }
+        : slot.kind === 'script-plot'
+          ? { what: 'Chart', code: `return (${slot.code}\n)` }
+          : slot.kind === 'arquero'
+            ? { what: 'Arquero table', code: slot.isFunction ? `return (${slot.code}\n)` : slot.code }
+            : undefined;
+    if (script) {
       try {
-        read();
+        checkScript(script.code);
       } catch (cause) {
-        if (!(cause instanceof Unsupported)) messages.push(`${slot.kind === 'board' ? 'Geometry board' : 'Chart'}: ${(cause as Error).message}`);
-      }
-    }
-    if (slot.kind === 'arquero') {
-      try {
-        if (slot.isFunction) runTableFunction(slot.code);
-        else runTableScript(slot.code);
-      } catch (cause) {
-        if (!(cause instanceof Unsupported)) messages.push(`Arquero table: ${(cause as Error).message}`);
+        messages.push(`${script.what}: ${(cause as Error).message}`);
       }
     }
     if (slot.kind === 'unsupported') messages.push(`${slot.label} is not available in this version.`);

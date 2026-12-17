@@ -1,10 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { mobileMediaQuery } from '../../design/breakpoints';
 import { readRendererPalette } from '../../design/tokens';
 import type { BoardName } from '../../renderers/jsxgraph/boardNames';
 import type { RendererContext } from '../../renderers/core/types';
-import { checkBoardScript, runBoardScript, type ScriptBoard } from '../../scripts/board';
-import SandboxBoard from './SandboxBoard';
+import { loadBoards } from '../../scripts/native';
 import { jsxgraphAdapter, type JsxGraphInstance } from '../../renderers/jsxgraph/jsxgraphAdapter';
 
 /** The boards' colors, from the design tokens. Kept here, out of the initial chunk. */
@@ -22,7 +21,7 @@ function readBoardColors() {
 
 type GeometryBlockProps = {
   board?: BoardName;
-  /** The lesson's own board code, read and carried out by the app. */
+  /** The lesson's own board code, run as v4.9.22 ran it. */
   code?: string;
   title: string;
   height: number;
@@ -32,24 +31,7 @@ type GeometryBlockProps = {
   theme: RendererContext['theme'];
 };
 
-/** Whether the app's own reader can take this board; if not, it runs in the sandbox (ADR-0037). */
-function readable(code: string) {
-  try {
-    checkBoardScript(code);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-export function GeometryBlock(props: GeometryBlockProps) {
-  const { code, title, height, theme } = props;
-  const sandboxed = useMemo(() => code !== undefined && code.trim() !== '' && !readable(code), [code]);
-  // A new script or theme starts a new frame.
-  return sandboxed ? <SandboxBoard key={`${theme}\n${code}`} code={code!} title={title} height={height} /> : <DrawnBoard {...props} />;
-}
-
-function DrawnBoard({ board, code, title, height, sourceId, lessonId, sectionId, theme }: GeometryBlockProps) {
+export function GeometryBlock({ board, code, title, height, sourceId, lessonId, sectionId, theme }: GeometryBlockProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [notice, setNotice] = useState('');
 
@@ -75,11 +57,21 @@ function DrawnBoard({ board, code, title, height, sourceId, lessonId, sectionId,
       },
       scheduleAfterVisible: (callback) => callback(),
     };
-    void jsxgraphAdapter
-      .mount({ source: { sourceId, board, draw: code === undefined ? undefined : (made, colors) => runBoardScript(code, made as unknown as ScriptBoard, colors), title, height, colors: readBoardColors() }, container, context })
+    const draw =
+      code === undefined
+        ? undefined
+        : (made: unknown) => {
+            const { JXG } = window as unknown as { JXG: unknown };
+            new Function('board', 'JXG', 'wrap', code)(made, JXG, container.parentElement);
+          };
+    void (code === undefined ? Promise.resolve() : loadBoards())
+      .then(() => jsxgraphAdapter.mount({ source: { sourceId, board, draw, title, height, colors: readBoardColors() }, container, context }))
       .then((instance) => {
         if (cancelled) jsxgraphAdapter.unmount({ instance, container, context });
         else mounted = instance;
+      })
+      .catch((cause: Error) => {
+        if (!cancelled) setNotice(`Geometry board: ${cause.message}`);
       });
     return () => {
       cancelled = true;

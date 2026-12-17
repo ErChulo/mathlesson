@@ -14,7 +14,7 @@ describe('readExploration (v4.9.22 initExploreWidgets)', () => {
 
     expect(wave.params.map((p) => p.id)).toEqual(['A', 'f', 'phi']);
     expect(wave.xrange).toEqual([-2, 2]);
-    expect(wave.evaluate!(0.3, 0, { A: 2, f: 1.5, phi: 1 })).toBeCloseTo(2 * Math.sin(2 * Math.PI * 1.5 * 0.3 + 1), 10);
+    expect(wave.evaluate(0.3, 0, { A: 2, f: 1.5, phi: 1 })).toBeCloseTo(2 * Math.sin(2 * Math.PI * 1.5 * 0.3 + 1), 10);
   });
 
   it('reads the demo surface', () => {
@@ -22,7 +22,7 @@ describe('readExploration (v4.9.22 initExploreWidgets)', () => {
 
     expect(surface.kind).toBe('3d');
     expect(surface.yrange).toEqual([-3, 3]);
-    expect(surface.evaluate!(1, 2, { A: 3, f: 2 })).toBeCloseTo(3 * Math.sin(2) * Math.cos(4), 10);
+    expect(surface.evaluate(1, 2, { A: 3, f: 2 })).toBeCloseTo(3 * Math.sin(2) * Math.cos(4), 10);
   });
 
   it.each([
@@ -30,23 +30,23 @@ describe('readExploration (v4.9.22 initExploreWidgets)', () => {
     ['(x,p) => Math.sqrt(x*x) + Math.log(Math.E)', 4],
     ['(x, p) => -Math.cos(Math.PI) * p.amp + Math.exp(0)', 3],
   ])('understands %s', (fn, at3) => {
-    expect(one(fn)!.evaluate!(3, 0, { amp: 2 })).toBeCloseTo(at3, 10);
+    expect(one(fn)!.evaluate(3, 0, { amp: 2 })).toBeCloseTo(at3, 10);
   });
 
   it.each([
-    'function (x) { return x }',
-    '(x,p) => window.__pwned = 1',
-    '(x,p) => alert(1)',
-    '(x,p) => p.missing * x',
-    '(x,p) => { const a = p.amp; return a * x }',
-    '(x,p) => Math.pow(x, 2)',
-    '(x,p) => constructor.constructor("return 1")()',
-  ])('leaves %s to the sandbox, and runs none of it here', (fn) => {
-    expect(one(fn)).toMatchObject({ source: fn, evaluate: null });
-    expect((window as unknown as { __pwned?: number }).__pwned).toBeUndefined();
+    ['function (x) { return x }', 3],
+    ['(x,p) => { const a = p.amp; return a * x }', 6],
+    ['(x,p) => Math.pow(x, 2)', 9],
+  ])('runs %s as JavaScript', (fn, at3) => {
+    expect(one(fn)!.evaluate(3, 0, { amp: 2 })).toBe(at3);
   });
 
-  it.each(['(x,p) => (', '(x,p) => x; fetch("//example.com")', 'const a = 1'])('does not take %s, which is no function', (fn) => {
+  it('reads a widget without running its formula', () => {
+    one('(x,p) => window.__ran = 1');
+    expect((window as unknown as { __ran?: number }).__ran).toBeUndefined();
+  });
+
+  it.each(['(x,p) => (', 'const a = 1'])('does not take %s, which is not JavaScript', (fn) => {
     expect(one(fn)).toBeNull();
   });
 

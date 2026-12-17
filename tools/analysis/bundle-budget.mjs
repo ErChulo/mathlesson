@@ -3,10 +3,10 @@
 // tests these rules with small fixtures.
 
 /** Renderer packages that must never be in the initial load of T1. */
-export const HEAVY_RENDERER_PACKAGES = ['katex', 'mermaid', 'plotly.js-basic-dist-min', 'mathlive', 'jsxgraph', 'nerdamer', 'mathjs'];
+export const HEAVY_RENDERER_PACKAGES = ['katex', 'mermaid', 'plotly.js-dist-min', 'mathlive', 'jsxgraph', 'nerdamer', 'mathjs'];
 
 /** Named chunk budgets that must each match exactly one lazy chunk. */
-const NAMED_LAZY = { katex: 'katex', plotly: 'plotly.js-basic-dist-min', mermaidCore: 'mermaid', mathlive: 'mathlive', jsxgraph: 'jsxgraph', nerdamer: 'nerdamer', mathjs: 'mathjs' };
+const NAMED_LAZY = { katex: 'katex', plotly: 'plotly.js-dist-min', mermaidCore: 'mermaid', mathlive: 'mathlive', jsxgraph: 'jsxgraph', nerdamer: 'nerdamer', mathjs: 'mathjs' };
 
 const KiB = 1024;
 const fmt = (bytes) => `${(bytes / KiB).toFixed(1)} KiB`;
@@ -35,8 +35,6 @@ export function initialChunks(chunks) {
 export function classifyChunk(chunk) {
   if (chunk.isEntry) return 'entry';
   if (chunk.packages.includes(NAMED_LAZY.plotly)) return 'plotly';
-  // The text of JSXGraph that the sandboxed frame is sent (ADR-0037), not the app's own chunk.
-  if (chunk.name === 'jsxgraphcore') return 'jsxgraphFrame';
   if (chunk.packages.includes(NAMED_LAZY.jsxgraph)) return 'jsxgraph';
   if (chunk.packages.includes(NAMED_LAZY.nerdamer)) return 'nerdamer';
   if (chunk.packages.includes(NAMED_LAZY.mathjs)) return 'mathjs';

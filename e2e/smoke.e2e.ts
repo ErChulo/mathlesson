@@ -180,16 +180,17 @@ for (const target of targetIds) {
       await curve.getByRole('slider', { name: /Amplitude/ }).fill('3');
       await expect.poll(peak).toBeCloseTo(3, 1);
 
-      const surface = page.getByRole('group', { name: /3D surface.*rotate/ });
+      const surface = page.locator('.exploration-plot.js-plotly-plot').last();
       await surface.scrollIntoViewIfNeeded();
-      const shape = () => surface.locator('polygon').first().getAttribute('points');
-      const start = await shape();
+      await expect(surface.locator('canvas').first()).toBeVisible();
+      const camera = () => surface.evaluate((el) => JSON.stringify((el as unknown as { _fullLayout: { scene: { _scene: { getCamera(): unknown } } } })._fullLayout.scene._scene.getCamera()));
+      const start = await camera();
       const box = (await surface.boundingBox())!;
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await page.mouse.down();
       await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2 + 10, { steps: 4 });
       await page.mouse.up();
-      expect(await shape()).not.toBe(start);
+      await expect.poll(camera).not.toBe(start);
     });
 
     // The phone keyboard: a fraction key that looks like one, keys on screen, the field in sight.

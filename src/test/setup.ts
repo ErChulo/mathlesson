@@ -29,3 +29,13 @@ vi.mock('../renderers/mathlive/mathliveRuntime', async () => ({ runtime: (await 
 vi.mock('../renderers/jsxgraph/jsxgraphRuntime', () => ({
   runtime: { initBoard: () => ({ create: () => ({}), resizeContainer() {}, suspendUpdate() {}, unsuspendUpdate() {} }), freeBoard() {} },
 }));
+
+// jsdom has none, and Plotly's map traces ask for one as the library loads.
+window.URL.createObjectURL ??= () => 'blob:none';
+
+// The full Plotly never finishes loading its renderers in jsdom. The browser tests draw with the real one.
+vi.mock('../renderers/plotly/library', () => {
+  const done = async () => undefined;
+  const fake = { newPlot: done, react: done, relayout: done, purge: () => undefined, Plots: { resize: () => undefined } };
+  return { plotlyLibrary: async () => ((window as unknown as { Plotly: unknown }).Plotly = fake) };
+});

@@ -20,7 +20,7 @@ const BORROWED = { 'color-normalize': 'color-rgba' };
 const DECLARED_ELSEWHERE = { '@plotly/mapbox-gl@1.13.4': 'SEE LICENSE IN LICENSE.txt' };
 
 const FONT_HOSTS = ['katex'];
-const PLOTLY_HOST = 'plotly.js-basic-dist-min';
+const PLOTLY_HOST = 'plotly.js-dist-min';
 const RULE = '='.repeat(80);
 
 /**

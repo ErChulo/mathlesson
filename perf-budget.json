@@ -11,8 +11,8 @@
         "maxGzipBytes": 81920
       },
       "plotly": {
-        "maxBytes": 1096704,
-        "maxGzipBytes": 380928
+        "maxBytes": 3910656,
+        "maxGzipBytes": 1225728
       },
       "mermaidCore": {
         "maxBytes": 686080,
@@ -30,10 +30,6 @@
         "maxBytes": 1045504,
         "maxGzipBytes": 272384
       },
-      "jsxgraphFrame": {
-        "maxBytes": 1047552,
-        "maxGzipBytes": 274432
-      },
       "nerdamer": {
         "maxBytes": 635904,
         "maxGzipBytes": 190464
@@ -46,8 +42,8 @@
     "initialGzipBytes": 93184
   },
   "offline": {
-    "totalBytes": 13262848,
-    "totalGzipBytes": 4263936
+    "totalBytes": 15076352,
+    "totalGzipBytes": 4822016
   },
   "runtime": {
     "firstHeadingMedianMs": 1900
@@ -286,20 +282,6 @@
     },
     {
       "date": "2026-12-16",
-      "key": "web.chunks.jsxgraphFrame.maxBytes",
-      "from": null,
-      "to": 1047552,
-      "reason": "ADR-0037: lesson JavaScript in a sandboxed frame (Arquero, JSXGraph and the frame script packed for the frame), build + 5%, rounded up to the next KiB. Approved by the maintainer on 2026-12-16."
-    },
-    {
-      "date": "2026-12-16",
-      "key": "web.chunks.jsxgraphFrame.maxGzipBytes",
-      "from": null,
-      "to": 274432,
-      "reason": "ADR-0037: lesson JavaScript in a sandboxed frame (Arquero, JSXGraph and the frame script packed for the frame), build + 5%, rounded up to the next KiB. Approved by the maintainer on 2026-12-16."
-    },
-    {
-      "date": "2026-12-16",
       "key": "offline.totalBytes",
       "from": 10734592,
       "to": 12329984,
@@ -339,6 +321,34 @@
       "from": 4023296,
       "to": 4263936,
       "reason": "ADR-0023: math.js 15.3.0 for the calculator (units, matrices, Simplify and Substitute as in v4.9.22), CI-measured build of pull request 112 + 5%, rounded up to the next KiB. Approved by the maintainer on 2026-12-16."
+    },
+    {
+      "date": "2026-12-17",
+      "key": "web.chunks.plotly.maxBytes",
+      "from": 1096704,
+      "to": 3910656,
+      "reason": "ADR-0038: the full Plotly 2.32.0, as v4.9.22 loaded, so that lesson scripts can use every chart type; local build + 5%, rounded up to the next KiB. Ordered by the maintainer on 2026-12-17 (identical functionality)."
+    },
+    {
+      "date": "2026-12-17",
+      "key": "web.chunks.plotly.maxGzipBytes",
+      "from": 380928,
+      "to": 1225728,
+      "reason": "ADR-0038: the full Plotly 2.32.0, as v4.9.22 loaded, so that lesson scripts can use every chart type; local build + 5%, rounded up to the next KiB. Ordered by the maintainer on 2026-12-17 (identical functionality)."
+    },
+    {
+      "date": "2026-12-17",
+      "key": "offline.totalBytes",
+      "from": 13262848,
+      "to": 15076352,
+      "reason": "ADR-0038: the full Plotly 2.32.0, as v4.9.22 loaded, so that lesson scripts can use every chart type; local build + 5%, rounded up to the next KiB. Ordered by the maintainer on 2026-12-17 (identical functionality)."
+    },
+    {
+      "date": "2026-12-17",
+      "key": "offline.totalGzipBytes",
+      "from": 4263936,
+      "to": 4822016,
+      "reason": "ADR-0038: the full Plotly 2.32.0, as v4.9.22 loaded, so that lesson scripts can use every chart type; local build + 5%, rounded up to the next KiB. Ordered by the maintainer on 2026-12-17 (identical functionality)."
     }
   ]
 }

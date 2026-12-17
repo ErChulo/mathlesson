@@ -41,14 +41,14 @@ describe('code blocks (v4.9.22 Code Blocks tab)', () => {
     ['mermaid', 'picture of a cat', false],
     ['plotly', '<div data-explore="2d" data-fn="(x,p) => x" data-params="[]"></div>', true],
     ['plotly', '<div data-explore="2d" data-fn="(x,p) => fetch(x)" data-params="[]"></div>', true],
-    ['plotly', '<div data-explore="2d" data-fn="(x,p) => (" data-params="[]"></div>', false],
+    ['plotly', '<div data-explore="2d" data-fn="(x,p) => (" data-params="[]"></div>', true], // v4.9.22 looks only for the two attributes
     ['jsxgraph', '<div class="jxgbox" data-init="circleTheoremBoard"></div>', true],
     ['jsxgraph', '<div class="jxgbox" data-init="mine"></div>', false],
     ['arquero', 'return renderAqTable(aq.table({x:[1]}))', true],
     ['arquero', 'const x = 1;', false],
-    ['arquero', 'return fetch("x")', true], // valid JavaScript: the sandbox runs it, with no network (ADR-0037)
-    ['arquero', 'return (', false],
-    ['manim', '<div class="manim-slot"></div>', false],
+    ['arquero', 'return (', true], // v4.9.22 looks only for a return
+    ['manim', '<div class="manim-slot"></div>', true],
+    ['manim', '<p>none</p>', false],
     ['manim', '<div class="manim-slot"><video src="a.mp4"></video></div>', true],
     ['svg', '<svg viewBox="0 0 1 1"></svg>', true],
     ['svg', '', false],

@@ -1,52 +1,52 @@
 // @vitest-environment jsdom
-import { act, render, screen, waitFor } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { findProblems } from '../authoring/problems';
 import { LessonContent } from '../components/lesson/LessonContent';
 import { validateCode } from '../editor/codeBlocks';
 import type { Lesson } from '../lessons/types';
 
+vi.mock('../renderers/plotly/library', () => ({ plotlyLibrary: async () => ((window as unknown as { Plotly: unknown }).Plotly = { purge: () => undefined, Plots: { resize: () => undefined } }) }));
+
 const show = (content: string, plots?: unknown) =>
   render(<LessonContent content={content} figuresKey="" plots={plots} lessonId="user_1" sectionId="s1" theme="light" layoutKey="k" />);
 
-describe('a lesson chart or board that cannot be drawn', () => {
-  it('says why, for a chart', async () => {
-    show('<div data-plot="c"></div>', { c: '(L, el) => fetch("https://example.org")' });
-    const frame = await waitFor(() => {
-      expect(document.querySelector('iframe')).not.toBeNull();
-      return document.querySelector('iframe')!;
-    });
-    // The app's reader cannot run it, so the sandbox does; its failure is shown.
-    act(() => void window.dispatchEvent(new MessageEvent('message', { data: { error: 'Failed to fetch' }, source: frame.contentWindow })));
-    expect(await screen.findByRole('note')).toHaveTextContent('Chart: Failed to fetch');
+describe('a lesson chart or board', () => {
+  it('runs its function in the page, with the element it draws into', async () => {
+    const { container } = show('<div data-plot="c"></div>', { c: '(layout, el) => { el.textContent = `drawn ${typeof layout.xaxis} ${typeof window.Plotly}`; }' });
+    await waitFor(() => expect(container.textContent).toContain('drawn object object'));
+    expect(document.querySelector('iframe')).toBeNull();
   });
 
-  it('is reported to the author, and one that can be drawn is not', () => {
+  it('says why one fails', async () => {
+    show('<div data-plot="c"></div>', { c: '() => { throw new Error("no data"); }' });
+    expect(await screen.findByRole('note')).toHaveTextContent('Chart: no data');
+  });
+
+  it('is checked for spelling only, without running it', () => {
     const lesson = {
       title: 'T',
       quiz: [],
-      plots: { good: '(L, el) => Plotly.newPlot(el, [{ y: [1] }])', bad: '(L, el) => 1' },
+      plots: { good: '(L, el) => Plotly.newPlot(el, [])', bad: '(L, el) => {' },
       sections: [
         {
           id: 's1',
           label: 'One',
           content: `<div data-plot="good"></div><div data-plot="bad"></div>
-            <div class="jsx-wrap"><script type="text/jsxgraph">board.create('point', [1, 1]);</script></div>
             <div class="jsx-wrap"><script type="text/jsxgraph">board.create('image', []);</script></div>`,
         },
       ],
     };
-    expect(findProblems(lesson as unknown as Lesson, '').map((problem) => problem.message)).toEqual([
-      'Chart: The chart function draws nothing: it has to call Plotly.newPlot.',
-    ]);
+    const messages = findProblems(lesson as unknown as Lesson, '').map((problem) => problem.message);
+    expect(messages).toHaveLength(1);
+    expect(messages[0]).toMatch(/^Chart: /);
   });
 
+  // v4.9.22's rule: board code names `board`.
   it.each([
     ["board.create('point', [1, 1]);", true],
     ['<div class="jsx-wrap"><script type="text/jsxgraph">board.create("point", [1, 1]);</script></div>', true],
-    // Valid JavaScript the app cannot draw: the sandbox runs it (ADR-0037).
-    ['window.location = "x";', true],
-    ['board.create(', false],
+    ['window.location = "x";', false],
     ['<div class="jsx-wrap"></div>', false],
   ])('validates board code %s', (code, ok) => expect(validateCode('jsxgraph', code).ok).toBe(ok));
 });

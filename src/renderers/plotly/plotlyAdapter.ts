@@ -1,3 +1,4 @@
+import { plotlyLibrary } from './library';
 import { createAdapterDiagnostic, getSourceExcerpt } from '../core/diagnostics';
 import type { AdapterDiagnostic, AdapterValidation, ExportTarget, RendererAdapter, RendererContext, RendererPalette } from '../core/types';
 
@@ -43,7 +44,7 @@ export type PlotlyInstance = {
 const mountedInstances = new WeakMap<HTMLElement, PlotlyInstance>();
 
 /**
- * Trace types registered by the shipped partial bundle, plotly.js-basic-dist-min 2.32.0 (ADR-0017).
+ * Trace types registered by the shipped partial bundle, plotly.js-dist-min 2.32.0 (ADR-0017).
  * plotlyBundleSupport.test.ts checks this list against the bundle's own PlotSchema.
  */
 export const PLOTLY_BUNDLE_TRACE_TYPES: readonly string[] = ['bar', 'pie', 'scatter'];
@@ -476,10 +477,7 @@ export function createPlotlyAdapter(rendererProvider: PlotlyRendererProvider): R
 let plotlyRendererPromise: Promise<PlotlyRenderer> | null = null;
 
 function loadPlotlyRenderer(): Promise<PlotlyRenderer> {
-  plotlyRendererPromise ??= import('plotly.js-basic-dist-min').then((module) => {
-    const candidate = (module as { default?: unknown }).default ?? module;
-    return candidate as PlotlyRenderer;
-  });
+  plotlyRendererPromise ??= plotlyLibrary() as Promise<PlotlyRenderer>;
   return plotlyRendererPromise;
 }
 
