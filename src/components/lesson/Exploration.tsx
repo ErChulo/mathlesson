@@ -29,6 +29,7 @@ function Explorer({ spec, sourceId, theme }: { spec: Spec } & Omit<ExplorationPr
   const id = useId();
   const [values, setValues] = useState(() => Object.fromEntries(spec.params.map((p) => [p.id, p.value])));
   const plot = useRef<HTMLDivElement | null>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -37,7 +38,7 @@ function Explorer({ spec, sourceId, theme }: { spec: Spec } & Omit<ExplorationPr
       if (cancelled || !element) return;
       const [data, layout] = spec.kind === '2d' ? curve(spec, values) : surface(spec, values);
       void Plotly.react(element, data, layout, { displayModeBar: false, responsive: true });
-    });
+    }, () => !cancelled && setFailed(true));
     return () => {
       cancelled = true;
     };
@@ -46,7 +47,10 @@ function Explorer({ spec, sourceId, theme }: { spec: Spec } & Omit<ExplorationPr
   useEffect(() => {
     const element = plot.current!;
     let Plotly: Awaited<ReturnType<typeof loadPlotly>> | undefined;
-    void loadPlotly().then((library) => (Plotly = library));
+    loadPlotly().then(
+      (library) => (Plotly = library),
+      () => undefined, // Said by the effect that draws.
+    );
     const drawn = () => element.classList.contains('js-plotly-plot');
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => resizeShown(Plotly, element));
     observer?.observe(element);
@@ -60,6 +64,11 @@ function Explorer({ spec, sourceId, theme }: { spec: Spec } & Omit<ExplorationPr
     <figure className="exploration">
       <figcaption>{spec.title}</figcaption>
       <div ref={plot} id={sourceId} className="exploration-plot" role="group" aria-label={spec.title} />
+      {failed ? (
+        <p className="unsupported-block" role="note">
+          {spec.title}: the chart library could not load.
+        </p>
+      ) : null}
       {spec.params.map((p) => (
         <div key={p.id} className="exploration-slider">
           <label htmlFor={`${id}-${p.id}`}>

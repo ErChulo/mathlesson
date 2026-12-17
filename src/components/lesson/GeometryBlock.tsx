@@ -69,6 +69,9 @@ export function GeometryBlock({ board, code, title, height, sourceId, lessonId, 
       .then((instance) => {
         if (cancelled) jsxgraphAdapter.unmount({ instance, container, context });
         else mounted = instance;
+      })
+      .catch((cause: Error) => {
+        if (!cancelled) setNotice(`Geometry board: ${cause.message}`);
       });
     return () => {
       cancelled = true;

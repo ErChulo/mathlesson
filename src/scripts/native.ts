@@ -54,7 +54,11 @@ let plotly: Promise<PlotlyLibrary> | undefined;
 
 /** The full Plotly, also as the global that lesson scripts call. */
 export function loadPlotly(): Promise<PlotlyLibrary> {
-  plotly ??= plotlyLibrary() as Promise<PlotlyLibrary>;
+  // A load that fails (the page was leaving, or the network) is tried again the next time.
+  plotly ??= (plotlyLibrary() as Promise<PlotlyLibrary>).catch((cause: unknown) => {
+    plotly = undefined;
+    throw cause;
+  });
   return plotly;
 }
 

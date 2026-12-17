@@ -4,14 +4,29 @@ import Exploration from './Exploration';
 
 type Trace = { type?: string; x: number[]; y: number[]; z: number[][] };
 const drawn: Trace[] = [];
+const failNext = vi.hoisted(() => ({ value: false }));
 vi.mock('../../renderers/plotly/library', () => ({
-  plotlyLibrary: async () => ({ react: async (_: unknown, data: Trace[]) => void drawn.push(data[0]), purge: () => undefined, Plots: { resize: () => undefined } }),
+  plotlyLibrary: async () => {
+    if (failNext.value) {
+      failNext.value = false;
+      throw new TypeError('Importing a module script failed.');
+    }
+    return { react: async (_: unknown, data: Trace[]) => void drawn.push(data[0]), purge: () => undefined, Plots: { resize: () => undefined } };
+  },
 }));
 beforeEach(() => void (drawn.length = 0));
 
 const params = '[{"id":"A","label":"Amplitude A","min":1,"max":3,"step":1,"value":1}]';
 const show = (attributes: Record<string, string>) =>
   render(<Exploration attributes={{ 'data-title': 'Mine', 'data-params': params, 'data-xrange': '[0,1]', 'data-yrange': '[0,1]', ...attributes }} sourceId="e" theme="dark" />);
+
+describe('exploration when the chart library cannot load', () => {
+  it('says so, leaves no rejection unhandled, and tries again next time', async () => {
+    failNext.value = true;
+    show({ 'data-explore': '2d', 'data-fn': '(x,p) => x' });
+    expect(await screen.findByRole('note')).toHaveTextContent('the chart library could not load');
+  });
+});
 
 describe('exploration', () => {
   it('redraws the curve when a slider moves', async () => {
