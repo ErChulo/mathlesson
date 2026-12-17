@@ -46,6 +46,28 @@ for (const target of targetIds) {
       await expect(content.locator('.unsupported-block')).toHaveCount(0);
     });
 
+    test('lesson HTML works as written: its own style, controls and handlers', async ({ page }) => {
+      await openApp(page, target);
+      await openNavigation(page);
+      const content = `<h2>Own</h2><style>.mine { color: rgb(1, 2, 3); }</style><p class="mine" id="out">nothing</p>
+<input id="n" aria-label="Number" value="6"><button type="button" onclick="document.getElementById('out').textContent = 'twice ' + 2 * document.getElementById('n').value">Double</button>
+<canvas id="own" width="10" height="10"></canvas><a href="javascript:document.getElementById('out').textContent='linked%20text'">Run link</a><script>window.never = true</script>`;
+      const lesson = { title: 'Own', quiz: [], sections: [{ id: 's1', label: 'Own', content }] };
+      await page.getByLabel('Lesson files to import').setInputFiles({ name: 'own.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(lesson)) });
+      await expect(page.locator('.breadcrumb')).toContainText('Own');
+      await page.keyboard.press('Escape');
+      const shown = page.locator('.lesson-content');
+      await expect(shown.locator('.mine')).toHaveCSS('color', 'rgb(1, 2, 3)');
+      await shown.getByRole('textbox', { name: 'Number' }).fill('21');
+      await shown.getByRole('button', { name: 'Double' }).click();
+      await expect(shown.locator('#out')).toHaveText('twice 42');
+      await shown.getByRole('link', { name: 'Run link' }).click();
+      await expect(shown.locator('#out')).toHaveText('linked text');
+      await expect(shown.locator('canvas#own')).toBeAttached();
+      // A script tag written into the HTML did not run in v4.9.22 either (innerHTML).
+      expect(await page.evaluate(() => (window as unknown as { never?: boolean }).never)).toBeUndefined();
+    });
+
     test('a chart type beyond lines and bars is drawn', async ({ page }) => {
       await openApp(page, target);
       await openNavigation(page);

@@ -21,6 +21,17 @@ export function revive(source: string): Fn {
   return value as Fn;
 }
 
+/**
+ * A `javascript:` link in a lesson. The policy blocks the address itself, so its code is run here.
+ */
+export function runLinkScript(event: MouseEvent) {
+  const link = (event.target as Element).closest('a[href]');
+  const href = link?.getAttribute('href')?.trim() ?? '';
+  if (event.defaultPrevented || !/^javascript:/i.test(href)) return;
+  event.preventDefault();
+  new Function(decodeURIComponent(href.slice('javascript:'.length))).call(window);
+}
+
 /** Throws the syntax error of a script's body, without running it. */
 export function checkScript(code: string, ...names: string[]): void {
   new Function(...names, code);

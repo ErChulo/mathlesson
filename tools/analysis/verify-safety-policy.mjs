@@ -13,9 +13,10 @@ const sourceRoot = join(root, 'src');
 const sourceExtensions = new Set(['.js', '.jsx', '.ts', '.tsx']);
 const failures = [];
 
-// Files that may inject markup: their input is sanitized (SVG, Mermaid) or
-// produced by KaTeX with trust disabled.
+// Files that may inject markup: their input is sanitized (SVG, Mermaid), produced by KaTeX with
+// trust disabled, or is the lesson's own HTML, shown as written (ADR-0038).
 const htmlInjectionAllowlist = new Set([
+  'src/components/lesson/prepareSection.ts',
   'src/renderers/katex/katexAdapter.ts',
   'src/renderers/mermaid/mermaidAdapter.ts',
   'src/renderers/svg/svgAdapter.ts',

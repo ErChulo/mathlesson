@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { runLinkScript } from '../../scripts/native';
 import { prepareSection } from './prepareSection';
 import { focusScrollers } from './scrollFocus';
 import { prepareVideos } from './videoBlocks';
@@ -45,8 +46,10 @@ export function LessonContent({ content, figuresKey, tables, plots, ...context }
   useLayoutEffect(() => {
     const container = containerRef.current!;
     container.replaceChildren(prepared.fragment.cloneNode(true));
+    container.addEventListener('click', runLinkScript);
     prepareVideos(container);
     setHosts([...container.querySelectorAll('[data-ml-slot]')]);
+    return () => container.removeEventListener('click', runLinkScript);
   }, [prepared]);
 
   useEffect(() => {

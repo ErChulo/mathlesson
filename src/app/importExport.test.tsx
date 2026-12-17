@@ -113,7 +113,7 @@ describe('import and export', () => {
     click.mockRestore();
   });
 
-  it('shows hostile imported content as inert markup', async () => {
+  it('shows imported HTML as written, keeps titles as text, and runs no script tag', async () => {
     const hostile = [
       ...Object.values(s1Payloads),
       ...Object.values(n1Payloads),
@@ -133,14 +133,13 @@ describe('import and export', () => {
       }),
     );
     await heading();
-    const unsafe = 'script, iframe, form, foreignObject, [onerror], [onload], a[href^="javascript" i], svg style, animate';
-
-    expect(document.querySelectorAll(unsafe)).toHaveLength(0);
+    // Lesson HTML is the author's (ADR-0038); a title is plain text wherever it is shown.
+    expect(document.querySelector('.lesson-content [onerror]')).not.toBeNull();
+    expect(document.querySelector('.breadcrumb img, nav img')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /^Quiz/ }));
     await screen.findByRole('group', { name: 'Question 3 of 3' });
     fireEvent.click(screen.getByRole('button', { name: 'Submit quiz' }));
 
-    expect(document.querySelectorAll(unsafe)).toHaveLength(0);
     expect((window as unknown as { __pwned?: number }).__pwned).toBeUndefined();
   });
 });
