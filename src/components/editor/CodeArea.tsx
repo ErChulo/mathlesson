@@ -1,97 +1,64 @@
-// A source editor with line numbers, coloring and bracket matching (CodeMirror's part in v4.9.22).
-// A transparent textarea lies exactly over a colored copy of its text: the copy gives the height, so
-// neither has its own scrolling to keep in step.
-import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { highlight, matchingBracket, type Language } from '../../editor/highlight';
+// The source editor of v4.9.22: CodeMirror 5, with the same options, on a plain textarea until it loads.
+import { useEffect, useRef } from 'react';
+import type { Editor } from 'codemirror';
+import type { Language } from '../../editor/language';
 
 type Props = { label: string; language: Language; rows: number; value: string; onChange: (value: string) => void };
 
 export function CodeArea({ label, language, rows, value, onChange }: Props) {
   const area = useRef<HTMLTextAreaElement | null>(null);
-  const [cursor, setCursor] = useState<number | null>(null);
-  const caret = useRef<number | null>(null);
-  const pair = cursor === null ? null : matchingBracket(value, cursor);
+  const editor = useRef<Editor | null>(null);
+  const latest = useRef({ value, onChange });
+  latest.current = { value, onChange };
 
-  useLayoutEffect(() => {
-    if (caret.current === null) return;
-    area.current?.setSelectionRange(caret.current, caret.current);
-    caret.current = null;
+  useEffect(() => {
+    let cancelled = false;
+    let made: (Editor & { toTextArea(): void }) | null = null;
+    void import('./codeMirrorRuntime').then(({ CodeMirror }) => {
+      const field = area.current;
+      if (cancelled || !field) return;
+      made = CodeMirror.fromTextArea(field, {
+        mode: language === 'code' ? 'javascript' : 'htmlmixed',
+        theme: 'material-darker',
+        lineNumbers: true,
+        lineWrapping: true,
+        indentUnit: 2,
+        tabSize: 2,
+        viewportMargin: 50,
+        matchBrackets: true,
+      });
+      made.setValue(latest.current.value);
+      made.getInputField().setAttribute('aria-label', label);
+      made.on('change', (cm) => {
+        const text = cm.getValue();
+        if (text !== latest.current.value) latest.current.onChange(text);
+      });
+      editor.current = made;
+    });
+    return () => {
+      cancelled = true;
+      editor.current = null;
+      made?.toTextArea();
+    };
+  }, [label, language]);
+
+  // A value from outside (another section, an inserted block) replaces the text; typing does not.
+  useEffect(() => {
+    const cm = editor.current;
+    if (!cm || cm.getValue() === value) return;
+    const cursor = cm.getCursor();
+    cm.setValue(value);
+    cm.setCursor(cursor);
   }, [value]);
-
-  function type(text: string) {
-    const field = area.current!;
-    // Typing through the browser keeps Undo working; jsdom and old browsers set the value instead.
-    if (document.execCommand?.('insertText', false, text)) return;
-    caret.current = field.selectionStart + text.length;
-    onChange(value.slice(0, field.selectionStart) + text + value.slice(field.selectionEnd));
-  }
-
-  function onKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
-    if (event.shiftKey || event.ctrlKey || event.metaKey || event.altKey || event.nativeEvent.isComposing) return;
-    if (event.key === 'Tab') type('  ');
-    else if (event.key === 'Enter') {
-      const before = value.slice(0, event.currentTarget.selectionStart);
-      type(`\n${/^[ \t]*/.exec(before.slice(before.lastIndexOf('\n') + 1))![0]}`);
-    } else return;
-    event.preventDefault();
-  }
-
-  let offset = 0;
-  const lines = highlight(value, language).map((tokens, line) => {
-    const parts: ReactNode[] = [];
-    for (const token of tokens) {
-      let from = 0;
-      for (const at of pair ?? []) {
-        const inside = at - offset;
-        if (inside < from || inside >= token.text.length) continue;
-        parts.push(piece(token.text.slice(from, inside), token.kind, parts.length));
-        parts.push(piece(token.text[inside]!, 'bracket', parts.length));
-        from = inside + 1;
-      }
-      parts.push(piece(token.text.slice(from), token.kind, parts.length));
-      offset += token.text.length;
-    }
-    offset += 1;
-    return (
-      <span key={line} className="code-line">
-        {parts}
-        {'\n'}
-      </span>
-    );
-  });
 
   return (
     <div className="code-field">
       <span>{label}</span>
-      <div className="code-area">
-        <div className="code-sheet" style={{ minHeight: `${rows * 1.6}em` }}>
-          <pre aria-hidden="true">{lines}</pre>
-          <textarea
-            ref={area}
-            aria-label={label}
-            spellCheck={false}
-            autoCapitalize="none"
-            autoComplete="off"
-            value={value}
-            onChange={(event) => onChange(event.target.value)}
-            onKeyDown={onKeyDown}
-            onSelect={(event) => setCursor(event.currentTarget.selectionStart)}
-            onBlur={() => setCursor(null)}
-          />
-        </div>
+      <div className="cm-editor-caption">
+        <strong>CodeMirror</strong>
+        <span>{language === 'code' ? 'Code-block source' : 'HTML + LaTeX source'} · syntax highlighting on</span>
       </div>
-      <small>Tab indents; Shift+Tab leaves the editor.</small>
+      <textarea ref={area} aria-label={label} rows={rows} spellCheck={false} value={value} onChange={(event) => onChange(event.target.value)} />
     </div>
-  );
-}
-
-function piece(text: string, kind: string, key: number): ReactNode {
-  if (!text) return null;
-  return kind ? (
-    <span key={key} className={`tok-${kind}`}>
-      {text}
-    </span>
-  ) : (
-    text
   );
 }

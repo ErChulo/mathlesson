@@ -39,3 +39,25 @@ vi.mock('../renderers/plotly/library', () => {
   const fake = { newPlot: done, react: done, relayout: done, purge: () => undefined, Plots: { resize: () => undefined } };
   return { plotlyLibrary: async () => ((window as unknown as { Plotly: unknown }).Plotly = fake) };
 });
+
+// jsdom cannot lay out CodeMirror: tests type into the textarea it starts from.
+// src/components/editor/CodeArea.test.tsx runs the real one.
+// The stand-in leaves the textarea as it is: typing and reading go through it.
+vi.mock('../components/editor/codeMirrorRuntime', () => ({
+  CodeMirror: {
+    fromTextArea: (field: HTMLTextAreaElement) => ({
+      getValue: () => field.value,
+      setValue: () => undefined,
+      getCursor: () => null,
+      setCursor: () => undefined,
+      getInputField: () => field,
+      on: () => undefined,
+      toTextArea: () => undefined,
+    }),
+  },
+}));
+
+// jsdom measures no text, and an editor that did start would ask on a timer after its test ended.
+const noBox = () => ({ top: 0, left: 0, right: 0, bottom: 0, width: 0, height: 0, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
+Range.prototype.getBoundingClientRect ??= noBox;
+Range.prototype.getClientRects ??= () => Object.assign([noBox()], { item: noBox }) as unknown as DOMRectList;

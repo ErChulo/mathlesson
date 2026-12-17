@@ -1621,87 +1621,33 @@ body .ML__keyboard .ml-frac-key .ML__latex {
   color: var(--color-text-muted);
 }
 
-.code-area {
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  max-height: 60vh;
-  overflow: auto;
-  resize: vertical;
-}
-
-.code-area:focus-within {
-  border-color: var(--color-accent);
-}
-
-.code-sheet {
-  counter-reset: code-line;
-  position: relative;
-}
-
-/* The copy and the textarea share every metric, or their letters and line breaks drift apart. */
-.code-sheet > pre,
-.code-sheet > textarea {
-  border: 0;
+.code-field > textarea {
   font-family: var(--font-family-mono);
-  font-size: var(--font-size-sm);
-  letter-spacing: normal;
-  line-height: var(--line-height-body);
-  margin: 0;
-  overflow-wrap: break-word;
-  padding: var(--space-field-y) var(--space-field-x) var(--space-field-y) var(--layout-gutter);
-  tab-size: 2;
-  white-space: pre-wrap;
 }
 
-.code-sheet > textarea {
-  background: transparent;
-  caret-color: var(--color-text);
-  color: transparent;
-  height: 100%;
-  inset: 0;
-  overflow: hidden;
-  position: absolute;
-  resize: none;
-  width: 100%;
-}
-
-.code-line {
-  counter-increment: code-line;
-  display: block;
-  position: relative;
-}
-
-.code-line::before {
+/* v4.9.22's CodeMirror box; the colors inside are its material-darker theme. */
+.cm-editor-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-inset);
   color: var(--color-text-muted);
-  content: counter(code-line);
-  position: absolute;
-  right: calc(100% + var(--space-inset));
 }
 
-.tok-comment {
-  color: var(--color-text-muted);
-  font-style: italic;
+.code-field .CodeMirror {
+  height: 24rem;
+  border: 1px solid var(--color-border);
+  font-family: var(--font-family-mono);
 }
 
-.tok-tag,
-.tok-keyword {
-  color: var(--color-accent);
+.code-field .CodeMirror-focused {
+  outline: 2px solid var(--color-accent);
 }
 
-.tok-name,
-.tok-number {
-  color: var(--color-warning);
-}
-
-.tok-string,
-.tok-math {
-  color: var(--color-code-string);
-}
-
-.tok-bracket {
-  background: var(--color-surface-active);
-  outline: 1px solid var(--color-accent);
+/* iOS zooms into a field with smaller text. */
+@media (pointer: coarse) {
+  .code-field .CodeMirror {
+    font-size: var(--font-size-md);
+  }
 }
 
 .editor-options {

@@ -20,7 +20,7 @@ every state.
 | # | v4.9.22 | React app today | How found |
 | --- | --- | --- | --- |
 | G1 | The browser's own Print (Ctrl+P) prints every section, with the chosen print preset | **Built 2026-12-15** for the keyboard shortcut (`printKey.test.tsx`, `print.e2e.ts`). The browser's Print menu still prints only the screen: it cannot wait for charts to draw | Compared |
-| G2 | Code editor (CodeMirror) with syntax highlighting and line numbers for section HTML and block code | **Built 2026-12-15** (`CodeArea.test.tsx`, `editor.e2e.ts`). Our own editor, not CodeMirror: CodeMirror 5 is 76 KB compressed, with about 12 KB of budget left. Colors follow the app theme, not v4.9.22's dark one | Compared |
+| G2 | Code editor (CodeMirror) with syntax highlighting and line numbers for section HTML and block code | **Built 2026-12-17**: CodeMirror 5.65.16 with the material-darker theme, as in v4.9.22 (`CodeArea.test.tsx`, `editor.e2e.ts`) | Compared |
 | G3 | Calculator "LaTeX" gives the LaTeX source | **Built 2026-12-15** (`calculate.test.ts`) | Compared |
 | G4 | Calculator "Substitute" with no substitutions still evaluates; "Simplify" ignores the substitutions field | **Built 2026-12-15** (`calculate.test.ts`). math.js, the engine v4.9.22 used for Evaluate, Simplify and Substitute, was added 2026-12-16 | Compared |
 | G5 | Statistics shows the raw result as JSON under the table | **Built 2026-12-15** (`StatisticsPanel.test.tsx`): operation, parameters as typed and the table's values. The normalized parameters v4.9.22 listed, such as the binomial variance, were added 2026-12-16 | Compared |
@@ -43,7 +43,7 @@ the React source. "Inventory" comes from the [control inventory](../migration/co
 and was not re-run.
 
 Still open (2026-12-17): lesson HTML is cleaned before it is shown, and the security policy blocks images
-and data from the web; the code editor is not CodeMirror; the browser's Print menu prints only the screen;
+and data from the web; the browser's Print menu prints only the screen;
 a control-by-control comparison in every state is not done.
 
 ## Same
