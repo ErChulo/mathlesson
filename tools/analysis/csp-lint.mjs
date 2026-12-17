@@ -23,7 +23,7 @@ export function lintCsp(csp) {
       const lower = source.toLowerCase();
       if (lower === "'self'" || lower === "'none'") continue;
       if (hashSource.test(source) && name.startsWith('script-src')) continue;
-      // ADR-0037: needed by the sandboxed frame that runs lesson JavaScript.
+      // ADR-0038: needed to run lesson JavaScript.
       if (lower === "'unsafe-eval'" && name === 'script-src') continue;
       if (lower === 'data:' && dataAllowed.has(name)) continue;
       // ADR-0035: sound and video only, never a script, a style, an image or a connection.

@@ -35,12 +35,16 @@ every state.
 | G14 | Saved progress, notes, quiz answers and imported lessons (`ml_*` keys) | **Built 2026-12-15** (`legacyData.test.ts`, `storageKeys.test.tsx`). Also checked by hand: a note, done and visited marks and two quiz answers made in the v4.9.22 file appeared in the offline build (scores, student copies and imported lessons only in tests). Works only where the two share storage | Inventory |
 | G15 | Narration from another website | **Built 2026-12-15** (`Narration.test.tsx`): https only, contacted on Play. Not tried against a real site | Inventory |
 | G16 | 3D surface zoom, hover values, contours, numbered axes | **Built 2026-12-15** (`Surface.test.tsx`). Drawn by the app, not Plotly; pinch not tried on a real phone | Inventory |
-| G17 | Lesson JavaScript (tables, charts, boards) | **Built 2026-12-16**, in a sandboxed frame (ADR-0037; `e2e/sandbox.e2e.ts`), including exploration formulas and a chart's own event handlers. A script cannot reach the lesson page around it | Test |
+| G17 | Lesson JavaScript (tables, charts, boards) | **Built 2026-12-16**, in a sandboxed frame (ADR-0037; `e2e/sandbox.e2e.ts`), including exploration formulas and a chart's own event handlers. **Changed 2026-12-17** (ADR-0038): scripts run in the page as in v4.9.22, with the full Plotly (`e2e/lesson-scripts.e2e.ts`) | Test |
 | G18 | Where a slide deck splits a section | **Built 2026-12-16** (`slides.test.ts`); the demo lesson's two decks then had the same 23 slides, paged through in both | Compared |
 
 "Compared" was seen in both running apps. "Source" was read in the legacy source and checked against
 the React source. "Inventory" comes from the [control inventory](../migration/control-inventory.md)
 and was not re-run.
+
+Still open (2026-12-17): lesson HTML is cleaned before it is shown, and the security policy blocks images
+and data from the web; the code editor is not CodeMirror; the browser's Print menu prints only the screen;
+a control-by-control comparison in every state is not done.
 
 ## Same
 
@@ -51,7 +55,7 @@ and was not re-run.
 | Statistics | Every value of the descriptive, distribution, regression and life-table results on the default data (one exception below); seeded normal, exponential and Poisson simulations |
 | Calculator operations | The same nine are offered |
 | Importing lesson files (2026-12-16) | The same file twice, the same title with new text, broken JSON, missing sections or title, a list of lessons, a good and a broken file together: the same ones are imported, skipped and refused. v4.9.22 also imports a lesson with no sections, after an error alert |
-| Student copy of the demo lesson, first screen (2026-12-16) | Same headings, formula count and study controls. The 3D surface is drawn by the app, not Plotly |
+| Student copy of the demo lesson, first screen (2026-12-16) | Same headings, formula count and study controls. The 3D surface is drawn by Plotly since 2026-12-17 |
 | Narration, audio and video (2026-12-16) | The demo lesson's media section, and an imported lesson with narration and a video. The app uses the browser's audio controls, and shows no narration bar for a lesson without narration |
 | Phone size, iPhone 13 emulation (2026-12-16) | Every drawer entry of v4.9.22 has a counterpart (the two authoring panels are the editor's block editing, see the control inventory); Calculator, Statistics, editor and exports pages do not scroll sideways |
 | Later sections of the two student copies (2026-12-16) | Same headings, table, geometry boards and diagrams; a dragged board point moves in both |

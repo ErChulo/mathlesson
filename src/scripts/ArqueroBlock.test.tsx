@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { LessonContent } from '../components/lesson/LessonContent';
 
@@ -24,21 +24,23 @@ describe('table blocks in a lesson (v4.9.22)', () => {
     expect(await screen.findByRole('cell', { name: '55' })).toBeInTheDocument();
   });
 
-  it('cleans what a script builds, and hands what it cannot read to the sandbox', async () => {
-    const { container } = show(block('return "<img src=x onerror=alert(1)><p>kept</p>";') + block('return fetch("x");'));
-    expect(await screen.findByText('kept')).toBeInTheDocument();
-    expect(container.querySelector('[onerror]')).toBeNull();
-    expect(await screen.findByText('Running the script…')).toBeInTheDocument();
-    const frame = document.querySelector('iframe')!;
-    expect(frame.getAttribute('sandbox')).toBe('allow-scripts');
-    // A message from anywhere but that frame is ignored.
-    act(() => void window.dispatchEvent(new MessageEvent('message', { data: { done: '<p>forged</p>' }, source: window })));
-    expect(screen.queryByText('forged')).toBeNull();
-    // What the frame sends back is cleaned like any lesson content.
-    act(() => void window.dispatchEvent(new MessageEvent('message', { data: { done: '<p>from the frame</p><img src=x onerror=alert(1)>' }, source: frame.contentWindow })));
-    expect(await screen.findByText('from the frame')).toBeInTheDocument();
-    expect(container.querySelector('[onerror]')).toBeNull();
+  it('runs any JavaScript in the page, with what the page has, as v4.9.22 did', async () => {
+    localStorage.setItem('probe', 'mine');
+    document.title = 'The page';
+    show(block('class Row {}; new Row(); return `<p>${localStorage.getItem("probe")}, ${document.title}, ${typeof fetch}</p>`;'));
+    expect(await screen.findByText('mine, The page, function')).toBeInTheDocument();
     expect(document.querySelector('iframe')).toBeNull();
+  });
+
+  it('inserts what a script returns as written', async () => {
+    const { container } = show(block('return \'<button onclick="this.textContent=1">Press</button>\';'));
+    expect(await screen.findByRole('button', { name: 'Press' })).toHaveAttribute('onclick');
+    expect(container.querySelector('button')).not.toBeNull();
+  });
+
+  it('shows what a script throws', async () => {
+    show(block('throw new Error("broken on purpose");'));
+    expect(await screen.findByRole('note')).toHaveTextContent('Arquero table: broken on purpose');
   });
 
   it('says when a block has no code', async () => {

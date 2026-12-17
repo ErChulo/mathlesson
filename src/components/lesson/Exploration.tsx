@@ -1,52 +1,65 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { readExploration, type Exploration as Spec } from '../../explore/exploration';
-import { runHidden } from '../../sandbox/frame';
-import { PlotlyBlock } from '../renderers/PlotlyBlock';
-import { Surface } from './Surface';
+import { loadPlotly, plotLayout, resizeShown } from '../../scripts/native';
 
 type ExplorationProps = {
   attributes: Record<string, string>;
   sourceId: string;
-  lessonId: string;
-  sectionId: string;
   theme: 'light' | 'dark';
-  layoutKey: string;
 };
 
 const spread = ([low, high]: [number, number], count: number) => Array.from({ length: count }, (_, i) => low + (i * (high - low)) / (count - 1));
 
 export default function Exploration({ attributes, ...context }: ExplorationProps) {
-  const spec = useMemo(() => readExploration(attributes), [attributes]);
-  if (!spec) {
+  // Read once for each widget: the attributes object is new on every draw of the section.
+  const key = JSON.stringify(attributes);
+  const [read, setRead] = useState(() => ({ key, spec: readExploration(attributes) }));
+  if (read.key !== key) setRead({ key, spec: readExploration(attributes) });
+  if (!read.spec) {
     return (
       <p className="unsupported-block" role="note">
         {attributes['data-title'] ?? 'This exploration'} cannot be drawn: check its function, ranges and parameters.
       </p>
     );
   }
-  return <Explorer spec={spec} {...context} />;
+  return <Explorer key={read.key} spec={read.spec} {...context} />;
 }
 
-function Explorer({ spec, sourceId, ...context }: { spec: Spec } & Omit<ExplorationProps, 'attributes'>) {
+function Explorer({ spec, sourceId, theme }: { spec: Spec } & Omit<ExplorationProps, 'attributes'>) {
   const id = useId();
   const [values, setValues] = useState(() => Object.fromEntries(spec.params.map((p) => [p.id, p.value])));
+  const plot = useRef<HTMLDivElement | null>(null);
 
-  const samples = useSamples(spec, values);
+  useEffect(() => {
+    let cancelled = false;
+    void loadPlotly().then((Plotly) => {
+      const element = plot.current;
+      if (cancelled || !element) return;
+      const [data, layout] = spec.kind === '2d' ? curve(spec, values) : surface(spec, values);
+      void Plotly.react(element, data, layout, { displayModeBar: false, responsive: true });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [spec, values, theme]);
+
+  useEffect(() => {
+    const element = plot.current!;
+    let Plotly: Awaited<ReturnType<typeof loadPlotly>> | undefined;
+    void loadPlotly().then((library) => (Plotly = library));
+    const drawn = () => element.classList.contains('js-plotly-plot');
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => resizeShown(Plotly, element));
+    observer?.observe(element);
+    return () => {
+      observer?.disconnect();
+      if (drawn()) Plotly?.purge(element);
+    };
+  }, []);
 
   return (
     <figure className="exploration">
       <figcaption>{spec.title}</figcaption>
-      {!samples ? (
-        <p role="status">Drawing the chart…</p>
-      ) : 'problem' in samples ? (
-        <p className="unsupported-block" role="note">
-          {spec.title}: {samples.problem}
-        </p>
-      ) : spec.kind === '2d' ? (
-        <Curve spec={spec} rows={samples.rows} sourceId={sourceId} {...context} />
-      ) : (
-        <SurfaceOf spec={spec} rows={samples.rows} />
-      )}
+      <div ref={plot} id={sourceId} className="exploration-plot" role="group" aria-label={spec.title} />
       {spec.params.map((p) => (
         <div key={p.id} className="exploration-slider">
           <label htmlFor={`${id}-${p.id}`}>
@@ -68,88 +81,60 @@ function Explorer({ spec, sourceId, ...context }: { spec: Spec } & Omit<Explorat
 }
 
 type Values = Record<string, number>;
-/** The formula's values, a row for each y (one row for a curve). */
-type Samples = { rows: number[][] } | { problem: string };
 
-/** The rows a frame sent back, or null when they are not what was asked for. A gap becomes NaN. */
-function rowsFrom(reply: unknown, width: number, height: number): number[][] | null {
-  if (!Array.isArray(reply) || reply.length !== height) return null;
-  if (!reply.every((row) => Array.isArray(row) && row.length === width)) return null;
-  return (reply as unknown[][]).map((row) => row.map((z) => (typeof z === 'number' && Number.isFinite(z) ? z : Number.NaN)));
+/** A point where the formula throws is a gap on a curve and 0 on a surface, as in v4.9.22. */
+function at(spec: Spec, x: number, y: number, values: Values) {
+  try {
+    return spec.evaluate(x, y, values);
+  } catch {
+    return spec.kind === '3d' ? 0 : null;
+  }
 }
 
-/** Computes a readable formula here, and any other one in the sandbox (ADR-0037). */
-function useSamples(spec: Spec, values: Values): Samples | undefined {
-  const surface = spec.kind === '3d';
-  const grid = useMemo(
-    () => (surface ? { xs: spread(spec.xrange, 31), ys: spread(spec.yrange, 31) } : { xs: spread(spec.xrange, 300), ys: [0] }),
-    [spec, surface],
-  );
-  const read = useMemo(
-    () => (spec.evaluate ? { rows: grid.ys.map((y) => grid.xs.map((x) => spec.evaluate!(x, y, values))) } : undefined),
-    [spec, grid, values],
-  );
-
-  const [ran, setRan] = useState<Samples>();
-  // One run at a time: a dragged slider would otherwise stop each run before it answers.
-  const wanted = useRef(values);
-  const stop = useRef<(() => void) | null>(null);
-  const start = useRef(() => {});
-  start.current = () => {
-    const params = wanted.current;
-    stop.current = runHidden({ kind: 'sample', code: spec.source, surface, ...grid, params }, (reply) => {
-      stop.current = null;
-      const rows = 'done' in reply ? rowsFrom(reply.done, grid.xs.length, grid.ys.length) : null;
-      setRan(rows ? { rows } : { problem: 'error' in reply ? reply.error : 'The formula gave no values.' });
-      if (wanted.current !== params) start.current();
-    });
-  };
-  useEffect(() => {
-    if (spec.evaluate) return;
-    wanted.current = values;
-    if (!stop.current) start.current();
-  }, [spec, values]);
-  useEffect(
-    () => () => {
-      stop.current?.();
-      stop.current = null;
+function curve(spec: Spec, values: Values): [unknown[], unknown] {
+  const layout = plotLayout();
+  const x = spread(spec.xrange, 300);
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim();
+  return [
+    [{ x, y: x.map((value) => at(spec, value, 0, values)), mode: 'lines', line: { color: accent, width: 2.5 } }],
+    {
+      ...layout,
+      xaxis: { ...layout.xaxis, title: spec.xlabel },
+      yaxis: { ...layout.yaxis, title: spec.ylabel },
+      margin: { t: 10, b: 44, l: 44, r: 10 },
     },
-    [spec],
-  );
-
-  return read ?? ran;
+  ];
 }
 
-function Curve({ spec, rows, sourceId, ...context }: { spec: Spec; rows: number[][] } & Omit<ExplorationProps, 'attributes'>) {
-  const source = useMemo(() => {
-    const x = spread(spec.xrange, rows[0].length);
-    const y = rows[0].map((result) => (Number.isFinite(result) ? result : null));
-    const accent = getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim();
-    return {
-      sourceId,
-      plotId: sourceId,
-      title: spec.title,
-      height: 220,
-      data: [{ x, y, type: 'scatter', mode: 'lines', line: { color: accent, width: 2.5 } }],
-      // The caption above names the chart; an empty layout title keeps it from being drawn twice.
-      layout: { title: { text: '' }, xaxis: { title: spec.xlabel }, yaxis: { title: spec.ylabel }, margin: { t: 10, b: 44, l: 44, r: 10 } },
-      config: { displayModeBar: false, responsive: true },
-    };
-    // The theme is part of the source: the line takes its accent color.
-  }, [spec, rows, sourceId, context.theme]);
-
-  return <PlotlyBlock source={source} {...context} />;
-}
-
-function SurfaceOf({ spec, rows: heights }: { spec: Spec; rows: number[][] }) {
-  const peak = heights.flat().reduce((max, z) => (Number.isFinite(z) ? Math.max(max, Math.abs(z)) : max), 0);
-
-  return (
-    <>
-      <Surface heights={heights} xrange={spec.xrange} yrange={spec.yrange} label={spec.title} />
-      <p className="surface-scale">
-        x {spec.xrange.join(' to ')} · y {spec.yrange.join(' to ')} · highest |z| {peak.toFixed(2)}
-      </p>
-    </>
-  );
+function surface(spec: Spec, values: Values): [unknown[], unknown] {
+  const layout = plotLayout();
+  const style = getComputedStyle(document.documentElement);
+  const token = (name: string) => style.getPropertyValue(name).trim();
+  const [accent, ground, high] = [token('--color-accent'), token('--color-surface'), token('--color-text')];
+  const xs = spread(spec.xrange, 40);
+  const ys = spread(spec.yrange, 40);
+  const axis = { gridcolor: layout.xaxis.gridcolor, zerolinecolor: layout.xaxis.gridcolor, color: layout.xaxis.color };
+  return [
+    [
+      {
+        type: 'surface',
+        x: xs,
+        y: ys,
+        z: ys.map((y) => xs.map((x) => at(spec, x, y, values))),
+        colorscale: [
+          [0, ground],
+          [0.5, accent],
+          [1, high],
+        ],
+        showscale: false,
+        opacity: 0.92,
+        contours: { z: { show: true, color: accent, width: 1, usecolormap: false } },
+      },
+    ],
+    {
+      ...layout,
+      scene: { xaxis: { ...axis, title: spec.xlabel }, yaxis: { ...axis, title: spec.ylabel }, zaxis: { ...axis }, bgcolor: 'rgba(0,0,0,0)', camera: { eye: { x: 1.4, y: 1.4, z: 1.1 } } },
+      margin: { t: 0, b: 0, l: 0, r: 0 },
+    },
+  ];
 }

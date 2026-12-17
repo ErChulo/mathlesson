@@ -21,9 +21,8 @@ const htmlInjectionAllowlist = new Set([
   'src/renderers/svg/svgAdapter.ts',
 ]);
 
-// The one place lesson text is evaluated: this file is sent as text into the sandboxed frame and
-// runs only there (ADR-0037).
-const frameOnly = new Set(['src/sandbox/frameRuntime.js']);
+// The modules that run lesson JavaScript in the page, as v4.9.22 did (ADR-0038).
+const runsLessonCode = new Set(['src/scripts/native.ts', 'src/renderers/plotly/library.ts', 'src/explore/exploration.ts', 'src/components/lesson/GeometryBlock.tsx']);
 
 // Browser storage key names live in these modules (audit E1; the second holds v4.9.22's, ADR-0036).
 const storageKeyModule = new Set(['src/app/storageKeys.ts', 'src/app/legacyKeys.ts']);
@@ -73,7 +72,7 @@ const rules = [
   {
     label: 'Do not execute lesson-authored strings with Function constructors or eval.',
     pattern: /\b(?:new\s+Function|Function\s*\(|eval\s*\()/g,
-    allow: frameOnly,
+    allow: runsLessonCode,
   },
   {
     label: "Mermaid securityLevel 'loose' is forbidden.",

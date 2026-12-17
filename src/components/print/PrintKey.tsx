@@ -11,7 +11,7 @@ type Props = { lessonKey: string; lesson: Lesson; figuresKey: string; theme: 'li
 const QUIET_MS = 800;
 const LONGEST_MS = 15_000;
 /** Places a chart, diagram or board has yet to fill. */
-const EMPTY = '.plotly-frame:empty, .jxgbox:empty, .mermaid-block > [role="group"]:empty';
+const EMPTY = '.ml-slot:empty, .plotly-frame:empty, .plotly-frame > div:empty, .exploration-plot:empty, .jxgbox:empty, .mermaid-block > [role="group"]:empty';
 
 export default function PrintKey({ lessonKey, lesson, figuresKey, theme }: Props) {
   // The lesson asked for; choosing another gives the job up.

@@ -1,3 +1,0 @@
-{
-  "script": "addEventListener('message',e=>{if(e.source!==parent)return;try{(0,eval)(e.data)}catch(x){parent.postMessage({error:String(x&&x.message||x)},'*')}});parent.postMessage({ready:1},'*')"
-}

@@ -1,9 +1,6 @@
 // The Code Blocks tab of v4.9.22: the blocks of a lesson that have source of their own, and what can
 // be done with one. Sections are parsed in an inert document; nothing in them runs.
-import { checkBoardScript } from '../scripts/board';
-import { runTableScript, Unsupported } from '../scripts/run';
 import { ARQUERO_EXAMPLE, BOARD_CODE } from './snippets';
-import { readExploration } from '../explore/exploration';
 import type { LessonSection } from '../lessons/types';
 import { isBoardName } from '../renderers/jsxgraph/boardNames';
 
@@ -121,47 +118,24 @@ const DIAGRAM = /^(flowchart|graph|sequenceDiagram|classDiagram|stateDiagram-v2|
 
 const verdict = (ok: boolean, good: string, bad: string) => ({ ok, message: ok ? good : bad });
 
-/** A script the app cannot read is not a mistake: it runs in the sandbox, which is not tried here. */
-const SANDBOXED = { ok: true, message: 'Runs as JavaScript in the sandbox; it is not checked here.' };
-const scriptFailure = (cause: unknown) => (cause instanceof Unsupported ? SANDBOXED : { ok: false, message: (cause as Error).message });
-
+/** v4.9.22's checks. A built-in board named in data-init, which holds no code, also passes. */
 export function validateCode(type: CodeType, code: string): { ok: boolean; message: string } {
   if (!code.trim()) return { ok: false, message: 'Block is empty.' };
-  const element = parse(code).firstElementChild;
   switch (type) {
     case 'mermaid':
       return verdict(DIAGRAM.test(code.trim().split(/\s+/)[0]), 'Mermaid block passes basic validation.', 'Mermaid should start with a valid diagram keyword.');
-    case 'plotly': {
-      const attributes = Object.fromEntries([...(element?.attributes ?? [])].map((a) => [a.name, a.value]));
-      const widget = attributes['data-fn'] ? readExploration(attributes) : null;
-      if (widget && !widget.evaluate) return SANDBOXED;
-      return verdict(widget !== null, 'Plotly widget passes basic validation.', 'Plotly widget needs data-explore and a data-fn function.');
-    }
+    case 'plotly':
+      return verdict(code.includes('data-explore=') && code.includes('data-fn='), 'Plotly widget passes basic validation.', 'Plotly widget must include data-explore and data-fn attributes.');
     case 'jsxgraph': {
-      // A whole element, or the script of one.
-      const html = code.trim().startsWith('<');
-      const script = html ? parse(code).querySelector(BOARD_SCRIPT)?.textContent : code;
-      if (html && !script) {
-        return verdict(isBoardName(element?.getAttribute('data-init')), 'JSXGraph block names a built-in board.', 'JSXGraph block needs a text/jsxgraph script or a built-in board in data-init.');
-      }
-      try {
-        checkBoardScript(script!);
-        return { ok: true, message: 'Board code can be drawn.' };
-      } catch (cause) {
-        return scriptFailure(cause);
-      }
+      const named = isBoardName(parse(code).firstElementChild?.getAttribute('data-init'));
+      return verdict(named || /board\s*\./.test(code), 'JSXGraph code references board.', 'JSXGraph code should reference board.');
     }
     case 'arquero':
-      try {
-        const returned = runTableScript(code).trim() !== '';
-        return verdict(returned, 'Arquero block returns a table.', 'Arquero block should return HTML: end with return renderAqTable(tbl, "Title").');
-      } catch (cause) {
-        return scriptFailure(cause);
-      }
+      return verdict(/return\s+/.test(code), 'Arquero code contains a return statement.', 'Arquero code should return HTML, usually renderAqTable(tbl, title).');
     case 'manim':
-      return verdict(Boolean(parse(code).querySelector('video')), 'Manim video block passes basic validation.', 'Manim block should include a video element.');
+      return verdict(/<\s*(div|video)\b/i.test(code) && /manim-slot|<\s*video\b/i.test(code), 'Manim video block passes basic validation.', 'Manim block should include .manim-slot or a video element.');
     case 'svg':
-      return verdict(Boolean(parse(code).querySelector('svg')), 'SVG block passes basic validation.', 'SVG block must contain svg or svg-wrap markup.');
+      return verdict(/<\s*(svg|div)\b/i.test(code), 'SVG block passes basic validation.', 'SVG block must contain svg or svg-wrap markup.');
   }
 }
 
@@ -181,8 +155,8 @@ export function codeExample(type: CodeType): string {
 export const codeHelp: Record<CodeType, string> = {
   mermaid: 'Edit only the diagram body. Valid starts include flowchart TD, stateDiagram-v2, sequenceDiagram, classDiagram and graph LR.',
   plotly: 'Edit the whole explore-widget HTML. It needs data-explore, data-title, data-params, data-fn and ranges.',
-  jsxgraph: 'Edit the board code, or a board block that names a built-in board in data-init. Code the app cannot draw itself runs in a sandbox that cannot reach your lessons or notes.',
-  arquero: 'Write the table with aq and end with return renderAqTable(tbl, "Title"). Code the app cannot compute itself runs in a sandbox that cannot reach your lessons or notes.',
+  jsxgraph: 'Edit the board code, or a board block that names a built-in board in data-init. It runs in this page, with access to your lessons and notes.',
+  arquero: 'Write the table with aq and end with return renderAqTable(tbl, "Title"). It runs in this page, with access to your lessons and notes.',
   manim: 'Edit the whole block: a manim-slot with a manim-header and a video.',
   svg: 'Edit the whole svg or svg-wrap HTML. A viewBox lets it scale.',
 };

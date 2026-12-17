@@ -211,7 +211,7 @@ describe('vendored Plotly manifest', () => {
     });
     expect(unlabelled.join()).toMatch(/color-normalize.*borrowed/);
 
-    const fixture = project({ 'plotly.js-basic-dist-min': { version: '2.32.0', ...mit } });
+    const fixture = project({ 'plotly.js-dist-min': { version: '2.32.0', ...mit } });
     const notices = collectNotices({ ...fixture, overridesDir });
     const borrowed = notices.find((n) => n.name === 'color-normalize')!;
     const text = renderNotices([borrowed]);
@@ -221,7 +221,7 @@ describe('vendored Plotly manifest', () => {
   });
 
   it('refuses a bundled Plotly version that the list was not made for', () => {
-    const fixture = project({ 'plotly.js-basic-dist-min': { version: '2.33.0', ...mit } });
+    const fixture = project({ 'plotly.js-dist-min': { version: '2.33.0', ...mit } });
     expect(() => collectNotices({ ...fixture, overridesDir })).toThrow(/plotly-vendored.*2\.32\.0/);
   });
 });

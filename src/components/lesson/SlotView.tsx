@@ -36,7 +36,7 @@ export default function SlotView({
     return <MermaidBlock lessonId={lessonId} sectionId={sectionId} theme={theme} source={{ sourceId: id, diagramId: id, source: slot.source }} />;
   }
   if (slot.kind === 'explore') {
-    return <Exploration attributes={slot.attributes} sourceId={`explore-${lessonId}-${sectionId}-${index}`} lessonId={lessonId} sectionId={sectionId} theme={theme} layoutKey={layoutKey} />;
+    return <Exploration attributes={slot.attributes} sourceId={`explore-${lessonId}-${sectionId}-${index}`} theme={theme} />;
   }
   if (slot.kind === 'statistics') {
     return <StatisticsBlock config={slot.config} sourceId={`statistics-${lessonId}-${sectionId}-${index}`} lessonId={lessonId} sectionId={sectionId} theme={theme} layoutKey={layoutKey} />;
@@ -48,7 +48,7 @@ export default function SlotView({
   }
   if (slot.kind === 'arquero') return <ArqueroBlock {...slot} />;
   if (slot.kind === 'script-plot') {
-    return <ScriptPlotBlock {...slot} sourceId={`plot-${lessonId}-${sectionId}-${index}`} lessonId={lessonId} sectionId={sectionId} theme={theme} layoutKey={layoutKey} />;
+    return <ScriptPlotBlock {...slot} sourceId={`plot-${lessonId}-${sectionId}-${index}`} theme={theme} />;
   }
   if (slot.kind === 'board') {
     return <GeometryBlock {...slot} sourceId={`board-${lessonId}-${sectionId}-${index}`} lessonId={lessonId} sectionId={sectionId} theme={theme} />;

@@ -1,6 +1,6 @@
 # ADR-0037: Lesson JavaScript Runs In A Sandboxed Frame
 
-Status: Accepted
+Status: Superseded by ADR-0038
 
 Date: 2026-12-16
 

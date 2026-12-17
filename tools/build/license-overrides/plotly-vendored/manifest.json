@@ -1,5 +1,5 @@
 {
-  "host": "plotly.js-basic-dist-min@2.32.0",
+  "host": "plotly.js-dist-min@2.32.0",
   "listedBy": "npm view plotly.js@2.32.0 dependencies --json",
   "created": "2026-12-05",
   "packages": [

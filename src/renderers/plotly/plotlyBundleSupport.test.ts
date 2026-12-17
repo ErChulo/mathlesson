@@ -7,8 +7,7 @@ import {
   type PlotlySource,
 } from './plotlyAdapter';
 
-// Gate G6 / ADR-0017: the app ships the partial bundle plotly.js-basic-dist-min. A lesson that
-// uses a trace type or a subplot the bundle lacks must fail here, not at runtime in a classroom.
+// The app ships the full Plotly, for lesson scripts. Its own charts keep to the adapter's list.
 
 const lessonPlots = Object.entries(builtinFigures).flatMap(([lesson, figures]) =>
   Object.values(figures.plots ?? {}).map((source) => ({ where: `${lesson}/${source.sourceId}`, source })),
@@ -21,7 +20,7 @@ const plot = (overrides: Partial<PlotlySource>): PlotlySource => ({
   ...overrides,
 });
 
-describe('Plotly partial bundle support (G6)', () => {
+describe('Plotly bundle support (G6)', () => {
   it('the lessons contain at least one Plotly block (the check is not vacuous)', () => {
     expect(lessonPlots.length).toBeGreaterThan(0);
   });
@@ -46,11 +45,13 @@ describe('Plotly partial bundle support (G6)', () => {
     expect(findUnsupportedPlotlyFeatures(plot({ layout: { scene2: {} } }))).toEqual(['layout key "scene2"']);
   });
 
-  it('the allowlist equals the trace types registered by the shipped bundle', async () => {
-    const module = (await import('plotly.js-basic-dist-min')) as { default?: unknown };
+  it('the shipped library registers every trace type the adapter allows', async () => {
+    // jsdom has none, and the map traces ask for one as they load.
+    window.URL.createObjectURL ??= () => 'blob:none';
+    const module = (await import('plotly.js-dist-min')) as { default?: unknown };
     const Plotly = (module.default ?? module) as { PlotSchema: { get(): { traces: Record<string, unknown> } } };
-    const registered = Object.keys(Plotly.PlotSchema.get().traces).sort();
+    const registered = Object.keys(Plotly.PlotSchema.get().traces);
 
-    expect([...PLOTLY_BUNDLE_TRACE_TYPES].sort()).toEqual(registered);
+    expect(registered).toEqual(expect.arrayContaining([...PLOTLY_BUNDLE_TRACE_TYPES, 'surface', 'heatmap', 'histogram']));
   });
 });

@@ -151,12 +151,11 @@ for (const target of targetIds) {
       const boards = sections.nth(i).locator('.geometry-board');
       if (!(await boards.count())) continue;
       await page.evaluate((index) => { window.location.hash = `#/${index}`; }, i);
-      // Drawn here, or (the refused one) in its sandbox frame.
-      for (const board of await boards.all()) await expect(board.locator('svg, iframe').first()).toBeAttached();
+      for (const board of await boards.all()) await expect(board.locator('svg').first()).toBeAttached();
     }
     const drawn = page.locator('.reveal .slides');
-    await expect(drawn.locator('.geometry-board svg')).toHaveCount(3);
-    await expect(drawn.locator('.geometry-board iframe')).toHaveCount(1);
+    await expect(drawn.locator('.geometry-board svg')).toHaveCount(4);
+    await expect(drawn.locator('iframe')).toHaveCount(0);
     await expect(drawn.locator('.geometry-board')).toHaveCount(4);
     await expect(drawn.locator('.js-plotly-plot')).toHaveCount(1);
     expect(guard.requests.filter((url) => url.includes('example.org'))).toEqual([]);

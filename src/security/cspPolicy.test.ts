@@ -9,11 +9,11 @@ import { cspHeader, webResponseHeaders, hashInlineScripts, injectOfflineCsp, rea
 const root = process.cwd();
 
 const expectedWeb =
-  "default-src 'none'; script-src 'self' 'sha256-C9NwNv/iy1F9zIcq3e6DxZBwb5krIFjNNTNsnxuOr6M=' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; " +
+  "default-src 'none'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; " +
   "media-src 'self' data: https:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
 
 const expectedOffline = (hashes: string[]) =>
-  `default-src 'none'; script-src ${hashes.map((h) => `'${h}'`).join(' ')} 'sha256-C9NwNv/iy1F9zIcq3e6DxZBwb5krIFjNNTNsnxuOr6M=' 'unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data:; ` +
+  `default-src 'none'; script-src ${hashes.map((h) => `'${h}'`).join(' ')} 'unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data:; ` +
   "font-src 'self' data:; media-src 'self' data: https:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";
 
 const page = (body: string) => `<!doctype html>\n<html>\n  <head>\n    <meta charset="UTF-8" />\n    <title>t</title>\n    ${body}\n  </head>\n  <body></body>\n</html>\n`;
@@ -39,7 +39,7 @@ describe('CSP policy (ADR-0015)', () => {
     expect(() => cspHeader('offline')).toThrow(/at least one inline script hash/);
   });
 
-  // ADR-0037: the sandboxed frame for lesson JavaScript inherits the policy.
+  // ADR-0038: lesson JavaScript runs in the page.
   it("both policies allow 'unsafe-eval' for scripts only, and pass the guard lint", () => {
     for (const csp of [cspHeader('web'), cspHeader('offline', { scriptHashes: [`sha256-${'A'.repeat(43)}=`] })]) {
       expect(parseCsp(csp).filter(([, sources]) => sources.includes("'unsafe-eval'")).map(([name]) => name)).toEqual(['script-src']);

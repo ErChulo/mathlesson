@@ -69,16 +69,16 @@ describe('safety policy guard: CSP (ADR-0015)', () => {
     expect(result.stderr).toContain('vercel.json');
   });
 
-  // ADR-0037: the frame for lesson JavaScript needs it for scripts, and nowhere else.
+  // ADR-0038: lesson JavaScript needs it for scripts, and nowhere else.
   it("accepts 'unsafe-eval' in script-src", () => {
     expect(runGuard('vercel.json', vercel(good.replace("script-src 'self'", "script-src 'self' 'unsafe-eval'"))).status).toBe(0);
   });
 
   it.each([
-    ['src/sandbox/frameRuntime.js', 0],
-    ['src/sandbox/frame.ts', 1],
-    ['src/scripts/run.ts', 1],
-  ])('allows eval in %s only if it runs in the sandbox', (file, status) => {
+    ['src/scripts/native.ts', 0],
+    ['src/explore/exploration.ts', 0],
+    ['src/app/App.tsx', 1],
+  ])('allows eval in %s only if it runs lesson code', (file, status) => {
     expect(runGuard(file, "export const run = (code) => eval(code);\n").status).toBe(status);
   });
 

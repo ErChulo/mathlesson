@@ -28,7 +28,7 @@ describe('insert snippets', () => {
     expect(read?.evaluate!(Math.PI / 2, 0, { a: 2 })).toBeCloseTo(2);
   });
 
-  it('refuses what is not a function, and takes one for the sandbox', () => {
+  it('refuses what is not a function, and takes one to run', () => {
     expect(() => explorationHtml({ kind: '2d', title: 't', fn: '(x,p) => (', params: '', xmin: -1, xmax: 1 })).toThrow(/function/);
     expect(explorationHtml({ kind: '2d', title: 't', fn: '(x,p) => Math.pow(x, 2)', params: '', xmin: -1, xmax: 1 })).toContain('Math.pow');
     expect(() => explorationHtml({ kind: '2d', title: 't', fn: '(x,p) => x', params: 'a, b', xmin: -1, xmax: 1 })).toThrow(/parameter/);
