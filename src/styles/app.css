@@ -360,7 +360,7 @@ select:focus-visible {
   padding: var(--space-inset) var(--space-card) var(--space-card);
 }
 
-.panel-card h1 {
+.panel-card h1:not(:where(.lesson-content *)) {
   font-size: var(--font-size-display);
   letter-spacing: var(--letter-spacing-display);
   line-height: var(--line-height-display);
@@ -368,7 +368,24 @@ select:focus-visible {
   max-width: var(--layout-display-measure);
 }
 
-.panel-card p {
+/* A lesson's own classes must win over the app's look, as they did in v4.9.22: inside a lesson these
+   rules weigh no more than the element alone. */
+:where(.lesson-content) h1 {
+  font-size: var(--font-size-display);
+  letter-spacing: var(--letter-spacing-display);
+  line-height: var(--line-height-display);
+  margin: 0 0 var(--space-heading-bottom);
+  max-width: var(--layout-display-measure);
+}
+
+.panel-card p:not(:where(.lesson-content *)) {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  max-width: var(--layout-text-measure);
+}
+
+:where(.lesson-content) p {
   color: var(--color-text-muted);
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
@@ -702,13 +719,13 @@ select:focus-visible {
   font-size: var(--font-size-lesson);
 }
 
-.lesson-content h1 {
+:where(.lesson-content) h1 {
   font-size: var(--font-size-lesson-title);
   line-height: var(--line-height-display);
   text-wrap: balance;
 }
 
-.lesson-content h2 {
+:where(.lesson-content) h2 {
   color: var(--color-accent);
   font-size: var(--font-size-lesson-heading);
   margin: var(--space-heading-top) 0 var(--space-heading-bottom);
@@ -740,7 +757,7 @@ select:focus-visible {
 }
 
 .lesson-content .katex-display,
-.lesson-content pre {
+:where(.lesson-content) pre {
   overflow-x: auto;
 }
 
@@ -762,28 +779,28 @@ select:focus-visible {
   }
 }
 
-.lesson-content table {
+:where(.lesson-content) table {
   border-collapse: collapse;
 }
 
-.lesson-content th,
-.lesson-content td {
+:where(.lesson-content) th,
+:where(.lesson-content) td {
   border-bottom: 1px solid var(--color-border);
   padding: var(--space-control-y) var(--space-control-x);
   text-align: left;
 }
 
-.lesson-content th {
+:where(.lesson-content) th {
   border-bottom-width: 2px;
   font-family: var(--font-family-sans);
 }
 
-.lesson-content img,
-.lesson-content video {
+:where(.lesson-content) img,
+:where(.lesson-content) video {
   max-width: 100%;
 }
 
-.lesson-content a {
+:where(.lesson-content) a {
   color: var(--color-accent);
 }
 

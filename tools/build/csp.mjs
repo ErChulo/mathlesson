@@ -9,6 +9,8 @@ const shared = [
   ['default-src', ["'none'"]],
   // script-src is filled in per target.
   ['script-src', []],
+  // Handlers written in a lesson's HTML, such as onclick (ADR-0038). Inline <script> stays blocked.
+  ['script-src-attr', ["'unsafe-inline'"]],
   // 'unsafe-inline' is required by Mermaid and Plotly runtime styles; see ADR-0015.
   ['style-src', ["'unsafe-inline'"]],
   ['img-src', ["'self'", 'data:']],

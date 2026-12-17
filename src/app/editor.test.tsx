@@ -56,7 +56,7 @@ describe('lesson editor (AUTH-001, AUTH-002)', () => {
     expect(await screen.findByRole('heading', { name: 'Written here' })).toBeInTheDocument();
   });
 
-  it('previews the section as it is typed, without running what a lesson may not', async () => {
+  it('previews the section as written; a script tag in it does not run', async () => {
     render(<App />);
     await openEditor();
     await createLesson('Preview me');
@@ -64,7 +64,9 @@ describe('lesson editor (AUTH-001, AUTH-002)', () => {
 
     const preview = screen.getByRole('region', { name: 'Section preview' });
     expect(await within(preview).findByRole('heading', { name: 'Live' })).toBeInTheDocument();
-    expect(preview.querySelector('script, [onerror]')).toBeNull();
+    // v4.9.22's preview was innerHTML: handlers stay, script tags do nothing.
+    expect(preview.querySelector('[onerror]')).not.toBeNull();
+    expect((window as unknown as { pwned?: number }).pwned).toBeUndefined();
   });
 
   it('keeps an unsaved draft when another panel is opened', async () => {

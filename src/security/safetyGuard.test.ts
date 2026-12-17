@@ -46,6 +46,10 @@ describe('safety policy guard: CSP (ADR-0015)', () => {
     expect(runGuard('vercel.json', vercel(good)).status).toBe(0);
   });
 
+  it('accepts inline handlers, for lesson HTML (ADR-0038), but no inline script', () => {
+    expect(runGuard('vercel.json', vercel(good.replace("script-src 'self'", "script-src 'self'; script-src-attr 'unsafe-inline'"))).status).toBe(0);
+  });
+
   it.each([
     ['unsafe-eval in style-src', good.replace("style-src 'self'", "style-src 'self' 'unsafe-eval'")],
     ['wasm-unsafe-eval', good.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'")],

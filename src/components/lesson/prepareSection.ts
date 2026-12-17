@@ -1,9 +1,8 @@
-// Splits a section into sanitized HTML and the parts the app renders itself ("slots"). The slots
-// are read from an inert document before sanitizing, then the whole document is sanitized.
+// Splits a section into the lesson's own HTML and the parts the app renders itself ("slots"). The
+// HTML is shown as written, as v4.9.22 showed it (ADR-0038); it is parsed where nothing runs.
 import { figureNames } from '../../lessons/builtin/figureNames';
 import type { QuizQuestion } from '../../lessons/types';
 import { isBoardName, type BoardName } from '../../renderers/jsxgraph/boardNames';
-import { sanitizeLessonHtml } from '../../security/sanitizeLesson';
 
 export type Slot =
   | { kind: 'mermaid'; source: string }
@@ -93,8 +92,8 @@ export function prepareSection(content: string, figuresKey: string, tables?: unk
     if (code) return { kind: 'board', code, title, height: heightOf(element) };
     return isBoardName(name) ? { kind: 'board', board: name, title, height: heightOf(element) } : titled('Geometry board', element);
   });
-  // A canvas is drawn by script, which lessons do not bring: only the demo's is known.
-  replace('canvas', (element) => (element.id === 'demo-canvas' ? { kind: 'demo-canvas' } : { kind: 'unsupported', label: 'Canvas animation' }));
+  // The demo lesson's animation is the app's; a lesson's own canvas is left for its scripts.
+  replace('canvas#demo-canvas', () => ({ kind: 'demo-canvas' }));
   // The demo lesson's player is its button's whole row; the app draws it.
   body.querySelectorAll('[id="demo-audio-play"]').forEach((button) => button.parentElement?.replaceWith(placeholder({ kind: 'demo-audio' })));
 
@@ -125,5 +124,9 @@ export function prepareSection(content: string, figuresKey: string, tables?: unk
     wrapper.append(table);
   });
 
-  return { fragment: sanitizeLessonHtml(body.innerHTML), slots };
+  // A template's content has no window: nothing loads or runs until the section is on the page,
+  // and a script tag parsed this way never runs, as with v4.9.22's innerHTML.
+  const template = window.document.createElement('template');
+  template.innerHTML = body.innerHTML;
+  return { fragment: template.content, slots };
 }

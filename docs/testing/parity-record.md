@@ -42,7 +42,9 @@ every state.
 the React source. "Inventory" comes from the [control inventory](../migration/control-inventory.md)
 and was not re-run.
 
-Still open (2026-12-17): lesson HTML is cleaned before it is shown, and the security policy blocks images
+Lesson HTML is shown as written since 2026-12-17 (`e2e/lesson-scripts.e2e.ts`).
+
+Still open (2026-12-17): the security policy blocks images
 and data from the web; the browser's Print menu prints only the screen;
 a control-by-control comparison in every state is not done.
 

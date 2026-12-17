@@ -45,6 +45,31 @@ describe('prepareSection', () => {
     expect(fragment.querySelector('button, math-field')).toBeNull();
   });
 
+  // v4.9.22 put a section in the page with innerHTML: what the author wrote is what is shown.
+  it('keeps lesson HTML as written: styles, ids, handlers and controls', () => {
+    const { fragment } = prepare(
+      '<style>.mine{color:red}</style><div id="mine" name="n" style="position:absolute;top:0" tabindex="0" onclick="this.textContent=1">x</div>' +
+        '<form><input type="range"><button type="button">Go</button><select><option>a</option></select><textarea></textarea></form>' +
+        '<canvas id="own"></canvas><iframe src="https://example.org/"></iframe><a href="https://example.org/">l</a>',
+    );
+
+    expect(fragment.querySelector('style')?.textContent).toBe('.mine{color:red}');
+    const mine = fragment.querySelector('#mine')!;
+    expect(mine.getAttribute('onclick')).toBe('this.textContent=1');
+    expect(mine.getAttribute('style')).toBe('position:absolute;top:0');
+    expect(mine.getAttribute('name')).toBe('n');
+    expect(fragment.querySelector('form input, form button, select, textarea')).not.toBeNull();
+    expect(fragment.querySelector('canvas#own, iframe')).not.toBeNull();
+    expect(fragment.querySelectorAll('[data-ml-slot]')).toHaveLength(0);
+    expect(fragment.querySelector('a')?.hasAttribute('target')).toBe(false);
+  });
+
+  it('parses without running anything: no handler or script fires before the section is shown', () => {
+    const { fragment } = prepare('<img src="x" onerror="window.fired=1"><script>window.fired=2</script>');
+
+    expect(fragment.querySelector('img')?.ownerDocument.defaultView).toBeNull();
+  });
+
   it('ignores slot markers written by the lesson', () => {
     const { fragment, slots } = prepare('<div data-ml-slot="0">x</div>');
 
@@ -112,7 +137,7 @@ describe('demo audio', () => {
 describe('demo canvas', () => {
   it('draws the demo lesson canvas, and no other canvas', () => {
     expect(prepareSection('<canvas id="demo-canvas"></canvas>', 'demo').slots).toEqual([{ kind: 'demo-canvas' }]);
-    expect(prepareSection('<canvas id="mine"></canvas>', '').slots).toEqual([{ kind: 'unsupported', label: 'Canvas animation' }]);
+    expect(prepareSection('<canvas id="mine"></canvas>', '').slots).toEqual([]);
   });
 });
 

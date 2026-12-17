@@ -29,6 +29,8 @@ export function lintCsp(csp) {
       // ADR-0035: sound and video only, never a script, a style, an image or a connection.
       if (lower === 'https:' && name === 'media-src') continue;
       if (lower === "'unsafe-inline'" && inlineAllowed.has(name)) continue;
+      // ADR-0038: handlers written in a lesson's HTML. Inline <script> stays blocked.
+      if (lower === "'unsafe-inline'" && name === 'script-src-attr') continue;
 
       let reason = 'is not an allowed source';
       if (lower.includes('unsafe-eval')) reason = 'is forbidden (no eval)';
