@@ -21,23 +21,13 @@ for (const target of targetIds) {
   });
 }
 
-test('CSP T2: fetch from file:// is blocked by connect-src and no http(s) request completes', async ({ page, guard }) => {
-  guard.expectViolations();
+// ADR-0038: lessons may use the web, as in v4.9.22. Scripts, objects and base addresses stay closed (above).
+test('CSP T2: a lesson may fetch from the web (the policy no longer blocks it)', async ({ page, guard }) => {
+  await page.route('https://data.example.test/**', (route) =>
+    route.fulfill({ status: 200, contentType: 'text/plain', headers: { 'access-control-allow-origin': '*' }, body: 'hello' }),
+  );
   await openApp(page, 'T2');
+  const outcome = await page.evaluate(async () => (await fetch('https://data.example.test/x.txt')).text());
+  expect(outcome).toBe('hello');
   expect(await guard.violations()).toEqual([]);
-
-  const outcome = await page.evaluate(async () => {
-    try {
-      await fetch('http://example.com/');
-      return 'fetched';
-    } catch (error) {
-      return `blocked: ${String(error)}`;
-    }
-  });
-  expect(outcome).toMatch(/^blocked/);
-  await expect.poll(async () => (await guard.violations()).length).toBe(1);
-
-  const [violation] = await guard.violations();
-  expect(violation.directive).toBe('connect-src');
-  expect(guard.completed.filter((url) => isNetwork(url))).toEqual([]);
 });

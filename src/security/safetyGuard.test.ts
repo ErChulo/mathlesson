@@ -37,7 +37,7 @@ describe('safety policy guard', () => {
 
 describe('safety policy guard: CSP (ADR-0015)', () => {
   const good =
-    "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data: https:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
+    "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; font-src 'self' data:; media-src 'self' data: https:; connect-src https: http:; object-src 'none'; base-uri 'none'; form-action https: http:; frame-src https: http:; frame-ancestors 'none'";
 
   const vercel = (csp: string) =>
     JSON.stringify({ headers: [{ source: '/(.*)', headers: [{ key: 'Content-Security-Policy', value: csp }] }] });
@@ -55,10 +55,11 @@ describe('safety policy guard: CSP (ADR-0015)', () => {
     ['wasm-unsafe-eval', good.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'")],
     ['wildcard script source', good.replace("script-src 'self'", 'script-src *')],
     ['wildcard image source', good.replace("img-src 'self' data:", 'img-src *')],
-    ['wildcard host', good.replace("connect-src 'none'", 'connect-src https://*.example.com')],
+    ['wildcard host', good.replace('connect-src https: http:', 'connect-src https://*.example.com')],
+    ['https: for fonts', good.replace("font-src 'self' data:", "font-src 'self' data: https:")],
+    ['https: for objects', good.replace("object-src 'none'", 'object-src https:')],
     ['bare https: scheme', good.replace("script-src 'self'", "script-src 'self' https:")],
     ['bare blob: scheme', good.replace("img-src 'self' data:", "img-src 'self' blob:")],
-    ['https: for images', good.replace("img-src 'self' data:", "img-src 'self' data: https:")],
     ['host source', good.replace("font-src 'self' data:", 'font-src https://fonts.example.com')],
     ['unsafe-inline in script-src', good.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'")],
     ['unsafe-hashes', good.replace("style-src 'self' 'unsafe-inline'", "style-src 'self' 'unsafe-hashes'")],

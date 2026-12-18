@@ -98,3 +98,5 @@ Step 1 alone does not tighten the policy while step 2 is open, so it is not done
 - A renderer that writes inline styles is covered by `'unsafe-inline'`, but it may block the path to removing it. Prefer CSSOM.
 - Vercel must serve `vercel.json` unchanged. If T1 is ever hosted elsewhere, that host must send the same headers. A meta-only policy would lose `frame-ancestors`.
 - The offline file is about 8.9 MB (3.1 MB gzip) until gate G6 partial bundles land.
+
+**Update 2026-12-18 (ADR-0038):** `img-src`, `connect-src`, `form-action` and `frame-src` now allow `https:` and `http:`, so the table and residual-risk text above, which describe them as closed, no longer hold. The policy module `tools/build/csp.mjs` is the source of truth.

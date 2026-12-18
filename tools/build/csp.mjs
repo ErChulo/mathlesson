@@ -13,15 +13,16 @@ const shared = [
   ['script-src-attr', ["'unsafe-inline'"]],
   // 'unsafe-inline' is required by Mermaid and Plotly runtime styles; see ADR-0015.
   ['style-src', ["'unsafe-inline'"]],
-  ['img-src', ["'self'", 'data:']],
+  // ADR-0038: a lesson may load pictures, data, pages and forms from the web, as in v4.9.22.
+  ['img-src', ["'self'", 'data:', 'https:', 'http:']],
   ['font-src', ["'self'", 'data:']],
   // https: is for narration kept on another website (ADR-0035).
   ['media-src', ["'self'", 'data:', 'https:']],
-  ['connect-src', ["'none'"]],
+  ['connect-src', ['https:', 'http:']],
   ['object-src', ["'none'"]],
   ['base-uri', ["'none'"]],
-  ['form-action', ["'none'"]],
-  ['frame-src', ["'none'"]],
+  ['form-action', ['https:', 'http:']],
+  ['frame-src', ['https:', 'http:']],
 ];
 
 /**
