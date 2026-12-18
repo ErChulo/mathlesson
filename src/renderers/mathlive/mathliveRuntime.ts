@@ -3,7 +3,7 @@
 import 'katex/dist/katex.min.css';
 import { MathfieldElement } from 'mathlive';
 import { createKeyboardFit } from './keyboardFit';
-import { actuarialLayout, keyboardLayouts } from './keyboardLayouts';
+import { actuarialLayouts, keyboardLayouts } from './keyboardLayouts';
 import type { MathFieldElement, MathLiveRuntime } from './mathliveAdapter';
 
 MathfieldElement.fontsDirectory = null;
@@ -22,7 +22,7 @@ export const runtime: MathLiveRuntime = {
   keyboard: {
     // The layouts belong to the one keyboard all fields share, so a press in a field sets them first (ADR-0040).
     show: (notation) => {
-      keyboard().layouts = notation === 'ian' ? [actuarialLayout, ...keyboardLayouts] : keyboardLayouts;
+      keyboard().layouts = notation === 'ian' ? [...actuarialLayouts, ...keyboardLayouts] : keyboardLayouts;
       keyboard().show();
     },
     hide: () => keyboard().hide(),

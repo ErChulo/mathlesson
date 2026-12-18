@@ -4,8 +4,9 @@ import { createElement, useEffect, useMemo } from 'react';
 import { loadActuarial } from '../../renderers/actuarial/load';
 import { parseIanTex, type IanSymbol } from '../../quiz/ian';
 
-/** The library knows a mark over a status as \nthtop, not as the model's \top. */
-const library = (corner: string) => corner.replaceAll('\\top{', '\\nthtop{').replaceAll('\\bot{', '\\nthbottom{');
+/** The library's words for what the model keeps short: \nthtop, \nthbottom and \overanglebracket (the roof). */
+const library = (corner: string) =>
+  corner.replaceAll('\\top{', '\\nthtop{').replaceAll('\\bot{', '\\nthbottom{').replaceAll('\\roof{', '\\overanglebracket{');
 
 function drawn(symbol: IanSymbol) {
   const { principal, accent, ul, ll, ur, lr } = symbol;

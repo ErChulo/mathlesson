@@ -1,11 +1,14 @@
-TITLE: MathLesson JSON Lesson Generator Prompt — v1.11
+TITLE: MathLesson JSON Lesson Generator Prompt — v1.12
 
 PROMPT VERSION CONTROL
-- Prompt artifact: prompt-for-JSON-lesson-v1.11.txt
-- Prompt version: v1.11
-- Status: v1.11 prompt update: exercises and quiz questions answered in actuarial notation (pattern 13) on top of v1.10's actuarial notation components (pattern 12) and v1.9's examples of exploration widgets, table scripts, chart functions and geometry boards
+- Prompt artifact: prompt-for-JSON-lesson-v1.12.txt
+- Prompt version: v1.12
+- Status: v1.12 prompt update: roofs and precedence marks can be answered (pattern 13), on top of v1.11: exercises and quiz questions answered in actuarial notation (pattern 13) on top of v1.10's actuarial notation components (pattern 12) and v1.9's examples of exploration widgets, table scripts, chart functions and geometry boards
 - Intended app baseline: mathlesson.v4.9.22 or later compatible builds
 - Future changes should increment the prompt version, for example v1.3, v1.4, v2.0.
+
+VERSION v1.12 CHANGE NOTES
+- An answer in actuarial notation may hold a roof over a joint status and precedence numbers on a status (pattern 13).
 
 VERSION v1.11 CHANGE NOTES
 - An exercise or a quiz math question can ask for its answer in actuarial notation (pattern 13): `data-notation="ian"` (`"notation": "ian"` in a quiz), with the answer written as an `act-…` element.
@@ -361,7 +364,8 @@ Notation rules:
 Answer rules:
 - `data-notation="ian"` makes the answer a symbol: it is compared by its letter, accent and the four corners, not as arithmetic, so `{}_{5}p_{x}` and `_5 p_x` are the same answer. Without it the answer is compared as math, as before.
 - `data-answer` (and each `data-alt-answers` entry) is one `act-…` element, with its quotes and angle brackets escaped inside the attribute. In a quiz use `"notation": "ian"` and put the element in `answer`.
-- Only the symbols of pattern 12 with the corners, accents, the angle, status lists and two-letter symbols such as (Ia) can be answered. Roofs, precedence and macros such as \Ax{\termxn} cannot.
+- Only the symbols of pattern 12 with the corners, accents, the angle, status lists, two-letter symbols such as (Ia), a roof or bar over a joint status and precedence numbers on a status can be answered. Macros such as \Ax{\termxn} cannot.
+- Write the roof and the precedence inside the status, with the library's own words: `<act-ax x="\overanglebracket{\firsttop{x}y}" n="n">` is A with a roof over xy and 1 above x; `\joint{xy}` is a plain bar over xy; `\nthtop{2}{y}` and `\nthbottom{2}{y}` put a number above or below. The student builds the same thing on the Roof and precedence keyboard tab, and the two are compared as the same status.
 
 ============================================================
 HINTS, FEEDBACK, AND RENDERED MATH POLICY

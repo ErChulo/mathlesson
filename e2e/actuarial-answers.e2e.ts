@@ -3,6 +3,23 @@ import { expect, openApp, openNavigation, targetIds, test } from './support/fixt
 // A student answers in actuarial notation (ADR-0040): the keyboard has an Actuarial tab, the entry is drawn
 // as notation beneath the field, and it is graded as a symbol. Both delivery targets, under the CSP.
 const answer = '<act-px x="x" t="5"></act-px>';
+const esc = (markup: string) => markup.replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const roofAnswer = '<act-ax x="\\overanglebracket{\\firsttop{x}y}"></act-ax>';
+const ROOF_LESSON = {
+  title: 'Joint',
+  sections: [
+    {
+      id: 's1',
+      label: '§1 Joint',
+      content: `<h2>Joint</h2>
+<div class="exercise-widget" data-type="math" data-notation="ian" data-answer="${esc(roofAnswer)}">
+  <div class="exercise-prompt">Write the insurance on the joint status xy, with precedence 1 over x.</div>
+</div>`,
+    },
+  ],
+  quiz: [],
+};
+
 const LESSON = {
   title: 'Survival',
   sections: [
@@ -81,6 +98,42 @@ for (const target of targetIds) {
       await expect(keyboard).toHaveCount(1);
       await expect(keyboard.locator('[data-keycap-value="p_{#?}"]')).toHaveCount(0);
       await expect(plain.locator('.ian-answer-preview')).toHaveCount(0);
+    });
+
+    // ADR-0041: the Status tab puts a roof over a joint status, and a precedence number over one life.
+    test('the Status tab builds a roof with a precedence mark, drawn and graded', async ({ page }) => {
+      await openApp(page, target);
+      await openNavigation(page);
+      await page.getByLabel('Lesson files to import').setInputFiles({ name: 'joint.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(ROOF_LESSON)) });
+      await expect(page.locator('.breadcrumb')).toContainText('Joint');
+      await page.keyboard.press('Escape');
+
+      const exercise = page.locator('.exercise-widget').first();
+      const field = exercise.locator('math-field');
+      await field.click();
+      const keyboard = page.locator('.ML__keyboard.is-visible');
+      await expect(field).toBeFocused();
+      const latex = () => field.evaluate((el) => (el as unknown as { getValue(format: string): string }).getValue('latex'));
+
+      // A backslash in an attribute selector is an escape: it is doubled.
+      const cap = (value: string) => keyboard.locator(`[data-keycap-value="${value.replaceAll('\\', '\\\\')}"]`);
+      await cap('A_{#?}').click();
+      await keyboard.locator('.layer-switch[data-tooltip="Roof and precedence"]:visible').first().click();
+      await cap('\\overgroup{#@}').click();
+      // The precedence key wraps what is selected: type x, select it, and put 1 over it.
+      await page.keyboard.type('x', { delay: 50 });
+      await page.keyboard.press('Shift+ArrowLeft');
+      await cap('\\overset{1}{#@}').click();
+      await page.keyboard.type('y', { delay: 50 });
+      await expect.poll(latex).toContain('\\overgroup');
+      await expect.poll(latex).toContain('\\overset{1}{x}');
+
+      const symbol = exercise.getByRole('img', { name: 'Your answer as notation' }).locator('act-symb');
+      await expect(symbol).toHaveAttribute('lr', '\\overanglebracket{\\nthtop{1}{x}y}');
+      await expect.poll(() => symbol.evaluate((node) => node.shadowRoot?.querySelector('.err') === null && (node.shadowRoot?.children.length ?? 0) > 0)).toBe(true);
+
+      await exercise.getByRole('button', { name: 'Check' }).click();
+      await expect(exercise.locator('.exercise-result')).toHaveText('✓ Correct!');
     });
   });
 }

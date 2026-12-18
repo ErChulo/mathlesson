@@ -27,7 +27,7 @@ const flag = (name: string, label: string): ActuarialField => ({ name, label, ki
 
 /** The ten shorthand elements read the same members (index.d.ts, ActShorthand). */
 const SHORTHAND: ActuarialField[] = [
-  text('x', 'Status or age (lower right)', 'x'),
+  text('x', 'Status or age (lower right)', 'x, xy, or a roof: \\overanglebracket{xy}'),
   text('n', 'Term, inside an angle (lower right)', 'n'),
   text('t', 'Duration (lower left)'),
   text('m', 'Deferral, when there is no duration (lower left)'),
