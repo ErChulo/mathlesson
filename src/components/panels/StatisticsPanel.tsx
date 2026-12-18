@@ -159,7 +159,7 @@ export default function StatisticsPanel({ theme, layoutKey }: { theme: 'light' |
       ) : null}
       {outcome.result && outcome.config ? (
         <div className="tool-actions">
-          <button data-tip="insert-stats" type="button" onClick={() => setInserted(insertIntoDraft(statisticsBlockHtml(outcome.config!)))}>
+          <button data-tip="insert-stats" type="button" onClick={() => setInserted(insertIntoDraft(statisticsBlockHtml(outcome.config!, outcome.result!.title)))}>
             Insert statistics block
           </button>
           <button data-tip="insert-callout" type="button" onClick={() => setInserted(insertIntoDraft(calloutHtml(outcome.result!)))}>

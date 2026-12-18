@@ -11,6 +11,8 @@ export type Exploration = {
   yrange: [number, number];
   xlabel: string;
   ylabel: string;
+  /** Pixels, when the widget asked for one (v4.9.22: style height). */
+  height?: number;
   evaluate: (x: number, y: number, params: Record<string, number>) => unknown;
 };
 
@@ -56,6 +58,7 @@ export function readExploration(attributes: Record<string, string>): Exploration
   const xrange = range(json(attributes['data-xrange'], fallbackRange));
   const yrange = range(json(attributes['data-yrange'], fallbackRange));
   if (!params || !params.every((p) => p !== null) || !xrange || !yrange) return null;
+  const height = Number(attributes['data-height']);
   const source = attributes['data-fn'] ?? (kind === '2d' ? '(x,p)=>0' : '(x,y,p)=>0');
   let evaluate: Exploration['evaluate'];
   try {
@@ -71,6 +74,7 @@ export function readExploration(attributes: Record<string, string>): Exploration
     yrange,
     xlabel: attributes['data-xlabel'] ?? 'x',
     ylabel: attributes['data-ylabel'] ?? 'y',
+    ...(Number.isFinite(height) && height >= 100 && height <= 1200 ? { height } : {}),
     evaluate,
   };
 }

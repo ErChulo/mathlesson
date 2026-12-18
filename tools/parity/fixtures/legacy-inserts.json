@@ -1,0 +1,114 @@
+{
+ "callout-def": {
+  "v": "<div class=\"callout def\">\n  <div class=\"callout-tag\">Definition 1.1</div>\n  Content with $math$ here.\n</div>\n",
+  "panels": []
+ },
+ "callout-thm": {
+  "v": "<div class=\"callout thm\">\n  <div class=\"callout-tag\">Theorem 1.1</div>\n  Statement with $math$.\n</div>\n",
+  "panels": []
+ },
+ "callout-id": {
+  "v": "<div class=\"callout id\">\n  <div class=\"callout-tag\">Identity</div>\n  $$formula$$\n</div>\n",
+  "panels": []
+ },
+ "callout-rmk": {
+  "v": "<div class=\"callout rmk\">\n  <div class=\"callout-tag\">Remark</div>\n  Note text here.\n</div>\n",
+  "panels": []
+ },
+ "callout-ex": {
+  "v": "<div class=\"callout ex\">\n  <div class=\"callout-tag\">Example 1.1</div>\n  Worked example here.\n</div>\n",
+  "panels": []
+ },
+ "callout-prf": {
+  "v": "<div class=\"callout prf\">\n  <div class=\"callout-tag\">Proof</div>\n  Proof steps here.\n</div>\n",
+  "panels": []
+ },
+ "callout-exr": {
+  "v": "<div class=\"callout exr\">\n  <div class=\"callout-tag\">Exercise</div>\n  Exercise statement.\n</div>\n",
+  "panels": []
+ },
+ "math-display": {
+  "v": "<div class=\"math-display\">\n  <div class=\"math-label\">Label</div>\n  $$your LaTeX here$$\n</div>\n",
+  "panels": []
+ },
+ "grid-2": {
+  "v": "<div class=\"ml-grid grid-2\" data-grid-type=\"grid-2\" data-grid-version=\"4.2.0\">\n  <div class=\"ml-grid-title\">Two-column layout</div>\n  <div class=\"ml-grid-cell\">\n    <h3>Left cell</h3>\n    <p>Place prose, math, callouts, plots, diagrams, or exercises here.</p>\n  </div>\n  <div class=\"ml-grid-cell\">\n    <h3>Right cell</h3>\n    <div class=\"math-display\">\n      <div class=\"math-label\">Example</div>\n      $$a^2+b^2=c^2$$\n    </div>\n  </div>\n</div>\n",
+  "panels": []
+ },
+ "grid-3": {
+  "v": "<div class=\"ml-grid grid-3\" data-grid-type=\"grid-3\" data-grid-version=\"4.2.0\">\n  <div class=\"ml-grid-title\">Three-column layout</div>\n  <div class=\"ml-grid-cell\">\n    <h3>Concept</h3>\n    <p>State the central idea.</p>\n  </div>\n  <div class=\"ml-grid-cell\">\n    <h3>Formula</h3>\n    <div class=\"math-display\">$$f'(x)=lim_{h\to0}\frac{f(x+h)-f(x)}{h}$$</div>\n  </div>\n  <div class=\"ml-grid-cell\">\n    <h3>Practice</h3>\n    <div class=\"callout exr\">\n      <div class=\"callout-tag\">Exercise</div>\n      Compute a simple example.\n    </div>\n  </div>\n</div>\n",
+  "panels": []
+ },
+ "comparison-grid": {
+  "v": "<div class=\"ml-grid comparison-grid\" data-grid-type=\"comparison-grid\" data-grid-version=\"4.2.0\">\n  <div class=\"ml-grid-title\">Comparison</div>\n  <div class=\"ml-grid-cell\">\n    <h3>Object A</h3>\n    <p>Describe the first object, method, or definition.</p>\n  </div>\n  <div class=\"ml-grid-cell\">\n    <h3>Object B</h3>\n    <p>Describe the second object, method, or definition.</p>\n  </div>\n</div>\n",
+  "panels": []
+ },
+ "definition-example-grid": {
+  "v": "<div class=\"ml-grid definition-example-grid\" data-grid-type=\"definition-example-grid\" data-grid-version=\"4.2.0\">\n  <div class=\"ml-grid-title\">Definition and example</div>\n  <div class=\"ml-grid-cell\">\n    <div class=\"callout def\">\n      <div class=\"callout-tag\">Definition</div>\n      Define the mathematical object here.\n    </div>\n  </div>\n  <div class=\"ml-grid-cell\">\n    <div class=\"callout ex\">\n      <div class=\"callout-tag\">Example</div>\n      Work a concrete example here.\n    </div>\n  </div>\n</div>\n",
+  "panels": []
+ },
+ "visual-explanation-grid": {
+  "v": "<div class=\"ml-grid visual-explanation-grid\" data-grid-type=\"visual-explanation-grid\" data-grid-version=\"4.2.0\">\n  <div class=\"ml-grid-title\">Visual and explanation</div>\n  <div class=\"ml-grid-cell\">\n    <div class=\"svg-wrap\">\n      <svg viewBox=\"0 0 240 140\" width=\"100%\" height=\"180\" role=\"img\" aria-label=\"Sample visual\">\n        <line x1=\"20\" y1=\"110\" x2=\"220\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"3\"/>\n        <circle cx=\"70\" cy=\"90\" r=\"6\" fill=\"currentColor\"/>\n        <circle cx=\"160\" cy=\"54\" r=\"6\" fill=\"currentColor\"/>\n      </svg>\n    </div>\n  </div>\n  <div class=\"ml-grid-cell\">\n    <h3>Explanation</h3>\n    <p>Explain the visual object or diagram here.</p>\n  </div>\n</div>\n",
+  "panels": []
+ },
+ "explore-2d": {
+  "v": "",
+  "panels": []
+ },
+ "explore-3d": {
+  "v": "",
+  "panels": []
+ },
+ "exercise": {
+  "v": "",
+  "panels": []
+ },
+ "mermaid": {
+  "v": "<div class=\"mermaid-wrap\">\n  <div class=\"mermaid-label\">Diagram</div>\n  <pre class=\"mermaid\">\nflowchart TD\n    A[Start] --&gt; B[End]\n  </pre>\n</div>\n",
+  "panels": []
+ },
+ "jsxgraph": {
+  "v": "<div class=\"jsx-wrap\" data-jsx=\"inline-board\" data-title=\"Inline JSXGraph Board\" data-init=\"inline\" style=\"height:300px;\">\n  <script type=\"text/jsxgraph\">\nboard.suspendUpdate();\nconst A = board.create('point', [-2, 1], {name:'A'});\nconst B = board.create('point', [2, 1], {name:'B'});\nboard.create('line', [A, B], {strokeColor:'#5ecbff', strokeWidth:2});\nboard.unsuspendUpdate();\n  </script>\n</div>\n",
+  "panels": []
+ },
+ "arquero": {
+  "v": "<div class=\"aq-wrap\" data-aq-title=\"Arquero summary\">\n  <script type=\"text/arquero\">\nconst raw = [\n  {group:\"A\", value:10},\n  {group:\"A\", value:14},\n  {group:\"B\", value:20},\n  {group:\"B\", value:22}\n];\nconst tbl = aq.from(raw)\n  .groupby(\"group\")\n  .rollup({ avg_value: d => aq.op.mean(d.value) })\n  .orderby(\"group\");\nreturn renderAqTable(tbl, \"Arquero summary\");\n  </script>\n</div>\n",
+  "panels": []
+ },
+ "manim": {
+  "v": "<div class=\"manim-slot\">\n  <div class=\"manim-header\">scene.mp4 — Manim animation</div>\n  <video controls preload=\"none\" src=\"scene.mp4\"></video>\n</div>\n",
+  "panels": []
+ },
+ "stat-block": {
+  "v": "<div class=\"stat-block\" data-stat-type=\"summary\" data-stat-title=\"Descriptive statistics\" data-stat-config='{&quot;op&quot;:&quot;summary&quot;,&quot;dist&quot;:&quot;normal&quot;,&quot;params&quot;:{},&quot;data&quot;:&quot;1, 2, 3, 5, 8, 13, 21&quot;}'></div>\n",
+  "panels": []
+ },
+ "pdf-page-break": {
+  "v": "<hr class=\"page-break\">\n",
+  "panels": []
+ },
+ "reveal-slide-break": {
+  "v": "<!-- slide -->\n",
+  "panels": []
+ },
+ "keep-together": {
+  "v": "<div class=\"avoid-break\">\n  <p>Place content here that should stay together in Print/PDF export.</p>\n</div>\n",
+  "panels": []
+ },
+ "allow-split": {
+  "v": "<div class=\"allow-break\">\n  <p>Place naturally long content here, such as a long table or long derivation that may split across pages.</p>\n</div>\n",
+  "panels": []
+ },
+ "graph-page": {
+  "v": "<div class=\"print-graph-page print-full-width\">\n  <!-- Place one major graph, JSXGraph board, Mermaid diagram, SVG, or Plotly widget here. -->\n</div>\n",
+  "panels": []
+ },
+ "landscape-print": {
+  "v": "<div class=\"print-landscape\">\n  <p>Place wide content here, such as a wide table, grid, or diagram that benefits from landscape print geometry.</p>\n</div>\n",
+  "panels": []
+ },
+ "svg": {
+  "v": "<div class=\"svg-wrap\" data-title=\"Unit square SVG\">\n  <svg viewBox=\"0 0 120 120\" width=\"240\" height=\"240\" role=\"img\" aria-label=\"Unit square\">\n    <rect x=\"20\" y=\"20\" width=\"80\" height=\"80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/>\n    <text x=\"60\" y=\"112\" text-anchor=\"middle\" fill=\"currentColor\">unit square</text>\n  </svg>\n</div>\n",
+  "panels": []
+ }
+}
