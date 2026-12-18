@@ -4,6 +4,7 @@ import { encouragement } from '../../quiz/encouragement';
 import { gradeExercise } from '../../quiz/grade';
 import type { mathliveAdapter, MathLiveInstance, MathLiveSource } from '../../renderers/mathlive/mathliveAdapter';
 import { AnswerField } from './AnswerField';
+import { IanAnswerPreview } from './IanAnswerPreview';
 
 type ExerciseBlockProps = {
   exercise: QuizQuestion;
@@ -21,7 +22,10 @@ export function ExerciseBlock({ exercise, sourceId, lessonId, sectionId, adapter
   const [ready, setReady] = useState(false);
   const [attempts, setAttempts] = useState(0);
   const [result, setResult] = useState<'empty' | 'correct' | 'wrong' | null>(null);
+  const [typed, setTyped] = useState('');
   const kind: MathLiveSource['kind'] = TEXT_TYPES.test(String(exercise.type ?? '')) ? 'text' : 'math';
+  // An answer in actuarial notation: its own keyboard tab, a preview of the symbol, graded as a symbol (ADR-0040).
+  const notation = kind === 'math' && exercise.notation === 'ian' ? ('ian' as const) : undefined;
   const hint = String(exercise.hint ?? '');
   const showHint = Boolean(hint) && attempts >= 2 && result === 'wrong';
 
@@ -59,6 +63,8 @@ export function ExerciseBlock({ exercise, sourceId, lessonId, sectionId, adapter
         <AnswerField
           adapter={adapter}
           kind={kind}
+          notation={notation}
+          onInput={setTyped}
           lessonId={lessonId}
           sectionId={sectionId}
           sourceId={sourceId}
@@ -71,6 +77,7 @@ export function ExerciseBlock({ exercise, sourceId, lessonId, sectionId, adapter
           Check
         </button>
       </div>
+      {notation ? <IanAnswerPreview latex={typed} /> : null}
       <p role="status" className={`exercise-result ${result ?? ''}`}>
         {result ? message[result] : ''}
       </p>

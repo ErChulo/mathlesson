@@ -131,6 +131,36 @@ describe('MathLive adapter', () => {
     expect(keyboard.hide).toHaveBeenCalledTimes(1);
   });
 
+  // Gate A3 (ADR-0040): a field for actuarial notation.
+  describe('a field for actuarial notation', () => {
+    async function mountNotation(notation?: 'ian') {
+      const provider = createFakeMathLive();
+      const adapter = createMathLiveAdapter(() => Promise.resolve(provider.runtime));
+      const container = document.createElement('div');
+      document.body.append(container);
+      const instance = await adapter.mount({ source: { ...source, ...(notation ? { notation } : {}) }, container, context });
+      const field = container.firstElementChild as HTMLInputElement & { getValue(format?: string): string };
+      // MathLive's second form, ascii-math, drops the angle: A_(x:).
+      field.getValue = (format) => (format === 'ascii-math' ? 'A_(x:)' : 'A_{x:\\overline{n|}}');
+      return { instance, field, keyboard: provider.keyboard };
+    }
+
+    it('reports the LaTeX only: the other form is lossy for notation', async () => {
+      expect((await mountNotation('ian')).instance.values()).toEqual(['A_{x:\\overline{n|}}']);
+      expect((await mountNotation()).instance.values()).toEqual(['A_{x:\\overline{n|}}', 'A_(x:)']);
+    });
+
+    it('asks for the actuarial keyboard on a press in it, and for the usual one otherwise', async () => {
+      const ian = await mountNotation('ian');
+      press(ian.field);
+      expect(ian.keyboard.show).toHaveBeenCalledWith('ian');
+
+      const usual = await mountNotation();
+      press(usual.field);
+      expect(usual.keyboard.show).toHaveBeenCalledWith(undefined);
+    });
+  });
+
   it('falls back to a plain text input when MathLive cannot load, and says so', async () => {
     const adapter = createMathLiveAdapter(() => Promise.reject(new Error('no chunk')));
     const container = document.createElement('div');

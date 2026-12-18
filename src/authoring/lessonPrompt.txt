@@ -1,11 +1,14 @@
-TITLE: MathLesson JSON Lesson Generator Prompt — v1.10
+TITLE: MathLesson JSON Lesson Generator Prompt — v1.11
 
 PROMPT VERSION CONTROL
-- Prompt artifact: prompt-for-JSON-lesson-v1.10.txt
-- Prompt version: v1.10
-- Status: v1.10 prompt update: actuarial notation components (pattern 12) on top of v1.9's examples of exploration widgets, table scripts, chart functions and geometry boards
+- Prompt artifact: prompt-for-JSON-lesson-v1.11.txt
+- Prompt version: v1.11
+- Status: v1.11 prompt update: exercises and quiz questions answered in actuarial notation (pattern 13) on top of v1.10's actuarial notation components (pattern 12) and v1.9's examples of exploration widgets, table scripts, chart functions and geometry boards
 - Intended app baseline: mathlesson.v4.9.22 or later compatible builds
 - Future changes should increment the prompt version, for example v1.3, v1.4, v2.0.
+
+VERSION v1.11 CHANGE NOTES
+- An exercise or a quiz math question can ask for its answer in actuarial notation (pattern 13): `data-notation="ian"` (`"notation": "ian"` in a quiz), with the answer written as an `act-…` element.
 
 VERSION v1.10 CHANGE NOTES
 - Actuarial notation (International Actuarial Notation) is written with the `act-…` components (pattern 12), not with LaTeX.
@@ -350,6 +353,15 @@ Notation rules:
 - Always add role="img" and an aria-label that says the symbol in words: the components give a screen reader nothing.
 - Use them for actuarial symbols only, in running text or beside a formula. They cannot sit inside a KaTeX fraction, sum or exponent; keep general mathematics in `\(...\)` and `$$...$$`.
 - A lesson that uses them does not show the symbols in v4.9.22.
+
+13. Exercise answered in actuarial notation (the student builds the symbol with an Actuarial tab on the math keyboard):
+<div class="exercise-widget" data-type="math" data-notation="ian" data-answer="&lt;act-px x=&quot;x&quot; t=&quot;5&quot;&gt;&lt;/act-px&gt;" data-hint="The duration goes at the lower left.">
+  <div class="exercise-prompt">Write the probability that (x) survives 5 years.</div>
+</div>
+Answer rules:
+- `data-notation="ian"` makes the answer a symbol: it is compared by its letter, accent and the four corners, not as arithmetic, so `{}_{5}p_{x}` and `_5 p_x` are the same answer. Without it the answer is compared as math, as before.
+- `data-answer` (and each `data-alt-answers` entry) is one `act-…` element, with its quotes and angle brackets escaped inside the attribute. In a quiz use `"notation": "ian"` and put the element in `answer`.
+- Only the symbols of pattern 12 with the corners, accents, the angle, status lists and two-letter symbols such as (Ia) can be answered. Roofs, precedence and macros such as \Ax{\termxn} cannot.
 
 ============================================================
 HINTS, FEEDBACK, AND RENDERED MATH POLICY

@@ -152,3 +152,15 @@ export function nameOfComponent(element: Element): string {
   for (const name of element.getAttributeNames()) values[name] = element.getAttribute(name) === '' && name in FLAGS ? true : (element.getAttribute(name) ?? '');
   return spokenLabel(element.localName, values) || element.localName;
 }
+
+/** The tag and field values of one `act-*` element written by `actuarialHtml`, to edit it again. Null for anything else. */
+export function valuesOfMarkup(markup: string): { tag: string; values: ActuarialValues } | null {
+  const element = new DOMParser().parseFromString(`<body>${markup}`, 'text/html').body.firstElementChild;
+  const symbol = element ? findSymbol(element.localName) : undefined;
+  if (!element || !symbol) return null;
+  const values: ActuarialValues = { content: element.textContent ?? '' };
+  for (const field of symbol.fields) {
+    values[field.name] = field.kind === 'flag' ? element.hasAttribute(field.name) : (element.getAttribute(field.name) ?? '');
+  }
+  return { tag: symbol.tag, values };
+}

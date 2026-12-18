@@ -5,7 +5,10 @@ import { gradeQuiz, type Answer, type ItemResult, type ItemStatus } from '../../
 import type { QuizState } from '../../quiz/quizState';
 import { quizVerdict } from '../../quiz/verdict';
 import { Seal } from '../delight/Seal';
+import { ianFromMarkup } from '../../quiz/ian';
 import { AnswerField } from '../lesson/AnswerField';
+import { IanAnswerPreview } from '../lesson/IanAnswerPreview';
+import { IanMarkup } from '../lesson/IanMarkup';
 import { LessonContent } from '../lesson/LessonContent';
 import { MathText } from './MathText';
 
@@ -208,6 +211,7 @@ function Question({
         >
           <AnswerField
             kind="math"
+            notation={question.notation === 'ian' ? 'ian' : undefined}
             lessonId={lessonId}
             sectionId="quiz"
             sourceId={id}
@@ -215,6 +219,7 @@ function Question({
             disabled={locked}
             onInput={onAnswer}
           />
+          {question.notation === 'ian' ? <IanAnswerPreview latex={typeof value === 'string' ? value : ''} /> : null}
         </div>
       ) : null}
       {question.type === 'free' ? (
@@ -235,7 +240,14 @@ function Question({
           </p>
           {question.type === 'math' && item.status === 'incorrect' ? (
             <p>
-              <MathText text={`Expected: \\(${String(question.answer ?? '')}\\)${question.hint ? ` — ${String(question.hint)}` : ''}`} />
+              {question.notation === 'ian' && ianFromMarkup(String(question.answer ?? '')) ? (
+                <>
+                  Expected: <IanMarkup html={String(question.answer)} />
+                  {question.hint ? <MathText text={` — ${String(question.hint)}`} /> : null}
+                </>
+              ) : (
+                <MathText text={`Expected: \\(${String(question.answer ?? '')}\\)${question.hint ? ` — ${String(question.hint)}` : ''}`} />
+              )}
             </p>
           ) : null}
         </div>

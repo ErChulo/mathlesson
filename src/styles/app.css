@@ -2283,3 +2283,12 @@ body:has(> .ux-root) main {
     margin-bottom: var(--space-stack-md);
   }
 }
+
+/* The student's entry drawn as notation under the math field (A3, ADR-0040). */
+.ian-answer-preview {
+  margin: var(--space-stack-sm) 0 0;
+  padding: var(--space-stack-sm);
+  border: thin dashed var(--color-border);
+  min-block-size: 2.5em;
+  font-size: var(--font-size-lesson);
+}

@@ -5,6 +5,16 @@ import { prepareSection, type Slot } from './prepareSection';
 const prepare = (content: string, lessonKey = 'demo') => prepareSection(content, lessonKey);
 const kinds = (slots: Slot[]) => slots.map((slot) => slot.kind);
 
+describe('an exercise in actuarial notation (A3)', () => {
+  it('keeps data-notation, so the answer is graded as a symbol', () => {
+    const { slots } = prepareSection(
+      '<div class="exercise-widget" data-type="math" data-notation="ian" data-answer="&lt;act-px x=&quot;x&quot; t=&quot;5&quot;&gt;&lt;/act-px&gt;"><div class="exercise-prompt">Write it</div></div>',
+      '',
+    );
+    expect(slots).toEqual([{ kind: 'exercise', exercise: { type: 'math', notation: 'ian', answer: '<act-px x="x" t="5"></act-px>' } }]);
+  });
+});
+
 describe('prepareSection', () => {
   it('puts a slot where each Mermaid source, built-in plot and built-in table goes', () => {
     const { fragment, slots } = prepare(

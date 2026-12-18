@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import prompt from '../../authoring/lessonPrompt.txt?raw';
 
-const PROMPT_FILE = 'prompt-for-JSON-lesson-v1.10.txt';
+const PROMPT_FILE = 'prompt-for-JSON-lesson-v1.11.txt';
 
 const shape = `{
   "schemaVersion": "mathlesson.lesson.v1",
@@ -20,7 +20,7 @@ const blocks: Array<[string, string]> = [
   ['Geometry', '<div class="jsx-wrap"> with a <script type="text/jsxgraph"> that calls board.create, or data-init="circleTheoremBoard" or derivativeBoard. The code runs with board and JXG.'],
   ['Charts from a function', '<div data-plot="name">, with plots.name in the lesson file as "(L, el) => Plotly.newPlot(el, data, layout)". The function is JavaScript and draws with Plotly.'],
   ['Tables from data', '<div class="aq-wrap"> with a <script type="text/arquero"> that ends with return renderAqTable(tbl, "Title"). The script runs with aq and renderAqTable.'],
-  ['Actuarial notation', '<act-annuity x="x" n="n" due>, <act-ax>, <act-px>… or <act-math>\\Ax{\\termxn}</act-math>: the owner\'s IAN components. Insert them from the Insert bar (Actuarial symbol or macro); the bar adds role="img" and a spoken aria-label. They do not show in v4.9.22.'],
+  ['Actuarial notation', '<act-annuity x="x" n="n" due>, <act-ax>, <act-px>… or <act-math>\\Ax{\\termxn}</act-math>: the owner\'s IAN components. Insert them from the Insert bar (Actuarial symbol or macro); the bar adds role="img" and a spoken aria-label. They do not show in v4.9.22. An exercise or quiz question can ask for its answer in them: tick "Answer is actuarial notation" and the student gets an Actuarial tab on the math keyboard.'],
   ['Statistics', 'A block inserted from the Statistics panel, which keeps its settings in data-stat-config.'],
   ['Pictures and video', 'Inline <svg>, or <video controls> with a file that sits next to the app. Pictures from other sites are blocked.'],
   ['Exercises', '<div class="exercise-widget" data-type="math" data-answer="2x" data-hint="…"> with a <div class="exercise-prompt">.'],
@@ -86,7 +86,7 @@ export default function GuidePanel() {
         device.
       </p>
 
-      <h2>Prompt library: lesson generator v1.10</h2>
+      <h2>Prompt library: lesson generator v1.11</h2>
       <div className="tool-actions">
         <button data-tip="copy-prompt" type="button" onClick={() => void copy()}>
           Copy prompt

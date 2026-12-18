@@ -149,10 +149,12 @@ export function explorationHtml({ kind, title, fn, params, xmin, xmax }: Explora
   return `<div class="explore-widget"\n${written.join('\n')}>\n</div>\n`;
 }
 
-export type ExerciseForm = { type: 'math' | 'free'; prompt: string; answer: string; hint: string };
+/** `notation: 'ian'`: the answer is an `act-*` element, and the student's entry is compared as that symbol (ADR-0040). */
+export type ExerciseForm = { type: 'math' | 'free'; prompt: string; answer: string; hint: string; notation?: 'ian' };
 
-export function exerciseHtml({ type, prompt, answer, hint }: ExerciseForm): string {
-  return `<div class="exercise-widget" data-type="${type}" data-answer="${escapeHtml(answer)}" data-hint="${escapeHtml(hint)}">
+export function exerciseHtml({ type, prompt, answer, hint, notation }: ExerciseForm): string {
+  const symbol = type === 'math' && notation === 'ian' ? ' data-notation="ian"' : '';
+  return `<div class="exercise-widget" data-type="${type}"${symbol} data-answer="${escapeHtml(answer)}" data-hint="${escapeHtml(hint)}">
   <div class="exercise-prompt">${escapeHtml(prompt)}</div>
 </div>
 `;
