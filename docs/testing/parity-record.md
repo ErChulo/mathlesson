@@ -50,6 +50,8 @@ prepare (`e2e/print.e2e.ts`).
 Lessons use the web since 2026-12-18 (pictures, fetched data, embedded pages, forms; ADR-0038;
 `e2e/lesson-scripts.e2e.ts`, against a stubbed address, not the real internet).
 
+Usage statistics keep typed text and file names since 2026-12-18 (`src/telemetry/start.test.tsx`).
+
 Still open (2026-12-18): a control-by-control comparison in every state is not done.
 
 ## Same

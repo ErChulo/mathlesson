@@ -52,15 +52,11 @@ Superseded on 2026-12-15 by the [parity record](../testing/parity-record.md), wh
 | Editor window: reset and maximize | The editor is a page, not a window |
 | Authoring prompt v1.5 | Prompt v1.8 |
 
-### Still different
+### Still different (2026-12-18)
 
-- Placement and naming: narration player above the section, not a top-bar pill; "Menu" and "Import lesson"; "Edit whole section" and "Edit by block"; the editor is a page, not a window with reset and maximize.
-- Plans are built as soon as a panel opens, so there is no "Scan Active Lesson".
-- One slide per quiz question, not one slide for all.
-- The lesson generator prompt is v1.8, not v1.5.
-- Table, chart and board code supports what ADR-0031 and ADR-0032 list, not all of JavaScript, Arquero or JSXGraph. Charts are scatter, bar and pie.
-- A block record is applied to the section at once; there is no separate "Rebuild Section HTML".
-- The usage statistics leave out typed text and file names.
+- Placement and naming, from the approved redesign: narration player above the section, not a top-bar pill; "Menu" and "Import lesson"; "Edit whole section" and "Edit by block"; the editor is a page, not a window with reset and maximize.
+
+Closed since this list was written: "Scan Active Lesson" and "Rebuild section HTML" (rc.12); one slide for the whole quiz (rc.12); lesson code, charts and tables as v4.9.22 ran them (ADR-0038); the generator prompt (v1.9, now with the same permissions); usage statistics keep typed text (120 characters) and file names (2026-12-18, `src/telemetry/start.test.tsx`).
 
 ## Dropped
 
