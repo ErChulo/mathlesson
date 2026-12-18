@@ -23,10 +23,10 @@ const actuarial = {
   label: 'A\u2093',
   tooltip: 'Actuarial notation',
   rows: [
-    [key('A_{#?}'), key('a_{#?}'), key('s_{#?}'), key('E_{#?}'), key('p_{#?}'), key('q_{#?}'), key('\\ell_{#?}'), key('d_{#?}')],
+    [key('A_{#?}', { tooltip: 'A: life insurance' }), key('a_{#?}', { tooltip: 'a: life annuity' }), key('s_{#?}', { tooltip: 's: accumulated annuity' }), key('E_{#?}', { tooltip: 'E: pure endowment' }), key('p_{#?}', { tooltip: 'p: survival probability' }), key('q_{#?}', { tooltip: 'q: mortality probability' }), key('\\ell_{#?}', { tooltip: 'l: lives surviving' }), key('d_{#?}', { tooltip: 'd: deaths' })],
     [
-      key('V_{#?}'),
-      key('W_{#?}'),
+      key('V_{#?}', { tooltip: 'V: benefit reserve' }),
+      key('W_{#?}', { tooltip: 'W: paid-up insurance benefit' }),
       key('\\ddot{#@}', { tooltip: 'Due: two dots over the letter' }),
       key('\\bar{#@}', { tooltip: 'Continuous: a bar over the letter' }),
       key('\\tilde{#@}', { tooltip: 'Paid-up: a tilde over the letter' }),
@@ -42,7 +42,7 @@ const actuarial = {
       '[left]',
       '[right]',
     ],
-    [key('x'), key('y'), key('n'), key('t'), key('m'), key(':'), key('(12)'), '[backspace]'],
+    [key('x'), key('y'), key('n'), key('t'), key('m'), key(':', { tooltip: 'Colon between the lives of a status' }), key('(12)', { tooltip: 'Frequency: twelve times a year' }), '[backspace]'],
   ],
 };
 
@@ -64,8 +64,8 @@ const status = {
       key('\\overset{#?}{#@}', { tooltip: 'Another number above the status' }),
       key('\\underset{#?}{#@}', { tooltip: 'Another number below the status' }),
     ],
-    [key('x'), key('y'), key('z'), key('n'), key(':'), key('\\overline{#?|}', { tooltip: 'The angle round a term: n|' }), '[left]', '[right]'],
-    ['[1]', '[2]', '[3]', '[4]', '[5]', key('(12)'), key('t'), '[backspace]'],
+    [key('x'), key('y'), key('z'), key('n'), key(':', { tooltip: 'Colon between the lives of a status' }), key('\\overline{#?|}', { tooltip: 'The angle round a term: n|' }), '[left]', '[right]'],
+    ['[1]', '[2]', '[3]', '[4]', '[5]', key('(12)', { tooltip: 'Frequency: twelve times a year' }), key('t'), '[backspace]'],
   ],
 };
 

@@ -62,6 +62,8 @@ for (const target of targetIds) {
       await expect(field).toBeFocused();
       // The tab is there, and is the first one.
       await expect(keyboard.locator('[data-keycap-value="p_{#?}"]')).toBeVisible();
+      // A key is named in words for a screen reader, not by its TeX.
+      await expect(keyboard.locator('[data-keycap-value="p_{#?}"]')).toHaveAttribute('aria-label', 'p: survival probability');
 
       const latex = () => field.evaluate((el) => (el as unknown as { getValue(format: string): string }).getValue('latex'));
       // Lower-left key, then the number, then p, then the status.

@@ -47,6 +47,12 @@ The library draws a two-letter symbol with scripts only through its macros (`\ac
 through `act-twolet`, which has no corners. The preview uses the macro. An author's `act-twolet` answer reads as the bare
 symbol `(Ia)`; one with scripts is written as `act-symb` with `principal="(Ia)"`.
 
+## Accessible names of the keys
+
+MathLive names a keycap from its `tooltip`, then its `label`, then its TeX. A key with none of the first two would be read
+to a screen reader as `A_{#?}`. Every actuarial key therefore has a tooltip in words, and a test
+(`keyboardLayouts.test.ts`) fails for a key whose name holds TeX characters. Checked in a real browser, not only in jsdom.
+
 ## Out of scope
 
 - Roofs, precedence and the other macros; students typing library macros such as `\Ax{\termxn}`.
