@@ -198,3 +198,36 @@ describe('math notation that was misread', () => {
     expect(gradeMath('\\frac 1 2', { answer: '0.5' })).toBe(true);
   });
 });
+
+// Gate A3 (ADR-0040): `notation: "ian"` grades the answer as an actuarial symbol.
+describe('actuarial notation answers', () => {
+  const PX = '<act-px x="x" t="5"></act-px>';
+  const question = { type: 'math', notation: 'ian', answer: PX };
+
+  it('grades a math question by the symbol, whichever way it was typed', () => {
+    expect(gradeMath('{}_{5}p_{x}', question)).toBe(true);
+    expect(gradeMath(['{}_5\\mathrm{p}_{ x }', 'p_x'], question)).toBe(true);
+    expect(gradeMath('{}_{5}q_{x}', question)).toBe(false);
+    expect(gradeMath('5', question)).toBe(false);
+  });
+
+  it('grades an inline exercise the same way, with alternative answers', () => {
+    const exercise = { type: 'math', notation: 'ian', answer: PX, altAnswers: '<act-px x="x" t="6"></act-px>' };
+    expect(gradeExercise('{}_{6}p_{x}', exercise)).toBe(true);
+    expect(gradeExercise('{}_{7}p_{x}', exercise)).toBe(false);
+  });
+
+  it('does not read the symbol as arithmetic: the same letters are not a number', () => {
+    // Without notation, p_x is compared as text and sampled as a function of p and x; nothing is accepted here.
+    expect(gradeMath('{}_{5}p_{x}', { type: 'math', answer: PX })).toBe(false);
+  });
+
+  it('still takes an answer pattern', () => {
+    expect(gradeMath('anything', { ...question, answerRegex: '^anything$' })).toBe(true);
+  });
+
+  it('leaves every other answer as it was', () => {
+    expect(gradeMath('\\frac{1}{4}', { type: 'math', answer: '0.25' })).toBe(true);
+    expect(gradeMath('\\frac{1}{4}', { type: 'math', notation: 'other', answer: '0.25' })).toBe(true);
+  });
+});

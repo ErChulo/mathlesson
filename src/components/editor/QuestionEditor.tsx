@@ -1,6 +1,8 @@
+import { ACTUARIAL_SYMBOLS, actuarialHtml } from '../../editor/actuarial';
 import { questionTypes, withType } from '../../editor/draft';
 import type { QuizQuestion } from '../../lessons/types';
 import { mcAnswerIndex, tfAnswer } from '../../quiz/grade';
+import { ActuarialSymbolFields } from './ActuarialInsert';
 
 const textOf = (value: unknown) => (value === undefined || value === null ? '' : String(value));
 
@@ -66,7 +68,24 @@ export function QuestionEditor({ question, onChange }: { question: QuizQuestion;
           </select>
         </label>
       ) : null}
-      {type === 'math' || type === 'free' ? (
+      {type === 'math' ? (
+        <label className="editor-check">
+          <input
+            type="checkbox"
+            checked={question.notation === 'ian'}
+            onChange={(event) => {
+              // The answer is a symbol, not text: start from one, and drop it again when this is turned off.
+              const { notation: _notation, ...plain } = question;
+              onChange(event.target.checked ? { ...plain, notation: 'ian', answer: actuarialHtml(ACTUARIAL_SYMBOLS[0].tag, ACTUARIAL_SYMBOLS[0].sample) } : { ...plain, answer: '' });
+            }}
+          />
+          Answer is actuarial notation
+        </label>
+      ) : null}
+      {type === 'math' && question.notation === 'ian' ? (
+        <ActuarialSymbolFields spoken={false} start={textOf(question.answer)} onHtml={(answer) => set({ answer })} />
+      ) : null}
+      {(type === 'math' && question.notation !== 'ian') || type === 'free' ? (
         <label>
           {type === 'math' ? 'Answer (LaTeX, compared as math)' : 'Accepted answer (leave empty to only record the response)'}
           <input

@@ -1,24 +1,18 @@
 // The Insert bar's forms for the author's IAN components (ADR-0039): pick a symbol and fill its fields,
 // or pick a macro. What will be written is drawn beside the form by the library itself.
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ACTUARIAL_SYMBOLS, actuarialHtml, findSymbol, macroHtml, spokenLabel, type ActuarialValues } from '../../editor/actuarial';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { ACTUARIAL_SYMBOLS, actuarialHtml, findSymbol, macroHtml, spokenLabel, valuesOfMarkup, type ActuarialValues } from '../../editor/actuarial';
 import { ACTUARIAL_MACROS } from '../../editor/actuarialMacros';
-import { loadActuarial } from '../../renderers/actuarial/load';
+import { IanMarkup } from '../lesson/IanMarkup';
 
 export type InsertOptions = { inline?: boolean };
 type Props = { onInsert: (html: string, options?: InsertOptions) => void };
 
 function Preview({ html }: { html: string }) {
-  const host = useRef<HTMLSpanElement | null>(null);
-  useLayoutEffect(() => {
-    // Parsed apart from the page, then moved in: the markup comes from the generator, which escapes it.
-    const element = new DOMParser().parseFromString(`<body>${html}`, 'text/html').body.firstElementChild;
-    host.current?.replaceChildren(...(element ? [document.importNode(element, true)] : []));
-    void loadActuarial().catch(() => undefined);
-  }, [html]);
+  // The markup comes from the generator, which escapes it.
   return (
     <p className="ian-preview" role="group" aria-label="Preview">
-      <span ref={host} />
+      <IanMarkup html={html} />
     </p>
   );
 }
@@ -31,12 +25,25 @@ function attempt(make: () => string): { html: string; problem: string } {
   }
 }
 
-export function ActuarialSymbolForm({ onInsert }: Props) {
-  const [tag, setTag] = useState(ACTUARIAL_SYMBOLS[0].tag);
+/**
+ * The fields of one symbol, and a drawing of it. Used to insert a symbol into a lesson, and to write the
+ * answer a student is asked for (ADR-0040): `start` is a symbol already written, so that editing does not replace it.
+ */
+export function ActuarialSymbolFields({ start, onHtml, spoken = true, children }: { start?: string; onHtml: (html: string) => void; spoken?: boolean; children?: (html: string) => ReactNode }) {
+  const first = useMemo(() => (start ? valuesOfMarkup(start) : null), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const [tag, setTag] = useState(first?.tag ?? ACTUARIAL_SYMBOLS[0].tag);
   const symbol = findSymbol(tag)!;
-  const [values, setValues] = useState<ActuarialValues>(symbol.sample);
-  const set = (name: string, value: string | boolean) => setValues({ ...values, [name]: value });
+  const [values, setValues] = useState<ActuarialValues>(first?.values ?? symbol.sample);
+  const set = (name: string, value: string | boolean) => {
+    changed.current = true;
+    setValues({ ...values, [name]: value });
+  };
   const html = attempt(() => actuarialHtml(tag, values)).html;
+  // A symbol being edited is reported only once the author has changed it.
+  const changed = useRef(!first);
+  useEffect(() => {
+    if (changed.current) onHtml(html);
+  }, [html]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>
@@ -46,6 +53,7 @@ export function ActuarialSymbolForm({ onInsert }: Props) {
           className="answer-input"
           value={tag}
           onChange={(event) => {
+            changed.current = true;
             setTag(event.target.value);
             setValues(findSymbol(event.target.value)!.sample);
           }}
@@ -86,17 +94,29 @@ export function ActuarialSymbolForm({ onInsert }: Props) {
           <input className="answer-input" autoCapitalize="none" spellCheck={false} value={String(values.content ?? '')} onChange={(event) => set('content', event.target.value)} />
         </label>
       ) : null}
-      <label>
-        Spoken description (optional)
-        <input className="answer-input" placeholder={spokenLabel(tag, values)} value={String(values.label ?? '')} onChange={(event) => set('label', event.target.value)} />
-      </label>
+      {spoken ? (
+        <label>
+          Spoken description (optional)
+          <input className="answer-input" placeholder={spokenLabel(tag, values)} value={String(values.label ?? '')} onChange={(event) => set('label', event.target.value)} />
+        </label>
+      ) : null}
       <Preview html={html} />
-      <div className="tool-actions">
-        <button data-tip="insert-symbol" type="button" onClick={() => onInsert(html, { inline: true })}>
-          Insert symbol
-        </button>
-      </div>
+      {children?.(html)}
     </>
+  );
+}
+
+export function ActuarialSymbolForm({ onInsert }: Props) {
+  return (
+    <ActuarialSymbolFields onHtml={() => undefined}>
+      {(html) => (
+        <div className="tool-actions">
+          <button data-tip="insert-symbol" type="button" onClick={() => onInsert(html, { inline: true })}>
+            Insert symbol
+          </button>
+        </div>
+      )}
+    </ActuarialSymbolFields>
   );
 }
 

@@ -84,6 +84,24 @@ describe('block editing (AUTH-007)', () => {
   });
 });
 
+describe('an exercise answered in actuarial notation (A3, ADR-0040)', () => {
+  it('swaps the answer text for the symbol fields, and writes the symbol as the answer', async () => {
+    await newLesson('<p>x</p>');
+    type('Insert', 'exercise');
+    type('Prompt', 'Write the 5-year survival probability');
+    expect(screen.queryByLabelText('Symbol')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText('Answer is actuarial notation'));
+    expect(screen.queryByLabelText('Answer')).not.toBeInTheDocument();
+    type('Symbol', 'act-px');
+    type('Duration (lower left)', '5');
+    click('Insert block');
+
+    const html = content().value;
+    expect(html).toContain('data-notation="ian"');
+    expect(html).toContain('data-answer="&lt;act-px x=&quot;x&quot; t=&quot;5&quot;');
+  });
+});
+
 describe('actuarial notation in the Insert bar (A2, ADR-0039)', () => {
   it('picks a symbol, fills its fields and puts it inside the sentence at the cursor', async () => {
     await newLesson('<p>The  is paid</p>');

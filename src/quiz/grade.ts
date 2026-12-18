@@ -2,6 +2,7 @@
 // mlBoolAnswer). Differences from the baseline are listed in ADR-0019.
 import type { QuizQuestion } from '../lessons/types';
 import { EXACT_TOLERANCE, equivalent } from './equivalent';
+import { gradeIan } from './ian';
 
 const NUMERIC_TOLERANCE = 1e-4;
 const MAX_PATTERN_INPUT = 500;
@@ -55,6 +56,8 @@ function matches(input: string | string[], question: QuizQuestion, tolerance: nu
     ...list(question.altAnswers || question.alt || question.acceptedAnswers),
     ...(question.answer === undefined || question.answer === null ? [] : [String(question.answer)]),
   ];
+  // Actuarial notation (ADR-0040): the answers are `act-*` elements, compared as symbols, not as arithmetic.
+  if (question.notation === 'ian') return gradeIan(inputs, accepted);
   return accepted.some((expected) => inputs.some((value) => equivalent(value, expected, tolerance)));
 }
 

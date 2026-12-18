@@ -40,6 +40,13 @@ describe('insert snippets', () => {
     expect(slot).toEqual({ kind: 'exercise', exercise: { type: 'math', answer: '2x', hint: 'add' } });
   });
 
+  it('writes an exercise whose answer is an actuarial symbol, graded as one (A3, ADR-0040)', () => {
+    const answer = '<act-px x="x" t="5" role="img" aria-label="Survival"></act-px>';
+    const [slot] = slotsOf(exerciseHtml({ type: 'math', prompt: 'Write it', answer, hint: '', notation: 'ian' }));
+
+    expect(slot).toEqual({ kind: 'exercise', exercise: { type: 'math', notation: 'ian', answer, hint: '' } });
+  });
+
   it('writes a statistics block whose configuration survives', () => {
     const config = { op: 'summary' as const, dist: 'normal' as const, params: { note: "it's" }, data: '1,2\n3' };
     const [slot] = slotsOf(statisticsBlockHtml(config));

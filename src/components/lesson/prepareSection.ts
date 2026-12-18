@@ -26,6 +26,7 @@ const EXERCISE_ATTRIBUTES = [
   ['answerRegex', 'answer-regex'],
   ['answerRegexFlags', 'answer-regex-flags'],
   ['hint', 'hint'],
+  ['notation', 'notation'],
 ] as const;
 
 /** `tables` is the lesson's own registry of table functions, as v4.9.22 saved it. */

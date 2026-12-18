@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ActuarialMacroForm, ActuarialSymbolForm, type InsertOptions } from './ActuarialInsert';
+import { actuarialHtml, findSymbol, ACTUARIAL_SYMBOLS } from '../../editor/actuarial';
+import { ActuarialMacroForm, ActuarialSymbolFields, ActuarialSymbolForm, type InsertOptions } from './ActuarialInsert';
 import { exerciseHtml, explorationHtml, snippets, type ExerciseForm, type ExplorationForm } from '../../editor/snippets';
 
 const plotDefaults: Omit<ExplorationForm, 'kind'> = {
@@ -81,10 +82,30 @@ export function InsertBar({ onInsert }: { onInsert: (html: string, options?: Ins
             Prompt
             <input className="answer-input" value={exercise.prompt} onChange={(event) => setExercise({ ...exercise, prompt: event.target.value })} />
           </label>
-          <label>
-            Answer
-            <input className="answer-input" autoCapitalize="none" value={exercise.answer} onChange={(event) => setExercise({ ...exercise, answer: event.target.value })} />
-          </label>
+          {exercise.type === 'math' ? (
+            <label className="editor-check">
+              <input
+                type="checkbox"
+                checked={exercise.notation === 'ian'}
+                onChange={(event) =>
+                  setExercise(
+                    event.target.checked
+                      ? { ...exercise, notation: 'ian', answer: actuarialHtml(ACTUARIAL_SYMBOLS[0].tag, findSymbol(ACTUARIAL_SYMBOLS[0].tag)!.sample) }
+                      : { ...exercise, notation: undefined, answer: '' },
+                  )
+                }
+              />
+              Answer is actuarial notation
+            </label>
+          ) : null}
+          {exercise.type === 'math' && exercise.notation === 'ian' ? (
+            <ActuarialSymbolFields spoken={false} start={exercise.answer} onHtml={(answer) => setExercise((current) => ({ ...current, answer }))} />
+          ) : (
+            <label>
+              Answer
+              <input className="answer-input" autoCapitalize="none" value={exercise.answer} onChange={(event) => setExercise({ ...exercise, answer: event.target.value })} />
+            </label>
+          )}
           <label>
             Hint
             <input className="answer-input" value={exercise.hint} onChange={(event) => setExercise({ ...exercise, hint: event.target.value })} />

@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Lessons can use the owner's actuarial notation components (`actuarial-symbols` 1.2.0, ADR-0039): write `<act-annuity x="x" n="n" due>` or `<act-math>\Ax{\termxn}</act-math>` in a section. The library loads only for a section that uses it. A lesson that uses them shows nothing useful in v4.9.22.
 - Insert bar: "Actuarial symbol (IAN)" (any element, its fields, a live preview) and "Actuarial macro (IAN)" (a searchable list). Symbols go inside the sentence, and are given an accessible name. The Code Blocks tab lists them. Lesson prompt v1.10.
 
+- Students can answer in actuarial notation (ADR-0040). An exercise (`data-notation="ian"`) or quiz math question (`"notation": "ian"`) gets an Actuarial tab on the math keyboard, draws the entry as notation beneath the field, and is graded as a symbol (`{}_{5}p_{x}` equals `_5 p_x`, not `{}_{4}p_{x}`). Authors tick "Answer is actuarial notation" in the question editor or the exercise form. Lesson prompt v1.11.
+
 ### Fixed
 
 - Insert at the cursor in the lesson editor put the block at the end of the section once CodeMirror had loaded, because its hidden textarea does not report the cursor.

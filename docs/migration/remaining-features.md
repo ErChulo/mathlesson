@@ -15,6 +15,7 @@ Confirmed by the user on 2026-12-12: migrate everything. One gate is one branch 
 | M11 | Reveal export and planner | EXP-005 | Done |
 | A1 | Actuarial notation components render in lessons (new feature, ADR-0039) | | Done |
 | A2 | Editor picker for actuarial symbols: Insert bar, inline insert at the cursor, Code Blocks, guide and prompt v1.10 (new feature) | | Done |
+| A3 | Students answer in actuarial notation: Actuarial keyboard tab, live preview, symbol-wise grading, authoring toggle, prompt v1.11 (new feature, ADR-0040) | | Done |
 
 ## Decided not to carry over
 

@@ -61,3 +61,36 @@ describe('inline exercise (legacy exercise widget)', () => {
     expect(field.readOnly).toBe(true);
   });
 });
+
+// Gate A3 (ADR-0040): an exercise whose answer is an actuarial symbol.
+describe('inline exercise in actuarial notation', () => {
+  const symbol = { type: 'math', notation: 'ian', answer: '<act-px x="x" t="5"></act-px>' };
+
+  async function setupSymbol() {
+    render(<ExerciseBlock adapter={adapter} exercise={symbol} sourceId="e" lessonId="l" sectionId="s" />);
+    const field = (await screen.findByLabelText('Your answer')) as HTMLInputElement;
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Check' })).toBeEnabled());
+    const answer = (value: string) => {
+      fireEvent.input(field, { target: { value } });
+      fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+    };
+    return { answer };
+  }
+
+  it('draws what is typed, and grades it as a symbol', async () => {
+    const { answer } = await setupSymbol();
+    expect(screen.getByText('Your answer will be drawn here as notation.')).toBeInTheDocument();
+
+    answer('{}_{4}p_{x}');
+    expect(await screen.findByRole('img', { name: 'Your answer as notation' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Not quite');
+
+    answer('{}_5\\mathrm{p}_{ x }');
+    expect(screen.getByRole('status')).toHaveTextContent('Correct');
+  });
+
+  it('draws no preview for an ordinary math exercise', async () => {
+    await setup();
+    expect(screen.queryByText('Your answer will be drawn here as notation.')).not.toBeInTheDocument();
+  });
+});

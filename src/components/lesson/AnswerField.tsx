@@ -22,6 +22,8 @@ type AnswerFieldProps = {
   lessonId: string;
   sectionId: string;
   kind: MathLiveSource['kind'];
+  /** An answer in actuarial notation (ADR-0040). */
+  notation?: MathLiveSource['notation'];
   /** Read when the field mounts. Change the React key to load another value. */
   initialValue?: string;
   disabled?: boolean;
@@ -31,7 +33,7 @@ type AnswerFieldProps = {
   adapter?: typeof mathliveAdapter;
 };
 
-export function AnswerField({ sourceId, lessonId, sectionId, kind, initialValue, disabled, onInput, onReady, adapter = mathliveAdapter }: AnswerFieldProps) {
+export function AnswerField({ sourceId, lessonId, sectionId, kind, notation, initialValue, disabled, onInput, onReady, adapter = mathliveAdapter }: AnswerFieldProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [instance, setInstance] = useState<MathLiveInstance | null>(null);
   const [notice, setNotice] = useState('');
@@ -83,6 +85,7 @@ export function AnswerField({ sourceId, lessonId, sectionId, kind, initialValue,
       sourceId,
       label: 'Your answer',
       kind,
+      ...(notation ? { notation } : {}),
       value: latest.current.initialValue,
       onInput: (value) => latest.current.onInput?.(value),
     };
@@ -102,7 +105,7 @@ export function AnswerField({ sourceId, lessonId, sectionId, kind, initialValue,
       adapter.unmount({ instance: mounted, container, context });
       setInstance(null);
     };
-  }, [adapter, kind, lessonId, sectionId, sourceId]);
+  }, [adapter, kind, notation, lessonId, sectionId, sourceId]);
 
   useEffect(() => {
     if (disabled) instance?.lock();

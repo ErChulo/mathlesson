@@ -9,6 +9,8 @@ export type MathLiveSource = {
   sourceId: string;
   label: string;
   kind: 'math' | 'text';
+  /** An answer in actuarial notation (ADR-0040): it gets its own keyboard tab, and only its LaTeX is read. */
+  notation?: 'ian';
   /** A saved answer to start from (LaTeX for math). */
   value?: string;
   onInput?(value: string): void;
@@ -19,7 +21,7 @@ export type MathFieldElement = HTMLElement & { getValue(format?: string): string
 
 export type MathLiveRuntime = {
   createField(): MathFieldElement;
-  keyboard: { show(): void; hide(): void };
+  keyboard: { show(notation?: 'ian'): void; hide(): void };
 };
 
 export type MathLiveInstance = {
@@ -57,7 +59,7 @@ function textInstance(input: HTMLInputElement): MathLiveInstance {
   };
 }
 
-function mathInstance(field: MathFieldElement, runtime: MathLiveRuntime): MathLiveInstance {
+function mathInstance(field: MathFieldElement, runtime: MathLiveRuntime, notation?: 'ian'): MathLiveInstance {
   let opened = false;
 
   const dismiss = () => {
@@ -74,7 +76,7 @@ function mathInstance(field: MathFieldElement, runtime: MathLiveRuntime): MathLi
     leaving = false;
     if (path.includes(field)) {
       opened = true;
-      runtime.keyboard.show();
+      runtime.keyboard.show(notation);
       return;
     }
     const inside = (selector: string) => path.some((target) => target instanceof Element && target.matches(selector));
@@ -97,7 +99,9 @@ function mathInstance(field: MathFieldElement, runtime: MathLiveRuntime): MathLi
 
   return {
     adapterId: MATHLIVE_ADAPTER_ID,
-    values: () => [...new Set([field.getValue('latex'), field.getValue('ascii-math')].map((v) => (v ?? '').trim()).filter(Boolean))],
+    // ascii-math writes A_{x:\overline{n|}} as A_(x:), so notation is read from the LaTeX alone.
+    values: () =>
+      [...new Set((notation ? [field.getValue('latex')] : [field.getValue('latex'), field.getValue('ascii-math')]).map((v) => (v ?? '').trim()).filter(Boolean))],
     lock: () => {
       field.readOnly = true;
     },
@@ -162,7 +166,7 @@ export function createMathLiveAdapter(load: () => Promise<MathLiveRuntime>) {
     const editable = field as MathFieldElement & { value: string };
     if (source.value) editable.value = source.value;
     field.addEventListener('input', () => source.onInput?.(field.getValue('latex')));
-    return mathInstance(field, runtime);
+    return mathInstance(field, runtime, source.notation);
   }
 
   return {

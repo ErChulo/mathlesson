@@ -31,7 +31,7 @@ describe('authoring guide and prompt library (AUTH-009)', () => {
     copy();
 
     await waitFor(() => expect(screen.getByRole('status', { name: 'Prompt' })).toHaveTextContent('Copied.'));
-    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('Prompt version: v1.10'));
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('Prompt version: v1.11'));
   });
 
   it('says what to do when the clipboard is not available', async () => {
