@@ -26,6 +26,6 @@ Result: the same behaviour in both.
 - Allow split (`allow-break`): a 60-line block flows over three pages.
 - Landscape block (`print-landscape`) and graph page (`print-graph-page`): each starts its own page.
 
-Differences that stay: pages break a line or two earlier in the old print (12 pages against 13 pages with a blank
-last page in the old one), and Chromium prints every page upright, so the landscape block is a new page in both but
+Differences that stay: pages break a line or two earlier in the new print, and the old print ends with one blank
+page (13 pages against 12). Chromium prints every page upright, so the landscape block is a new page in both but
 not a sideways page in either. Landscape output in Safari and Firefox was not tried.
