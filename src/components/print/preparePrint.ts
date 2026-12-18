@@ -2,6 +2,7 @@
 // menu cannot be delayed: what is not ready when it is chosen is missing from the paper.
 import { readRendererPalette } from '../../design/tokens';
 import type { Lesson } from '../../lessons/types';
+import { loadActuarial, usesActuarial } from '../../renderers/actuarial/load';
 import { loadKatex } from '../../renderers/katex/load';
 import { loadBoardRuntime } from '../../renderers/jsxgraph/jsxgraphAdapter';
 import { mermaidAdapter } from '../../renderers/mermaid/mermaidAdapter';
@@ -26,6 +27,7 @@ export async function preparePrint(lesson: Lesson, figuresKey: string): Promise<
   const has = (...wanted: Slot['kind'][]) => wanted.some((kind) => kinds.has(kind));
 
   const wanted: Array<() => Promise<unknown>> = [loadKatex];
+  if (lesson.sections.some((section) => usesActuarial(section.content))) wanted.push(loadActuarial);
   if (kinds.size) {
     const { blockLoaders } = await loadSlotView();
     wanted.push(...[...kinds].flatMap((kind) => blockLoaders[kind] ?? []));

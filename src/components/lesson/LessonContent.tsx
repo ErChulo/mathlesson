@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { ACTUARIAL_SELECTOR, loadActuarial } from '../../renderers/actuarial/load';
 import { loadKatex } from '../../renderers/katex/load';
 import { loadable } from '../../scripts/loadable';
 import { runLinkScript } from '../../scripts/native';
@@ -49,6 +50,8 @@ export function LessonContent({ content, figuresKey, tables, plots, ...context }
     container.replaceChildren(prepared.fragment.cloneNode(true));
     container.addEventListener('click', runLinkScript);
     prepareVideos(container);
+    // The author's IAN components upgrade once the library defines them.
+    if (container.querySelector(ACTUARIAL_SELECTOR)) void loadActuarial().catch(() => undefined);
     setHosts([...container.querySelectorAll('[data-ml-slot]')]);
     return () => container.removeEventListener('click', runLinkScript);
   }, [prepared]);

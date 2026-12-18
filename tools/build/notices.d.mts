@@ -29,7 +29,7 @@ export type Notice = {
 
 export const ALLOWED_LICENSES: readonly string[];
 export const VENDORED_EXCEPTIONS: Readonly<Record<string, string>>;
-export function licenseAllowed(expression: unknown, options?: { font?: boolean; vendoredKey?: string }): boolean;
+export function licenseAllowed(expression: unknown, options?: { font?: boolean; vendoredKey?: string; packageKey?: string }): boolean;
 export function findLicenseFiles(dir: string): string[];
 export function collectNotices(input: { root: string; packageDirs: string[]; overridesDir: string }): Notice[];
 export function renderNotices(notices: Notice[]): string;

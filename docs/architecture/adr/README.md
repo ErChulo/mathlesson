@@ -52,3 +52,4 @@ These ADRs capture proposed Phase 0 decisions for the MathLesson React migration
 | [ADR-0036](adr-0036-read-v4922-saved-data.md) | Accepted | What v4.9.22 saved is copied once and never changed |
 | [ADR-0037](adr-0037-sandboxed-lesson-javascript.md) | Superseded | Lesson JavaScript the app cannot read runs in a sandboxed frame; the policy allows `'unsafe-eval'` |
 | [ADR-0038](adr-0038-lesson-javascript-in-the-page.md) | Accepted | Lesson JavaScript runs in the app's page, as in v4.9.22 |
+| [ADR-0039](adr-0039-actuarial-notation-components.md) | Accepted | Lessons may use the owner's IAN web components (`actuarial-symbols` 1.2.0), loaded lazily |

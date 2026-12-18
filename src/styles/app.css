@@ -710,6 +710,11 @@ select:focus-visible {
 }
 
 /* Lesson content (gate M2). N1: lesson HTML cannot paint outside its box. */
+/* The author's IAN components, until the library defines them: no flash of raw macro text (ADR-0039). */
+.lesson-content :is(act-angl, act-roof, act-preced, act-twolet, act-symb, act-ax, act-annuity, act-sx, act-ex, act-px, act-qx, act-lx, act-dx, act-vx, act-wx, act-math):not(:defined) {
+  visibility: hidden;
+}
+
 .lesson-content {
   contain: paint;
   overflow-wrap: anywhere;

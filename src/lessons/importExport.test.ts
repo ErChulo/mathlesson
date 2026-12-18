@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { version } from '../../package.json';
-import { deckFilename, exportPayload, studentFilename } from './importExport';
+import { deckFilename, exportPayload, parseImport, studentFilename } from './importExport';
 import type { Lesson } from './types';
 
 const lesson = (title: string): Lesson => ({
@@ -36,5 +36,15 @@ describe('the lesson key of an export', () => {
 
   it('is the saved key when there is one', () => {
     expect(keyOf(lesson('Limits'), 'user_abc')).toBe('user_abc');
+  });
+});
+
+// ADR-0039: the author's IAN components are lesson HTML, kept as written through a file.
+describe('IAN components in an exported lesson (A1)', () => {
+  it('come back from the file exactly as written', () => {
+    const content = '<p>Due <act-annuity x="x" n="n" due></act-annuity>, and <act-math>\\Ax{\\termxn} $5</act-math>.</p>';
+    const one: Lesson = { ...lesson('Annuities'), sections: [{ id: 's-1', label: '§1', content }] };
+    const file = JSON.stringify(exportPayload(one, { key: 'user_ian', builtIn: false }));
+    expect(parseImport(file, 'annuities.json').lesson.sections[0].content).toBe(content);
   });
 });

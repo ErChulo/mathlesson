@@ -28,6 +28,7 @@
   },
   "dependencies": {
     "acorn": "8.19.2",
+    "actuarial-symbols": "1.2.0",
     "arquero": "8.0.3",
     "codemirror": "5.65.16",
     "dompurify": "3.5.1",

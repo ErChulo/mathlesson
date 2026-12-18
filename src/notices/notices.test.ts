@@ -95,6 +95,24 @@ describe('(b) license allowlist', () => {
     expect(licenseAllowed(id, { vendoredKey })).toBe(allowed);
   });
 
+  it.each([
+    ['actuarial-symbols@1.2.0', 'MIT AND LPPL-1.3c', true],
+    ['actuarial-symbols@1.2.1', 'MIT AND LPPL-1.3c', false],
+    [undefined, 'MIT AND LPPL-1.3c', false],
+    ['actuarial-symbols@1.2.0', 'MIT AND GPL-2.0', false],
+  ])('IAN components %s as %s: %s', (packageKey, id, allowed) => {
+    expect(licenseAllowed(id, { packageKey })).toBe(allowed);
+  });
+
+  it('carries the LPPL and GUST font texts of the IAN components (A1)', () => {
+    const text = renderNotices(collectNotices({ root: process.cwd(), packageDirs: ['node_modules/actuarial-symbols'], overridesDir }));
+    expect(text).toContain('PACKAGE: actuarial-symbols@1.2.0');
+    expect(text).toContain('License: MIT AND LPPL-1.3c');
+    expect(text).toMatch(/LPPL-1\.3c\.txt/);
+    expect(text).toMatch(/GUST-FONT-LICENSE\.txt/);
+    expect(text).toContain('Permission is hereby granted, free of charge');
+  });
+
   it('fails the collection on a copyleft or unknown license', () => {
     for (const license of ['GPL-3.0', undefined]) {
       const fixture = project({ bad: { license, files: { LICENSE: 'text' } } });
