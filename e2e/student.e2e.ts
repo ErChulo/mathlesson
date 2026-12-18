@@ -19,6 +19,8 @@ for (const target of targetIds) {
     await file.saveAs(path);
     // The download folder has no other files: nothing can be loaded from beside it.
     await writeFile(path, await readFile(path));
+    // The app prepares to print in the background; its requests are not the student copy's.
+    await expect(page.locator('html[data-print-ready]')).toBeAttached({ timeout: 30_000 });
     const before = guard.requests.length;
     await page.goto(pathToFileURL(path).href);
 

@@ -7,7 +7,9 @@ import { parseCsp } from '../build/csp.mjs';
 const hashSource = /^'sha(?:256|384|512)-[A-Za-z0-9+/]+={0,2}'$/;
 const dataAllowed = new Set(['img-src', 'font-src', 'media-src']);
 const inlineAllowed = new Set(['style-src', 'style-src-elem', 'style-src-attr']);
-const mustBeNone = ['default-src', 'object-src', 'base-uri', 'form-action', 'frame-src'];
+const mustBeNone = ['default-src', 'object-src', 'base-uri'];
+// ADR-0038: the web, for lessons. Never for scripts, styles, fonts or objects.
+const webAllowed = new Set(['img-src', 'connect-src', 'frame-src', 'form-action']);
 
 /**
  * Lint a serialized policy. Returns a list of problems.
@@ -28,6 +30,7 @@ export function lintCsp(csp) {
       if (lower === 'data:' && dataAllowed.has(name)) continue;
       // ADR-0035: sound and video only, never a script, a style, an image or a connection.
       if (lower === 'https:' && name === 'media-src') continue;
+      if ((lower === 'https:' || lower === 'http:') && webAllowed.has(name)) continue;
       if (lower === "'unsafe-inline'" && inlineAllowed.has(name)) continue;
       // ADR-0038: handlers written in a lesson's HTML. Inline <script> stays blocked.
       if (lower === "'unsafe-inline'" && name === 'script-src-attr') continue;

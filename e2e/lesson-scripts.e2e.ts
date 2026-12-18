@@ -68,6 +68,30 @@ for (const target of targetIds) {
       expect(await page.evaluate(() => (window as unknown as { never?: boolean }).never)).toBeUndefined();
     });
 
+    test('a lesson may use the web: a picture, fetched data and an embedded page (ADR-0038)', async ({ page }) => {
+      const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+      await page.route('https://web.example.test/**', (route) => {
+        const url = route.request().url();
+        if (url.endsWith('.png')) return route.fulfill({ status: 200, contentType: 'image/png', body: png });
+        if (url.endsWith('.html')) return route.fulfill({ status: 200, contentType: 'text/html', body: '<p id="inside">embedded page</p>' });
+        return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"n":7}' });
+      });
+      await openApp(page, target);
+      await openNavigation(page);
+      const content = `<h2>Web</h2><img id="pic" alt="Remote" src="https://web.example.test/pic.png"><p id="out">waiting</p>
+<button type="button" onclick="fetch('https://web.example.test/data.json').then(r => r.json()).then(d => { document.getElementById('out').textContent = 'got ' + d.n; })">Load</button>
+<iframe title="Embedded" src="https://web.example.test/page.html" width="200" height="60"></iframe>`;
+      const lesson = { title: 'Web', quiz: [], sections: [{ id: 's1', label: 'Web', content }] };
+      await page.getByLabel('Lesson files to import').setInputFiles({ name: 'web.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(lesson)) });
+      await expect(page.locator('.breadcrumb')).toContainText('Web');
+      await page.keyboard.press('Escape');
+      const shown = page.locator('.lesson-content');
+      await expect.poll(() => shown.locator('#pic').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1);
+      await shown.getByRole('button', { name: 'Load' }).click();
+      await expect(shown.locator('#out')).toHaveText('got 7');
+      await expect(shown.frameLocator('iframe[title="Embedded"]').locator('#inside')).toHaveText('embedded page');
+    });
+
     test('a chart type beyond lines and bars is drawn', async ({ page }) => {
       await openApp(page, target);
       await openNavigation(page);

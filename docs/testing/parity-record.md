@@ -47,8 +47,10 @@ Lesson HTML is shown as written since 2026-12-17 (`e2e/lesson-scripts.e2e.ts`).
 The browser's Print menu prints the whole lesson since 2026-12-17, once the page has had a moment to
 prepare (`e2e/print.e2e.ts`).
 
-Still open (2026-12-17): the security policy blocks images
-and data from the web; a control-by-control comparison in every state is not done.
+Lessons use the web since 2026-12-18 (pictures, fetched data, embedded pages, forms; ADR-0038;
+`e2e/lesson-scripts.e2e.ts`, against a stubbed address, not the real internet).
+
+Still open (2026-12-18): a control-by-control comparison in every state is not done.
 
 ## Same
 

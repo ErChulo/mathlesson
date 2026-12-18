@@ -25,7 +25,12 @@ Replaces ADR-0010's "must not execute" rule, ADR-0031, ADR-0032 and ADR-0037.
 A lesson is a program. One imported from someone else can read, change or delete the progress, notes,
 quiz answers and saved lessons in that browser. Import lessons only from people you trust.
 
-The Content-Security-Policy blocks `fetch` (`connect-src 'none'`), remote images and frames. v4.9.22 had
-no such limit; that difference is still open. It is not a barrier against a hostile lesson: a script
-can still send data away by loading sound or video from a remote address (ADR-0035) or by
-navigating the page.
+## Web access for lessons (2026-12-18)
+
+The owner asked for it, knowing the consequence, and the policy now allows `https:` and `http:` for
+`img-src`, `connect-src`, `frame-src` and `form-action`, as v4.9.22 had no limit. A lesson can show
+pictures from a web address, fetch data, embed a page or video, and submit a form. It also means an
+imported lesson can send the saved progress, notes and answers to anyone, and that cannot be taken
+back. Scripts, styles, fonts, objects and the base address stay closed (`tools/analysis/csp-lint.mjs`).
+The offline file still needs no connection for anything in a lesson that is inside the lesson. Proof:
+`e2e/lesson-scripts.e2e.ts`, `e2e/csp-negative.e2e.ts`, `src/security/cspPolicy.test.ts`.
