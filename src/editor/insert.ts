@@ -9,6 +9,9 @@ export function insertAt(content: string, at: number, html: string): string {
   return `${before}${before && !before.endsWith('\n') ? '\n' : ''}${html}${content.slice(at)}`;
 }
 
+/** `html` as it is, at `at`: for a symbol inside a sentence, which a line break would split. */
+export const insertInline = (content: string, at: number, html: string) => `${content.slice(0, at)}${html}${content.slice(at)}`;
+
 /** Returns what happened, to show. */
 export function insertIntoDraft(html: string): string {
   const nothing = 'Nothing is open to insert into. Open or create a lesson in the Lesson editor first.';

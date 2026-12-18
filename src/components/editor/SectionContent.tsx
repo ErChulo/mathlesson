@@ -1,13 +1,26 @@
 // A section's HTML, edited whole or one top-level block at a time.
 import { useRef, useState } from 'react';
-import { insertAt } from '../../editor/insert';
+import { insertAt, insertInline } from '../../editor/insert';
 import { newBlock } from '../../editor/blockRecord';
 import { moved, replaced, without } from '../../editor/draft';
 import { splitBlocks } from '../../editor/segments';
 import { parseBlocks } from '../../lessons/blocks';
 import { BlockRecordFields } from './BlockRecordFields';
 import { CodeArea } from './CodeArea';
+import type { InsertOptions } from './ActuarialInsert';
 import { InsertBar } from './InsertBar';
+
+type CodeMirrorHandle = { getCursor(): unknown; indexFromPos(position: unknown): number };
+
+/**
+ * Where the author's cursor is: in CodeMirror once it has loaded (its hidden textarea never learns the
+ * cursor), else in the plain textarea. Nothing when the field never had one, so an insert appends.
+ */
+function cursorOf(root: HTMLElement | null): number | undefined {
+  const editor = (root?.querySelector('.CodeMirror') as (HTMLElement & { CodeMirror?: CodeMirrorHandle }) | null)?.CodeMirror;
+  const at = editor ? editor.indexFromPos(editor.getCursor()) : root?.querySelector('textarea')?.selectionStart;
+  return at && at > 0 ? at : undefined;
+}
 
 function describe(source: string): string {
   const [block] = parseBlocks(source);
@@ -27,13 +40,15 @@ export function SectionContent({ content, onChange }: { content: string; onChang
   // A block that ends a file may lack the line break that would separate it from a neighbor.
   const lines = blocks.map((one) => (one.endsWith('\n') ? one : `${one}\n`));
 
-  function insert(html: string) {
+  function insert(html: string, { inline = false }: InsertOptions = {}) {
     if (!byBlock) {
       // At the cursor; a field that never had one appends.
-      const area = whole.current?.querySelector('textarea');
-      onChange(insertAt(content, area && area.selectionStart > 0 ? area.selectionStart : content.length, html));
+      const place = cursorOf(whole.current) ?? content.length;
+      onChange((inline ? insertInline : insertAt)(content, place, html));
     } else {
-      write(blocks.length ? [...blocks.slice(0, index), lines[index], html, ...blocks.slice(index + 1)] : [html]);
+      // A symbol is part of a sentence; as a block of its own it is a paragraph.
+      const block = inline ? `<p>${html}</p>\n` : html;
+      write(blocks.length ? [...blocks.slice(0, index), lines[index], block, ...blocks.slice(index + 1)] : [block]);
       setAt(blocks.length ? index + 1 : 0);
     }
   }

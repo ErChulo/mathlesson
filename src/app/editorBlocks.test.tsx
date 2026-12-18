@@ -84,6 +84,66 @@ describe('block editing (AUTH-007)', () => {
   });
 });
 
+describe('actuarial notation in the Insert bar (A2, ADR-0039)', () => {
+  it('picks a symbol, fills its fields and puts it inside the sentence at the cursor', async () => {
+    await newLesson('<p>The  is paid</p>');
+    content().setSelectionRange(7, 7);
+    type('Insert', 'ian-symbol');
+    type('Symbol', 'act-px');
+    type('Duration (lower left)', '5');
+    // What it will look like, drawn by the library itself.
+    expect(await screen.findByRole('img', { name: 'Survival probability, status x, duration 5' })).toBeInTheDocument();
+    click('Insert symbol');
+
+    expect(content().value).toBe('<p>The <act-px x="x" t="5" role="img" aria-label="Survival probability, status x, duration 5"></act-px> is paid</p>');
+  });
+
+  it('offers a flag as a checkbox and a corner as a text field, for any symbol', async () => {
+    await newLesson('');
+    type('Insert', 'ian-symbol');
+    type('Symbol', 'act-symb');
+    type('Central symbol, such as A, a or V', 'P');
+    fireEvent.change(screen.getByLabelText('Accent'), { target: { value: 'bar' } });
+    click('Insert symbol');
+    expect(content().value).toContain('<act-symb principal="P"');
+    expect(content().value).toContain('accent="bar"');
+
+    type('Symbol', 'act-ax');
+    fireEvent.click(screen.getByLabelText('Continuous payment (bar)'));
+    click('Insert symbol');
+    expect(content().value).toMatch(/<act-ax x="x" n="n" continuous role="img"/);
+  });
+
+  it('finds a macro in the list, and inserts it as act-math with a spoken description', async () => {
+    await newLesson('');
+    type('Insert', 'ian-macro');
+    type('Find a macro', 'angl');
+    fireEvent.click(screen.getByRole('button', { name: '\\anglr' }));
+    expect(screen.getByLabelText<HTMLInputElement>('Macro').value).toBe('\\anglr');
+    type('Macro', '\\Ax{\\termxn}');
+    type('Spoken description (optional)', 'Term insurance');
+    click('Insert symbol');
+    expect(content().value).toBe('<act-math role="img" aria-label="Term insurance">\\Ax{\\termxn}</act-math>');
+  });
+
+  it('says so when the macro is empty', async () => {
+    await newLesson('');
+    type('Insert', 'ian-macro');
+    click('Insert symbol');
+    expect(screen.getByRole('alert')).toHaveTextContent(/macro/i);
+  });
+
+  it('in block mode, puts the symbol in a paragraph of its own', async () => {
+    await newLesson('<h2>Top</h2>');
+    click('Edit by block');
+    type('Insert', 'ian-symbol');
+    type('Symbol', 'act-lx');
+    click('Insert symbol');
+    click('Edit whole section');
+    expect(content().value).toMatch(/^<h2>Top<\/h2>\n?<p><act-lx x="x"[^>]*><\/act-lx><\/p>/);
+  });
+});
+
 describe('"Rebuild section HTML" (v4.9.22)', () => {
   it('writes the section again from its blocks, one blank line apart', async () => {
     await newLesson('  <h2>Top</h2>\n\n\n\n<p>Middle  kept</p>   <p>End</p>\n\n');

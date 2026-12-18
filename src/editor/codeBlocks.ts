@@ -3,6 +3,8 @@
 import { ARQUERO_EXAMPLE, BOARD_CODE } from './snippets';
 import type { LessonSection } from '../lessons/types';
 import { isBoardName } from '../renderers/jsxgraph/boardNames';
+import { ACTUARIAL_SELECTOR } from '../renderers/actuarial/tags';
+import { nameOfComponent } from './actuarial';
 
 export const CODE_TYPES = {
   mermaid: { label: 'Mermaid', selector: 'pre.mermaid' },
@@ -11,6 +13,7 @@ export const CODE_TYPES = {
   arquero: { label: 'Arquero', selector: '.aq-wrap' },
   manim: { label: 'Manim video', selector: '.manim-slot' },
   svg: { label: 'SVG', selector: '.svg-wrap, svg' },
+  actuarial: { label: 'Actuarial notation', selector: ACTUARIAL_SELECTOR },
 } as const;
 export type CodeType = keyof typeof CODE_TYPES;
 export type CodeBlock = { sectionIndex: number; section: string; type: CodeType; index: number; name: string; code: string };
@@ -33,6 +36,7 @@ function nameOf(type: CodeType, node: Element, index: number): string {
     arquero: data.aqTitle || data.title,
     manim: text(node.querySelector('.manim-header')),
     svg: data.title || node.getAttribute('aria-label'),
+    actuarial: nameOfComponent(node),
   };
   return own[type] || `${CODE_TYPES[type].label} ${index + 1}`;
 }
@@ -136,6 +140,8 @@ export function validateCode(type: CodeType, code: string): { ok: boolean; messa
       return verdict(/<\s*(div|video)\b/i.test(code) && /manim-slot|<\s*video\b/i.test(code), 'Manim video block passes basic validation.', 'Manim block should include .manim-slot or a video element.');
     case 'svg':
       return verdict(/<\s*(svg|div)\b/i.test(code), 'SVG block passes basic validation.', 'SVG block must contain svg or svg-wrap markup.');
+    case 'actuarial':
+      return verdict(/^<\s*act-[a-z]+\b/i.test(code.trim()), 'Actuarial notation passes basic validation.', 'Actuarial notation must be one act-… element, such as <act-ax x="x"></act-ax>.');
   }
 }
 
@@ -148,6 +154,7 @@ export function codeExample(type: CodeType): string {
     arquero: ARQUERO_EXAMPLE,
     manim: '<div class="manim-slot">\n  <div class="manim-header">scene.mp4 — Manim animation</div>\n  <video controls preload="none" src="scene.mp4"></video>\n</div>',
     svg: '<div class="svg-wrap" data-title="Unit square SVG">\n  <svg viewBox="0 0 120 120" width="240" height="240" role="img" aria-label="Unit square">\n    <rect x="20" y="20" width="80" height="80" fill="none" stroke="currentColor" stroke-width="3"/>\n    <text x="60" y="112" text-anchor="middle" fill="currentColor">unit square</text>\n  </svg>\n</div>',
+    actuarial: '<act-annuity x="x" n="n" due role="img" aria-label="Life annuity present value, status x, term n, due"></act-annuity>',
   };
   return examples[type];
 }
@@ -159,4 +166,5 @@ export const codeHelp: Record<CodeType, string> = {
   arquero: 'Write the table with aq and end with return renderAqTable(tbl, "Title"). It runs in this page, with access to your lessons and notes.',
   manim: 'Edit the whole block: a manim-slot with a manim-header and a video.',
   svg: 'Edit the whole svg or svg-wrap HTML. A viewBox lets it scale.',
+  actuarial: 'Edit the whole element: an act-… tag with its attributes, or act-math with a macro. Keep the aria-label: it is what a screen reader says.',
 };

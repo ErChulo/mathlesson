@@ -13,8 +13,8 @@ Confirmed by the user on 2026-12-12: migrate everything. One gate is one branch 
 | M9 | Print and print/PDF planner | EXP-006 | Done |
 | M10 | Student standalone export | EXP-003, EXP-004 | Done |
 | M11 | Reveal export and planner | EXP-005 | Done |
-| A1 | Actuarial notation components render in lessons (new feature, ADR-0039) | | In progress |
-| A2 | Editor picker for actuarial symbols (new feature) | | Planned |
+| A1 | Actuarial notation components render in lessons (new feature, ADR-0039) | | Done |
+| A2 | Editor picker for actuarial symbols: Insert bar, inline insert at the cursor, Code Blocks, guide and prompt v1.10 (new feature) | | Done |
 
 ## Decided not to carry over
 

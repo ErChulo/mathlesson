@@ -68,3 +68,26 @@ describe('code blocks (v4.9.22 Code Blocks tab)', () => {
     expect(() => replaceBlock(content, block, 'return "</script><p>out</p>";')).toThrow('</script');
   });
 });
+
+describe('actuarial notation blocks (A2)', () => {
+  const IAN = '<p>The <act-annuity x="x" n="n" due></act-annuity> and <act-math>\\Ax{\\termxn}</act-math> and <act-angl>n</act-angl>.</p>';
+
+  it('finds each component, in order, with a name and its own markup', () => {
+    const found = findCodeBlocks([section(IAN)]).filter((block) => block.type === 'actuarial');
+    expect(found.map((block) => block.name)).toEqual(['Life annuity present value, status x, term n, due', '\\Ax{\\termxn}', 'Actuarial angle n']);
+    expect(found[0].code).toBe('<act-annuity x="x" n="n" due=""></act-annuity>');
+  });
+
+  it('replaces, duplicates and removes one component, leaving the sentence', () => {
+    const [annuity, macro] = findCodeBlocks([section(IAN)]).filter((block) => block.type === 'actuarial');
+    expect(replaceBlock(IAN, annuity, '<act-ax x="y"></act-ax>')).toContain('<act-ax x="y"></act-ax> and');
+    expect(findCodeBlocks([section(duplicateBlock(IAN, macro))]).filter((block) => block.type === 'actuarial')).toHaveLength(4);
+    expect(removeBlock(IAN, macro)).toBe('<p>The <act-annuity x="x" n="n" due=""></act-annuity> and  and <act-angl>n</act-angl>.</p>');
+  });
+
+  it('checks that the block is an IAN component', () => {
+    expect(validateCode('actuarial', '<act-px x="x" t="t"></act-px>').ok).toBe(true);
+    expect(validateCode('actuarial', '<div>x</div>').ok).toBe(false);
+    expect(validateCode('actuarial', codeExample('actuarial')).ok).toBe(true);
+  });
+});
