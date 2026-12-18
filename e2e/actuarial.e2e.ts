@@ -1,4 +1,18 @@
+import type { Page } from '@playwright/test';
 import { expect, openApp, openNavigation, targetIds, test } from './support/fixtures';
+
+async function newLesson(page: Page, source: string, cursorAt: number) {
+  await page.getByRole('button', { name: 'Advanced panels' }).click();
+  await openNavigation(page);
+  await page.getByRole('button', { name: 'Lesson editor' }).click();
+  await page.getByRole('button', { name: 'New lesson' }).click();
+  await page.locator('.CodeMirror').first().evaluate((el, [value, at]) => {
+    const cm = (el as unknown as { CodeMirror: { setValue(v: string): void; setCursor(p: unknown): void; posFromIndex(i: number): unknown } }).CodeMirror;
+    cm.setValue(value as string);
+    cm.setCursor(cm.posFromIndex(at as number));
+  }, [source, cursorAt]);
+}
+
 
 // The author's IAN components in a lesson (ADR-0039): drawn in both delivery targets, with no CSP violation.
 const LESSON = {
@@ -41,5 +55,24 @@ for (const target of targetIds) {
       await expect(content.locator('#macro .katex')).toHaveCount(1);
       expect(violations).toEqual([]);
     });
+  });
+}
+
+// The author's picker (A2): a symbol goes inside the sentence at the cursor of the real editor (CodeMirror).
+for (const target of targetIds.slice(0, 1)) {
+  test(`IAN picker ${target}: a symbol is put at the cursor and drawn in the preview`, async ({ page }) => {
+    await openApp(page, target);
+    await openNavigation(page);
+    await newLesson(page, '<p>The  is paid.</p>', 7);
+    await page.getByRole('combobox', { name: /^Insert/ }).selectOption('ian-symbol');
+    await page.getByRole('combobox', { name: 'Symbol' }).selectOption('act-annuity');
+    await expect(page.getByRole('group', { name: 'Preview' }).locator('act-annuity')).toBeVisible();
+    await page.getByRole('button', { name: 'Insert symbol' }).click();
+
+    const preview = page.getByRole('region', { name: 'Section preview' });
+    await expect(preview.locator('p act-annuity')).toBeVisible();
+    await expect(preview.locator('p')).toHaveText(/^The .+ is paid\.$/);
+    const box = await preview.locator('act-annuity').boundingBox();
+    expect(box?.width ?? 0).toBeGreaterThan(5);
   });
 }

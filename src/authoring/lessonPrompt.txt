@@ -1,11 +1,14 @@
-TITLE: MathLesson JSON Lesson Generator Prompt — v1.9
+TITLE: MathLesson JSON Lesson Generator Prompt — v1.10
 
 PROMPT VERSION CONTROL
-- Prompt artifact: prompt-for-JSON-lesson-v1.9.txt
-- Prompt version: v1.9
-- Status: v1.9 prompt update: examples of exploration widgets, table scripts, chart functions and geometry boards
+- Prompt artifact: prompt-for-JSON-lesson-v1.10.txt
+- Prompt version: v1.10
+- Status: v1.10 prompt update: actuarial notation components (pattern 12) on top of v1.9's examples of exploration widgets, table scripts, chart functions and geometry boards
 - Intended app baseline: mathlesson.v4.9.22 or later compatible builds
 - Future changes should increment the prompt version, for example v1.3, v1.4, v2.0.
+
+VERSION v1.10 CHANGE NOTES
+- Actuarial notation (International Actuarial Notation) is written with the `act-…` components (pattern 12), not with LaTeX.
 
 VERSION v1.9 CHANGE NOTES
 - Lesson JavaScript runs in the app: Arquero tables (pattern 9), chart functions in `plots` (pattern 10), JSXGraph board code (pattern 11) and exploration functions (pattern 8).
@@ -339,6 +342,14 @@ board.create('text', [-4, 4, () => 'x = ' + P.X().toFixed(2)]);
 Board rules:
 - The script runs with `board` and `JXG` defined. Use board.create with any JSXGraph element.
 - Inside the JSON string, escape the quotes and line breaks.
+
+12. Actuarial notation (IAN), with the app's own components:
+<p>The annuity-due <act-annuity x="x" n="n" due role="img" aria-label="Life annuity present value, status x, term n, due"></act-annuity> and <act-math role="img" aria-label="Term plus pure endowment insurance equals endowment insurance">\Ax{\termxn} + \Ax{\pureendowxn} = \Ax{\endowxn}</act-math>.</p>
+Notation rules:
+- Tags: act-ax (A), act-annuity (a), act-sx (s), act-ex (E), act-px (p), act-qx (q), act-lx (l), act-dx (d), act-vx (V), act-wx (W) take the attributes x, n, t, m, top, ur, prefix and the flags due, continuous, paidup, ring. act-symb takes principal, ul, ll, ur, lr, accent, prefix. act-twolet takes first, second, accent. act-angl, act-roof and act-preced (pos, num) wrap the status as their text. act-math holds a macro string such as \Ax{\termxn}.
+- Always add role="img" and an aria-label that says the symbol in words: the components give a screen reader nothing.
+- Use them for actuarial symbols only, in running text or beside a formula. They cannot sit inside a KaTeX fraction, sum or exponent; keep general mathematics in `\(...\)` and `$$...$$`.
+- A lesson that uses them does not show the symbols in v4.9.22.
 
 ============================================================
 HINTS, FEEDBACK, AND RENDERED MATH POLICY

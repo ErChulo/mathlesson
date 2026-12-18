@@ -40,4 +40,15 @@ license are recorded with their sha256 and reach both builds' third-party notice
 
 ## Gates
 
-A1 renders the components in lessons. A2 adds the editor's picker (Insert bar, inline insert, Code Blocks, authoring guide).
+A1 renders the components in lessons. A2 adds the editor's picker:
+
+- The Insert bar offers "Actuarial symbol (IAN)" (the 15 elements of the library other than `act-math`, each with its own
+  fields, and a live preview drawn by the library) and "Actuarial macro (IAN)" (a searchable list of the library's 48 macros,
+  copied into `src/editor/actuarialMacros.ts`, and a free field). Only attributes named in `src/editor/actuarial.ts` are ever
+  written, escaped, so a typed value cannot become a handler.
+- A symbol is inserted inline at the author's cursor. The editor is CodeMirror, whose hidden textarea never reports the
+  cursor, so "insert at the cursor" had been appending at the end of the section; it now reads the CodeMirror cursor.
+- The library gives its elements no accessible name, so the picker writes `role="img"` and an `aria-label` that says the
+  symbol in words (editable as "Spoken description"). For a macro it is optional, since a macro read aloud is backslashes.
+- The Code Blocks tab lists, edits, duplicates and removes the components.
+- The lesson prompt is v1.10 (pattern 12) and the Authoring guide lists the tags.

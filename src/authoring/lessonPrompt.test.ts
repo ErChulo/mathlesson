@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { prepareSection } from '../components/lesson/prepareSection';
 import { checkScript, revive, runTable } from '../scripts/native';
 import { readExploration } from '../explore/exploration';
+import { renderTex } from 'actuarial-symbols/parser';
+import { ACTUARIAL_SELECTOR } from '../renderers/actuarial/tags';
 import prompt from './lessonPrompt.txt?raw';
 
 describe('lesson generator prompt (AUTH-009)', () => {
   // Lesson JavaScript runs in the page (ADR-0038): the prompt must not hold lessons back.
   it('claims no limit the app no longer has', () => {
-    expect(prompt).toContain('Prompt version: v1.9');
+    expect(prompt).toContain('Prompt version: v1.10');
     expect(prompt).not.toMatch(/runs no lesson JavaScript|never runs|read, not run|does not run it|only this subset|scatter, bar and pie only|one arithmetic expression|no event handler/i);
     expect(prompt).toContain('- `plots` may be `{}` unless you define Plotly registry functions.');
   });
@@ -44,5 +46,16 @@ describe('lesson generator prompt (AUTH-009)', () => {
 
     expect(slot?.kind).toBe('explore');
     expect(readExploration((slot as { attributes: Record<string, string> }).attributes)).not.toBeNull();
+  });
+
+  // ADR-0039: the notation example is the same markup the Insert bar writes.
+  it('shows actuarial notation the library can draw, named for a screen reader', async () => {
+    const example = /12\. Actuarial notation[^\n]*\n(<p>[\s\S]*?<\/p>)/.exec(prompt)?.[1] ?? '';
+    const body = new DOMParser().parseFromString(`<body>${example}`, 'text/html').body;
+    const found = [...body.querySelectorAll(ACTUARIAL_SELECTOR)];
+    expect(found.map((element) => element.localName)).toEqual(['act-annuity', 'act-math']);
+    for (const element of found) expect(element.getAttribute('aria-label')).toBeTruthy();
+    expect(renderTex(found[1].textContent ?? '')).not.toContain('class="err"');
+    expect(prompt).toContain('v4.9.22');
   });
 });

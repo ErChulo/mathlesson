@@ -93,6 +93,8 @@ export const TIPS: Record<string, string> = {
   'duplicate-block': 'Put a copy of this block right after it.',
   'delete-block': 'Remove this block from the section.',
   'insert-block': 'Add the block built above to the section.',
+  'insert-symbol': 'Put the symbol shown above into the section, at the cursor.',
+  'pick-macro': 'Use this macro: its sample goes into the Macro field.',
   'apply-record': 'Write these fields back into the block.',
   'pick-code': 'Open the code of this block.',
   'validate-code': 'Check the code for mistakes without saving it.',

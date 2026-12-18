@@ -1701,6 +1701,43 @@ body .ML__keyboard .ml-frac-key .ML__latex {
   gap: var(--space-stack-sm);
 }
 
+/* The IAN symbol and macro forms of the Insert bar (ADR-0039). */
+.ian-preview {
+  margin: 0;
+  padding: var(--space-stack-sm);
+  border: thin solid var(--color-border);
+  min-block-size: 2.5em;
+  font-size: var(--font-size-lesson);
+}
+
+.editor-insert label.ian-flag {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ian-flag input {
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.ian-macro-list {
+  max-block-size: 14rem;
+  overflow: auto;
+  padding: var(--space-stack-sm);
+  border: thin solid var(--color-border);
+}
+
+.ian-macro-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.ian-macro-list li {
+  overflow-wrap: anywhere;
+}
+
 .editor-blocks {
   grid-template-columns: minmax(0, 1fr);
   display: grid;

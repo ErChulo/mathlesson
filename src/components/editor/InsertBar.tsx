@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ActuarialMacroForm, ActuarialSymbolForm, type InsertOptions } from './ActuarialInsert';
 import { exerciseHtml, explorationHtml, snippets, type ExerciseForm, type ExplorationForm } from '../../editor/snippets';
 
 const plotDefaults: Omit<ExplorationForm, 'kind'> = {
@@ -15,9 +16,15 @@ const surfaceDefaults: Omit<ExplorationForm, 'kind'> = {
   xmin: -3,
   xmax: 3,
 };
-const FORMS: Record<string, string> = { 'explore-2d': '2D exploration', 'explore-3d': '3D surface', exercise: 'Exercise with answer check' };
+const FORMS: Record<string, string> = {
+  'explore-2d': '2D exploration',
+  'explore-3d': '3D surface',
+  exercise: 'Exercise with answer check',
+  'ian-symbol': 'Actuarial symbol (IAN)',
+  'ian-macro': 'Actuarial macro (IAN)',
+};
 
-export function InsertBar({ onInsert }: { onInsert: (html: string) => void }) {
+export function InsertBar({ onInsert }: { onInsert: (html: string, options?: InsertOptions) => void }) {
   const [choice, setChoice] = useState(snippets[0].id);
   const [plot, setPlot] = useState(plotDefaults);
   const [exercise, setExercise] = useState<ExerciseForm>({ type: 'math', prompt: '', answer: '', hint: '' });
@@ -108,12 +115,16 @@ export function InsertBar({ onInsert }: { onInsert: (html: string) => void }) {
           </label>
         </>
       ) : null}
+      {choice === 'ian-symbol' ? <ActuarialSymbolForm onInsert={onInsert} /> : null}
+      {choice === 'ian-macro' ? <ActuarialMacroForm onInsert={onInsert} /> : null}
       {problem ? <p role="alert">{problem}</p> : null}
-      <div className="tool-actions">
-        <button data-tip="insert-block" type="button" onClick={insert}>
-          Insert block
-        </button>
-      </div>
+      {choice.startsWith('ian-') ? null : (
+        <div className="tool-actions">
+          <button data-tip="insert-block" type="button" onClick={insert}>
+            Insert block
+          </button>
+        </div>
+      )}
     </div>
   );
 }
