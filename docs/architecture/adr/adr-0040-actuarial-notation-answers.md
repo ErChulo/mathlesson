@@ -57,6 +57,6 @@ to a screen reader as `A_{#?}`. Every actuarial key therefore has a tooltip in w
 
 - Roofs, precedence and the other macros; students typing library macros such as `\Ax{\termxn}`.
 - Equality beyond structure: two symbols that mean the same by a convention, written differently, are different.
-- A student cannot enter the library's outer prefix; an answer that uses it can never be matched.
+- A student cannot enter the library's outer prefix, so the answer form does not offer it (an imported answer that has one can never be matched). The form also offers only the letters, the general symbol and the two-letter symbol: an angle, roof or precedence element on its own is not an answer.
 - Not tried on a real iPhone or in WebKit by hand. The manual MathLive checklist (ML-001 to ML-009) is still open, so
   MathLive parity is not claimed by this change.

@@ -99,7 +99,7 @@ export function InsertBar({ onInsert }: { onInsert: (html: string, options?: Ins
             </label>
           ) : null}
           {exercise.type === 'math' && exercise.notation === 'ian' ? (
-            <ActuarialSymbolFields spoken={false} start={exercise.answer} onHtml={(answer) => setExercise((current) => ({ ...current, answer }))} />
+            <ActuarialSymbolFields forAnswer start={exercise.answer} onHtml={(answer) => setExercise((current) => ({ ...current, answer }))} />
           ) : (
             <label>
               Answer

@@ -42,3 +42,27 @@ describe('the question editor, for an answer in actuarial notation', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 });
+
+// ADR-0040/0041: the answer form offers only what a student can build and the reader can match.
+describe('the symbol fields of an answer', () => {
+  const open = () => {
+    render(<QuestionEditor question={{ type: 'math', stem: 'Q', notation: 'ian', answer: '<act-ax x="x" n="n"></act-ax>' }} onChange={() => undefined} />);
+    return screen.getByLabelText('Symbol') as HTMLSelectElement;
+  };
+
+  it('lists the letters, the general symbol and the two-letter symbol, not the angle, roof or precedence elements', () => {
+    const tags = [...open().options].map((option) => option.value);
+    expect(tags).toEqual(expect.arrayContaining(['act-ax', 'act-annuity', 'act-px', 'act-symb', 'act-twolet']));
+    for (const tag of ['act-angl', 'act-roof', 'act-preced', 'act-math']) expect(tags).not.toContain(tag);
+  });
+
+  it('has no prefix field, which a student cannot enter', () => {
+    open();
+    expect(screen.queryByLabelText(/prefix/i)).not.toBeInTheDocument();
+  });
+
+  it('keeps both in the Insert bar form, which is for lessons', () => {
+    render(<QuestionEditor question={{ type: 'math', stem: 'Q', answer: '' }} onChange={() => undefined} />);
+    expect(screen.queryByLabelText('Symbol')).not.toBeInTheDocument();
+  });
+});
