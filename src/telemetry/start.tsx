@@ -7,7 +7,7 @@ import { createRecorder, type Recorder } from './uxStats';
 const CONTROL = 'button, select, input, textarea, a[href], summary, math-field';
 const OWN = '.ux-root';
 
-/** A name for a control that never includes what was typed in it. */
+/** A name for a control, from its label, never from what was typed in it. */
 function nameOf(control: Element): string {
   const labelled = control.getAttribute('aria-label') || (control as HTMLInputElement).labels?.[0]?.firstChild?.textContent?.trim();
   if (labelled) return labelled;
@@ -58,10 +58,13 @@ export function startUxStats(): () => void {
     const control = controlOf(event);
     if (control) recorder.record('click', nameOf(control));
   };
-  // Only a choice from a list is kept with its value; typed text and file names are not.
+  // As in v4.9.22: the value (first 120 characters) and, for a file picker, the file's name.
   const change = (event: Event) => {
     const control = controlOf(event);
-    if (control) recorder.record('change', nameOf(control), control instanceof HTMLSelectElement ? control.value : undefined);
+    if (!control) return;
+    const field = control as HTMLInputElement;
+    const value = field.files?.[0]?.name ?? (typeof field.value === 'string' ? field.value.slice(0, 120) : undefined);
+    recorder.record('change', nameOf(control), value);
   };
   let panel = '';
   const watch = new MutationObserver(() => {
