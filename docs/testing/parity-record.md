@@ -91,3 +91,27 @@ a phone or school computer.
 
 Touch, rotation and a real phone. Where automated tests cover these, see the older
 [record](parity-results-v0.3.0-rc.1.md); tests are not a comparison with v4.9.22.
+
+## Control inventory, 2026-12-18
+
+Method: both apps opened in headless Chromium at desktop size (legacy from `file://`, React from `dist-offline`); every
+button, select, input, textarea, link and label was read from each visible panel reached through the sidebar
+(130 labels in v4.9.22, 131 in the React app). Every legacy label with no same-named control was then looked up in the
+React source and, where it was unclear, read in code.
+
+Result: **one control had no counterpart and was built** (the Insert bar's "σ Stats Block", now "Statistics block").
+Everything else maps to a renamed or relocated control:
+
+| v4.9.22 | React app |
+| --- | --- |
+| Toggle dark/light theme, Cycle sidebar layout, Toggle wide content mode | Theme button and the View menu (sidebar modes, Wide content) |
+| Calculator "Insert inline/display math, worked step, callout" and Statistics "Insert reusable stats block/result callout" | The same inserts in the Calculator and Statistics panels |
+| Edit selected block / Apply block edit | "Block source" in block mode (applies as you type) and "Apply block record" |
+| Load Active Lesson, Save Draft, Preview Draft | "Edit a copy of this lesson", "Save and preview", "Export draft" |
+| ① Sections ② Quiz ③ Code Blocks ④ Settings (audio source and label) | The same four areas in one editor |
+| Copy/Download Prompt v1.5 | Copy/Download prompt (current version) |
+| Reveal Planner, Print/PDF Planner, Lesson Planner | "Print and exports", the planners |
+
+Limits: only what the sidebar reaches, in its first state. Not compared: states (empty, error, locked), keyboard
+shortcuts, touch and rotation, controls that appear only after an action, or what each control does when pressed
+beyond what earlier records (G1-G18) cover. **Parity is still not claimed.**

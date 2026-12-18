@@ -106,6 +106,8 @@ export const snippets: Snippet[] = [
     ),
   },
   { id: 'video', label: 'Video', html: wrapper('manim-slot', '<div class="manim-header">scene.mp4</div>\n  <video controls preload="none" src="scene.mp4"></video>') },
+  // v4.9.22's "σ Stats Block": a descriptive summary of 1, 2, 3, 5, 8, 13, 21, to be edited.
+  { id: 'stat-block', label: 'Statistics block', html: statisticsBlockHtml({ op: 'summary', dist: 'normal', params: {}, data: '1, 2, 3, 5, 8, 13, 21' }) },
   { id: 'pdf-page-break', label: 'Print page break', html: '<hr class="page-break">\n' },
   { id: 'reveal-slide-break', label: 'Slide break', html: '<!-- slide -->\n' },
   { id: 'keep-together', label: 'Keep together when printed', html: wrapper('avoid-break', '<p>Content that should stay on one page.</p>') },
