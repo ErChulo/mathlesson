@@ -9,6 +9,9 @@ const plotDefaults: Omit<ExplorationForm, 'kind'> = {
   params: 'a, Amplitude, 0, 3, 0.1, 1\nf, Frequency, 0.5, 5, 0.5, 1',
   xmin: -5,
   xmax: 5,
+  xlabel: 'x',
+  ylabel: 'y',
+  height: 260,
 };
 const surfaceDefaults: Omit<ExplorationForm, 'kind'> = {
   title: 'Surface',
@@ -16,6 +19,9 @@ const surfaceDefaults: Omit<ExplorationForm, 'kind'> = {
   params: 'a, Amplitude, 0, 3, 0.1, 1',
   xmin: -3,
   xmax: 3,
+  ymin: -3,
+  ymax: 3,
+  height: 260,
 };
 const FORMS: Record<string, string> = {
   'explore-2d': '2D exploration',
@@ -133,6 +139,33 @@ export function InsertBar({ onInsert }: { onInsert: (html: string, options?: Ins
           <label>
             To
             <input className="answer-input" type="number" value={plot.xmax} onChange={(event) => setPlot({ ...plot, xmax: number(event.target.value, plot.xmax) })} />
+          </label>
+          {choice === 'explore-2d' ? (
+            <>
+              <label>
+                x label
+                <input className="answer-input" value={plot.xlabel ?? ''} onChange={(event) => setPlot({ ...plot, xlabel: event.target.value })} />
+              </label>
+              <label>
+                y label
+                <input className="answer-input" value={plot.ylabel ?? ''} onChange={(event) => setPlot({ ...plot, ylabel: event.target.value })} />
+              </label>
+            </>
+          ) : (
+            <>
+              <label>
+                y from
+                <input className="answer-input" type="number" value={plot.ymin ?? -3} onChange={(event) => setPlot({ ...plot, ymin: number(event.target.value, plot.ymin ?? -3) })} />
+              </label>
+              <label>
+                y to
+                <input className="answer-input" type="number" value={plot.ymax ?? 3} onChange={(event) => setPlot({ ...plot, ymax: number(event.target.value, plot.ymax ?? 3) })} />
+              </label>
+            </>
+          )}
+          <label>
+            Height (px)
+            <input className="answer-input" type="number" value={plot.height ?? 260} onChange={(event) => setPlot({ ...plot, height: number(event.target.value, plot.height ?? 260) })} />
           </label>
         </>
       ) : null}

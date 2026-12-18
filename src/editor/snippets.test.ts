@@ -57,6 +57,26 @@ describe('insert snippets', () => {
     expect(slot).toEqual({ kind: 'exercise', exercise: { type: 'math', notation: 'ian', answer, hint: '' } });
   });
 
+  it('writes the axis labels, the y range of a surface and the height the old form had', () => {
+    const base = { title: 'T', fn: '(x,p)=>x', params: '', xmin: -3, xmax: 3 };
+    const two = explorationHtml({ ...base, kind: '2d', xlabel: 't', ylabel: 'v', height: 320 });
+    expect(two).toContain('data-xlabel="t" data-ylabel="v"');
+    expect(two).toContain('style="height:320px;"');
+    const [slot] = slotsOf(two);
+    const read = readExploration((slot as { attributes: Record<string, string> }).attributes);
+    expect([read?.xlabel, read?.ylabel, read?.height]).toEqual(['t', 'v', 320]);
+
+    const three = explorationHtml({ ...base, kind: '3d', fn: '(x,y,p)=>x*y', ymin: -1, ymax: 2 });
+    expect(three).toContain('data-xrange="[-3,3]" data-yrange="[-1,2]"');
+    expect(three).not.toContain('data-xlabel');
+  });
+
+  it('writes the old defaults when the form leaves them out: labels x and y, height 260', () => {
+    const html = explorationHtml({ title: 'T', fn: '(x,p)=>x', params: '', xmin: -5, xmax: 5, kind: '2d' });
+    expect(html).toContain('data-xlabel="x" data-ylabel="y"');
+    expect(html).toContain('style="height:260px;"');
+  });
+
   it('writes a statistics block whose configuration survives', () => {
     const config = { op: 'summary' as const, dist: 'normal' as const, params: { note: "it's" }, data: '1,2\n3' };
     const [slot] = slotsOf(statisticsBlockHtml(config));

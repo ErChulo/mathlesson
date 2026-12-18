@@ -59,4 +59,12 @@ describe('readExploration (v4.9.22 initExploreWidgets)', () => {
   ])('does not take %s', (_, extra) => {
     expect(one('(x,p) => x', extra as Record<string, string>)).toBeNull();
   });
+
+  it('reads the height v4.9.22 gave a plot in its style, and ignores a nonsense one', () => {
+    const base = { 'data-explore': '2d', 'data-params': '[]', 'data-fn': '(x,p)=>x' };
+    expect(readExploration({ ...base, 'data-height': '320' })?.height).toBe(320);
+    expect(readExploration({ ...base, 'data-height': '5' })?.height).toBeUndefined();
+    expect(readExploration({ ...base, 'data-height': 'tall' })?.height).toBeUndefined();
+    expect(readExploration(base)?.height).toBeUndefined();
+  });
 });

@@ -155,6 +155,13 @@ describe('explorations', () => {
   it('hands a 2D or 3D widget to the app with its data attributes', () => {
     const { slots } = prepareSection('<div class="explore-widget" data-explore="3d" data-fn="(x,y,p) => x" style="height:320px"></div>', '');
 
-    expect(slots).toEqual([{ kind: 'explore', attributes: { 'data-explore': '3d', 'data-fn': '(x,y,p) => x' } }]);
+    // The height written in the style (v4.9.22) comes along as data-height; the style itself stays out.
+    expect(slots).toEqual([{ kind: 'explore', attributes: { 'data-explore': '3d', 'data-fn': '(x,y,p) => x', 'data-height': '320' } }]);
+  });
+
+  it('passes no height when the style has none', () => {
+    const { slots } = prepareSection('<div class="explore-widget" data-explore="2d" style="color:red"></div>', '');
+
+    expect(slots).toEqual([{ kind: 'explore', attributes: { 'data-explore': '2d' } }]);
   });
 });

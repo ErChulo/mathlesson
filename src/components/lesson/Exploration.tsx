@@ -66,7 +66,7 @@ function Explorer({ spec, sourceId, theme }: { spec: Spec } & Omit<ExplorationPr
   return (
     <figure className="exploration">
       <figcaption>{spec.title}</figcaption>
-      <div ref={plot} id={sourceId} className="exploration-plot" role="group" aria-label={spec.title} />
+      <div ref={plot} id={sourceId} className="exploration-plot" role="group" aria-label={spec.title} style={spec.height ? { height: spec.height } : undefined} />
       {failed ? (
         <p className="unsupported-block" role="note">
           {spec.title}: the chart library could not load.

@@ -83,7 +83,9 @@ export function prepareSection(content: string, figuresKey: string, tables?: unk
   replace('[data-explore]', (element) => {
     if (!/^[23]d$/.test(element.getAttribute('data-explore') ?? '')) return titled('Interactive exploration', element);
     const attributes = Object.fromEntries([...element.attributes].flatMap((a) => (a.name.startsWith('data-') ? [[a.name, a.value]] : [])));
-    return { kind: 'explore', attributes };
+    // v4.9.22 sized a plot by the height in its style.
+    const height = /(?:^|;)\s*height\s*:\s*(\d+(?:\.\d+)?)px/i.exec(element.getAttribute('style') ?? '')?.[1];
+    return { kind: 'explore', attributes: height ? { ...attributes, 'data-height': height } : attributes };
   });
   replace('.jsx-wrap, .jxgbox', (element) => {
     const name = element.getAttribute('data-init');
