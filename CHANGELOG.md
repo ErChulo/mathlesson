@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- The actuarial keyboard keys are named in words for a screen reader ("p: survival probability"), not by their TeX (`p_{#?}`).
 - Insert at the cursor in the lesson editor put the block at the end of the section once CodeMirror had loaded, because its hidden textarea does not report the cursor.
 
 ## [0.4.0-rc.13] - 2026-12-17

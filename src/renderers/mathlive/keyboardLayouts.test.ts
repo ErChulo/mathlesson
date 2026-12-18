@@ -51,4 +51,14 @@ describe('the actuarial keyboard tabs', () => {
       if (/^\\(ddot|bar|tilde|mathring)/.test(key)) expect(parseIanTex(`${fill(key)}_{x}`), key).not.toBeNull();
     }
   });
+
+  // MathLive names a keycap from its tooltip, then its label, then its TeX (getKeycapAriaLabel). A screen reader
+  // must not be read `A_{#?}` or `\\overgroup{#@}`.
+  it('name every key in words a screen reader can say, not in TeX', () => {
+    for (const key of actuarialLayouts.flatMap(keys)) {
+      const name = (key.tooltip ?? key.label ?? key.latex).trim();
+      expect(name, key.latex).not.toMatch(/[\\#{}_^]/);
+      expect(name.length, key.latex).toBeGreaterThan(0);
+    }
+  });
 });
