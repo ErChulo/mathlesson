@@ -7,6 +7,9 @@ earlier decisions dropped or reduced. The notebook redesign and where controls s
 
 **Parity is not claimed.** The gaps below are open, and nothing was tried on a real iPhone.
 
+**Decision 2026-12-18 (ADR-0042):** web loading of code (CDN libraries, as v4.9.22 did) is deliberately not carried over; the
+owner chose to keep the app offline-capable and bundled. This is a recorded difference, not a gap to build.
+
 ## Method and limits
 
 Both apps were driven side by side in headless Chromium (desktop size). The legacy file was served
