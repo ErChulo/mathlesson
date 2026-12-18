@@ -3,7 +3,7 @@
 // tests these rules with small fixtures.
 
 /** Renderer packages that must never be in the initial load of T1. */
-export const HEAVY_RENDERER_PACKAGES = ['katex', 'mermaid', 'plotly.js-dist-min', 'mathlive', 'jsxgraph', 'nerdamer', 'mathjs'];
+export const HEAVY_RENDERER_PACKAGES = ['katex', 'mermaid', 'plotly.js-dist-min', 'mathlive', 'jsxgraph', 'nerdamer', 'mathjs', 'actuarial-symbols'];
 
 /** Named chunk budgets that must each match exactly one lazy chunk. */
 const NAMED_LAZY = { katex: 'katex', plotly: 'plotly.js-dist-min', mermaidCore: 'mermaid', mathlive: 'mathlive', jsxgraph: 'jsxgraph', nerdamer: 'nerdamer', mathjs: 'mathjs' };

@@ -35,6 +35,28 @@
           "url": "https://registry.npmjs.org/seedrandom/-/seedrandom-3.0.5.tgz"
         }
       ]
+    },
+    "actuarial-symbols@1.2.0": {
+      "files": [
+        {
+          "file": "packages/actuarial-symbols@1.2.0.LICENSE.txt",
+          "sha256": "62189fb502b7375ab5d3142fdd603291c7a4814b7e8baf48197a0ffaff77b471",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/actuarial-symbols/-/actuarial-symbols-1.2.0.tgz"
+        },
+        {
+          "file": "packages/actuarial-symbols@1.2.0.LPPL-1.3c.txt",
+          "sha256": "565545b9d56394e8b78fa57330d97992c6f4e7238a81e9268348c1553b05b328",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/actuarial-symbols/-/actuarial-symbols-1.2.0.tgz"
+        },
+        {
+          "file": "packages/actuarial-symbols@1.2.0.GUST-FONT-LICENSE.txt",
+          "sha256": "2bd69affc3da00715116f713f57eab9707e96daf3562ad0215987b15b9c16f73",
+          "source": "npm-tarball",
+          "url": "https://registry.npmjs.org/actuarial-symbols/-/actuarial-symbols-1.2.0.tgz"
+        }
+      ]
     }
   },
   "fonts": {

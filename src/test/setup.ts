@@ -61,3 +61,9 @@ vi.mock('../components/editor/codeMirrorRuntime', () => ({
 const noBox = () => ({ top: 0, left: 0, right: 0, bottom: 0, width: 0, height: 0, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
 Range.prototype.getBoundingClientRect ??= noBox;
 Range.prototype.getClientRects ??= () => Object.assign([noBox()], { item: noBox }) as unknown as DOMRectList;
+
+// jsdom has the CSSStyleSheet constructor but not replaceSync, which the IAN components call as they
+// load (ADR-0039). The stylesheet's rules are not under test in jsdom; the browser tests draw them.
+if (typeof CSSStyleSheet !== 'undefined' && !('replaceSync' in CSSStyleSheet.prototype)) {
+  Object.defineProperty(CSSStyleSheet.prototype, 'replaceSync', { value() {}, configurable: true });
+}

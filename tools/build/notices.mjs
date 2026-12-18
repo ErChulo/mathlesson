@@ -15,6 +15,10 @@ export const VENDORED_EXCEPTIONS = Object.freeze({
   '@plotly/mapbox-gl@1.13.4': 'BSD-3-Clause',
 });
 
+// A license outside the allowlist, accepted for one exact package version (ADR-0039). The package is the
+// owner's own IAN components: MIT code, and a font subset under the GUST Font License (LPPL-1.3c).
+export const PACKAGE_EXCEPTIONS = Object.freeze({ 'actuarial-symbols@1.2.0': 'LPPL-1.3c' });
+
 // Packages whose license text is another repository's. The notice must say so.
 const BORROWED = { 'color-normalize': 'color-rgba' };
 const DECLARED_ELSEWHERE = { '@plotly/mapbox-gl@1.13.4': 'SEE LICENSE IN LICENSE.txt' };
@@ -27,10 +31,11 @@ const RULE = '='.repeat(80);
  * `A OR B` needs one allowed id, `A AND B` needs all. Anything else that is not a plain id fails.
  * `vendoredKey` ("name@version") switches on the version-pinned exceptions.
  */
-export function licenseAllowed(expression, { font = false, vendoredKey } = {}) {
+export function licenseAllowed(expression, { font = false, vendoredKey, packageKey } = {}) {
   if (typeof expression !== 'string') return false;
   const allowed = (id) =>
-    ALLOWED_LICENSES.includes(id) || (font && FONT_LICENSES.includes(id)) || (vendoredKey !== undefined && VENDORED_EXCEPTIONS[vendoredKey] === id);
+    ALLOWED_LICENSES.includes(id) || (font && FONT_LICENSES.includes(id)) || (vendoredKey !== undefined && VENDORED_EXCEPTIONS[vendoredKey] === id) ||
+    (packageKey !== undefined && PACKAGE_EXCEPTIONS[packageKey] === id);
   const body = expression.trim().replace(/^\((.*)\)$/, '$1');
   if (/ OR /.test(body) && !/ AND |[()]/.test(body)) return body.split(' OR ').some(allowed);
   return body.split(' AND ').every(allowed);
@@ -89,7 +94,7 @@ function packageNotice(dir, overrides, overridesDir) {
   const key = `${pkg.name}@${pkg.version}`;
   const override = overrides.packages[key];
   const license = override?.license ?? pkg.license;
-  if (!licenseAllowed(license)) throw new Error(`Notices: ${key} has license ${JSON.stringify(license)}, which is not on the allowlist.`);
+  if (!licenseAllowed(license, { packageKey: key })) throw new Error(`Notices: ${key} has license ${JSON.stringify(license)}, which is not on the allowlist.`);
   const base = { kind: 'package', name: pkg.name, version: pkg.version, license };
 
   if (override?.files) return recordedNotice(base, overridesDir, override.files);
