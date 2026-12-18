@@ -5,6 +5,8 @@ import { ACTUARIAL_SYMBOLS, actuarialHtml, findSymbol, macroHtml, spokenLabel, v
 import { ACTUARIAL_MACROS } from '../../editor/actuarialMacros';
 import { IanMarkup } from '../lesson/IanMarkup';
 
+const ANSWER_TAGS = new Set(['act-ax', 'act-annuity', 'act-sx', 'act-ex', 'act-px', 'act-qx', 'act-lx', 'act-dx', 'act-vx', 'act-wx', 'act-symb', 'act-twolet']);
+
 export type InsertOptions = { inline?: boolean };
 type Props = { onInsert: (html: string, options?: InsertOptions) => void };
 
@@ -29,10 +31,14 @@ function attempt(make: () => string): { html: string; problem: string } {
  * The fields of one symbol, and a drawing of it. Used to insert a symbol into a lesson, and to write the
  * answer a student is asked for (ADR-0040): `start` is a symbol already written, so that editing does not replace it.
  */
-export function ActuarialSymbolFields({ start, onHtml, spoken = true, children }: { start?: string; onHtml: (html: string) => void; spoken?: boolean; children?: (html: string) => ReactNode }) {
+export function ActuarialSymbolFields({ start, onHtml, forAnswer = false, children }: { start?: string; onHtml: (html: string) => void; forAnswer?: boolean; children?: (html: string) => ReactNode }) {
   const first = useMemo(() => (start ? valuesOfMarkup(start) : null), []); // eslint-disable-line react-hooks/exhaustive-deps
   const [tag, setTag] = useState(first?.tag ?? ACTUARIAL_SYMBOLS[0].tag);
   const symbol = findSymbol(tag)!;
+  // An answer is one symbol that a student can build on the keyboard (ADR-0040): not an angle, a roof or a precedence
+  // element on its own (those are written inside a status), and with no outer prefix.
+  const offered = forAnswer ? ACTUARIAL_SYMBOLS.filter((one) => ANSWER_TAGS.has(one.tag) || one.tag === first?.tag) : ACTUARIAL_SYMBOLS;
+  const fields = forAnswer ? symbol.fields.filter((field) => field.name !== 'prefix') : symbol.fields;
   const [values, setValues] = useState<ActuarialValues>(first?.values ?? symbol.sample);
   const set = (name: string, value: string | boolean) => {
     changed.current = true;
@@ -58,14 +64,14 @@ export function ActuarialSymbolFields({ start, onHtml, spoken = true, children }
             setValues(findSymbol(event.target.value)!.sample);
           }}
         >
-          {ACTUARIAL_SYMBOLS.map((one) => (
+          {offered.map((one) => (
             <option key={one.tag} value={one.tag}>
               {one.label}
             </option>
           ))}
         </select>
       </label>
-      {symbol.fields.map((field) =>
+      {fields.map((field) =>
         field.kind === 'flag' ? (
           <label key={`${tag}-${field.name}`} className="ian-flag">
             <input type="checkbox" checked={values[field.name] === true} onChange={(event) => set(field.name, event.target.checked)} /> {field.label}
@@ -94,7 +100,7 @@ export function ActuarialSymbolFields({ start, onHtml, spoken = true, children }
           <input className="answer-input" autoCapitalize="none" spellCheck={false} value={String(values.content ?? '')} onChange={(event) => set('content', event.target.value)} />
         </label>
       ) : null}
-      {spoken ? (
+      {!forAnswer ? (
         <label>
           Spoken description (optional)
           <input className="answer-input" placeholder={spokenLabel(tag, values)} value={String(values.label ?? '')} onChange={(event) => set('label', event.target.value)} />

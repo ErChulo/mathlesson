@@ -83,7 +83,7 @@ export function QuestionEditor({ question, onChange }: { question: QuizQuestion;
         </label>
       ) : null}
       {type === 'math' && question.notation === 'ian' ? (
-        <ActuarialSymbolFields spoken={false} start={textOf(question.answer)} onHtml={(answer) => set({ answer })} />
+        <ActuarialSymbolFields forAnswer start={textOf(question.answer)} onHtml={(answer) => set({ answer })} />
       ) : null}
       {(type === 'math' && question.notation !== 'ian') || type === 'free' ? (
         <label>
