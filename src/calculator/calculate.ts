@@ -72,6 +72,15 @@ export function calculate({ nerdamer: engine, math: instance }: Engines, { opera
 
   const sides = text.split('=');
   if (sides.length > 2) throw new Error('Use at most one equals sign.');
+  // Simplify and expand keep the equals sign (v4.9.22): each side on its own, joined again.
+  if (sides.length === 2 && (operation === 'simplify' || operation === 'expand')) {
+    // math.js cannot read an equals sign, so a simplify goes to the engine (as in v4.9.22).
+    const parts = sides.map((side) => {
+      const one = (engine(`${operation}(${side})`) as unknown as Expression);
+      return { raw: one.text(), latex: one.toTeX() };
+    });
+    return { raw: parts.map((part) => part.raw).join('='), latex: parts.map((part) => part.latex).join('='), engine: operation === 'simplify' ? 'math.js simplify + Nerdamer fallback' : 'Nerdamer' };
+  }
   // Solve takes an equation as written; the other operations work on left minus right.
   const expression = sides.length === 2 && operation !== 'solve' ? `(${sides[0]})-(${sides[1]})` : text;
   const call: Partial<Record<Operation, string>> = {

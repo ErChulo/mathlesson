@@ -22,6 +22,11 @@ describe('calculator (v4.9.22 operations)', () => {
     expect(run('solve', 'x^2 - 5*x + 6 = 0').raw).toMatch(/^\{(3, 2|2, 3)\}$/);
   });
 
+  it('keeps the equals sign when it simplifies or expands an equation (v4.9.22)', () => {
+    expect(run('expand', 'x^2-4=0').raw).toBe('-4+x^2=0');
+    expect(run('simplify', 'x^2-4=0').raw).toBe('(-2+x)*(2+x)=0');
+  });
+
   it('applies substitutions, and renders LaTeX', () => {
     expect(run('evaluate', 'x^2 + y', 'x=3, y=1/2').raw).toBe('9.5');
     expect(run('differentiate', 'x^2').latex).toContain('x');
