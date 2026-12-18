@@ -39,6 +39,24 @@ describe('inline exercise (legacy exercise widget)', () => {
     expect(screen.getByText('Factor first.')).toBeInTheDocument();
   });
 
+  it('keeps the hint on screen once it has appeared, even after a right answer (legacy)', async () => {
+    const { answer } = await setup();
+    answer('x');
+    answer('x+2');
+    expect(screen.getByText('Factor first.')).toBeInTheDocument();
+
+    answer('1+x');
+    expect(screen.getByRole('status')).toHaveTextContent('Correct');
+    expect(screen.getByText('Factor first.')).toBeInTheDocument();
+  });
+
+  it('never shows the hint when the second try is right', async () => {
+    const { answer } = await setup();
+    answer('x');
+    answer('1+x');
+    expect(screen.queryByText('Factor first.')).not.toBeInTheDocument();
+  });
+
   it('encourages after a wrong answer, differently each time, and not after a right one', async () => {
     const { answer } = await setup();
     answer('x');
