@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0-rc.14] - 2026-12-18
+
+Sixteenth release candidate for testing. Parity is not claimed: [what was compared](docs/testing/parity-record.md) is recorded (now including every control reachable from the sidebar), and nothing was tried on a real iPhone. A single-file download is attached to the GitHub release.
+
 ### Added
 
 - Lessons can use the owner's actuarial notation components (`actuarial-symbols` 1.2.0, ADR-0039): write `<act-annuity x="x" n="n" due>` or `<act-math>\Ax{\termxn}</act-math>` in a section. The library loads only for a section that uses it. A lesson that uses them shows nothing useful in v4.9.22.
