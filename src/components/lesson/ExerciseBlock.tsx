@@ -27,7 +27,11 @@ export function ExerciseBlock({ exercise, sourceId, lessonId, sectionId, adapter
   // An answer in actuarial notation: its own keyboard tab, a preview of the symbol, graded as a symbol (ADR-0040).
   const notation = kind === 'math' && exercise.notation === 'ian' ? ('ian' as const) : undefined;
   const hint = String(exercise.hint ?? '');
-  const showHint = Boolean(hint) && attempts >= 2 && result === 'wrong';
+  const hintDue = Boolean(hint) && attempts >= 2 && result === 'wrong';
+  // Once the hint has appeared it stays, even after a right answer (as in v4.9.22).
+  const [hintSeen, setHintSeen] = useState(false);
+  if (hintDue && !hintSeen) setHintSeen(true);
+  const showHint = hintDue || hintSeen;
 
   useEffect(() => {
     if (!showHint || !/[$\\]/.test(hint)) return;
@@ -54,7 +58,7 @@ export function ExerciseBlock({ exercise, sourceId, lessonId, sectionId, adapter
   const message = {
     empty: 'Enter an answer first.',
     correct: '✓ Correct!',
-    wrong: showHint ? '✗ Not quite. See hint below.' : '✗ Not quite — try again.',
+    wrong: hintDue ? '✗ Not quite. See hint below.' : '✗ Not quite — try again.',
   };
 
   return (
