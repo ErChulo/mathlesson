@@ -54,3 +54,4 @@ These ADRs capture proposed Phase 0 decisions for the MathLesson React migration
 | [ADR-0038](adr-0038-lesson-javascript-in-the-page.md) | Accepted | Lesson JavaScript runs in the app's page, as in v4.9.22 |
 | [ADR-0039](adr-0039-actuarial-notation-components.md) | Accepted | Lessons may use the owner's IAN web components (`actuarial-symbols` 1.2.0), loaded lazily |
 | [ADR-0040](adr-0040-actuarial-notation-answers.md) | Accepted | Students answer in IAN: an Actuarial keyboard tab, a live preview, and symbol-wise grading |
+| [ADR-0041](adr-0041-actuarial-roof-precedence-answers.md) | Accepted | Roofs, joint bars and precedence numbers can be answered, on a second keyboard tab |

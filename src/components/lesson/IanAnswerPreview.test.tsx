@@ -45,4 +45,15 @@ describe('the preview of an answer in actuarial notation', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Not a symbol');
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
+
+  it('draws a roof and a precedence number in the library’s own words', async () => {
+    render(<IanAnswerPreview latex="A_{\overgroup{\overset{1}{x}\underset{2}{y}}:\overline{n|}}" />);
+    const symbol = (await screen.findByRole('img')).querySelector('act-symb')!;
+    expect(symbol).toHaveAttribute('lr', '\\overanglebracket{\\nthtop{1}{x}\\nthbottom{2}{y}}:\\angl{n}');
+  });
+
+  it('draws a bar over a joint status as the joint bar', async () => {
+    render(<IanAnswerPreview latex="A_{\overline{xy}}" />);
+    expect((await screen.findByRole('img')).querySelector('act-symb')).toHaveAttribute('lr', '\\joint{xy}');
+  });
 });

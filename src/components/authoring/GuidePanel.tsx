@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import prompt from '../../authoring/lessonPrompt.txt?raw';
 
-const PROMPT_FILE = 'prompt-for-JSON-lesson-v1.11.txt';
+const PROMPT_FILE = 'prompt-for-JSON-lesson-v1.12.txt';
 
 const shape = `{
   "schemaVersion": "mathlesson.lesson.v1",
@@ -86,7 +86,7 @@ export default function GuidePanel() {
         device.
       </p>
 
-      <h2>Prompt library: lesson generator v1.11</h2>
+      <h2>Prompt library: lesson generator v1.12</h2>
       <div className="tool-actions">
         <button data-tip="copy-prompt" type="button" onClick={() => void copy()}>
           Copy prompt

@@ -10,7 +10,7 @@ import prompt from './lessonPrompt.txt?raw';
 describe('lesson generator prompt (AUTH-009)', () => {
   // Lesson JavaScript runs in the page (ADR-0038): the prompt must not hold lessons back.
   it('claims no limit the app no longer has', () => {
-    expect(prompt).toContain('Prompt version: v1.11');
+    expect(prompt).toContain('Prompt version: v1.12');
     expect(prompt).not.toMatch(/runs no lesson JavaScript|never runs|read, not run|does not run it|only this subset|scatter, bar and pie only|one arithmetic expression|no event handler/i);
     expect(prompt).toContain('- `plots` may be `{}` unless you define Plotly registry functions.');
   });
@@ -69,5 +69,15 @@ describe('lesson generator prompt (AUTH-009)', () => {
     expect(exercise.notation).toBe('ian');
     expect(gradeExercise(['{}_{5}p_{x}'], exercise)).toBe(true);
     expect(gradeExercise(['{}_{4}p_{x}'], exercise)).toBe(false);
+  });
+
+  // ADR-0041: the roof example in the prompt is graded by the same code the app uses.
+  it('shows a roof and a precedence mark in an answer that the grader accepts', () => {
+    const found = /<act-ax x="(\\overanglebracket\{\\firsttop\{x\}y\})" n="n">/.exec(prompt);
+    expect(found).not.toBeNull();
+    const answer = `<act-ax x="${found![1]}" n="n"></act-ax>`;
+    const exercise = { type: 'math', notation: 'ian', answer };
+    expect(gradeExercise(['A_{\\overgroup{\\overset{1}{x}y}:\\overline{n|}}'], exercise)).toBe(true);
+    expect(gradeExercise(['A_{\\overgroup{xy}:\\overline{n|}}'], exercise)).toBe(false);
   });
 });

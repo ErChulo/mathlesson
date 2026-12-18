@@ -143,3 +143,48 @@ describe('grading a symbol', () => {
     expect(sameSymbol(expected('<act-ax x="x"></act-ax>'), expected('<act-ax x="x" ring></act-ax>'))).toBe(false);
   });
 });
+
+// Gate A4 (ADR-0041): the roof over a joint status, and precedence on a status, can be answered.
+describe('roofs and precedence', () => {
+  const roof = '<act-ax x="\\overanglebracket{xy}" n="n"></act-ax>';
+
+  it('reads the roof however it is spelled, by the student or by the author', () => {
+    for (const mark of ['\\overgroup{xy}', '\\widehat{xy}', '\\overanglebracket{xy}', '\\group{xy}', '\\roof{xy}']) {
+      expect(parseIanTex(`A_{${mark}:\\overline{n|}}`)?.lr, mark).toBe('\\roof{xy}:\\angl{n}');
+    }
+    expect(expected(roof).lr).toBe('\\roof{xy}:\\angl{n}');
+  });
+
+  it('tells a roof from a bar over the status, and from no mark', () => {
+    expect(parseIanTex('A_{\\overline{xy}}')?.lr).toBe('\\joint{xy}');
+    expect(parseIanTex('A_{\\joint{xy}}')?.lr).toBe('\\joint{xy}');
+    expect(expected('<act-ax x="\\joint{xy}"></act-ax>').lr).toBe('\\joint{xy}');
+    refuses(roof, 'A_{xy:\\overline{n|}}');
+    refuses(roof, 'A_{\\overline{xy}:\\overline{n|}}');
+    accepts(roof, 'A_{\\overgroup{xy}:\\overline{n|}}');
+  });
+
+  it('keeps the order and the extent of what is under the roof', () => {
+    refuses(roof, 'A_{\\overgroup{yx}:\\overline{n|}}');
+    refuses(roof, 'A_{\\overgroup{x}y:\\overline{n|}}');
+    refuses(roof, 'A_{\\overgroup{xyz}:\\overline{n|}}');
+  });
+
+  it('reads a precedence number over or under a status, inside a roof as well', () => {
+    const answer = '<act-ax x="\\overanglebracket{\\firsttop{x}\\secondbottom{y}}"></act-ax>';
+    accepts(answer, 'A_{\\overgroup{\\overset{1}{x}\\underset{2}{y}}}');
+    accepts(answer, 'A_{\\overgroup{\\firsttop{x}\\secondbottom{y}}}');
+    refuses(answer, 'A_{\\overgroup{\\underset{1}{x}\\underset{2}{y}}}');
+    refuses(answer, 'A_{\\overgroup{\\overset{2}{x}\\underset{2}{y}}}');
+    refuses(answer, 'A_{\\overgroup{xy}}');
+  });
+
+  it('reads a precedence mark that the author wrote with a length', () => {
+    accepts('<act-qx x="x" ur="" t="\\nthtop[0.6em]{2}{y}"></act-qx>', '{}_{\\overset{2}{y}}q_{x}');
+  });
+
+  it('is nothing for a roof that is empty, unclosed or inside another', () => {
+    for (const tex of ['A_{\\overgroup{}}', 'A_{\\overgroup{xy}', 'A_{\\overgroup{\\overgroup{xy}}}']) expect(parseIanTex(tex), tex).toBeNull();
+  });
+});
+

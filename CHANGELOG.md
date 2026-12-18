@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Insert bar: "Actuarial symbol (IAN)" (any element, its fields, a live preview) and "Actuarial macro (IAN)" (a searchable list). Symbols go inside the sentence, and are given an accessible name. The Code Blocks tab lists them. Lesson prompt v1.10.
 
 - Students can answer in actuarial notation (ADR-0040). An exercise (`data-notation="ian"`) or quiz math question (`"notation": "ian"`) gets an Actuarial tab on the math keyboard, draws the entry as notation beneath the field, and is graded as a symbol (`{}_{5}p_{x}` equals `_5 p_x`, not `{}_{4}p_{x}`). Authors tick "Answer is actuarial notation" in the question editor or the exercise form. Lesson prompt v1.11.
+- Actuarial answers can hold a roof over a joint status, a bar, and precedence numbers above or below a status (ADR-0041). A second keyboard tab, Roof and precedence, builds them; the author writes them as `\overanglebracket{\firsttop{x}y}` in the status. Lesson prompt v1.12.
 
 ### Fixed
 

@@ -43,6 +43,28 @@ const ACCENTS: Record<string, IanSymbol['accent']> = { ddot: 'due', bar: 'bar', 
 const WORDS: Record<string, string> = { first: '1', second: '2', third: '3' };
 
 /**
+ * `\\name{inner}` for each name in `names`, written as `\\canonical{inner}`; the inner text is kept as it is.
+ * The braces are matched, not guessed at, so a roof may hold a precedence mark. An empty or unclosed one is unreadable,
+ * and so is one inside another (a status is under one roof).
+ */
+function renameCommand(text: string, names: string[], canonical: string): string {
+  const pattern = new RegExp(`\\\\(?:${names.join('|')})(?![A-Za-z])\\s*\\{`);
+  let result = '';
+  let rest = text;
+  for (let found = pattern.exec(rest); found; found = pattern.exec(rest)) {
+    const open = found.index + found[0].length - 1;
+    const end = closing(rest, open);
+    const inner = rest.slice(open + 1, end);
+    if (!inner.trim() || pattern.test(inner)) return unreadable();
+    result += `${rest.slice(0, found.index)}\\${canonical}{${inner}}`;
+    rest = rest.slice(end + 1);
+  }
+  return result + rest;
+}
+
+const ROOF = ['overgroup', 'widehat', 'overanglebracket', 'group', 'roof'];
+
+/**
  * One spelling for what is written the same in notation: the angle, a mark over or under a status,
  * `\ell`, and spacing. Done before anything is read, on the whole text, so a corner and an element
  * attribute are normalised the same way.
@@ -61,12 +83,13 @@ function normalise(text: string): string {
     .replace(/\\(?:overset|stackrel|nthtop)\s*(?:\[[^\]]*\])?\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '\\top{$1}{$2}')
     .replace(/\\(?:underset|nthbottom)\s*(?:\[[^\]]*\])?\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '\\bot{$1}{$2}')
     .replace(/\\(first|second|third)(top|bottom)\s*\{([^{}]*)\}/g, (_match, word: string, side: string, status: string) => `\\${side === 'top' ? 'top' : 'bot'}{${WORDS[word]}}{${status}}`);
-  return spelled.replace(/\s+/g, '');
+  return renameCommand(spelled, ROOF, 'roof').replace(/\s+/g, '');
 }
 
 /** The text of one corner. */
 function corner(text: string): string {
-  let result = normalise(text);
+  // Over a status, a bar is the joint-life bar (the angle, `\\overline{n|}`, is already written as \\angl).
+  let result = renameCommand(normalise(text), ['overline', 'joint'], 'joint');
   while (result.startsWith('{') && closing(result, 0) === result.length - 1) result = result.slice(1, -1);
   return result;
 }
@@ -170,6 +193,14 @@ const FLAG_ACCENTS: Array<[string, IanSymbol['accent']]> = [['due', 'due'], ['co
 
 /** The author's answer: one `act-*` element, as the Insert bar writes it. Null for anything else. */
 export function ianFromMarkup(markup: string): IanSymbol | null {
+  try {
+    return fromMarkup(markup);
+  } catch {
+    return null;
+  }
+}
+
+function fromMarkup(markup: string): IanSymbol | null {
   if (typeof DOMParser === 'undefined') return null;
   const body = new DOMParser().parseFromString(`<body>${markup}`, 'text/html').body;
   const element = body.firstElementChild;

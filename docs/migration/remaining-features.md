@@ -16,6 +16,7 @@ Confirmed by the user on 2026-12-12: migrate everything. One gate is one branch 
 | A1 | Actuarial notation components render in lessons (new feature, ADR-0039) | | Done |
 | A2 | Editor picker for actuarial symbols: Insert bar, inline insert at the cursor, Code Blocks, guide and prompt v1.10 (new feature) | | Done |
 | A3 | Students answer in actuarial notation: Actuarial keyboard tab, live preview, symbol-wise grading, authoring toggle, prompt v1.11 (new feature, ADR-0040) | | Done |
+| A4 | Roofs, joint bars and precedence numbers in actuarial answers: Roof and precedence keyboard tab, prompt v1.12 (new feature, ADR-0041) | | Done |
 
 ## Decided not to carry over
 
