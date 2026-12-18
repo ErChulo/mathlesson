@@ -4,6 +4,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0-rc.13] - 2026-12-17
+
+Fifteenth release candidate for testing. Parity is not claimed: [what was compared](docs/testing/parity-record.md) is recorded, and nothing was tried on a real iPhone. A single-file download is attached to the GitHub release.
+
+### Changed
+
+- A lesson's own JavaScript now runs in the app's page, with the full Plotly, as in v4.9.22, instead of in a sandboxed frame. A lesson can therefore reach what the page can reach (ADR-0038, replacing ADR-0037 for this).
+- Lesson HTML is shown as written: its own styles, buttons, inputs, canvases, `onclick` handlers and `javascript:` links work. A plain `<script>` tag in the HTML does not run, as in v4.9.22.
+- The lesson editor is CodeMirror 5.65.16, as in v4.9.22, replacing our own small editor.
+- The lesson-generator prompt is v1.9 and the Authoring guide no longer says lessons cannot run scripts.
+
+### Added
+
+- File → Print in the browser prints the whole lesson, with every chart, diagram and board drawn, after a short preparation in the background. Printing in the first seconds after opening a lesson can leave charts out; Ctrl+P is not affected.
+
 ## [0.4.0-rc.12] - 2026-12-16
 
 Fourteenth release candidate for testing: the features of v4.9.22 that were still missing or reduced. Parity is not claimed: [what was compared](docs/testing/parity-record.md) is recorded, and nothing was tried on a real iPhone. The single file is now about 12.6 MB. A single-file download is attached to the GitHub release.
