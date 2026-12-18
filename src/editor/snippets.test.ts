@@ -40,6 +40,16 @@ describe('insert snippets', () => {
     expect(slot).toEqual({ kind: 'exercise', exercise: { type: 'math', answer: '2x', hint: 'add' } });
   });
 
+  // v4.9.22's "σ Stats Block": a descriptive-statistics block of 1, 2, 3, 5, 8, 13, 21, ready to edit.
+  it('has the Statistics block insert of v4.9.22, which the app reads back as a summary of 1 to 21', () => {
+    const snippet = snippets.find((one) => one.label === 'Statistics block');
+    expect(snippet).toBeDefined();
+    const [slot] = slotsOf(snippet!.html);
+    expect(slot?.kind).toBe('statistics');
+    const config = JSON.parse((slot as { config: string }).config);
+    expect(config).toMatchObject({ op: 'summary', data: '1, 2, 3, 5, 8, 13, 21' });
+  });
+
   it('writes an exercise whose answer is an actuarial symbol, graded as one (A3, ADR-0040)', () => {
     const answer = '<act-px x="x" t="5" role="img" aria-label="Survival"></act-px>';
     const [slot] = slotsOf(exerciseHtml({ type: 'math', prompt: 'Write it', answer, hint: '', notation: 'ian' }));
