@@ -12,6 +12,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Students can answer in actuarial notation (ADR-0040). An exercise (`data-notation="ian"`) or quiz math question (`"notation": "ian"`) gets an Actuarial tab on the math keyboard, draws the entry as notation beneath the field, and is graded as a symbol (`{}_{5}p_{x}` equals `_5 p_x`, not `{}_{4}p_{x}`). Authors tick "Answer is actuarial notation" in the question editor or the exercise form. Lesson prompt v1.11.
 - Actuarial answers can hold a roof over a joint status, a bar, and precedence numbers above or below a status (ADR-0041). A second keyboard tab, Roof and precedence, builds them; the author writes them as `\overanglebracket{\firsttop{x}y}` in the status. Lesson prompt v1.12.
 
+### Changed
+
+- Decision (ADR-0042): the app and its libraries stay bundled. Scripts, styles and fonts are never loaded from the web, on either target; a test fails if the policy ever allows it. A lesson that loads its own library from a CDN does not get it.
+
 ### Fixed
 
 - The actuarial keyboard keys are named in words for a screen reader ("p: survival probability"), not by their TeX (`p_{#?}`).

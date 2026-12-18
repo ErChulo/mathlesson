@@ -25,6 +25,15 @@ function readBuilt(path: string) {
 }
 
 describe('CSP policy (ADR-0015)', () => {
+  // ADR-0042: the app and its libraries are bundled. Only pictures, media, data and pages may come from the web.
+  it.each(['web', 'offline'] as const)('%s: scripts, styles and fonts can never be loaded from the web (ADR-0042)', (target) => {
+    const policy = new Map(parseCsp(cspHeader(target, target === 'offline' ? { scriptHashes: ['sha256-AAAA'] } : undefined)));
+    for (const name of ['script-src', 'style-src', 'font-src', 'object-src', 'base-uri']) {
+      for (const source of policy.get(name) ?? []) expect(source, `${target} ${name}`).not.toMatch(/^(https?:|\*|\/\/)/);
+    }
+    expect(policy.get('default-src')).toEqual(["'none'"]);
+  });
+
   it('web policy is the approved header', () => {
     expect(cspHeader('web')).toBe(expectedWeb);
   });
