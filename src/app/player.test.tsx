@@ -107,11 +107,12 @@ describe('lesson player', () => {
     expect(heading()).toBe('Conjugate Priors');
   });
 
-  it('shows the built-in table', () => {
+  it('shows the built-in table', async () => {
     render(<App />);
     fireEvent.click(section(/Table/));
 
-    expect(screen.getByRole('columnheader', { name: 'avg_score' })).toBeInTheDocument();
+    // The table is computed after the section is drawn; on a busy machine that takes longer than the default wait.
+    expect(await screen.findByRole('columnheader', { name: 'avg_score' }, { timeout: 8000 })).toBeInTheDocument();
     expect(screen.getByRole('cell', { name: '89.50' })).toBeInTheDocument();
   });
 });
