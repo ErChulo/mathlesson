@@ -5,7 +5,7 @@ Date: 2026-12-15, extended 2026-12-16. React: `main` after v0.4.0-rc.11. Legacy:
 **Requirement (user, 2026-12-15):** every feature of the original is migrated, including the ones
 earlier decisions dropped or reduced. The notebook redesign and where controls sit stay.
 
-**Status, 2026-12-18:** every gap below is built, and ten side-by-side comparisons with v4.9.22 (next section) found
+**Status, 2026-12-18:** every gap below is built, and eleven side-by-side comparisons with v4.9.22 (next section) found
 no loss of function that is still open. All of it ran in Chromium on a computer. No real phone was used.
 
 **Decision 2026-12-18 (ADR-0042):** web loading of code (CDN libraries, as v4.9.22 did) is deliberately not carried over; the
@@ -27,9 +27,10 @@ where they differ. Each piece has a short record with every difference and its r
 | Saved data | Everything the old app saves, read back; broken data in every key | All read back; broken data does not stop the app | [saved-data](parity/saved-data.md) |
 | Editor actions | New lesson, add, move and delete sections, four question types, save, reload, reopen, save again, export, delete | Same results. Only the save message wording and a placeholder first section differ | [editor-actions-and-imported](parity/editor-actions-and-imported.md) |
 | Imported lessons | The four built-in lessons exported by v4.9.22 and imported into both apps: 17 sections, 12 quiz runs | Quizzes identical. 11 sections identical; the other 6 differ as the built-in ones do | [editor-actions-and-imported](parity/editor-actions-and-imported.md) |
+| Hand-written lesson | One lesson with every block the Insert bar writes, explorations, exercise, plot, table, image, four ways to write math and a quiz: 34 sections | 31 identical, quiz identical. One fix: a missing video file is reported again. Two charts differ in axis spacing | [handwritten-lesson](parity/handwritten-lesson.md) |
 | Keys, phone, rotation | Arrow keys, Escape, Enter, Ctrl+Enter, phone menu, math keyboard, rotation | Same, except the new phone menu closes after a tap and the old one does not | [keys-and-phone](parity/keys-and-phone.md) |
 
-Not compared with the old app: a lesson written by hand with every kind of block. Differences that are faults of v4.9.22 or only wording are left as they are and written in each record.
+Differences that are faults of v4.9.22 or only wording are left as they are and written in each record.
 
 ## Method and limits
 

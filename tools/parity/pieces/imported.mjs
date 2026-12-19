@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { open, signature } from '../lib.mjs';
 import { compare as compareSection } from './lessons.mjs';
 
-const KEYS = ['demo', 'bayes', 'annuity', 'calculus'];
+const KEYS = (process.env.LESSONS ?? 'demo,bayes,annuity,calculus').split(',');
 const lessonFile = (key) => ({ name: `${key}.json`, mimeType: 'application/json', buffer: readFileSync(`${process.cwd()}/tools/parity/fixtures/lessons/${key}.json`) });
 
 async function importInto(page, name, key) {
