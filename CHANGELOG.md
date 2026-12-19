@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- A lesson video that cannot load is reported again, also when the author set `preload="none"`. The new app now starts loading each video, as v4.9.22 did.
+
 ## [0.4.0-rc.15] - 2026-12-18
 
 Seventeenth release candidate. The new app was compared with v4.9.22 side by side in eight areas: lessons, quizzes and exercises, Calculator and Statistics, editor inserts, student copies and slide decks, printing, saved data, and keys and phone size. The results and every remaining difference are in [the parity record](docs/testing/parity-record.md). No real phone was used.

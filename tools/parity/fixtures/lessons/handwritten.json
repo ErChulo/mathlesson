@@ -1,0 +1,305 @@
+{
+ "schemaVersion": "mathlesson.lesson.v1",
+ "title": "Hand Written Everything",
+ "audio": {
+  "src": "",
+  "label": "Demo Narration"
+ },
+ "sections": [
+  {
+   "id": "hw-1",
+   "label": "§1 callout-def",
+   "content": "<h1>callout-def</h1>\n<p>Before the block.</p>\n<div class=\"callout def\">\n  <div class=\"callout-tag\">Definition 1.1</div>\n  Content with $math$ here.\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-1"
+  },
+  {
+   "id": "hw-2",
+   "label": "§2 callout-thm",
+   "content": "<h1>callout-thm</h1>\n<p>Before the block.</p>\n<div class=\"callout thm\">\n  <div class=\"callout-tag\">Theorem 1.1</div>\n  Statement with $math$.\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-2"
+  },
+  {
+   "id": "hw-3",
+   "label": "§3 callout-id",
+   "content": "<h1>callout-id</h1>\n<p>Before the block.</p>\n<div class=\"callout id\">\n  <div class=\"callout-tag\">Identity</div>\n  $$formula$$\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-3"
+  },
+  {
+   "id": "hw-4",
+   "label": "§4 callout-rmk",
+   "content": "<h1>callout-rmk</h1>\n<p>Before the block.</p>\n<div class=\"callout rmk\">\n  <div class=\"callout-tag\">Remark</div>\n  Note text here.\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-4"
+  },
+  {
+   "id": "hw-5",
+   "label": "§5 callout-ex",
+   "content": "<h1>callout-ex</h1>\n<p>Before the block.</p>\n<div class=\"callout ex\">\n  <div class=\"callout-tag\">Example 1.1</div>\n  Worked example here.\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-5"
+  },
+  {
+   "id": "hw-6",
+   "label": "§6 callout-prf",
+   "content": "<h1>callout-prf</h1>\n<p>Before the block.</p>\n<div class=\"callout prf\">\n  <div class=\"callout-tag\">Proof</div>\n  Proof steps here.\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-6"
+  },
+  {
+   "id": "hw-7",
+   "label": "§7 callout-exr",
+   "content": "<h1>callout-exr</h1>\n<p>Before the block.</p>\n<div class=\"callout exr\">\n  <div class=\"callout-tag\">Exercise</div>\n  Exercise statement.\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-7"
+  },
+  {
+   "id": "hw-8",
+   "label": "§8 math-display",
+   "content": "<h1>math-display</h1>\n<p>Before the block.</p>\n<div class=\"math-display\">\n  <div class=\"math-label\">Label</div>\n  $$your LaTeX here$$\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-8"
+  },
+  {
+   "id": "hw-9",
+   "label": "§9 grid-2",
+   "content": "<h1>grid-2</h1>\n<p>Before the block.</p>\n<div class=\"ml-grid grid-2\" data-grid-type=\"grid-2\" data-grid-version=\"4.2.0\">\n  <div class=\"ml-grid-title\">Two-column layout</div>\n  <div class=\"ml-grid-cell\">\n    <h3>Left cell</h3>\n    <p>Place prose, math, callouts, plots, diagrams, or exercises here.</p>\n  </div>\n  <div class=\"ml-grid-cell\">\n    <h3>Right cell</h3>\n    <div class=\"math-display\">\n      <div class=\"math-label\">Example</div>\n      $$a^2+b^2=c^2$$\n    </div>\n  </div>\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-9"
+  },
+  {
+   "id": "hw-10",
+   "label": "§10 grid-3",
+   "content": "<h1>grid-3</h1>\n<p>Before the block.</p>\n<div class=\"ml-grid grid-3\" data-grid-type=\"grid-3\" data-grid-version=\"4.2.0\">\n  <div class=\"ml-grid-title\">Three-column layout</div>\n  <div class=\"ml-grid-cell\">\n    <h3>Concept</h3>\n    <p>State the central idea.</p>\n  </div>\n  <div class=\"ml-grid-cell\">\n    <h3>Formula</h3>\n    <div class=\"math-display\">$$f'(x)=lim_{h\to0}\frac{f(x+h)-f(x)}{h}$$</div>\n  </div>\n  <div class=\"ml-grid-cell\">\n    <h3>Practice</h3>\n    <div class=\"callout exr\">\n      <div class=\"callout-tag\">Exercise</div>\n      Compute a simple example.\n    </div>\n  </div>\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-10"
+  },
+  {
+   "id": "hw-11",
+   "label": "§11 comparison-grid",
+   "content": "<h1>comparison-grid</h1>\n<p>Before the block.</p>\n<div class=\"ml-grid comparison-grid\" data-grid-type=\"comparison-grid\" data-grid-version=\"4.2.0\">\n  <div class=\"ml-grid-title\">Comparison</div>\n  <div class=\"ml-grid-cell\">\n    <h3>Object A</h3>\n    <p>Describe the first object, method, or definition.</p>\n  </div>\n  <div class=\"ml-grid-cell\">\n    <h3>Object B</h3>\n    <p>Describe the second object, method, or definition.</p>\n  </div>\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-11"
+  },
+  {
+   "id": "hw-12",
+   "label": "§12 definition-example-grid",
+   "content": "<h1>definition-example-grid</h1>\n<p>Before the block.</p>\n<div class=\"ml-grid definition-example-grid\" data-grid-type=\"definition-example-grid\" data-grid-version=\"4.2.0\">\n  <div class=\"ml-grid-title\">Definition and example</div>\n  <div class=\"ml-grid-cell\">\n    <div class=\"callout def\">\n      <div class=\"callout-tag\">Definition</div>\n      Define the mathematical object here.\n    </div>\n  </div>\n  <div class=\"ml-grid-cell\">\n    <div class=\"callout ex\">\n      <div class=\"callout-tag\">Example</div>\n      Work a concrete example here.\n    </div>\n  </div>\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-12"
+  },
+  {
+   "id": "hw-13",
+   "label": "§13 visual-explanation-grid",
+   "content": "<h1>visual-explanation-grid</h1>\n<p>Before the block.</p>\n<div class=\"ml-grid visual-explanation-grid\" data-grid-type=\"visual-explanation-grid\" data-grid-version=\"4.2.0\">\n  <div class=\"ml-grid-title\">Visual and explanation</div>\n  <div class=\"ml-grid-cell\">\n    <div class=\"svg-wrap\">\n      <svg viewBox=\"0 0 240 140\" width=\"100%\" height=\"180\" role=\"img\" aria-label=\"Sample visual\">\n        <line x1=\"20\" y1=\"110\" x2=\"220\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"3\"/>\n        <circle cx=\"70\" cy=\"90\" r=\"6\" fill=\"currentColor\"/>\n        <circle cx=\"160\" cy=\"54\" r=\"6\" fill=\"currentColor\"/>\n      </svg>\n    </div>\n  </div>\n  <div class=\"ml-grid-cell\">\n    <h3>Explanation</h3>\n    <p>Explain the visual object or diagram here.</p>\n  </div>\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-13"
+  },
+  {
+   "id": "hw-14",
+   "label": "§14 mermaid",
+   "content": "<h1>mermaid</h1>\n<p>Before the block.</p>\n<div class=\"mermaid-wrap\">\n  <div class=\"mermaid-label\">Diagram</div>\n  <pre class=\"mermaid\">\nflowchart TD\n    A[Start] --&gt; B[End]\n  </pre>\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-14"
+  },
+  {
+   "id": "hw-15",
+   "label": "§15 jsxgraph",
+   "content": "<h1>jsxgraph</h1>\n<p>Before the block.</p>\n<div class=\"jsx-wrap\" data-jsx=\"inline-board\" data-title=\"Inline JSXGraph Board\" data-init=\"inline\" style=\"height:300px;\">\n  <script type=\"text/jsxgraph\">\nboard.suspendUpdate();\nconst A = board.create('point', [-2, 1], {name:'A'});\nconst B = board.create('point', [2, 1], {name:'B'});\nboard.create('line', [A, B], {strokeColor:'#5ecbff', strokeWidth:2});\nboard.unsuspendUpdate();\n  </script>\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-15"
+  },
+  {
+   "id": "hw-16",
+   "label": "§16 arquero",
+   "content": "<h1>arquero</h1>\n<p>Before the block.</p>\n<div class=\"aq-wrap\" data-aq-title=\"Arquero summary\">\n  <script type=\"text/arquero\">\nconst raw = [\n  {group:\"A\", value:10},\n  {group:\"A\", value:14},\n  {group:\"B\", value:20},\n  {group:\"B\", value:22}\n];\nconst tbl = aq.from(raw)\n  .groupby(\"group\")\n  .rollup({ avg_value: d => aq.op.mean(d.value) })\n  .orderby(\"group\");\nreturn renderAqTable(tbl, \"Arquero summary\");\n  </script>\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-16"
+  },
+  {
+   "id": "hw-17",
+   "label": "§17 manim",
+   "content": "<h1>manim</h1>\n<p>Before the block.</p>\n<div class=\"manim-slot\">\n  <div class=\"manim-header\">scene.mp4 — Manim animation</div>\n  <video controls preload=\"none\" src=\"scene.mp4\"></video>\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-17"
+  },
+  {
+   "id": "hw-18",
+   "label": "§18 stat-block",
+   "content": "<h1>stat-block</h1>\n<p>Before the block.</p>\n<div class=\"stat-block\" data-stat-type=\"summary\" data-stat-title=\"Descriptive statistics\" data-stat-config='{&quot;op&quot;:&quot;summary&quot;,&quot;dist&quot;:&quot;normal&quot;,&quot;params&quot;:{},&quot;data&quot;:&quot;1, 2, 3, 5, 8, 13, 21&quot;}'></div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-18"
+  },
+  {
+   "id": "hw-19",
+   "label": "§19 pdf-page-break",
+   "content": "<h1>pdf-page-break</h1>\n<p>Before the block.</p>\n<hr class=\"page-break\">\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-19"
+  },
+  {
+   "id": "hw-20",
+   "label": "§20 reveal-slide-break",
+   "content": "<h1>reveal-slide-break</h1>\n<p>Before the block.</p>\n<!-- slide -->\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-20"
+  },
+  {
+   "id": "hw-21",
+   "label": "§21 keep-together",
+   "content": "<h1>keep-together</h1>\n<p>Before the block.</p>\n<div class=\"avoid-break\">\n  <p>Place content here that should stay together in Print/PDF export.</p>\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-21"
+  },
+  {
+   "id": "hw-22",
+   "label": "§22 allow-split",
+   "content": "<h1>allow-split</h1>\n<p>Before the block.</p>\n<div class=\"allow-break\">\n  <p>Place naturally long content here, such as a long table or long derivation that may split across pages.</p>\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-22"
+  },
+  {
+   "id": "hw-23",
+   "label": "§23 graph-page",
+   "content": "<h1>graph-page</h1>\n<p>Before the block.</p>\n<div class=\"print-graph-page print-full-width\">\n  <!-- Place one major graph, JSXGraph board, Mermaid diagram, SVG, or Plotly widget here. -->\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-23"
+  },
+  {
+   "id": "hw-24",
+   "label": "§24 landscape-print",
+   "content": "<h1>landscape-print</h1>\n<p>Before the block.</p>\n<div class=\"print-landscape\">\n  <p>Place wide content here, such as a wide table, grid, or diagram that benefits from landscape print geometry.</p>\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-24"
+  },
+  {
+   "id": "hw-25",
+   "label": "§25 svg",
+   "content": "<h1>svg</h1>\n<p>Before the block.</p>\n<div class=\"svg-wrap\" data-title=\"Unit square SVG\">\n  <svg viewBox=\"0 0 120 120\" width=\"240\" height=\"240\" role=\"img\" aria-label=\"Unit square\">\n    <rect x=\"20\" y=\"20\" width=\"80\" height=\"80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/>\n    <text x=\"60\" y=\"112\" text-anchor=\"middle\" fill=\"currentColor\">unit square</text>\n  </svg>\n</div>\n\n<p>After the block.</p>",
+   "sourceContentId": "hw-25"
+  },
+  {
+   "id": "hw-26",
+   "label": "§26 explore-2d",
+   "content": "<h1>explore 2d</h1>\n<div class=\"explore-widget\" data-explore=\"2d\" data-title=\"Sine wave — adjust amplitude and frequency\" data-params=\"[\n      {&quot;id&quot;:&quot;A&quot;,&quot;label&quot;:&quot;Amplitude A&quot;,&quot;min&quot;:0.1,&quot;max&quot;:3,&quot;step&quot;:0.1,&quot;value&quot;:1},\n      {&quot;id&quot;:&quot;f&quot;,&quot;label&quot;:&quot;Frequency f&quot;,&quot;min&quot;:0.5,&quot;max&quot;:5,&quot;step&quot;:0.5,&quot;value&quot;:1},\n      {&quot;id&quot;:&quot;phi&quot;,&quot;label&quot;:&quot;Phase φ&quot;,&quot;min&quot;:0,&quot;max&quot;:6.28,&quot;step&quot;:0.1,&quot;value&quot;:0}\n    ]\" data-fn=\"(x,p) =&gt; p.A * Math.sin(2*Math.PI*p.f*x + p.phi)\" data-xrange=\"[-2,2]\" data-xlabel=\"x\" data-ylabel=\"y\" style=\"height:260px;\">\n  </div>\n\n  ",
+   "sourceContentId": "hw-26"
+  },
+  {
+   "id": "hw-27",
+   "label": "§27 explore-3d",
+   "content": "<h1>explore 3d</h1>\n<div class=\"explore-widget\" data-explore=\"3d\" data-title=\"3D surface — z = A·sin(f·x)·cos(f·y)\" data-params=\"[\n      {&quot;id&quot;:&quot;A&quot;,&quot;label&quot;:&quot;Amplitude A&quot;,&quot;min&quot;:0.5,&quot;max&quot;:3,&quot;step&quot;:0.5,&quot;value&quot;:1},\n      {&quot;id&quot;:&quot;f&quot;,&quot;label&quot;:&quot;Frequency f&quot;,&quot;min&quot;:1,&quot;max&quot;:5,&quot;step&quot;:1,&quot;value&quot;:2}\n    ]\" data-fn=\"(x,y,p) =&gt; p.A * Math.sin(p.f*x) * Math.cos(p.f*y)\" data-xrange=\"[-3,3]\" data-yrange=\"[-3,3]\" style=\"height:320px;\">\n  </div>\n\n  ",
+   "sourceContentId": "hw-27"
+  },
+  {
+   "id": "hw-28",
+   "label": "§28 exercise",
+   "content": "<h1>exercise</h1>\n<div class=\"exercise-widget\" data-answer=\"\\frac{n(n+1)}{2}\" data-hint=\"Write S twice, forwards and backwards, then add.\">\n    <div class=\"exercise-prompt\">\n      Compute a closed form for $\\displaystyle\\sum_{k=1}^{n} k$.\n    </div>",
+   "sourceContentId": "hw-28"
+  },
+  {
+   "id": "hw-29",
+   "label": "§29 plot",
+   "content": "<h1>plot</h1><div class=\"plot\"><div data-plot=\"hw-plot\" style=\"height:300px;\"></div></div>",
+   "sourceContentId": "hw-29"
+  },
+  {
+   "id": "hw-30",
+   "label": "§30 table",
+   "content": "<h1>table</h1><table><thead><tr><th>x</th><th>y</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr></tbody></table>",
+   "sourceContentId": "hw-30"
+  },
+  {
+   "id": "hw-31",
+   "label": "§31 image",
+   "content": "<h1>image</h1><img alt=\"dot\" src=\"data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2740%27%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%2710%27 fill=%27red%27/%3E%3C/svg%3E\"><p>after image</p>",
+   "sourceContentId": "hw-31"
+  },
+  {
+   "id": "hw-32",
+   "label": "§32 math forms",
+   "content": "<h1>math</h1><p>Inline $a+b$ and \\(c^2\\).</p><p>$$\\int_0^1 x\\,dx=\\tfrac12$$</p><p>\\[\\sum_{k=1}^n k\\]</p><p>Cost $5 and $6 plain.</p>",
+   "sourceContentId": "hw-32"
+  },
+  {
+   "id": "hw-33",
+   "label": "§33 lists and code",
+   "content": "<h1>lists</h1><ul><li>one</li><li>two <b>bold</b></li></ul><ol><li>first</li><li>second</li></ol><pre><code>let x = 1;\nreturn x;</code></pre><blockquote>quote</blockquote><p><a href=\"#\">link</a> <em>em</em> <code>c</code></p>",
+   "sourceContentId": "hw-33"
+  },
+  {
+   "id": "hw-34",
+   "label": "§34 details and html",
+   "content": "<h1>details</h1><details><summary>More</summary><p>Hidden text</p></details><div style=\"color:red\">styled</div><p>&amp; &lt;tag&gt; &copy;</p><hr><h2>h2</h2><h3>h3</h3>",
+   "sourceContentId": "hw-34"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mc",
+   "stem": "Pick two",
+   "options": [
+    "one",
+    "two",
+    "three",
+    "four"
+   ],
+   "answer": 1,
+   "feedback": "It is two."
+  },
+  {
+   "type": "tf",
+   "stem": "The sky is blue.",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": true,
+   "feedback": "Yes."
+  },
+  {
+   "type": "math",
+   "stem": "Square of $x$?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": "x^2",
+   "feedback": "x squared."
+  },
+  {
+   "type": "free",
+   "stem": "Say something.",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answer": 0,
+   "feedback": "Any answer."
+  }
+ ],
+ "helpers": {
+  "plotLayout": {
+   "paper_bgcolor": "rgba(0,0,0,0)",
+   "plot_bgcolor": "rgba(0,0,0,0)",
+   "font": {
+    "color": "#e2e8f0",
+    "family": "Segoe UI,system-ui,sans-serif",
+    "size": 12
+   },
+   "margin": {
+    "t": 10,
+    "b": 48,
+    "l": 48,
+    "r": 16
+   },
+   "xaxis": {
+    "gridcolor": "#252836",
+    "zerolinecolor": "#252836",
+    "color": "#64748b",
+    "linecolor": "#252836"
+   },
+   "yaxis": {
+    "gridcolor": "#252836",
+    "zerolinecolor": "#252836",
+    "color": "#64748b",
+    "linecolor": "#252836"
+   },
+   "legend": {
+    "bgcolor": "rgba(0, 0, 0, 0)",
+    "bordercolor": "#252836",
+    "font": {
+     "color": "#e2e8f0"
+    }
+   }
+  },
+  "renderAqTable": "Uses MathLesson built-in renderAqTable(tbl, caption) at runtime."
+ },
+ "plots": {
+  "hw-plot": "(L,el) => { Plotly.newPlot(el,[{x:[1,2,3],y:[2,1,3],type:'scatter',name:'hw'}],Object.assign({},L,{title:'hw'}),{displayModeBar:false}); }"
+ },
+ "tables": {}
+}

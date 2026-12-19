@@ -22,5 +22,11 @@ export function prepareVideos(root: ParentNode) {
     };
     // A missing file raises the error on the <source>, not on the video.
     [video, ...sources].forEach((element) => element.addEventListener('error', fail));
+    // v4.9.22 started loading every video here. Without this, preload="none" never tries, so a missing file is never reported.
+    try {
+      video.load();
+    } catch {
+      // A browser that cannot load media has nothing to report.
+    }
   });
 }
