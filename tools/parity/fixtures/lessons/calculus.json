@@ -1,0 +1,1515 @@
+{
+ "schemaVersion": "mathlesson.lesson.v1",
+ "exportedFrom": "mathlesson.v4.9.22",
+ "source": "built-in",
+ "lessonKey": "calculus",
+ "title": "Integral Calculus",
+ "audio": {
+  "src": "",
+  "label": "Narration"
+ },
+ "sections": [
+  {
+   "id": "calc-integral",
+   "label": "§1  Definite Integral",
+   "content": "<h1>The Definite Integral</h1>\n  <p class=\"quiz-meta\">Integral Calculus · §1 of 4</p>\n  <hr>\n  <p>Approximate the area under \\(y=f(x)\\) on \\([a,b]\\) with \\(n\\) rectangles:</p>\n  <div class=\"math-display\">\\[ S_n = \\sum_{k=1}^{n} f(x_k^*)\\,\\Delta x, \\qquad \\Delta x = \\frac{b-a}{n} \\]</div>\n  <p>As \\(n\\to\\infty\\) the approximation becomes exact:</p>\n  <div class=\"math-display\">\\[ \\int_a^b f(x)\\,dx = \\lim_{n\\to\\infty} S_n \\]</div>\n\n  <div class=\"plot\">\n    <div class=\"plot-label\">Riemann sum approximation of \\(\\int_0^\\pi \\sin x\\,dx\\)</div>\n    <div data-plot=\"riemann-plot\" style=\"height:280px;\"></div>\n  </div>\n\n  <div class=\"callout def\">\n    <div class=\"callout-tag\">Note — Signed Area</div>\n    The integral measures <strong>signed area</strong>: regions where \\(f(x)&lt;0\\) contribute negatively.\n    \\[\\int_0^{2\\pi}\\sin(x)\\,dx = 0\\]\n    Positive and negative areas cancel exactly.\n  </div>",
+   "sourceContentId": "tpl-calc-integral"
+  },
+  {
+   "id": "calc-ftc",
+   "label": "§2  FTC",
+   "content": "<h1>Fundamental Theorem of Calculus</h1>\n  <p class=\"quiz-meta\">Integral Calculus · §2 of 4</p>\n  <hr>\n  <h2>Part I — Differentiation of an Integral</h2>\n  <p>If \\(f\\) is continuous on \\([a,b]\\) and \\(F(x)=\\int_a^x f(t)\\,dt\\), then \\(F'(x)=f(x)\\).</p>\n\n  <div class=\"callout thm\">\n    <div class=\"callout-tag\">Theorem — FTC Part II</div>\n    If \\(F\\) is any antiderivative of \\(f\\) on \\([a,b]\\):\n    \\[ \\int_a^b f(x)\\,dx = F(b) - F(a) \\]\n    To compute an infinite Riemann sum, evaluate the antiderivative at <strong>two points</strong>.\n  </div>\n\n  <h2>Key Antiderivatives</h2>\n  <table>\n    <thead><tr><th>\\(f(x)\\)</th><th>\\(\\int f(x)\\,dx\\)</th></tr></thead>\n    <tbody>\n      <tr><td>\\(x^n\\;(n\\neq-1)\\)</td><td>\\(\\dfrac{x^{n+1}}{n+1}+C\\)</td></tr>\n      <tr><td>\\(e^x\\)</td><td>\\(e^x+C\\)</td></tr>\n      <tr><td>\\(\\sin x\\)</td><td>\\(-\\cos x+C\\)</td></tr>\n      <tr><td>\\(\\cos x\\)</td><td>\\(\\sin x+C\\)</td></tr>\n      <tr><td>\\(1/x\\)</td><td>\\(\\ln|x|+C\\)</td></tr>\n    </tbody>\n  </table>",
+   "sourceContentId": "tpl-calc-ftc"
+  },
+  {
+   "id": "calc-techniques",
+   "label": "§3  Techniques",
+   "content": "<h1>Integration Techniques</h1>\n  <p class=\"quiz-meta\">Integral Calculus · §3 of 4</p>\n  <hr>\n  <h2>Substitution</h2>\n  <p>Let \\(u=g(x)\\), \\(du=g'(x)\\,dx\\):</p>\n  <div class=\"math-display\">\\[ \\int f(g(x))\\,g'(x)\\,dx = \\int f(u)\\,du \\]</div>\n  <div class=\"callout ex\">\n    <div class=\"callout-tag\">Example</div>\n    \\(\\displaystyle\\int_0^1 2x\\,e^{x^2}\\,dx\\) — let \\(u=x^2\\), \\(du=2x\\,dx\\):\n    \\[ = \\int_0^1 e^u\\,du = \\Big[e^u\\Big]_0^1 = e-1 \\approx 1.718 \\]\n  </div>\n\n  <h2>Integration by Parts</h2>\n  <div class=\"math-display\">\\[ \\int u\\,dv = uv - \\int v\\,du \\]</div>\n  <div class=\"callout ex\">\n    <div class=\"callout-tag\">Example</div>\n    \\(\\displaystyle\\int xe^x\\,dx\\): let \\(u=x\\), \\(dv=e^x dx\\):\n    \\[ = xe^x - \\int e^x\\,dx = e^x(x-1)+C \\]\n  </div>",
+   "sourceContentId": "tpl-calc-techniques"
+  },
+  {
+   "id": "calc-applications",
+   "label": "§4  Applications",
+   "content": "<h1>Applications</h1>\n  <p class=\"quiz-meta\">Integral Calculus · §4 of 4</p>\n  <hr>\n  <h2>Area Between Curves</h2>\n  <div class=\"math-display\">\\[ A = \\int_a^b \\left[f(x)-g(x)\\right]dx, \\qquad f(x)\\geq g(x) \\]</div>\n\n  <h2>Probability — Normal Distribution</h2>\n  <div class=\"math-display\">\\[ \\mathbf{P}(a\\leq Z\\leq b) = \\int_a^b \\frac{1}{\\sqrt{2\\pi}}e^{-x^2/2}\\,dx \\]</div>\n  <p>No closed-form antiderivative exists — computed via the error function \\(\\text{erf}\\) or numerical methods.</p>\n\n  <h2>Actuarial — Continuous Annuity</h2>\n  <div class=\"math-display\">\\[ \\bar{a}_x = \\int_0^\\infty e^{-\\delta t}\\,{}_tp_x\\,dt \\]</div>\n  <p>where \\(\\delta=\\ln(1+i)\\) is the force of interest. The continuous analogue of the discrete annuity-due \\(\\ddot{a}_x = \\sum_{t=0}^\\infty v^t\\,{}_tp_x\\).</p>\n\n  <div class=\"callout def\">\n    <div class=\"callout-tag\">Definition — Force of Interest</div>\n    \\[ \\delta = \\lim_{m\\to\\infty}i^{(m)} = \\ln(1+i) \\]\n    Under constant force: \\(e^{-\\delta t}=v^t\\).\n  </div>",
+   "sourceContentId": "tpl-calc-applications"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mc",
+   "stem": "FTC Part II states \\(\\int_a^b f(x)\\,dx\\) equals:",
+   "options": [
+    "\\(f(b)-f(a)\\)",
+    "\\(F(a)-F(b)\\)",
+    "\\(F(b)-F(a)\\) where \\(F'=f\\)",
+    "\\(\\lim\\sum f(x_k)\\Delta x\\)"
+   ],
+   "answer": 2,
+   "feedback": "\\(\\int_a^b f=F(b)-F(a)\\) for any antiderivative \\(F\\)."
+  },
+  {
+   "type": "tf",
+   "stem": "\\(\\int_0^{2\\pi}\\sin(x)\\,dx=0\\) because positive and negative areas cancel.",
+   "answer": true,
+   "feedback": "\\([-\\cos x]_0^{2\\pi}=-1+1=0\\). Correct."
+  },
+  {
+   "type": "math",
+   "stem": "Evaluate \\(\\displaystyle\\int_0^1 x^3\\,dx\\).",
+   "answer": "\\frac{1}{4}",
+   "hint": "Power rule: \\(\\int x^n dx = x^{n+1}/(n+1)\\).",
+   "feedback": "\\(\\left[x^4/4\\right]_0^1=1/4\\)."
+  },
+  {
+   "type": "math",
+   "stem": "Evaluate \\(\\displaystyle\\int_0^1 2x\\,e^{x^2}\\,dx\\). Give answer to 3 decimal places.",
+   "answer": "1.718",
+   "numeric": true,
+   "hint": "Let u=x², du=2x dx → ∫₀¹eᵘdu.",
+   "feedback": "\\(e-1\\approx1.718\\)."
+  },
+  {
+   "type": "free",
+   "stem": "Explain why the Fundamental Theorem of Calculus is considered remarkable — connect the geometric idea of area to the algebraic idea of antiderivatives.",
+   "feedback": "The FTC reveals that two apparently unrelated operations — computing areas (a limiting sum) and finding rates of change (differentiation) — are inverses. It converts an infinite summation into evaluating a function at two points."
+  }
+ ],
+ "helpers": {
+  "plotLayout": {
+   "paper_bgcolor": "rgba(0,0,0,0)",
+   "plot_bgcolor": "rgba(0,0,0,0)",
+   "font": {
+    "color": "#e2e8f0",
+    "family": "Segoe UI,system-ui,sans-serif",
+    "size": 12
+   },
+   "margin": {
+    "t": 10,
+    "b": 48,
+    "l": 48,
+    "r": 16
+   },
+   "xaxis": {
+    "gridcolor": "#252836",
+    "zerolinecolor": "#252836",
+    "color": "#64748b",
+    "linecolor": "#252836"
+   },
+   "yaxis": {
+    "gridcolor": "#252836",
+    "zerolinecolor": "#252836",
+    "color": "#64748b",
+    "linecolor": "#252836"
+   },
+   "legend": {
+    "bgcolor": "rgba(0, 0, 0, 0)",
+    "bordercolor": "#252836",
+    "font": {
+     "color": "#e2e8f0"
+    }
+   }
+  },
+  "renderAqTable": "Uses MathLesson built-in renderAqTable(tbl, caption) at runtime."
+ },
+ "plots": {
+  "riemann-plot": "(L,el) => {\n      const xs = Array.from({length:300},(_,i)=>i*Math.PI/299);\n      const ys = xs.map(x=>Math.sin(x));\n      const n=8, dx=Math.PI/n;\n      const bx=Array.from({length:n},(_,i)=>i*dx+dx/2);\n      const by=bx.map(x=>Math.sin(x));\n      Plotly.newPlot(el,[\n        {x:xs,y:ys,name:\"sin(x)\",mode:\"lines\",line:{color:\"#5ecbff\",width:2.5}},\n        {x:bx,y:by,type:\"bar\",name:\"Riemann bars\",width:Array(n).fill(dx*.92),\n         marker:{color:\"rgba(251,191,36,.35)\",line:{color:\"#fbbf24\",width:1}}}\n      ],{...L,xaxis:{...L.xaxis,title:\"x\"},yaxis:{...L.yaxis,title:\"f(x)\"},bargap:0},\n      {displayModeBar:false,responsive:true});\n    }"
+ },
+ "blockInventory": [
+  {
+   "id": "riemann-plot",
+   "type": "plotly",
+   "sectionIndex": 0,
+   "sectionLabel": "§1  Definite Integral",
+   "storage": "sections[0].content",
+   "source": "legacy-plots-registry",
+   "legacyRef": "riemann-plot"
+  }
+ ],
+ "toolAdapters": {
+  "registryVersion": "mathlesson.tool-adapters.v1",
+  "adapters": [
+   {
+    "id": "katex",
+    "label": "KaTeX",
+    "category": "math",
+    "count": 7,
+    "sections": [
+     {
+      "index": 0,
+      "label": "§1  Definite Integral",
+      "count": 2
+     },
+     {
+      "index": 2,
+      "label": "§3  Techniques",
+      "count": 2
+     },
+     {
+      "index": 3,
+      "label": "§4  Applications",
+      "count": 3
+     }
+    ],
+    "dependencies": [
+     {
+      "name": "katex",
+      "ready": true
+     },
+     {
+      "name": "renderMathInElement",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML/LaTeX",
+    "export": "native HTML + KaTeX",
+    "reveal": "rendered in deck",
+    "print": "avoid-break for displays"
+   },
+   {
+    "id": "plotly",
+    "label": "Plotly / Explore",
+    "category": "visual",
+    "count": 1,
+    "sections": [
+     {
+      "index": 0,
+      "label": "§1  Definite Integral",
+      "count": 1
+     }
+    ],
+    "dependencies": [
+     {
+      "name": "Plotly",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML widget",
+    "export": "interactive in Reveal",
+    "reveal": "dedicated slide recommended",
+    "print": "avoid-break"
+   },
+   {
+    "id": "arquero",
+    "label": "Arquero",
+    "category": "data",
+    "count": 0,
+    "sections": [],
+    "dependencies": [
+     {
+      "name": "aq",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML widget",
+    "export": "rendered table",
+    "reveal": "split large tables",
+    "print": "allow-break for long tables"
+   },
+   {
+    "id": "mermaid",
+    "label": "Mermaid",
+    "category": "diagram",
+    "count": 0,
+    "sections": [],
+    "dependencies": [
+     {
+      "name": "mermaid",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML code block",
+    "export": "rendered diagram",
+    "reveal": "dedicated slide recommended",
+    "print": "avoid-break"
+   },
+   {
+    "id": "jsxgraph",
+    "label": "JSXGraph",
+    "category": "geometry",
+    "count": 0,
+    "sections": [],
+    "dependencies": [
+     {
+      "name": "JXG",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML widget",
+    "export": "interactive where supported",
+    "reveal": "dedicated slide recommended",
+    "print": "avoid-break"
+   },
+   {
+    "id": "statistics",
+    "label": "Statistics / Probability",
+    "category": "calculation",
+    "count": 0,
+    "sections": [],
+    "dependencies": [
+     {
+      "name": "ss",
+      "ready": true
+     },
+     {
+      "name": "jStat",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "panel + reusable block",
+    "export": "rendered block",
+    "reveal": "split dense outputs",
+    "print": "avoid-break"
+   },
+   {
+    "id": "calculator",
+    "label": "Calculator",
+    "category": "calculation",
+    "count": 0,
+    "sections": [],
+    "dependencies": [
+     {
+      "name": "math",
+      "ready": true
+     },
+     {
+      "name": "nerdamer",
+      "ready": true
+     },
+     {
+      "name": "MathfieldElement",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "panel + inserted math",
+    "export": "static math/exercise",
+    "reveal": "split derivations",
+    "print": "avoid-break"
+   },
+   {
+    "id": "manim",
+    "label": "Manim Video",
+    "category": "media",
+    "count": 0,
+    "sections": [],
+    "dependencies": [],
+    "ready": true,
+    "editor": "HTML media slot",
+    "export": "embedded media reference",
+    "reveal": "dedicated slide recommended",
+    "print": "static placeholder"
+   },
+   {
+    "id": "svg",
+    "label": "SVG",
+    "category": "diagram",
+    "count": 0,
+    "sections": [],
+    "dependencies": [],
+    "ready": true,
+    "editor": "inline SVG",
+    "export": "inline SVG",
+    "reveal": "dedicated slide recommended",
+    "print": "avoid-break"
+   }
+  ]
+ },
+ "schemaRegistry": {
+  "registryVersion": "mathlesson.schema-registry.v4.4.0",
+  "blockSchemaVersion": "mathlesson.block.v4.4.0",
+  "fallbackType": "html-fallback",
+  "unknownBlockPolicy": "preserve-as-safe-html-fallback",
+  "diagnosticsPlacement": "author-app-only",
+  "types": {
+   "heading": {
+    "kind": "text",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "paragraph": {
+    "kind": "text",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "math": {
+    "kind": "math",
+    "renderer": "katex",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "callout": {
+    "kind": "semantic",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "grid": {
+    "kind": "layout",
+    "renderer": "css-grid",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource",
+     "metadata"
+    ]
+   },
+   "mermaid": {
+    "kind": "diagram",
+    "renderer": "mermaid",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "jsxgraph": {
+    "kind": "geometry",
+    "renderer": "jsxgraph",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "plotly": {
+    "kind": "plot",
+    "renderer": "plotly",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "explore-2d": {
+    "kind": "plot",
+    "renderer": "plotly-explore",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource",
+     "metadata"
+    ]
+   },
+   "explore-3d": {
+    "kind": "plot",
+    "renderer": "plotly-explore",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource",
+     "metadata"
+    ]
+   },
+   "table": {
+    "kind": "data",
+    "renderer": "html-table",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "svg": {
+    "kind": "diagram",
+    "renderer": "svg",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "stat-block": {
+    "kind": "statistics",
+    "renderer": "statistics",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource",
+     "metadata"
+    ]
+   },
+   "exercise": {
+    "kind": "assessment",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "manim": {
+    "kind": "media",
+    "renderer": "video-placeholder",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "html-fallback": {
+    "kind": "fallback",
+    "renderer": "safe-html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "displayHTML"
+    ]
+   },
+   "break": {
+    "kind": "layout",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "layout-control": {
+    "kind": "layout",
+    "renderer": "html-css",
+    "required": [
+     "type",
+     "schemaVersion",
+     "displayHTML"
+    ]
+   }
+  }
+ },
+ "blockSchemaVersion": "mathlesson.block.v4.4.0",
+ "structuredBlockSchema": {
+  "registryVersion": "mathlesson.schema-registry.v4.4.0",
+  "blockSchemaVersion": "mathlesson.block.v4.4.0",
+  "status": "valid",
+  "sections": [
+   {
+    "sectionIndex": 0,
+    "sectionLabel": "§1  Definite Integral",
+    "blockCount": 9,
+    "status": "valid",
+    "warnings": [],
+    "records": [
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "The Definite Integral",
+      "displayHTML": "<h1>The Definite Integral</h1>",
+      "metadata": {
+       "title": "h1",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 0,
+       "sectionLabel": "§1  Definite Integral",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Integral Calculus · §1 of 4",
+      "displayHTML": "<p class=\"quiz-meta\">Integral Calculus · §1 of 4</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "quiz-meta",
+       "sectionIndex": 0,
+       "blockIndex": 1,
+       "sectionLabel": "§1  Definite Integral",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "break",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<hr>",
+      "displayHTML": "<hr>",
+      "metadata": {
+       "title": "break",
+       "originalType": "break",
+       "inferredType": "break",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 2,
+       "sectionLabel": "§1  Definite Integral",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Approximate the area under \\(y=f(x)\\) on \\([a,b]\\) with \\(n\\) rectangles:",
+      "displayHTML": "<p>Approximate the area under \\(y=f(x)\\) on \\([a,b]\\) with \\(n\\) rectangles:</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 3,
+       "sectionLabel": "§1  Definite Integral",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ S_n = \\sum_{k=1}^{n} f(x_k^*)\\,\\Delta x, \\qquad \\Delta x = \\frac{b-a}{n} \\]",
+      "displayHTML": "<div class=\"math-display\">\\[ S_n = \\sum_{k=1}^{n} f(x_k^*)\\,\\Delta x, \\qquad \\Delta x = \\frac{b-a}{n} \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 0,
+       "blockIndex": 4,
+       "sectionLabel": "§1  Definite Integral",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "As \\(n\\to\\infty\\) the approximation becomes exact:",
+      "displayHTML": "<p>As \\(n\\to\\infty\\) the approximation becomes exact:</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 5,
+       "sectionLabel": "§1  Definite Integral",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ \\int_a^b f(x)\\,dx = \\lim_{n\\to\\infty} S_n \\]",
+      "displayHTML": "<div class=\"math-display\">\\[ \\int_a^b f(x)\\,dx = \\lim_{n\\to\\infty} S_n \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 0,
+       "blockIndex": 6,
+       "sectionLabel": "§1  Definite Integral",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "plotly",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<div class=\"plot\">\n    <div class=\"plot-label\">Riemann sum approximation of \\(\\int_0^\\pi \\sin x\\,dx\\)</div>\n    <div data-plot=\"riemann-plot\" style=\"height:280px;\"></div>\n  </div>",
+      "displayHTML": "<div class=\"plot\">\n    <div class=\"plot-label\">Riemann sum approximation of \\(\\int_0^\\pi \\sin x\\,dx\\)</div>\n    <div data-plot=\"riemann-plot\" style=\"height:280px;\"></div>\n  </div>",
+      "metadata": {
+       "title": "div .plot",
+       "originalType": "html",
+       "inferredType": "plotly",
+       "classes": "plot",
+       "sectionIndex": 0,
+       "blockIndex": 7,
+       "sectionLabel": "§1  Definite Integral",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Note — Signed Area</div>\n    The integral measures <strong>signed area</strong>: regions where \\(f(x)&lt;0\\) contribute negatively.\n    \\[\\int_0^{2\\pi}\\sin(x)\\,dx = 0\\]\n    Positive and negative areas cancel exactly.\n  ",
+      "displayHTML": "<div class=\"callout def\">\n    <div class=\"callout-tag\">Note — Signed Area</div>\n    The integral measures <strong>signed area</strong>: regions where \\(f(x)&lt;0\\) contribute negatively.\n    \\[\\int_0^{2\\pi}\\sin(x)\\,dx = 0\\]\n    Positive and negative areas cancel exactly.\n  </div>",
+      "metadata": {
+       "title": "Note — Signed Area",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout def",
+       "sectionIndex": 0,
+       "blockIndex": 8,
+       "sectionLabel": "§1  Definite Integral",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     }
+    ]
+   },
+   {
+    "sectionIndex": 1,
+    "sectionLabel": "§2  FTC",
+    "blockCount": 8,
+    "status": "valid",
+    "warnings": [],
+    "records": [
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Fundamental Theorem of Calculus",
+      "displayHTML": "<h1>Fundamental Theorem of Calculus</h1>",
+      "metadata": {
+       "title": "h1",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 0,
+       "sectionLabel": "§2  FTC",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Integral Calculus · §2 of 4",
+      "displayHTML": "<p class=\"quiz-meta\">Integral Calculus · §2 of 4</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "quiz-meta",
+       "sectionIndex": 1,
+       "blockIndex": 1,
+       "sectionLabel": "§2  FTC",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "break",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<hr>",
+      "displayHTML": "<hr>",
+      "metadata": {
+       "title": "break",
+       "originalType": "break",
+       "inferredType": "break",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 2,
+       "sectionLabel": "§2  FTC",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Part I — Differentiation of an Integral",
+      "displayHTML": "<h2>Part I — Differentiation of an Integral</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 3,
+       "sectionLabel": "§2  FTC",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "If \\(f\\) is continuous on \\([a,b]\\) and \\(F(x)=\\int_a^x f(t)\\,dt\\), then \\(F'(x)=f(x)\\).",
+      "displayHTML": "<p>If \\(f\\) is continuous on \\([a,b]\\) and \\(F(x)=\\int_a^x f(t)\\,dt\\), then \\(F'(x)=f(x)\\).</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 4,
+       "sectionLabel": "§2  FTC",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Theorem — FTC Part II</div>\n    If \\(F\\) is any antiderivative of \\(f\\) on \\([a,b]\\):\n    \\[ \\int_a^b f(x)\\,dx = F(b) - F(a) \\]\n    To compute an infinite Riemann sum, evaluate the antiderivative at <strong>two points</strong>.\n  ",
+      "displayHTML": "<div class=\"callout thm\">\n    <div class=\"callout-tag\">Theorem — FTC Part II</div>\n    If \\(F\\) is any antiderivative of \\(f\\) on \\([a,b]\\):\n    \\[ \\int_a^b f(x)\\,dx = F(b) - F(a) \\]\n    To compute an infinite Riemann sum, evaluate the antiderivative at <strong>two points</strong>.\n  </div>",
+      "metadata": {
+       "title": "Theorem — FTC Part II",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout thm",
+       "sectionIndex": 1,
+       "blockIndex": 5,
+       "sectionLabel": "§2  FTC",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Key Antiderivatives",
+      "displayHTML": "<h2>Key Antiderivatives</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 6,
+       "sectionLabel": "§2  FTC",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "table",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<table>\n    <thead><tr><th>\\(f(x)\\)</th><th>\\(\\int f(x)\\,dx\\)</th></tr></thead>\n    <tbody>\n      <tr><td>\\(x^n\\;(n\\neq-1)\\)</td><td>\\(\\dfrac{x^{n+1}}{n+1}+C\\)</td></tr>\n      <tr><td>\\(e^x\\)</td><td>\\(e^x+C\\)</td></tr>\n      <tr><td>\\(\\sin x\\)</td><td>\\(-\\cos x+C\\)</td></tr>\n      <tr><td>\\(\\cos x\\)</td><td>\\(\\sin x+C\\)</td></tr>\n      <tr><td>\\(1/x\\)</td><td>\\(\\ln|x|+C\\)</td></tr>\n    </tbody>\n  </table>",
+      "displayHTML": "<table>\n    <thead><tr><th>\\(f(x)\\)</th><th>\\(\\int f(x)\\,dx\\)</th></tr></thead>\n    <tbody>\n      <tr><td>\\(x^n\\;(n\\neq-1)\\)</td><td>\\(\\dfrac{x^{n+1}}{n+1}+C\\)</td></tr>\n      <tr><td>\\(e^x\\)</td><td>\\(e^x+C\\)</td></tr>\n      <tr><td>\\(\\sin x\\)</td><td>\\(-\\cos x+C\\)</td></tr>\n      <tr><td>\\(\\cos x\\)</td><td>\\(\\sin x+C\\)</td></tr>\n      <tr><td>\\(1/x\\)</td><td>\\(\\ln|x|+C\\)</td></tr>\n    </tbody>\n  </table>",
+      "metadata": {
+       "title": "table",
+       "originalType": "table",
+       "inferredType": "table",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 7,
+       "sectionLabel": "§2  FTC",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     }
+    ]
+   },
+   {
+    "sectionIndex": 2,
+    "sectionLabel": "§3  Techniques",
+    "blockCount": 10,
+    "status": "valid",
+    "warnings": [],
+    "records": [
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Integration Techniques",
+      "displayHTML": "<h1>Integration Techniques</h1>",
+      "metadata": {
+       "title": "h1",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 0,
+       "sectionLabel": "§3  Techniques",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Integral Calculus · §3 of 4",
+      "displayHTML": "<p class=\"quiz-meta\">Integral Calculus · §3 of 4</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "quiz-meta",
+       "sectionIndex": 2,
+       "blockIndex": 1,
+       "sectionLabel": "§3  Techniques",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "break",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<hr>",
+      "displayHTML": "<hr>",
+      "metadata": {
+       "title": "break",
+       "originalType": "break",
+       "inferredType": "break",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 2,
+       "sectionLabel": "§3  Techniques",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Substitution",
+      "displayHTML": "<h2>Substitution</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 3,
+       "sectionLabel": "§3  Techniques",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Let \\(u=g(x)\\), \\(du=g'(x)\\,dx\\):",
+      "displayHTML": "<p>Let \\(u=g(x)\\), \\(du=g'(x)\\,dx\\):</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 4,
+       "sectionLabel": "§3  Techniques",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ \\int f(g(x))\\,g'(x)\\,dx = \\int f(u)\\,du \\]",
+      "displayHTML": "<div class=\"math-display\">\\[ \\int f(g(x))\\,g'(x)\\,dx = \\int f(u)\\,du \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 2,
+       "blockIndex": 5,
+       "sectionLabel": "§3  Techniques",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Example</div>\n    \\(\\displaystyle\\int_0^1 2x\\,e^{x^2}\\,dx\\) — let \\(u=x^2\\), \\(du=2x\\,dx\\):\n    \\[ = \\int_0^1 e^u\\,du = \\Big[e^u\\Big]_0^1 = e-1 \\approx 1.718 \\]\n  ",
+      "displayHTML": "<div class=\"callout ex\">\n    <div class=\"callout-tag\">Example</div>\n    \\(\\displaystyle\\int_0^1 2x\\,e^{x^2}\\,dx\\) — let \\(u=x^2\\), \\(du=2x\\,dx\\):\n    \\[ = \\int_0^1 e^u\\,du = \\Big[e^u\\Big]_0^1 = e-1 \\approx 1.718 \\]\n  </div>",
+      "metadata": {
+       "title": "Example",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout ex",
+       "sectionIndex": 2,
+       "blockIndex": 6,
+       "sectionLabel": "§3  Techniques",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Integration by Parts",
+      "displayHTML": "<h2>Integration by Parts</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 7,
+       "sectionLabel": "§3  Techniques",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ \\int u\\,dv = uv - \\int v\\,du \\]",
+      "displayHTML": "<div class=\"math-display\">\\[ \\int u\\,dv = uv - \\int v\\,du \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 2,
+       "blockIndex": 8,
+       "sectionLabel": "§3  Techniques",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Example</div>\n    \\(\\displaystyle\\int xe^x\\,dx\\): let \\(u=x\\), \\(dv=e^x dx\\):\n    \\[ = xe^x - \\int e^x\\,dx = e^x(x-1)+C \\]\n  ",
+      "displayHTML": "<div class=\"callout ex\">\n    <div class=\"callout-tag\">Example</div>\n    \\(\\displaystyle\\int xe^x\\,dx\\): let \\(u=x\\), \\(dv=e^x dx\\):\n    \\[ = xe^x - \\int e^x\\,dx = e^x(x-1)+C \\]\n  </div>",
+      "metadata": {
+       "title": "Example",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout ex",
+       "sectionIndex": 2,
+       "blockIndex": 9,
+       "sectionLabel": "§3  Techniques",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     }
+    ]
+   },
+   {
+    "sectionIndex": 3,
+    "sectionLabel": "§4  Applications",
+    "blockCount": 12,
+    "status": "valid",
+    "warnings": [],
+    "records": [
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Applications",
+      "displayHTML": "<h1>Applications</h1>",
+      "metadata": {
+       "title": "h1",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 0,
+       "sectionLabel": "§4  Applications",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Integral Calculus · §4 of 4",
+      "displayHTML": "<p class=\"quiz-meta\">Integral Calculus · §4 of 4</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "quiz-meta",
+       "sectionIndex": 3,
+       "blockIndex": 1,
+       "sectionLabel": "§4  Applications",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "break",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<hr>",
+      "displayHTML": "<hr>",
+      "metadata": {
+       "title": "break",
+       "originalType": "break",
+       "inferredType": "break",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 2,
+       "sectionLabel": "§4  Applications",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Area Between Curves",
+      "displayHTML": "<h2>Area Between Curves</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 3,
+       "sectionLabel": "§4  Applications",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ A = \\int_a^b \\left[f(x)-g(x)\\right]dx, \\qquad f(x)\\geq g(x) \\]",
+      "displayHTML": "<div class=\"math-display\">\\[ A = \\int_a^b \\left[f(x)-g(x)\\right]dx, \\qquad f(x)\\geq g(x) \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 3,
+       "blockIndex": 4,
+       "sectionLabel": "§4  Applications",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Probability — Normal Distribution",
+      "displayHTML": "<h2>Probability — Normal Distribution</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 5,
+       "sectionLabel": "§4  Applications",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ \\mathbf{P}(a\\leq Z\\leq b) = \\int_a^b \\frac{1}{\\sqrt{2\\pi}}e^{-x^2/2}\\,dx \\]",
+      "displayHTML": "<div class=\"math-display\">\\[ \\mathbf{P}(a\\leq Z\\leq b) = \\int_a^b \\frac{1}{\\sqrt{2\\pi}}e^{-x^2/2}\\,dx \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 3,
+       "blockIndex": 6,
+       "sectionLabel": "§4  Applications",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "No closed-form antiderivative exists — computed via the error function \\(\\text{erf}\\) or numerical methods.",
+      "displayHTML": "<p>No closed-form antiderivative exists — computed via the error function \\(\\text{erf}\\) or numerical methods.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 7,
+       "sectionLabel": "§4  Applications",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Actuarial — Continuous Annuity",
+      "displayHTML": "<h2>Actuarial — Continuous Annuity</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 8,
+       "sectionLabel": "§4  Applications",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ \\bar{a}_x = \\int_0^\\infty e^{-\\delta t}\\,{}_tp_x\\,dt \\]",
+      "displayHTML": "<div class=\"math-display\">\\[ \\bar{a}_x = \\int_0^\\infty e^{-\\delta t}\\,{}_tp_x\\,dt \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 3,
+       "blockIndex": 9,
+       "sectionLabel": "§4  Applications",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "where \\(\\delta=\\ln(1+i)\\) is the force of interest. The continuous analogue of the discrete annuity-due \\(\\ddot{a}_x = \\sum_{t=0}^\\infty v^t\\,{}_tp_x\\).",
+      "displayHTML": "<p>where \\(\\delta=\\ln(1+i)\\) is the force of interest. The continuous analogue of the discrete annuity-due \\(\\ddot{a}_x = \\sum_{t=0}^\\infty v^t\\,{}_tp_x\\).</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 10,
+       "sectionLabel": "§4  Applications",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Definition — Force of Interest</div>\n    \\[ \\delta = \\lim_{m\\to\\infty}i^{(m)} = \\ln(1+i) \\]\n    Under constant force: \\(e^{-\\delta t}=v^t\\).\n  ",
+      "displayHTML": "<div class=\"callout def\">\n    <div class=\"callout-tag\">Definition — Force of Interest</div>\n    \\[ \\delta = \\lim_{m\\to\\infty}i^{(m)} = \\ln(1+i) \\]\n    Under constant force: \\(e^{-\\delta t}=v^t\\).\n  </div>",
+      "metadata": {
+       "title": "Definition — Force of Interest",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout def",
+       "sectionIndex": 3,
+       "blockIndex": 11,
+       "sectionLabel": "§4  Applications",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     }
+    ]
+   }
+  ]
+ },
+ "schemaValidation": {
+  "registryVersion": "mathlesson.schema-registry.v4.4.0",
+  "blockSchemaVersion": "mathlesson.block.v4.4.0",
+  "status": "valid",
+  "diagnosticsPlacement": "author-app-only",
+  "warnings": []
+ },
+ "structuredBlocks": [
+  {
+   "sectionIndex": 0,
+   "sectionLabel": "§1  Definite Integral",
+   "blockCount": 9,
+   "blocks": [
+    {
+     "index": 0,
+     "type": "heading",
+     "title": "h1",
+     "className": ""
+    },
+    {
+     "index": 1,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": "quiz-meta"
+    },
+    {
+     "index": 2,
+     "type": "break",
+     "title": "break",
+     "className": ""
+    },
+    {
+     "index": 3,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 4,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 5,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 6,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 7,
+     "type": "html",
+     "title": "div .plot",
+     "className": "plot"
+    },
+    {
+     "index": 8,
+     "type": "callout",
+     "title": "Note — Signed Area",
+     "className": "callout def"
+    }
+   ]
+  },
+  {
+   "sectionIndex": 1,
+   "sectionLabel": "§2  FTC",
+   "blockCount": 8,
+   "blocks": [
+    {
+     "index": 0,
+     "type": "heading",
+     "title": "h1",
+     "className": ""
+    },
+    {
+     "index": 1,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": "quiz-meta"
+    },
+    {
+     "index": 2,
+     "type": "break",
+     "title": "break",
+     "className": ""
+    },
+    {
+     "index": 3,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 4,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 5,
+     "type": "callout",
+     "title": "Theorem — FTC Part II",
+     "className": "callout thm"
+    },
+    {
+     "index": 6,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 7,
+     "type": "table",
+     "title": "table",
+     "className": ""
+    }
+   ]
+  },
+  {
+   "sectionIndex": 2,
+   "sectionLabel": "§3  Techniques",
+   "blockCount": 10,
+   "blocks": [
+    {
+     "index": 0,
+     "type": "heading",
+     "title": "h1",
+     "className": ""
+    },
+    {
+     "index": 1,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": "quiz-meta"
+    },
+    {
+     "index": 2,
+     "type": "break",
+     "title": "break",
+     "className": ""
+    },
+    {
+     "index": 3,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 4,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 5,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 6,
+     "type": "callout",
+     "title": "Example",
+     "className": "callout ex"
+    },
+    {
+     "index": 7,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 8,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 9,
+     "type": "callout",
+     "title": "Example",
+     "className": "callout ex"
+    }
+   ]
+  },
+  {
+   "sectionIndex": 3,
+   "sectionLabel": "§4  Applications",
+   "blockCount": 12,
+   "blocks": [
+    {
+     "index": 0,
+     "type": "heading",
+     "title": "h1",
+     "className": ""
+    },
+    {
+     "index": 1,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": "quiz-meta"
+    },
+    {
+     "index": 2,
+     "type": "break",
+     "title": "break",
+     "className": ""
+    },
+    {
+     "index": 3,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 4,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 5,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 6,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 7,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 8,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 9,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 10,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 11,
+     "type": "callout",
+     "title": "Definition — Force of Interest",
+     "className": "callout def"
+    }
+   ]
+  }
+ ]
+}

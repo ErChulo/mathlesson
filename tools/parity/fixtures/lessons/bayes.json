@@ -1,0 +1,1606 @@
+{
+ "schemaVersion": "mathlesson.lesson.v1",
+ "exportedFrom": "mathlesson.v4.9.22",
+ "source": "built-in",
+ "lessonKey": "bayes",
+ "title": "Bayesian Inference",
+ "audio": {
+  "src": "",
+  "label": "Narration"
+ },
+ "sections": [
+  {
+   "id": "bayes-intro",
+   "label": "§1  Introduction",
+   "content": "<h1>Introduction</h1>\n  <p class=\"quiz-meta\">Bayesian Inference · §1 of 4</p>\n  <hr>\n  <p>Bayesian inference is a method of statistical reasoning that combines <strong>prior knowledge</strong> with <strong>observed evidence</strong> to update beliefs about uncertain quantities.</p>\n  <p>Unlike classical (frequentist) statistics, Bayesian methods treat probability as a measure of <em>degree of belief</em>, not just long-run frequency. The result is the <strong>posterior distribution</strong> — a complete probabilistic description of what we know after seeing data.</p>\n\n  <h2>The Core Formula</h2>\n  <div class=\"math-display\">\n    <div class=\"math-label\">Bayes' Rule</div>\n    \\[ \\mathbf{P}(\\theta \\mid x) = \\frac{\\mathbf{P}(x \\mid \\theta)\\,\\mathbf{P}(\\theta)}{\\mathbf{P}(x)} \\]\n  </div>\n  <p>where \\(\\theta\\) is the unknown parameter and \\(x\\) is observed data. Each term has a name and a role — covered in §2.</p>\n\n  <h2>Why It Matters</h2>\n  <ul style=\"margin:.4rem 0 1rem 1.4rem;font-size:.92rem;line-height:1.9;\">\n    <li>Naturally incorporates domain expertise through the <strong>prior</strong></li>\n    <li>Produces full uncertainty quantification, not just point estimates</li>\n    <li>Applies to small samples where frequentist asymptotics break down</li>\n    <li>Underpins modern machine learning: Gaussian processes, variational inference</li>\n  </ul>",
+   "sourceContentId": "tpl-bayes-intro"
+  },
+  {
+   "id": "bayes-theory",
+   "label": "§2  Bayes' Rule",
+   "content": "<h1>Bayes' Rule</h1>\n  <p class=\"quiz-meta\">Bayesian Inference · §2 of 4</p>\n  <hr>\n  <h2>The Four Terms</h2>\n  <table>\n    <thead><tr><th>Term</th><th>Name</th><th>Role</th></tr></thead>\n    <tbody>\n      <tr><td>\\(\\mathbf{P}(\\theta)\\)</td><td><strong>Prior</strong></td><td>Belief before seeing data</td></tr>\n      <tr><td>\\(\\mathbf{P}(x\\mid\\theta)\\)</td><td><strong>Likelihood</strong></td><td>How probable is \\(x\\) if \\(\\theta\\) is true?</td></tr>\n      <tr><td>\\(\\mathbf{P}(x)\\)</td><td><strong>Marginal likelihood</strong></td><td>Normalizing constant</td></tr>\n      <tr><td>\\(\\mathbf{P}(\\theta\\mid x)\\)</td><td><strong>Posterior</strong></td><td>Updated belief after data</td></tr>\n    </tbody>\n  </table>\n  <p>The shorthand most practitioners use:</p>\n  <div class=\"math-display\">\\[ \\text{Posterior} \\;\\propto\\; \\text{Likelihood} \\times \\text{Prior} \\]</div>\n\n  <h2>Worked Example — Medical Testing</h2>\n  <p>A disease affects 1% of the population. A test has sensitivity 99% and specificity 95%. You test positive. What is \\(\\mathbf{P}(\\text{disease} \\mid \\text{positive})\\)?</p>\n  <div class=\"callout ex\">\n    <div class=\"callout-tag\">Calculation</div>\n    <p style=\"margin:.4rem 0;\">\\(\\mathbf{P}(T) = 0.99\\times0.01 + 0.05\\times0.99 = 0.0594\\)</p>\n    \\[ \\mathbf{P}(D\\mid T) = \\frac{0.99\\times0.01}{0.0594} \\approx \\mathbf{16.7\\%} \\]\n  </div>\n  <p>Despite a 99% sensitive test, the <strong>low prevalence</strong> dominates — the posterior is only 16.7%. This is the <em>base rate fallacy</em>.</p>\n\n  <div class=\"callout thm\">\n    <div class=\"callout-tag\">Theorem — Law of Total Probability</div>\n    For a partition \\(\\{B_i\\}\\) of the sample space:\n    \\[ \\mathbf{P}(A) = \\sum_i \\mathbf{P}(A \\mid B_i)\\,\\mathbf{P}(B_i) \\]\n  </div>",
+   "sourceContentId": "tpl-bayes-theory"
+  },
+  {
+   "id": "bayes-conjugate",
+   "label": "§3  Conjugate Priors",
+   "content": "<h1>Conjugate Priors</h1>\n  <p class=\"quiz-meta\">Bayesian Inference · §3 of 4</p>\n  <hr>\n  <div class=\"callout def\">\n    <div class=\"callout-tag\">Definition</div>\n    A prior \\(\\mathbf{P}(\\theta)\\) is <strong>conjugate</strong> to a likelihood \\(\\mathbf{P}(x\\mid\\theta)\\) if the posterior belongs to the same distributional family as the prior.\n  </div>\n\n  <h2>Beta–Binomial Conjugacy</h2>\n  <p>If \\(X\\mid p \\sim \\text{Binomial}(n,p)\\) and \\(p \\sim \\text{Beta}(\\alpha,\\beta)\\), then:</p>\n  <div class=\"math-display\">\n    \\[ p \\mid X=k \\;\\sim\\; \\text{Beta}(\\alpha + k,\\; \\beta + n - k) \\]\n  </div>\n  <p>The hyperparameters update additively: successes add to \\(\\alpha\\), failures to \\(\\beta\\).</p>\n\n  <h2>Example — Estimating a Coin's Bias</h2>\n  <p>Start with \\(\\text{Beta}(1,1)\\) (uniform — complete ignorance). Observe 7 heads in 10 flips:</p>\n  \\[ p \\mid \\text{data} \\;\\sim\\; \\text{Beta}(8,\\,4), \\qquad \\hat{p} = \\tfrac{8}{12} = \\tfrac{2}{3} \\]\n\n  <div class=\"plot\">\n    <div class=\"plot-label\">Prior · Likelihood · Posterior — Beta–Binomial</div>\n    <div data-plot=\"beta-plot\" style=\"height:280px;\"></div>\n  </div>\n\n  <h2>Common Conjugate Pairs</h2>\n  <table>\n    <thead><tr><th>Likelihood</th><th>Prior</th><th>Posterior</th></tr></thead>\n    <tbody>\n      <tr><td>Binomial</td><td>Beta</td><td>Beta</td></tr>\n      <tr><td>Poisson</td><td>Gamma</td><td>Gamma</td></tr>\n      <tr><td>Normal (known \\(\\sigma\\))</td><td>Normal</td><td>Normal</td></tr>\n      <tr><td>Multinomial</td><td>Dirichlet</td><td>Dirichlet</td></tr>\n    </tbody>\n  </table>",
+   "sourceContentId": "tpl-bayes-conjugate"
+  },
+  {
+   "id": "bayes-sequential",
+   "label": "§4  Sequential Updating",
+   "content": "<h1>Sequential Updating</h1>\n  <p class=\"quiz-meta\">Bayesian Inference · §4 of 4</p>\n  <hr>\n  <p>The posterior from one update becomes the prior for the next. Data can be incorporated one observation at a time.</p>\n  <div class=\"callout ex\">\n    <div class=\"callout-tag\">Example — Sequential Coin Flips from Beta(1,1)</div>\n    <table style=\"margin:.5rem 0;\">\n      <thead><tr><th>Flip</th><th>Result</th><th>Updated Prior</th><th>Posterior Mean</th></tr></thead>\n      <tbody>\n        <tr><td>1</td><td>H</td><td>Beta(2,1)</td><td>0.667</td></tr>\n        <tr><td>2</td><td>T</td><td>Beta(2,2)</td><td>0.500</td></tr>\n        <tr><td>3</td><td>H</td><td>Beta(3,2)</td><td>0.600</td></tr>\n        <tr><td>4</td><td>H</td><td>Beta(4,2)</td><td>0.667</td></tr>\n        <tr><td>5</td><td>H</td><td>Beta(5,2)</td><td>0.714</td></tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"plot\">\n    <div class=\"plot-label\">Posterior Beta(5,2) — after 4H 1T</div>\n    <div data-plot=\"sequential-plot\" style=\"height:240px;\"></div>\n  </div>",
+   "sourceContentId": "tpl-bayes-sequential"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mc",
+   "stem": "In Bayes' Rule, \\(\\mathbf{P}(\\theta\\mid x)\\) is called the:",
+   "options": [
+    "Likelihood",
+    "Prior",
+    "Posterior",
+    "Marginal likelihood"
+   ],
+   "answer": 2,
+   "feedback": "The posterior \\(\\mathbf{P}(\\theta\\mid x)\\) is our updated belief after observing data."
+  },
+  {
+   "type": "tf",
+   "stem": "A conjugate prior guarantees the posterior belongs to the same distributional family as the prior.",
+   "answer": true,
+   "feedback": "Correct — conjugacy makes the posterior analytically tractable."
+  },
+  {
+   "type": "math",
+   "stem": "In the Beta–Binomial model with prior \\(\\text{Beta}(1,1)\\) and 7 successes in 10 trials, the posterior mean equals:",
+   "answer": "8/12",
+   "numeric": true,
+   "hint": "Posterior is Beta(1+7, 1+3)=Beta(8,4). Mean of Beta(a,b) is a/(a+b).",
+   "feedback": "Posterior mean \\(= 8/(8+4) = 2/3 \\approx 0.667\\)."
+  },
+  {
+   "type": "math",
+   "stem": "Compute \\(\\mathbf{P}(T)\\) in the medical test example: prevalence 1%, sensitivity 99%, false-positive rate 5%.",
+   "answer": "0.0594",
+   "numeric": true,
+   "hint": "P(T) = 0.99×0.01 + 0.05×0.99",
+   "feedback": "\\(0.0099 + 0.0495 = 0.0594\\)."
+  },
+  {
+   "type": "free",
+   "stem": "Explain why a very accurate test can yield a low posterior probability of disease when the condition is rare.",
+   "feedback": "The low base rate (prior prevalence) dominates. Even a small false-positive rate applied to a large healthy population produces many false positives that swamp the true positives — the base rate fallacy."
+  }
+ ],
+ "helpers": {
+  "plotLayout": {
+   "paper_bgcolor": "rgba(0,0,0,0)",
+   "plot_bgcolor": "rgba(0,0,0,0)",
+   "font": {
+    "color": "#e2e8f0",
+    "family": "Segoe UI,system-ui,sans-serif",
+    "size": 12
+   },
+   "margin": {
+    "t": 10,
+    "b": 48,
+    "l": 48,
+    "r": 16
+   },
+   "xaxis": {
+    "gridcolor": "#252836",
+    "zerolinecolor": "#252836",
+    "color": "#64748b",
+    "linecolor": "#252836"
+   },
+   "yaxis": {
+    "gridcolor": "#252836",
+    "zerolinecolor": "#252836",
+    "color": "#64748b",
+    "linecolor": "#252836"
+   },
+   "legend": {
+    "bgcolor": "rgba(0, 0, 0, 0)",
+    "bordercolor": "#252836",
+    "font": {
+     "color": "#e2e8f0"
+    }
+   }
+  },
+  "renderAqTable": "Uses MathLesson built-in renderAqTable(tbl, caption) at runtime."
+ },
+ "plots": {
+  "beta-plot": "(L,el) => {\n      const xs = Array.from({length:300},(_,i)=>i/299);\n      const B = (a,b,x) => x<=0||x>=1 ? 0 : Math.pow(x,a-1)*Math.pow(1-x,b-1);\n      const sum = (fn,n=300) => { let s=0; for(let i=0;i<n;i++) s+=fn(i/(n-1)); return s||1; }\n      const norm = (a,b) => sum(x=>B(a,b,x));\n      const prior= xs.map(x=>B(1,1,x)/norm(1,1));\n      const post = xs.map(x=>B(8,4,x)/norm(8,4));\n      const likeRaw = xs.map(x=>Math.pow(x,7)*Math.pow(1-x,3));\n      const likeMax = Math.max(...likeRaw);\n      const postMax = Math.max(...post);\n      const like = likeRaw.map(v=>v/likeMax*postMax);\n      Plotly.newPlot(el,[\n        {x:xs,y:prior,name:\"Prior Beta(1,1)\",  line:{color:\"#64748b\",width:2,dash:\"dot\"},mode:\"lines\"},\n        {x:xs,y:like, name:\"Likelihood (scaled)\",line:{color:\"#fbbf24\",width:2,dash:\"dash\"},mode:\"lines\"},\n        {x:xs,y:post, name:\"Posterior Beta(8,4)\",line:{color:\"#5ecbff\",width:2.5},mode:\"lines\"},\n      ],{...L,xaxis:{...L.xaxis,title:\"p\"},yaxis:{...L.yaxis,title:\"density\"}},{displayModeBar:false,responsive:true});\n    }",
+  "sequential-plot": "(L,el) => {\n      const xs = Array.from({length:300},(_,i)=>i/299);\n      const B = (a,b,x) => x<=0||x>=1?0:Math.pow(x,a-1)*Math.pow(1-x,b-1);\n      const norm = (a,b) => { let s=0; xs.forEach(x=>s+=B(a,b,x)/300); return s||1; };\n      const traces = [[1,1],[2,1],[2,2],[5,2]].map(([a,b],i)=>({\n        x:xs, y:xs.map(x=>B(a,b,x)/norm(a,b)),\n        name:`Beta(${a},${b})`, mode:\"lines\",\n        line:{width:i===3?2.5:1.5, dash:i===3?\"solid\":\"dot\",\n              color:[\"#64748b\",\"#a78bfa\",\"#34d399\",\"#5ecbff\"][i]}\n      }));\n      Plotly.newPlot(el,traces,\n        {...L,xaxis:{...L.xaxis,title:\"p\"},yaxis:{...L.yaxis,title:\"density\"}},\n        {displayModeBar:false,responsive:true});\n    }"
+ },
+ "blockInventory": [
+  {
+   "id": "beta-plot",
+   "type": "plotly",
+   "sectionIndex": 2,
+   "sectionLabel": "§3  Conjugate Priors",
+   "storage": "sections[2].content",
+   "source": "legacy-plots-registry",
+   "legacyRef": "beta-plot"
+  },
+  {
+   "id": "sequential-plot",
+   "type": "plotly",
+   "sectionIndex": 3,
+   "sectionLabel": "§4  Sequential Updating",
+   "storage": "sections[3].content",
+   "source": "legacy-plots-registry",
+   "legacyRef": "sequential-plot"
+  }
+ ],
+ "toolAdapters": {
+  "registryVersion": "mathlesson.tool-adapters.v1",
+  "adapters": [
+   {
+    "id": "katex",
+    "label": "KaTeX",
+    "category": "math",
+    "count": 3,
+    "sections": [
+     {
+      "index": 0,
+      "label": "§1  Introduction",
+      "count": 1
+     },
+     {
+      "index": 1,
+      "label": "§2  Bayes' Rule",
+      "count": 1
+     },
+     {
+      "index": 2,
+      "label": "§3  Conjugate Priors",
+      "count": 1
+     }
+    ],
+    "dependencies": [
+     {
+      "name": "katex",
+      "ready": true
+     },
+     {
+      "name": "renderMathInElement",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML/LaTeX",
+    "export": "native HTML + KaTeX",
+    "reveal": "rendered in deck",
+    "print": "avoid-break for displays"
+   },
+   {
+    "id": "plotly",
+    "label": "Plotly / Explore",
+    "category": "visual",
+    "count": 2,
+    "sections": [
+     {
+      "index": 2,
+      "label": "§3  Conjugate Priors",
+      "count": 1
+     },
+     {
+      "index": 3,
+      "label": "§4  Sequential Updating",
+      "count": 1
+     }
+    ],
+    "dependencies": [
+     {
+      "name": "Plotly",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML widget",
+    "export": "interactive in Reveal",
+    "reveal": "dedicated slide recommended",
+    "print": "avoid-break"
+   },
+   {
+    "id": "arquero",
+    "label": "Arquero",
+    "category": "data",
+    "count": 0,
+    "sections": [],
+    "dependencies": [
+     {
+      "name": "aq",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML widget",
+    "export": "rendered table",
+    "reveal": "split large tables",
+    "print": "allow-break for long tables"
+   },
+   {
+    "id": "mermaid",
+    "label": "Mermaid",
+    "category": "diagram",
+    "count": 0,
+    "sections": [],
+    "dependencies": [
+     {
+      "name": "mermaid",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML code block",
+    "export": "rendered diagram",
+    "reveal": "dedicated slide recommended",
+    "print": "avoid-break"
+   },
+   {
+    "id": "jsxgraph",
+    "label": "JSXGraph",
+    "category": "geometry",
+    "count": 0,
+    "sections": [],
+    "dependencies": [
+     {
+      "name": "JXG",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML widget",
+    "export": "interactive where supported",
+    "reveal": "dedicated slide recommended",
+    "print": "avoid-break"
+   },
+   {
+    "id": "statistics",
+    "label": "Statistics / Probability",
+    "category": "calculation",
+    "count": 0,
+    "sections": [],
+    "dependencies": [
+     {
+      "name": "ss",
+      "ready": true
+     },
+     {
+      "name": "jStat",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "panel + reusable block",
+    "export": "rendered block",
+    "reveal": "split dense outputs",
+    "print": "avoid-break"
+   },
+   {
+    "id": "calculator",
+    "label": "Calculator",
+    "category": "calculation",
+    "count": 0,
+    "sections": [],
+    "dependencies": [
+     {
+      "name": "math",
+      "ready": true
+     },
+     {
+      "name": "nerdamer",
+      "ready": true
+     },
+     {
+      "name": "MathfieldElement",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "panel + inserted math",
+    "export": "static math/exercise",
+    "reveal": "split derivations",
+    "print": "avoid-break"
+   },
+   {
+    "id": "manim",
+    "label": "Manim Video",
+    "category": "media",
+    "count": 0,
+    "sections": [],
+    "dependencies": [],
+    "ready": true,
+    "editor": "HTML media slot",
+    "export": "embedded media reference",
+    "reveal": "dedicated slide recommended",
+    "print": "static placeholder"
+   },
+   {
+    "id": "svg",
+    "label": "SVG",
+    "category": "diagram",
+    "count": 0,
+    "sections": [],
+    "dependencies": [],
+    "ready": true,
+    "editor": "inline SVG",
+    "export": "inline SVG",
+    "reveal": "dedicated slide recommended",
+    "print": "avoid-break"
+   }
+  ]
+ },
+ "schemaRegistry": {
+  "registryVersion": "mathlesson.schema-registry.v4.4.0",
+  "blockSchemaVersion": "mathlesson.block.v4.4.0",
+  "fallbackType": "html-fallback",
+  "unknownBlockPolicy": "preserve-as-safe-html-fallback",
+  "diagnosticsPlacement": "author-app-only",
+  "types": {
+   "heading": {
+    "kind": "text",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "paragraph": {
+    "kind": "text",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "math": {
+    "kind": "math",
+    "renderer": "katex",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "callout": {
+    "kind": "semantic",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "grid": {
+    "kind": "layout",
+    "renderer": "css-grid",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource",
+     "metadata"
+    ]
+   },
+   "mermaid": {
+    "kind": "diagram",
+    "renderer": "mermaid",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "jsxgraph": {
+    "kind": "geometry",
+    "renderer": "jsxgraph",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "plotly": {
+    "kind": "plot",
+    "renderer": "plotly",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "explore-2d": {
+    "kind": "plot",
+    "renderer": "plotly-explore",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource",
+     "metadata"
+    ]
+   },
+   "explore-3d": {
+    "kind": "plot",
+    "renderer": "plotly-explore",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource",
+     "metadata"
+    ]
+   },
+   "table": {
+    "kind": "data",
+    "renderer": "html-table",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "svg": {
+    "kind": "diagram",
+    "renderer": "svg",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "stat-block": {
+    "kind": "statistics",
+    "renderer": "statistics",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource",
+     "metadata"
+    ]
+   },
+   "exercise": {
+    "kind": "assessment",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "manim": {
+    "kind": "media",
+    "renderer": "video-placeholder",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "html-fallback": {
+    "kind": "fallback",
+    "renderer": "safe-html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "displayHTML"
+    ]
+   },
+   "break": {
+    "kind": "layout",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "layout-control": {
+    "kind": "layout",
+    "renderer": "html-css",
+    "required": [
+     "type",
+     "schemaVersion",
+     "displayHTML"
+    ]
+   }
+  }
+ },
+ "blockSchemaVersion": "mathlesson.block.v4.4.0",
+ "structuredBlockSchema": {
+  "registryVersion": "mathlesson.schema-registry.v4.4.0",
+  "blockSchemaVersion": "mathlesson.block.v4.4.0",
+  "status": "warning",
+  "sections": [
+   {
+    "sectionIndex": 0,
+    "sectionLabel": "§1  Introduction",
+    "blockCount": 10,
+    "status": "warning",
+    "warnings": [
+     "Block 10 [html-fallback]: Block was preserved as fallback HTML because its schema was unknown or malformed."
+    ],
+    "records": [
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Introduction",
+      "displayHTML": "<h1>Introduction</h1>",
+      "metadata": {
+       "title": "h1",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 0,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Bayesian Inference · §1 of 4",
+      "displayHTML": "<p class=\"quiz-meta\">Bayesian Inference · §1 of 4</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "quiz-meta",
+       "sectionIndex": 0,
+       "blockIndex": 1,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "break",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<hr>",
+      "displayHTML": "<hr>",
+      "metadata": {
+       "title": "break",
+       "originalType": "break",
+       "inferredType": "break",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 2,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Bayesian inference is a method of statistical reasoning that combines <strong>prior knowledge</strong> with <strong>observed evidence</strong> to update beliefs about uncertain quantities.",
+      "displayHTML": "<p>Bayesian inference is a method of statistical reasoning that combines <strong>prior knowledge</strong> with <strong>observed evidence</strong> to update beliefs about uncertain quantities.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 3,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Unlike classical (frequentist) statistics, Bayesian methods treat probability as a measure of <em>degree of belief</em>, not just long-run frequency. The result is the <strong>posterior distribution</strong> — a complete probabilistic description of what we know after seeing data.",
+      "displayHTML": "<p>Unlike classical (frequentist) statistics, Bayesian methods treat probability as a measure of <em>degree of belief</em>, not just long-run frequency. The result is the <strong>posterior distribution</strong> — a complete probabilistic description of what we know after seeing data.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 4,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "The Core Formula",
+      "displayHTML": "<h2>The Core Formula</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 5,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<div class=\"math-label\">Bayes' Rule</div>\n    \\[ \\mathbf{P}(\\theta \\mid x) = \\frac{\\mathbf{P}(x \\mid \\theta)\\,\\mathbf{P}(\\theta)}{\\mathbf{P}(x)} \\]",
+      "displayHTML": "<div class=\"math-display\"><div class=\"math-label\">Bayes' Rule</div>\n    \\[ \\mathbf{P}(\\theta \\mid x) = \\frac{\\mathbf{P}(x \\mid \\theta)\\,\\mathbf{P}(\\theta)}{\\mathbf{P}(x)} \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 0,
+       "blockIndex": 6,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "where \\(\\theta\\) is the unknown parameter and \\(x\\) is observed data. Each term has a name and a role — covered in §2.",
+      "displayHTML": "<p>where \\(\\theta\\) is the unknown parameter and \\(x\\) is observed data. Each term has a name and a role — covered in §2.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 7,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Why It Matters",
+      "displayHTML": "<h2>Why It Matters</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 8,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "html-fallback",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<ul style=\"margin:.4rem 0 1rem 1.4rem;font-size:.92rem;line-height:1.9;\">\n    <li>Naturally incorporates domain expertise through the <strong>prior</strong></li>\n    <li>Produces full uncertainty quantification, not just point estimates</li>\n    <li>Applies to small samples where frequentist asymptotics break down</li>\n    <li>Underpins modern machine learning: Gaussian processes, variational inference</li>\n  </ul>",
+      "displayHTML": "<ul style=\"margin:.4rem 0 1rem 1.4rem;font-size:.92rem;line-height:1.9;\">\n    <li>Naturally incorporates domain expertise through the <strong>prior</strong></li>\n    <li>Produces full uncertainty quantification, not just point estimates</li>\n    <li>Applies to small samples where frequentist asymptotics break down</li>\n    <li>Underpins modern machine learning: Gaussian processes, variational inference</li>\n  </ul>",
+      "metadata": {
+       "originalType": "html",
+       "migrationSourceVersion": "mathlesson.v4.9.22",
+       "sectionIndex": 0,
+       "blockIndex": 9,
+       "sectionLabel": "§1  Introduction"
+      },
+      "validationStatus": "warning",
+      "diagnostics": [
+       "Block was preserved as fallback HTML because its schema was unknown or malformed."
+      ]
+     }
+    ]
+   },
+   {
+    "sectionIndex": 1,
+    "sectionLabel": "§2  Bayes' Rule",
+    "blockCount": 12,
+    "status": "valid",
+    "warnings": [],
+    "records": [
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Bayes' Rule",
+      "displayHTML": "<h1>Bayes' Rule</h1>",
+      "metadata": {
+       "title": "h1",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 0,
+       "sectionLabel": "§2  Bayes' Rule",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Bayesian Inference · §2 of 4",
+      "displayHTML": "<p class=\"quiz-meta\">Bayesian Inference · §2 of 4</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "quiz-meta",
+       "sectionIndex": 1,
+       "blockIndex": 1,
+       "sectionLabel": "§2  Bayes' Rule",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "break",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<hr>",
+      "displayHTML": "<hr>",
+      "metadata": {
+       "title": "break",
+       "originalType": "break",
+       "inferredType": "break",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 2,
+       "sectionLabel": "§2  Bayes' Rule",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "The Four Terms",
+      "displayHTML": "<h2>The Four Terms</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 3,
+       "sectionLabel": "§2  Bayes' Rule",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "table",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<table>\n    <thead><tr><th>Term</th><th>Name</th><th>Role</th></tr></thead>\n    <tbody>\n      <tr><td>\\(\\mathbf{P}(\\theta)\\)</td><td><strong>Prior</strong></td><td>Belief before seeing data</td></tr>\n      <tr><td>\\(\\mathbf{P}(x\\mid\\theta)\\)</td><td><strong>Likelihood</strong></td><td>How probable is \\(x\\) if \\(\\theta\\) is true?</td></tr>\n      <tr><td>\\(\\mathbf{P}(x)\\)</td><td><strong>Marginal likelihood</strong></td><td>Normalizing constant</td></tr>\n      <tr><td>\\(\\mathbf{P}(\\theta\\mid x)\\)</td><td><strong>Posterior</strong></td><td>Updated belief after data</td></tr>\n    </tbody>\n  </table>",
+      "displayHTML": "<table>\n    <thead><tr><th>Term</th><th>Name</th><th>Role</th></tr></thead>\n    <tbody>\n      <tr><td>\\(\\mathbf{P}(\\theta)\\)</td><td><strong>Prior</strong></td><td>Belief before seeing data</td></tr>\n      <tr><td>\\(\\mathbf{P}(x\\mid\\theta)\\)</td><td><strong>Likelihood</strong></td><td>How probable is \\(x\\) if \\(\\theta\\) is true?</td></tr>\n      <tr><td>\\(\\mathbf{P}(x)\\)</td><td><strong>Marginal likelihood</strong></td><td>Normalizing constant</td></tr>\n      <tr><td>\\(\\mathbf{P}(\\theta\\mid x)\\)</td><td><strong>Posterior</strong></td><td>Updated belief after data</td></tr>\n    </tbody>\n  </table>",
+      "metadata": {
+       "title": "table",
+       "originalType": "table",
+       "inferredType": "table",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 4,
+       "sectionLabel": "§2  Bayes' Rule",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "The shorthand most practitioners use:",
+      "displayHTML": "<p>The shorthand most practitioners use:</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 5,
+       "sectionLabel": "§2  Bayes' Rule",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ \\text{Posterior} \\;\\propto\\; \\text{Likelihood} \\times \\text{Prior} \\]",
+      "displayHTML": "<div class=\"math-display\">\\[ \\text{Posterior} \\;\\propto\\; \\text{Likelihood} \\times \\text{Prior} \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 1,
+       "blockIndex": 6,
+       "sectionLabel": "§2  Bayes' Rule",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Worked Example — Medical Testing",
+      "displayHTML": "<h2>Worked Example — Medical Testing</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 7,
+       "sectionLabel": "§2  Bayes' Rule",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "A disease affects 1% of the population. A test has sensitivity 99% and specificity 95%. You test positive. What is \\(\\mathbf{P}(\\text{disease} \\mid \\text{positive})\\)?",
+      "displayHTML": "<p>A disease affects 1% of the population. A test has sensitivity 99% and specificity 95%. You test positive. What is \\(\\mathbf{P}(\\text{disease} \\mid \\text{positive})\\)?</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 8,
+       "sectionLabel": "§2  Bayes' Rule",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Calculation</div>\n    <p style=\"margin:.4rem 0;\">\\(\\mathbf{P}(T) = 0.99\\times0.01 + 0.05\\times0.99 = 0.0594\\)</p>\n    \\[ \\mathbf{P}(D\\mid T) = \\frac{0.99\\times0.01}{0.0594} \\approx \\mathbf{16.7\\%} \\]\n  ",
+      "displayHTML": "<div class=\"callout ex\">\n    <div class=\"callout-tag\">Calculation</div>\n    <p style=\"margin:.4rem 0;\">\\(\\mathbf{P}(T) = 0.99\\times0.01 + 0.05\\times0.99 = 0.0594\\)</p>\n    \\[ \\mathbf{P}(D\\mid T) = \\frac{0.99\\times0.01}{0.0594} \\approx \\mathbf{16.7\\%} \\]\n  </div>",
+      "metadata": {
+       "title": "Calculation",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout ex",
+       "sectionIndex": 1,
+       "blockIndex": 9,
+       "sectionLabel": "§2  Bayes' Rule",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Despite a 99% sensitive test, the <strong>low prevalence</strong> dominates — the posterior is only 16.7%. This is the <em>base rate fallacy</em>.",
+      "displayHTML": "<p>Despite a 99% sensitive test, the <strong>low prevalence</strong> dominates — the posterior is only 16.7%. This is the <em>base rate fallacy</em>.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 10,
+       "sectionLabel": "§2  Bayes' Rule",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Theorem — Law of Total Probability</div>\n    For a partition \\(\\{B_i\\}\\) of the sample space:\n    \\[ \\mathbf{P}(A) = \\sum_i \\mathbf{P}(A \\mid B_i)\\,\\mathbf{P}(B_i) \\]\n  ",
+      "displayHTML": "<div class=\"callout thm\">\n    <div class=\"callout-tag\">Theorem — Law of Total Probability</div>\n    For a partition \\(\\{B_i\\}\\) of the sample space:\n    \\[ \\mathbf{P}(A) = \\sum_i \\mathbf{P}(A \\mid B_i)\\,\\mathbf{P}(B_i) \\]\n  </div>",
+      "metadata": {
+       "title": "Theorem — Law of Total Probability",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout thm",
+       "sectionIndex": 1,
+       "blockIndex": 11,
+       "sectionLabel": "§2  Bayes' Rule",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     }
+    ]
+   },
+   {
+    "sectionIndex": 2,
+    "sectionLabel": "§3  Conjugate Priors",
+    "blockCount": 14,
+    "status": "valid",
+    "warnings": [],
+    "records": [
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Conjugate Priors",
+      "displayHTML": "<h1>Conjugate Priors</h1>",
+      "metadata": {
+       "title": "h1",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 0,
+       "sectionLabel": "§3  Conjugate Priors",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Bayesian Inference · §3 of 4",
+      "displayHTML": "<p class=\"quiz-meta\">Bayesian Inference · §3 of 4</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "quiz-meta",
+       "sectionIndex": 2,
+       "blockIndex": 1,
+       "sectionLabel": "§3  Conjugate Priors",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "break",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<hr>",
+      "displayHTML": "<hr>",
+      "metadata": {
+       "title": "break",
+       "originalType": "break",
+       "inferredType": "break",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 2,
+       "sectionLabel": "§3  Conjugate Priors",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Definition</div>\n    A prior \\(\\mathbf{P}(\\theta)\\) is <strong>conjugate</strong> to a likelihood \\(\\mathbf{P}(x\\mid\\theta)\\) if the posterior belongs to the same distributional family as the prior.\n  ",
+      "displayHTML": "<div class=\"callout def\">\n    <div class=\"callout-tag\">Definition</div>\n    A prior \\(\\mathbf{P}(\\theta)\\) is <strong>conjugate</strong> to a likelihood \\(\\mathbf{P}(x\\mid\\theta)\\) if the posterior belongs to the same distributional family as the prior.\n  </div>",
+      "metadata": {
+       "title": "Definition",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout def",
+       "sectionIndex": 2,
+       "blockIndex": 3,
+       "sectionLabel": "§3  Conjugate Priors",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Beta–Binomial Conjugacy",
+      "displayHTML": "<h2>Beta–Binomial Conjugacy</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 4,
+       "sectionLabel": "§3  Conjugate Priors",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "If \\(X\\mid p \\sim \\text{Binomial}(n,p)\\) and \\(p \\sim \\text{Beta}(\\alpha,\\beta)\\), then:",
+      "displayHTML": "<p>If \\(X\\mid p \\sim \\text{Binomial}(n,p)\\) and \\(p \\sim \\text{Beta}(\\alpha,\\beta)\\), then:</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 5,
+       "sectionLabel": "§3  Conjugate Priors",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ p \\mid X=k \\;\\sim\\; \\text{Beta}(\\alpha + k,\\; \\beta + n - k) \\]",
+      "displayHTML": "<div class=\"math-display\">\\[ p \\mid X=k \\;\\sim\\; \\text{Beta}(\\alpha + k,\\; \\beta + n - k) \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 2,
+       "blockIndex": 6,
+       "sectionLabel": "§3  Conjugate Priors",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "The hyperparameters update additively: successes add to \\(\\alpha\\), failures to \\(\\beta\\).",
+      "displayHTML": "<p>The hyperparameters update additively: successes add to \\(\\alpha\\), failures to \\(\\beta\\).</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 7,
+       "sectionLabel": "§3  Conjugate Priors",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Example — Estimating a Coin's Bias",
+      "displayHTML": "<h2>Example — Estimating a Coin's Bias</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 8,
+       "sectionLabel": "§3  Conjugate Priors",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Start with \\(\\text{Beta}(1,1)\\) (uniform — complete ignorance). Observe 7 heads in 10 flips:",
+      "displayHTML": "<p>Start with \\(\\text{Beta}(1,1)\\) (uniform — complete ignorance). Observe 7 heads in 10 flips:</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 9,
+       "sectionLabel": "§3  Conjugate Priors",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ p \\mid \\text{data} \\;\\sim\\; \\text{Beta}(8,\\,4), \\qquad \\hat{p} = \\tfrac{8}{12} = \\tfrac{2}{3} \\]",
+      "displayHTML": "<p>\\[ p \\mid \\text{data} \\;\\sim\\; \\text{Beta}(8,\\,4), \\qquad \\hat{p} = \\tfrac{8}{12} = \\tfrac{2}{3} \\]</p>",
+      "metadata": {
+       "title": "text",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 10,
+       "sectionLabel": "§3  Conjugate Priors",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "plotly",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<div class=\"plot\">\n    <div class=\"plot-label\">Prior · Likelihood · Posterior — Beta–Binomial</div>\n    <div data-plot=\"beta-plot\" style=\"height:280px;\"></div>\n  </div>",
+      "displayHTML": "<div class=\"plot\">\n    <div class=\"plot-label\">Prior · Likelihood · Posterior — Beta–Binomial</div>\n    <div data-plot=\"beta-plot\" style=\"height:280px;\"></div>\n  </div>",
+      "metadata": {
+       "title": "div .plot",
+       "originalType": "html",
+       "inferredType": "plotly",
+       "classes": "plot",
+       "sectionIndex": 2,
+       "blockIndex": 11,
+       "sectionLabel": "§3  Conjugate Priors",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Common Conjugate Pairs",
+      "displayHTML": "<h2>Common Conjugate Pairs</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 12,
+       "sectionLabel": "§3  Conjugate Priors",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "table",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<table>\n    <thead><tr><th>Likelihood</th><th>Prior</th><th>Posterior</th></tr></thead>\n    <tbody>\n      <tr><td>Binomial</td><td>Beta</td><td>Beta</td></tr>\n      <tr><td>Poisson</td><td>Gamma</td><td>Gamma</td></tr>\n      <tr><td>Normal (known \\(\\sigma\\))</td><td>Normal</td><td>Normal</td></tr>\n      <tr><td>Multinomial</td><td>Dirichlet</td><td>Dirichlet</td></tr>\n    </tbody>\n  </table>",
+      "displayHTML": "<table>\n    <thead><tr><th>Likelihood</th><th>Prior</th><th>Posterior</th></tr></thead>\n    <tbody>\n      <tr><td>Binomial</td><td>Beta</td><td>Beta</td></tr>\n      <tr><td>Poisson</td><td>Gamma</td><td>Gamma</td></tr>\n      <tr><td>Normal (known \\(\\sigma\\))</td><td>Normal</td><td>Normal</td></tr>\n      <tr><td>Multinomial</td><td>Dirichlet</td><td>Dirichlet</td></tr>\n    </tbody>\n  </table>",
+      "metadata": {
+       "title": "table",
+       "originalType": "table",
+       "inferredType": "table",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 13,
+       "sectionLabel": "§3  Conjugate Priors",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     }
+    ]
+   },
+   {
+    "sectionIndex": 3,
+    "sectionLabel": "§4  Sequential Updating",
+    "blockCount": 6,
+    "status": "valid",
+    "warnings": [],
+    "records": [
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Sequential Updating",
+      "displayHTML": "<h1>Sequential Updating</h1>",
+      "metadata": {
+       "title": "h1",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 0,
+       "sectionLabel": "§4  Sequential Updating",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Bayesian Inference · §4 of 4",
+      "displayHTML": "<p class=\"quiz-meta\">Bayesian Inference · §4 of 4</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "quiz-meta",
+       "sectionIndex": 3,
+       "blockIndex": 1,
+       "sectionLabel": "§4  Sequential Updating",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "break",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<hr>",
+      "displayHTML": "<hr>",
+      "metadata": {
+       "title": "break",
+       "originalType": "break",
+       "inferredType": "break",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 2,
+       "sectionLabel": "§4  Sequential Updating",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "The posterior from one update becomes the prior for the next. Data can be incorporated one observation at a time.",
+      "displayHTML": "<p>The posterior from one update becomes the prior for the next. Data can be incorporated one observation at a time.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 3,
+       "sectionLabel": "§4  Sequential Updating",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Example — Sequential Coin Flips from Beta(1,1)</div>\n    <table style=\"margin:.5rem 0;\">\n      <thead><tr><th>Flip</th><th>Result</th><th>Updated Prior</th><th>Posterior Mean</th></tr></thead>\n      <tbody>\n        <tr><td>1</td><td>H</td><td>Beta(2,1)</td><td>0.667</td></tr>\n        <tr><td>2</td><td>T</td><td>Beta(2,2)</td><td>0.500</td></tr>\n        <tr><td>3</td><td>H</td><td>Beta(3,2)</td><td>0.600</td></tr>\n        <tr><td>4</td><td>H</td><td>Beta(4,2)</td><td>0.667</td></tr>\n        <tr><td>5</td><td>H</td><td>Beta(5,2)</td><td>0.714</td></tr>\n      </tbody>\n    </table>\n  ",
+      "displayHTML": "<div class=\"callout ex\">\n    <div class=\"callout-tag\">Example — Sequential Coin Flips from Beta(1,1)</div>\n    <table style=\"margin:.5rem 0;\">\n      <thead><tr><th>Flip</th><th>Result</th><th>Updated Prior</th><th>Posterior Mean</th></tr></thead>\n      <tbody>\n        <tr><td>1</td><td>H</td><td>Beta(2,1)</td><td>0.667</td></tr>\n        <tr><td>2</td><td>T</td><td>Beta(2,2)</td><td>0.500</td></tr>\n        <tr><td>3</td><td>H</td><td>Beta(3,2)</td><td>0.600</td></tr>\n        <tr><td>4</td><td>H</td><td>Beta(4,2)</td><td>0.667</td></tr>\n        <tr><td>5</td><td>H</td><td>Beta(5,2)</td><td>0.714</td></tr>\n      </tbody>\n    </table>\n  </div>",
+      "metadata": {
+       "title": "Example — Sequential Coin Flips from Beta(1,1)",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout ex",
+       "sectionIndex": 3,
+       "blockIndex": 4,
+       "sectionLabel": "§4  Sequential Updating",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "plotly",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<div class=\"plot\">\n    <div class=\"plot-label\">Posterior Beta(5,2) — after 4H 1T</div>\n    <div data-plot=\"sequential-plot\" style=\"height:240px;\"></div>\n  </div>",
+      "displayHTML": "<div class=\"plot\">\n    <div class=\"plot-label\">Posterior Beta(5,2) — after 4H 1T</div>\n    <div data-plot=\"sequential-plot\" style=\"height:240px;\"></div>\n  </div>",
+      "metadata": {
+       "title": "div .plot",
+       "originalType": "html",
+       "inferredType": "plotly",
+       "classes": "plot",
+       "sectionIndex": 3,
+       "blockIndex": 5,
+       "sectionLabel": "§4  Sequential Updating",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     }
+    ]
+   }
+  ]
+ },
+ "schemaValidation": {
+  "registryVersion": "mathlesson.schema-registry.v4.4.0",
+  "blockSchemaVersion": "mathlesson.block.v4.4.0",
+  "status": "warning",
+  "diagnosticsPlacement": "author-app-only",
+  "warnings": [
+   "§1  Introduction: Block 10 [html-fallback]: Block was preserved as fallback HTML because its schema was unknown or malformed."
+  ]
+ },
+ "structuredBlocks": [
+  {
+   "sectionIndex": 0,
+   "sectionLabel": "§1  Introduction",
+   "blockCount": 10,
+   "blocks": [
+    {
+     "index": 0,
+     "type": "heading",
+     "title": "h1",
+     "className": ""
+    },
+    {
+     "index": 1,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": "quiz-meta"
+    },
+    {
+     "index": 2,
+     "type": "break",
+     "title": "break",
+     "className": ""
+    },
+    {
+     "index": 3,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 4,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 5,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 6,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 7,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 8,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 9,
+     "type": "html",
+     "title": "ul",
+     "className": ""
+    }
+   ]
+  },
+  {
+   "sectionIndex": 1,
+   "sectionLabel": "§2  Bayes' Rule",
+   "blockCount": 12,
+   "blocks": [
+    {
+     "index": 0,
+     "type": "heading",
+     "title": "h1",
+     "className": ""
+    },
+    {
+     "index": 1,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": "quiz-meta"
+    },
+    {
+     "index": 2,
+     "type": "break",
+     "title": "break",
+     "className": ""
+    },
+    {
+     "index": 3,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 4,
+     "type": "table",
+     "title": "table",
+     "className": ""
+    },
+    {
+     "index": 5,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 6,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 7,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 8,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 9,
+     "type": "callout",
+     "title": "Calculation",
+     "className": "callout ex"
+    },
+    {
+     "index": 10,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 11,
+     "type": "callout",
+     "title": "Theorem — Law of Total Probability",
+     "className": "callout thm"
+    }
+   ]
+  },
+  {
+   "sectionIndex": 2,
+   "sectionLabel": "§3  Conjugate Priors",
+   "blockCount": 14,
+   "blocks": [
+    {
+     "index": 0,
+     "type": "heading",
+     "title": "h1",
+     "className": ""
+    },
+    {
+     "index": 1,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": "quiz-meta"
+    },
+    {
+     "index": 2,
+     "type": "break",
+     "title": "break",
+     "className": ""
+    },
+    {
+     "index": 3,
+     "type": "callout",
+     "title": "Definition",
+     "className": "callout def"
+    },
+    {
+     "index": 4,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 5,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 6,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 7,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 8,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 9,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 10,
+     "type": "paragraph",
+     "title": "text",
+     "className": ""
+    },
+    {
+     "index": 11,
+     "type": "html",
+     "title": "div .plot",
+     "className": "plot"
+    },
+    {
+     "index": 12,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 13,
+     "type": "table",
+     "title": "table",
+     "className": ""
+    }
+   ]
+  },
+  {
+   "sectionIndex": 3,
+   "sectionLabel": "§4  Sequential Updating",
+   "blockCount": 6,
+   "blocks": [
+    {
+     "index": 0,
+     "type": "heading",
+     "title": "h1",
+     "className": ""
+    },
+    {
+     "index": 1,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": "quiz-meta"
+    },
+    {
+     "index": 2,
+     "type": "break",
+     "title": "break",
+     "className": ""
+    },
+    {
+     "index": 3,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 4,
+     "type": "callout",
+     "title": "Example — Sequential Coin Flips from Beta(1,1)",
+     "className": "callout ex"
+    },
+    {
+     "index": 5,
+     "type": "html",
+     "title": "div .plot",
+     "className": "plot"
+    }
+   ]
+  }
+ ]
+}
