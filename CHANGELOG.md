@@ -4,9 +4,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0-rc.16] - 2026-12-18
+
+Eighteenth release candidate. Three more side-by-side comparisons with v4.9.22: the editor's actions, lessons exported by v4.9.22 and imported, and a hand-written lesson with every block type. Results are in [the parity record](docs/testing/parity-record.md). No real phone was used.
+
 ### Fixed
 
 - A lesson video that cannot load is reported again, also when the author set `preload="none"`. The new app now starts loading each video, as v4.9.22 did.
+
+### Added
+
+- `tools/parity/pieces/editor.mjs` and `imported.mjs`, and the lessons in `tools/parity/fixtures/lessons/`.
 
 ## [0.4.0-rc.15] - 2026-12-18
 
