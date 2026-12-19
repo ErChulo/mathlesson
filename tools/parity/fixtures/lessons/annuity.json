@@ -1,0 +1,1632 @@
+{
+ "schemaVersion": "mathlesson.lesson.v1",
+ "exportedFrom": "mathlesson.v4.9.22",
+ "source": "built-in",
+ "lessonKey": "annuity",
+ "title": "Life Annuities",
+ "audio": {
+  "src": "",
+  "label": "Narration"
+ },
+ "sections": [
+  {
+   "id": "ann-intro",
+   "label": "§1  Introduction",
+   "content": "<h1>Life Annuities</h1>\n  <p class=\"quiz-meta\">Actuarial Mathematics · §1 of 4</p>\n  <hr>\n  <p>A <strong>life annuity</strong> is a series of payments contingent on the survival of one or more lives. It is the fundamental building block of defined-benefit pension valuation.</p>\n  <div class=\"callout def\">\n    <div class=\"callout-tag\">Definition — Standard Notation</div>\n    <table style=\"margin:.5rem 0;\">\n      <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>\n      <tbody>\n        <tr><td>\\(x\\)</td><td>Age of annuitant at issue</td></tr>\n        <tr><td>\\(v = (1+i)^{-1}\\)</td><td>Discount factor</td></tr>\n        <tr><td>\\({}_tp_x\\)</td><td>Probability of \\((x)\\) surviving \\(t\\) more years</td></tr>\n        <tr><td>\\(\\ddot{a}_x\\)</td><td>APV of whole life annuity-due, \\(\\$1\\) per year</td></tr>\n        <tr><td>\\(\\ddot{a}_{x:\\overline{n}|}\\)</td><td>APV of \\(n\\)-year temporary annuity-due</td></tr>\n      </tbody>\n    </table>\n  </div>\n  <h2>Relevance to Pension Actuaries</h2>\n  <p>Under <strong>IRC §417(e)</strong>, minimum lump-sum values must be computed using specified segment rates and the applicable mortality table. The present value of a pension benefit is:</p>\n  <div class=\"math-display\">\\[ PV = B \\cdot \\ddot{a}_x \\]</div>\n  <p>where \\(B\\) is the annual benefit and \\(\\ddot{a}_x\\) is evaluated at the applicable interest rate.</p>",
+   "sourceContentId": "tpl-annuity-intro"
+  },
+  {
+   "id": "ann-apv",
+   "label": "§2  APV Formulas",
+   "content": "<h1>Actuarial Present Values</h1>\n  <p class=\"quiz-meta\">Actuarial Mathematics · §2 of 4</p>\n  <hr>\n  <h2>Whole Life Annuity-Due</h2>\n  <p>Pays \\(\\$1\\) at the beginning of each year the annuitant is alive:</p>\n  <div class=\"math-display\">\\[ \\ddot{a}_x = \\sum_{t=0}^{\\infty} v^t\\,{}_tp_x \\]</div>\n  <p>Via the insurance–annuity duality:</p>\n  <div class=\"math-display\">\\[ \\ddot{a}_x = \\frac{1 - A_x}{d} \\]</div>\n  <p>where \\(d = iv/(1+i)\\) is the annual effective discount rate.</p>\n\n  <div class=\"callout thm\">\n    <div class=\"callout-tag\">Theorem — Annuity-Due Recursion</div>\n    \\[ \\ddot{a}_x = 1 + v\\,p_x\\,\\ddot{a}_{x+1} \\]\n    The first payment of \\(\\$1\\) is certain (paid now). With probability \\(p_x\\), the annuitant survives to \\(x+1\\), at which point the remaining APV is \\(\\ddot{a}_{x+1}\\), discounted one period.\n  </div>\n\n  <h2>Commutation Functions</h2>\n  <div class=\"math-display\">\n    \\[ D_x = v^x l_x \\qquad N_x = \\sum_{t=x}^{\\infty} D_t \\]\n    \\[ \\ddot{a}_x = \\frac{N_x}{D_x} \\qquad \\ddot{a}_{x:\\overline{n}|} = \\frac{N_x - N_{x+n}}{D_x} \\]\n  </div>",
+   "sourceContentId": "tpl-annuity-apv"
+  },
+  {
+   "id": "ann-mortality",
+   "label": "§3  Mortality Tables",
+   "content": "<h1>Mortality Tables</h1>\n  <p class=\"quiz-meta\">Actuarial Mathematics · §3 of 4</p>\n  <hr>\n  <p>A mortality table gives \\(q_x\\) — the probability of death between ages \\(x\\) and \\(x+1\\). The survival function:</p>\n  <div class=\"math-display\">\\[ {}_tp_x = \\prod_{k=0}^{t-1}(1-q_{x+k}) \\]</div>\n\n  <div id=\"mortality-table-wrap\"></div>\n\n  <div class=\"plot\">\n    <div class=\"plot-label\">Illustrative \\(q_x\\) — Makeham-type mortality</div>\n    <div data-plot=\"qx-plot\" style=\"height:260px;\"></div>\n  </div>\n\n  <h2>Makeham's Law</h2>\n  <div class=\"math-display\">\\[ \\mu_x = A + Bc^x \\]</div>\n  <p>\\(A\\) captures accidental mortality; \\(Bc^x\\) captures senescent mortality.</p>",
+   "sourceContentId": "tpl-annuity-mortality"
+  },
+  {
+   "id": "ann-pension",
+   "label": "§4  Pension Valuation",
+   "content": "<h1>Pension Benefit Valuation</h1>\n  <p class=\"quiz-meta\">Actuarial Mathematics · §4 of 4</p>\n  <hr>\n  <h2>The Standard Formula</h2>\n  <p>For a DB plan paying \\(B\\) per year commencing at Normal Retirement Age (NRA):</p>\n  <div class=\"math-display\">\\[ PV_x = B \\cdot v^{NRA-x} \\cdot {}_{NRA-x}p_x \\cdot \\ddot{a}_{NRA} \\]</div>\n\n  <div class=\"callout ex\">\n    <div class=\"callout-tag\">Example — PBGC Valuation</div>\n    Participant age 55, benefit \\(B=\\$24{,}000\\) per year, \\(i=5\\%\\), \\(\\ddot{a}_{65}=12.40\\), \\({}_{10}p_{55}=0.872\\):\n    \\[ PV_{55} = 24{,}000 \\times (1.05)^{-10} \\times 0.872 \\times 12.40 \\approx \\$159{,}400 \\]\n  </div>\n\n  <h2>Early Retirement Reduction</h2>\n  <div class=\"math-display\">\n    \\[ r(x) = \\begin{cases} 1 &amp; x \\geq 65 \\\\ 1 - 0.05(65-x) &amp; 55 \\leq x &lt; 65 \\end{cases} \\]\n  </div>\n  <p>Reduced benefit \\(B' = B \\cdot r(x)\\) is then valued at the early retirement date.</p>\n\n  <h2>IRC §415(b) Limit</h2>\n  <p>The maximum annual benefit from a qualified DB plan is limited by IRC §415(b). For 2024 the dollar limit is <strong>\\(\\$275{,}000\\)</strong>, subject to actuarial adjustment for age and payment form.</p>",
+   "sourceContentId": "tpl-annuity-pension"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mc",
+   "stem": "Which formula correctly relates \\(\\ddot{a}_x\\) to \\(A_x\\)?",
+   "options": [
+    "\\(\\ddot{a}_x=A_x/d\\)",
+    "\\(\\ddot{a}_x=(1-A_x)/d\\)",
+    "\\(\\ddot{a}_x=1-dA_x\\)",
+    "\\(\\ddot{a}_x=A_x\\delta\\)"
+   ],
+   "answer": 1,
+   "feedback": "Annuity–insurance duality: \\(\\ddot{a}_x=(1-A_x)/d\\)."
+  },
+  {
+   "type": "tf",
+   "stem": "\\(N_x=\\sum_{t=x}^{\\infty}D_t\\) and \\(\\ddot{a}_x=N_x/D_x\\).",
+   "answer": true,
+   "feedback": "Correct — commutation functions convert the sum into simple arithmetic."
+  },
+  {
+   "type": "math",
+   "stem": "If \\(v^{10}\\cdot{}_{10}p_{55}=0.535\\) and \\(\\ddot{a}_{65}=12.4\\), compute the APV of ($1) per year deferred to age 65.",
+   "answer": "6.634",
+   "numeric": true,
+   "hint": "APV = 0.535 × 12.4",
+   "feedback": "\\(0.535\\times12.4=6.634\\)."
+  },
+  {
+   "type": "math",
+   "stem": "Using the recursion with \\(\\ddot{a}_{66}=11.8\\), \\(p_{65}=0.98\\), \\(i=5\\%\\), compute \\(\\ddot{a}_{65}\\).",
+   "answer": "12.00952",
+   "numeric": true,
+   "hint": "ä₆₅ = 1 + (0.98/1.05)×11.8",
+   "feedback": "\\(1+(0.98/1.05)\\times11.8\\approx12.010\\)."
+  },
+  {
+   "type": "free",
+   "stem": "Explain why a lower interest rate assumption produces a higher pension liability and describe the practical consequence for a plan sponsor.",
+   "feedback": "Lower discount rates increase the present value \\(v^t=(1+i)^{-t}\\) of each future payment. For a plan sponsor, this inflates the reported liability, increases required contributions, and may trigger ERISA funding notices."
+  }
+ ],
+ "helpers": {
+  "plotLayout": {
+   "paper_bgcolor": "rgba(0,0,0,0)",
+   "plot_bgcolor": "rgba(0,0,0,0)",
+   "font": {
+    "color": "#e2e8f0",
+    "family": "Segoe UI,system-ui,sans-serif",
+    "size": 12
+   },
+   "margin": {
+    "t": 10,
+    "b": 48,
+    "l": 48,
+    "r": 16
+   },
+   "xaxis": {
+    "gridcolor": "#252836",
+    "zerolinecolor": "#252836",
+    "color": "#64748b",
+    "linecolor": "#252836"
+   },
+   "yaxis": {
+    "gridcolor": "#252836",
+    "zerolinecolor": "#252836",
+    "color": "#64748b",
+    "linecolor": "#252836"
+   },
+   "legend": {
+    "bgcolor": "rgba(0, 0, 0, 0)",
+    "bordercolor": "#252836",
+    "font": {
+     "color": "#e2e8f0"
+    }
+   }
+  },
+  "renderAqTable": "Uses MathLesson built-in renderAqTable(tbl, caption) at runtime."
+ },
+ "plots": {
+  "qx-plot": "(L,el) => {\n      const ages = Array.from({length:51},(_,i)=>30+i);\n      const qx   = ages.map(x=>0.00022*Math.exp(0.096*(x-30)));\n      Plotly.newPlot(el,[{\n        x:ages, y:qx, mode:\"lines\", name:\"q_x\",\n        line:{color:\"#a78bfa\",width:2}, fill:\"tozeroy\", fillcolor:\"rgba(167,139,250,.1)\"\n      }],{...L,xaxis:{...L.xaxis,title:\"Age x\"},yaxis:{...L.yaxis,title:\"q_x\"}},\n      {displayModeBar:false,responsive:true});\n    }"
+ },
+ "tables": {
+  "mortality-table-wrap": "() => {\n      const ages=[55,56,57,58,59,60,61,62,63,64,65];\n      const qx  =[.0068,.0075,.0083,.0093,.0105,.0118,.0134,.0153,.0175,.0200,.0230];\n      let px=1, rows=[];\n      ages.forEach((age,i)=>{\n        rows.push({Age:age,\"q_x\":qx[i].toFixed(4),\"p_x\":(1-qx[i]).toFixed(4),\"ₜp₅₅\":px.toFixed(4)});\n        px*=(1-qx[i]);\n      });\n      let h='<table><thead><tr>'+Object.keys(rows[0]).map(k=>`<th>${k}</th>`).join('')+'</tr></thead><tbody>';\n      rows.forEach(r=>{h+='<tr>'+Object.values(r).map(v=>`<td>${v}</td>`).join('')+'</tr>';});\n      return h+'</tbody></table>';\n    }"
+ },
+ "blockInventory": [
+  {
+   "id": "qx-plot",
+   "type": "plotly",
+   "sectionIndex": 2,
+   "sectionLabel": "§3  Mortality Tables",
+   "storage": "sections[2].content",
+   "source": "legacy-plots-registry",
+   "legacyRef": "qx-plot"
+  },
+  {
+   "id": "mortality-table-wrap",
+   "type": "arquero",
+   "sectionIndex": 2,
+   "sectionLabel": "§3  Mortality Tables",
+   "storage": "sections[2].content",
+   "source": "legacy-tables-registry",
+   "legacyRef": "mortality-table-wrap"
+  }
+ ],
+ "toolAdapters": {
+  "registryVersion": "mathlesson.tool-adapters.v1",
+  "adapters": [
+   {
+    "id": "katex",
+    "label": "KaTeX",
+    "category": "math",
+    "count": 8,
+    "sections": [
+     {
+      "index": 0,
+      "label": "§1  Introduction",
+      "count": 1
+     },
+     {
+      "index": 1,
+      "label": "§2  APV Formulas",
+      "count": 3
+     },
+     {
+      "index": 2,
+      "label": "§3  Mortality Tables",
+      "count": 2
+     },
+     {
+      "index": 3,
+      "label": "§4  Pension Valuation",
+      "count": 2
+     }
+    ],
+    "dependencies": [
+     {
+      "name": "katex",
+      "ready": true
+     },
+     {
+      "name": "renderMathInElement",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML/LaTeX",
+    "export": "native HTML + KaTeX",
+    "reveal": "rendered in deck",
+    "print": "avoid-break for displays"
+   },
+   {
+    "id": "plotly",
+    "label": "Plotly / Explore",
+    "category": "visual",
+    "count": 1,
+    "sections": [
+     {
+      "index": 2,
+      "label": "§3  Mortality Tables",
+      "count": 1
+     }
+    ],
+    "dependencies": [
+     {
+      "name": "Plotly",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML widget",
+    "export": "interactive in Reveal",
+    "reveal": "dedicated slide recommended",
+    "print": "avoid-break"
+   },
+   {
+    "id": "arquero",
+    "label": "Arquero",
+    "category": "data",
+    "count": 0,
+    "sections": [],
+    "dependencies": [
+     {
+      "name": "aq",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML widget",
+    "export": "rendered table",
+    "reveal": "split large tables",
+    "print": "allow-break for long tables"
+   },
+   {
+    "id": "mermaid",
+    "label": "Mermaid",
+    "category": "diagram",
+    "count": 0,
+    "sections": [],
+    "dependencies": [
+     {
+      "name": "mermaid",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML code block",
+    "export": "rendered diagram",
+    "reveal": "dedicated slide recommended",
+    "print": "avoid-break"
+   },
+   {
+    "id": "jsxgraph",
+    "label": "JSXGraph",
+    "category": "geometry",
+    "count": 0,
+    "sections": [],
+    "dependencies": [
+     {
+      "name": "JXG",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML widget",
+    "export": "interactive where supported",
+    "reveal": "dedicated slide recommended",
+    "print": "avoid-break"
+   },
+   {
+    "id": "statistics",
+    "label": "Statistics / Probability",
+    "category": "calculation",
+    "count": 0,
+    "sections": [],
+    "dependencies": [
+     {
+      "name": "ss",
+      "ready": true
+     },
+     {
+      "name": "jStat",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "panel + reusable block",
+    "export": "rendered block",
+    "reveal": "split dense outputs",
+    "print": "avoid-break"
+   },
+   {
+    "id": "calculator",
+    "label": "Calculator",
+    "category": "calculation",
+    "count": 0,
+    "sections": [],
+    "dependencies": [
+     {
+      "name": "math",
+      "ready": true
+     },
+     {
+      "name": "nerdamer",
+      "ready": true
+     },
+     {
+      "name": "MathfieldElement",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "panel + inserted math",
+    "export": "static math/exercise",
+    "reveal": "split derivations",
+    "print": "avoid-break"
+   },
+   {
+    "id": "manim",
+    "label": "Manim Video",
+    "category": "media",
+    "count": 0,
+    "sections": [],
+    "dependencies": [],
+    "ready": true,
+    "editor": "HTML media slot",
+    "export": "embedded media reference",
+    "reveal": "dedicated slide recommended",
+    "print": "static placeholder"
+   },
+   {
+    "id": "svg",
+    "label": "SVG",
+    "category": "diagram",
+    "count": 0,
+    "sections": [],
+    "dependencies": [],
+    "ready": true,
+    "editor": "inline SVG",
+    "export": "inline SVG",
+    "reveal": "dedicated slide recommended",
+    "print": "avoid-break"
+   }
+  ]
+ },
+ "schemaRegistry": {
+  "registryVersion": "mathlesson.schema-registry.v4.4.0",
+  "blockSchemaVersion": "mathlesson.block.v4.4.0",
+  "fallbackType": "html-fallback",
+  "unknownBlockPolicy": "preserve-as-safe-html-fallback",
+  "diagnosticsPlacement": "author-app-only",
+  "types": {
+   "heading": {
+    "kind": "text",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "paragraph": {
+    "kind": "text",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "math": {
+    "kind": "math",
+    "renderer": "katex",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "callout": {
+    "kind": "semantic",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "grid": {
+    "kind": "layout",
+    "renderer": "css-grid",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource",
+     "metadata"
+    ]
+   },
+   "mermaid": {
+    "kind": "diagram",
+    "renderer": "mermaid",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "jsxgraph": {
+    "kind": "geometry",
+    "renderer": "jsxgraph",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "plotly": {
+    "kind": "plot",
+    "renderer": "plotly",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "explore-2d": {
+    "kind": "plot",
+    "renderer": "plotly-explore",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource",
+     "metadata"
+    ]
+   },
+   "explore-3d": {
+    "kind": "plot",
+    "renderer": "plotly-explore",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource",
+     "metadata"
+    ]
+   },
+   "table": {
+    "kind": "data",
+    "renderer": "html-table",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "svg": {
+    "kind": "diagram",
+    "renderer": "svg",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "stat-block": {
+    "kind": "statistics",
+    "renderer": "statistics",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource",
+     "metadata"
+    ]
+   },
+   "exercise": {
+    "kind": "assessment",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "manim": {
+    "kind": "media",
+    "renderer": "video-placeholder",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "html-fallback": {
+    "kind": "fallback",
+    "renderer": "safe-html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "displayHTML"
+    ]
+   },
+   "break": {
+    "kind": "layout",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "layout-control": {
+    "kind": "layout",
+    "renderer": "html-css",
+    "required": [
+     "type",
+     "schemaVersion",
+     "displayHTML"
+    ]
+   }
+  }
+ },
+ "blockSchemaVersion": "mathlesson.block.v4.4.0",
+ "structuredBlockSchema": {
+  "registryVersion": "mathlesson.schema-registry.v4.4.0",
+  "blockSchemaVersion": "mathlesson.block.v4.4.0",
+  "status": "warning",
+  "sections": [
+   {
+    "sectionIndex": 0,
+    "sectionLabel": "§1  Introduction",
+    "blockCount": 9,
+    "status": "valid",
+    "warnings": [],
+    "records": [
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Life Annuities",
+      "displayHTML": "<h1>Life Annuities</h1>",
+      "metadata": {
+       "title": "h1",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 0,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Actuarial Mathematics · §1 of 4",
+      "displayHTML": "<p class=\"quiz-meta\">Actuarial Mathematics · §1 of 4</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "quiz-meta",
+       "sectionIndex": 0,
+       "blockIndex": 1,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "break",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<hr>",
+      "displayHTML": "<hr>",
+      "metadata": {
+       "title": "break",
+       "originalType": "break",
+       "inferredType": "break",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 2,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "A <strong>life annuity</strong> is a series of payments contingent on the survival of one or more lives. It is the fundamental building block of defined-benefit pension valuation.",
+      "displayHTML": "<p>A <strong>life annuity</strong> is a series of payments contingent on the survival of one or more lives. It is the fundamental building block of defined-benefit pension valuation.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 3,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Definition — Standard Notation</div>\n    <table style=\"margin:.5rem 0;\">\n      <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>\n      <tbody>\n        <tr><td>\\(x\\)</td><td>Age of annuitant at issue</td></tr>\n        <tr><td>\\(v = (1+i)^{-1}\\)</td><td>Discount factor</td></tr>\n        <tr><td>\\({}_tp_x\\)</td><td>Probability of \\((x)\\) surviving \\(t\\) more years</td></tr>\n        <tr><td>\\(\\ddot{a}_x\\)</td><td>APV of whole life annuity-due, \\(\\$1\\) per year</td></tr>\n        <tr><td>\\(\\ddot{a}_{x:\\overline{n}|}\\)</td><td>APV of \\(n\\)-year temporary annuity-due</td></tr>\n      </tbody>\n    </table>\n  ",
+      "displayHTML": "<div class=\"callout def\">\n    <div class=\"callout-tag\">Definition — Standard Notation</div>\n    <table style=\"margin:.5rem 0;\">\n      <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>\n      <tbody>\n        <tr><td>\\(x\\)</td><td>Age of annuitant at issue</td></tr>\n        <tr><td>\\(v = (1+i)^{-1}\\)</td><td>Discount factor</td></tr>\n        <tr><td>\\({}_tp_x\\)</td><td>Probability of \\((x)\\) surviving \\(t\\) more years</td></tr>\n        <tr><td>\\(\\ddot{a}_x\\)</td><td>APV of whole life annuity-due, \\(\\$1\\) per year</td></tr>\n        <tr><td>\\(\\ddot{a}_{x:\\overline{n}|}\\)</td><td>APV of \\(n\\)-year temporary annuity-due</td></tr>\n      </tbody>\n    </table>\n  </div>",
+      "metadata": {
+       "title": "Definition — Standard Notation",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout def",
+       "sectionIndex": 0,
+       "blockIndex": 4,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Relevance to Pension Actuaries",
+      "displayHTML": "<h2>Relevance to Pension Actuaries</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 5,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Under <strong>IRC §417(e)</strong>, minimum lump-sum values must be computed using specified segment rates and the applicable mortality table. The present value of a pension benefit is:",
+      "displayHTML": "<p>Under <strong>IRC §417(e)</strong>, minimum lump-sum values must be computed using specified segment rates and the applicable mortality table. The present value of a pension benefit is:</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 6,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ PV = B \\cdot \\ddot{a}_x \\]",
+      "displayHTML": "<div class=\"math-display\">\\[ PV = B \\cdot \\ddot{a}_x \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 0,
+       "blockIndex": 7,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "where \\(B\\) is the annual benefit and \\(\\ddot{a}_x\\) is evaluated at the applicable interest rate.",
+      "displayHTML": "<p>where \\(B\\) is the annual benefit and \\(\\ddot{a}_x\\) is evaluated at the applicable interest rate.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 8,
+       "sectionLabel": "§1  Introduction",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     }
+    ]
+   },
+   {
+    "sectionIndex": 1,
+    "sectionLabel": "§2  APV Formulas",
+    "blockCount": 12,
+    "status": "valid",
+    "warnings": [],
+    "records": [
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Actuarial Present Values",
+      "displayHTML": "<h1>Actuarial Present Values</h1>",
+      "metadata": {
+       "title": "h1",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 0,
+       "sectionLabel": "§2  APV Formulas",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Actuarial Mathematics · §2 of 4",
+      "displayHTML": "<p class=\"quiz-meta\">Actuarial Mathematics · §2 of 4</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "quiz-meta",
+       "sectionIndex": 1,
+       "blockIndex": 1,
+       "sectionLabel": "§2  APV Formulas",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "break",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<hr>",
+      "displayHTML": "<hr>",
+      "metadata": {
+       "title": "break",
+       "originalType": "break",
+       "inferredType": "break",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 2,
+       "sectionLabel": "§2  APV Formulas",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Whole Life Annuity-Due",
+      "displayHTML": "<h2>Whole Life Annuity-Due</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 3,
+       "sectionLabel": "§2  APV Formulas",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Pays \\(\\$1\\) at the beginning of each year the annuitant is alive:",
+      "displayHTML": "<p>Pays \\(\\$1\\) at the beginning of each year the annuitant is alive:</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 4,
+       "sectionLabel": "§2  APV Formulas",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ \\ddot{a}_x = \\sum_{t=0}^{\\infty} v^t\\,{}_tp_x \\]",
+      "displayHTML": "<div class=\"math-display\">\\[ \\ddot{a}_x = \\sum_{t=0}^{\\infty} v^t\\,{}_tp_x \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 1,
+       "blockIndex": 5,
+       "sectionLabel": "§2  APV Formulas",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Via the insurance–annuity duality:",
+      "displayHTML": "<p>Via the insurance–annuity duality:</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 6,
+       "sectionLabel": "§2  APV Formulas",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ \\ddot{a}_x = \\frac{1 - A_x}{d} \\]",
+      "displayHTML": "<div class=\"math-display\">\\[ \\ddot{a}_x = \\frac{1 - A_x}{d} \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 1,
+       "blockIndex": 7,
+       "sectionLabel": "§2  APV Formulas",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "where \\(d = iv/(1+i)\\) is the annual effective discount rate.",
+      "displayHTML": "<p>where \\(d = iv/(1+i)\\) is the annual effective discount rate.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 8,
+       "sectionLabel": "§2  APV Formulas",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Theorem — Annuity-Due Recursion</div>\n    \\[ \\ddot{a}_x = 1 + v\\,p_x\\,\\ddot{a}_{x+1} \\]\n    The first payment of \\(\\$1\\) is certain (paid now). With probability \\(p_x\\), the annuitant survives to \\(x+1\\), at which point the remaining APV is \\(\\ddot{a}_{x+1}\\), discounted one period.\n  ",
+      "displayHTML": "<div class=\"callout thm\">\n    <div class=\"callout-tag\">Theorem — Annuity-Due Recursion</div>\n    \\[ \\ddot{a}_x = 1 + v\\,p_x\\,\\ddot{a}_{x+1} \\]\n    The first payment of \\(\\$1\\) is certain (paid now). With probability \\(p_x\\), the annuitant survives to \\(x+1\\), at which point the remaining APV is \\(\\ddot{a}_{x+1}\\), discounted one period.\n  </div>",
+      "metadata": {
+       "title": "Theorem — Annuity-Due Recursion",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout thm",
+       "sectionIndex": 1,
+       "blockIndex": 9,
+       "sectionLabel": "§2  APV Formulas",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Commutation Functions",
+      "displayHTML": "<h2>Commutation Functions</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 10,
+       "sectionLabel": "§2  APV Formulas",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ D_x = v^x l_x \\qquad N_x = \\sum_{t=x}^{\\infty} D_t \\]\n    \\[ \\ddot{a}_x = \\frac{N_x}{D_x} \\qquad \\ddot{a}_{x:\\overline{n}|} = \\frac{N_x - N_{x+n}}{D_x} \\]",
+      "displayHTML": "<div class=\"math-display\">\\[ D_x = v^x l_x \\qquad N_x = \\sum_{t=x}^{\\infty} D_t \\]\n    \\[ \\ddot{a}_x = \\frac{N_x}{D_x} \\qquad \\ddot{a}_{x:\\overline{n}|} = \\frac{N_x - N_{x+n}}{D_x} \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 1,
+       "blockIndex": 11,
+       "sectionLabel": "§2  APV Formulas",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     }
+    ]
+   },
+   {
+    "sectionIndex": 2,
+    "sectionLabel": "§3  Mortality Tables",
+    "blockCount": 10,
+    "status": "warning",
+    "warnings": [
+     "Block 6 [html-fallback]: Block was preserved as fallback HTML because its schema was unknown or malformed."
+    ],
+    "records": [
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Mortality Tables",
+      "displayHTML": "<h1>Mortality Tables</h1>",
+      "metadata": {
+       "title": "h1",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 0,
+       "sectionLabel": "§3  Mortality Tables",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Actuarial Mathematics · §3 of 4",
+      "displayHTML": "<p class=\"quiz-meta\">Actuarial Mathematics · §3 of 4</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "quiz-meta",
+       "sectionIndex": 2,
+       "blockIndex": 1,
+       "sectionLabel": "§3  Mortality Tables",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "break",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<hr>",
+      "displayHTML": "<hr>",
+      "metadata": {
+       "title": "break",
+       "originalType": "break",
+       "inferredType": "break",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 2,
+       "sectionLabel": "§3  Mortality Tables",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "A mortality table gives \\(q_x\\) — the probability of death between ages \\(x\\) and \\(x+1\\). The survival function:",
+      "displayHTML": "<p>A mortality table gives \\(q_x\\) — the probability of death between ages \\(x\\) and \\(x+1\\). The survival function:</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 3,
+       "sectionLabel": "§3  Mortality Tables",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ {}_tp_x = \\prod_{k=0}^{t-1}(1-q_{x+k}) \\]",
+      "displayHTML": "<div class=\"math-display\">\\[ {}_tp_x = \\prod_{k=0}^{t-1}(1-q_{x+k}) \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 2,
+       "blockIndex": 4,
+       "sectionLabel": "§3  Mortality Tables",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "html-fallback",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<div id=\"mortality-table-wrap\"></div>",
+      "displayHTML": "<div id=\"mortality-table-wrap\"></div>",
+      "metadata": {
+       "originalType": "html",
+       "migrationSourceVersion": "mathlesson.v4.9.22",
+       "sectionIndex": 2,
+       "blockIndex": 5,
+       "sectionLabel": "§3  Mortality Tables"
+      },
+      "validationStatus": "warning",
+      "diagnostics": [
+       "Block was preserved as fallback HTML because its schema was unknown or malformed."
+      ]
+     },
+     {
+      "type": "plotly",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<div class=\"plot\">\n    <div class=\"plot-label\">Illustrative \\(q_x\\) — Makeham-type mortality</div>\n    <div data-plot=\"qx-plot\" style=\"height:260px;\"></div>\n  </div>",
+      "displayHTML": "<div class=\"plot\">\n    <div class=\"plot-label\">Illustrative \\(q_x\\) — Makeham-type mortality</div>\n    <div data-plot=\"qx-plot\" style=\"height:260px;\"></div>\n  </div>",
+      "metadata": {
+       "title": "div .plot",
+       "originalType": "html",
+       "inferredType": "plotly",
+       "classes": "plot",
+       "sectionIndex": 2,
+       "blockIndex": 6,
+       "sectionLabel": "§3  Mortality Tables",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Makeham's Law",
+      "displayHTML": "<h2>Makeham's Law</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 7,
+       "sectionLabel": "§3  Mortality Tables",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ \\mu_x = A + Bc^x \\]",
+      "displayHTML": "<div class=\"math-display\">\\[ \\mu_x = A + Bc^x \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 2,
+       "blockIndex": 8,
+       "sectionLabel": "§3  Mortality Tables",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\(A\\) captures accidental mortality; \\(Bc^x\\) captures senescent mortality.",
+      "displayHTML": "<p>\\(A\\) captures accidental mortality; \\(Bc^x\\) captures senescent mortality.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 9,
+       "sectionLabel": "§3  Mortality Tables",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     }
+    ]
+   },
+   {
+    "sectionIndex": 3,
+    "sectionLabel": "§4  Pension Valuation",
+    "blockCount": 12,
+    "status": "valid",
+    "warnings": [],
+    "records": [
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Pension Benefit Valuation",
+      "displayHTML": "<h1>Pension Benefit Valuation</h1>",
+      "metadata": {
+       "title": "h1",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 0,
+       "sectionLabel": "§4  Pension Valuation",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Actuarial Mathematics · §4 of 4",
+      "displayHTML": "<p class=\"quiz-meta\">Actuarial Mathematics · §4 of 4</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "quiz-meta",
+       "sectionIndex": 3,
+       "blockIndex": 1,
+       "sectionLabel": "§4  Pension Valuation",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "break",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<hr>",
+      "displayHTML": "<hr>",
+      "metadata": {
+       "title": "break",
+       "originalType": "break",
+       "inferredType": "break",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 2,
+       "sectionLabel": "§4  Pension Valuation",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "The Standard Formula",
+      "displayHTML": "<h2>The Standard Formula</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 3,
+       "sectionLabel": "§4  Pension Valuation",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "For a DB plan paying \\(B\\) per year commencing at Normal Retirement Age (NRA):",
+      "displayHTML": "<p>For a DB plan paying \\(B\\) per year commencing at Normal Retirement Age (NRA):</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 4,
+       "sectionLabel": "§4  Pension Valuation",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ PV_x = B \\cdot v^{NRA-x} \\cdot {}_{NRA-x}p_x \\cdot \\ddot{a}_{NRA} \\]",
+      "displayHTML": "<div class=\"math-display\">\\[ PV_x = B \\cdot v^{NRA-x} \\cdot {}_{NRA-x}p_x \\cdot \\ddot{a}_{NRA} \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 3,
+       "blockIndex": 5,
+       "sectionLabel": "§4  Pension Valuation",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Example — PBGC Valuation</div>\n    Participant age 55, benefit \\(B=\\$24{,}000\\) per year, \\(i=5\\%\\), \\(\\ddot{a}_{65}=12.40\\), \\({}_{10}p_{55}=0.872\\):\n    \\[ PV_{55} = 24{,}000 \\times (1.05)^{-10} \\times 0.872 \\times 12.40 \\approx \\$159{,}400 \\]\n  ",
+      "displayHTML": "<div class=\"callout ex\">\n    <div class=\"callout-tag\">Example — PBGC Valuation</div>\n    Participant age 55, benefit \\(B=\\$24{,}000\\) per year, \\(i=5\\%\\), \\(\\ddot{a}_{65}=12.40\\), \\({}_{10}p_{55}=0.872\\):\n    \\[ PV_{55} = 24{,}000 \\times (1.05)^{-10} \\times 0.872 \\times 12.40 \\approx \\$159{,}400 \\]\n  </div>",
+      "metadata": {
+       "title": "Example — PBGC Valuation",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout ex",
+       "sectionIndex": 3,
+       "blockIndex": 6,
+       "sectionLabel": "§4  Pension Valuation",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Early Retirement Reduction",
+      "displayHTML": "<h2>Early Retirement Reduction</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 7,
+       "sectionLabel": "§4  Pension Valuation",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\\[ r(x) = \\begin{cases} 1 &amp; x \\geq 65 \\\\ 1 - 0.05(65-x) &amp; 55 \\leq x &lt; 65 \\end{cases} \\]",
+      "displayHTML": "<div class=\"math-display\">\\[ r(x) = \\begin{cases} 1 &amp; x \\geq 65 \\\\ 1 - 0.05(65-x) &amp; 55 \\leq x &lt; 65 \\end{cases} \\]</div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 3,
+       "blockIndex": 8,
+       "sectionLabel": "§4  Pension Valuation",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Reduced benefit \\(B' = B \\cdot r(x)\\) is then valued at the early retirement date.",
+      "displayHTML": "<p>Reduced benefit \\(B' = B \\cdot r(x)\\) is then valued at the early retirement date.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 9,
+       "sectionLabel": "§4  Pension Valuation",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "IRC §415(b) Limit",
+      "displayHTML": "<h2>IRC §415(b) Limit</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 10,
+       "sectionLabel": "§4  Pension Valuation",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "The maximum annual benefit from a qualified DB plan is limited by IRC §415(b). For 2024 the dollar limit is <strong>\\(\\$275{,}000\\)</strong>, subject to actuarial adjustment for age and payment form.",
+      "displayHTML": "<p>The maximum annual benefit from a qualified DB plan is limited by IRC §415(b). For 2024 the dollar limit is <strong>\\(\\$275{,}000\\)</strong>, subject to actuarial adjustment for age and payment form.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 11,
+       "sectionLabel": "§4  Pension Valuation",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     }
+    ]
+   }
+  ]
+ },
+ "schemaValidation": {
+  "registryVersion": "mathlesson.schema-registry.v4.4.0",
+  "blockSchemaVersion": "mathlesson.block.v4.4.0",
+  "status": "warning",
+  "diagnosticsPlacement": "author-app-only",
+  "warnings": [
+   "§3  Mortality Tables: Block 6 [html-fallback]: Block was preserved as fallback HTML because its schema was unknown or malformed."
+  ]
+ },
+ "structuredBlocks": [
+  {
+   "sectionIndex": 0,
+   "sectionLabel": "§1  Introduction",
+   "blockCount": 9,
+   "blocks": [
+    {
+     "index": 0,
+     "type": "heading",
+     "title": "h1",
+     "className": ""
+    },
+    {
+     "index": 1,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": "quiz-meta"
+    },
+    {
+     "index": 2,
+     "type": "break",
+     "title": "break",
+     "className": ""
+    },
+    {
+     "index": 3,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 4,
+     "type": "callout",
+     "title": "Definition — Standard Notation",
+     "className": "callout def"
+    },
+    {
+     "index": 5,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 6,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 7,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 8,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    }
+   ]
+  },
+  {
+   "sectionIndex": 1,
+   "sectionLabel": "§2  APV Formulas",
+   "blockCount": 12,
+   "blocks": [
+    {
+     "index": 0,
+     "type": "heading",
+     "title": "h1",
+     "className": ""
+    },
+    {
+     "index": 1,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": "quiz-meta"
+    },
+    {
+     "index": 2,
+     "type": "break",
+     "title": "break",
+     "className": ""
+    },
+    {
+     "index": 3,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 4,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 5,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 6,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 7,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 8,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 9,
+     "type": "callout",
+     "title": "Theorem — Annuity-Due Recursion",
+     "className": "callout thm"
+    },
+    {
+     "index": 10,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 11,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    }
+   ]
+  },
+  {
+   "sectionIndex": 2,
+   "sectionLabel": "§3  Mortality Tables",
+   "blockCount": 10,
+   "blocks": [
+    {
+     "index": 0,
+     "type": "heading",
+     "title": "h1",
+     "className": ""
+    },
+    {
+     "index": 1,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": "quiz-meta"
+    },
+    {
+     "index": 2,
+     "type": "break",
+     "title": "break",
+     "className": ""
+    },
+    {
+     "index": 3,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 4,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 5,
+     "type": "html",
+     "title": "div",
+     "className": ""
+    },
+    {
+     "index": 6,
+     "type": "html",
+     "title": "div .plot",
+     "className": "plot"
+    },
+    {
+     "index": 7,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 8,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 9,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    }
+   ]
+  },
+  {
+   "sectionIndex": 3,
+   "sectionLabel": "§4  Pension Valuation",
+   "blockCount": 12,
+   "blocks": [
+    {
+     "index": 0,
+     "type": "heading",
+     "title": "h1",
+     "className": ""
+    },
+    {
+     "index": 1,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": "quiz-meta"
+    },
+    {
+     "index": 2,
+     "type": "break",
+     "title": "break",
+     "className": ""
+    },
+    {
+     "index": 3,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 4,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 5,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 6,
+     "type": "callout",
+     "title": "Example — PBGC Valuation",
+     "className": "callout ex"
+    },
+    {
+     "index": 7,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 8,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 9,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 10,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 11,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    }
+   ]
+  }
+ ]
+}

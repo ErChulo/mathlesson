@@ -1,0 +1,2080 @@
+{
+ "schemaVersion": "mathlesson.lesson.v1",
+ "exportedFrom": "mathlesson.v4.9.22",
+ "source": "built-in",
+ "lessonKey": "demo",
+ "title": "Framework Demo",
+ "audio": {
+  "src": "",
+  "label": "Demo Narration"
+ },
+ "sections": [
+  {
+   "id": "demo-overview",
+   "label": "§1  Overview & Math",
+   "content": "<h1>Framework Demo</h1>\n  <p class=\"quiz-meta\">Showcasing all callout types · explorations · math</p>\n  <hr>\n\n  <h2>Callout Types</h2>\n\n  <div class=\"callout def\">\n    <div class=\"callout-tag\">Definition 1.1 — Normal Distribution</div>\n    A random variable $X$ is <strong>normally distributed</strong> with mean $\\mu$ and variance $\\sigma^2$ if:\n    $$f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}}\\exp\\!\\left(-\\frac{(x-\\mu)^2}{2\\sigma^2}\\right)$$\n  </div>\n\n  <div class=\"callout thm\">\n    <div class=\"callout-tag\">Theorem 1.2 — Pythagorean</div>\n    For any right triangle with legs $a$, $b$ and hypotenuse $c$:\n    $$a^2 + b^2 = c^2$$\n  </div>\n\n  <div class=\"callout id\">\n    <div class=\"callout-tag\">Identity — Euler's Formula</div>\n    $$e^{i\\theta} = \\cos\\theta + i\\sin\\theta \\qquad \\Rightarrow \\qquad e^{i\\pi}+1=0$$\n  </div>\n\n  <div class=\"callout rmk\">\n    <div class=\"callout-tag\">Remark</div>\n    Euler's identity is often cited as the most beautiful equation in mathematics — it connects\n    $e$, $i$, $\\pi$, $1$, and $0$ in a single expression.\n  </div>\n\n  <div class=\"callout ex\">\n    <div class=\"callout-tag\">Example 1.3</div>\n    If $a=3$ and $b=4$, then $c = \\sqrt{9+16} = 5$.\n  </div>\n\n  <div class=\"callout prf\">\n    <div class=\"callout-tag\">Proof — Sum of first $n$ integers</div>\n    Write $S = 1+2+\\cdots+n$ and $S = n+(n-1)+\\cdots+1$.\n    Adding: $2S = n(n+1)$, so $S = \\dfrac{n(n+1)}{2}$.\n  </div>\n\n  <div class=\"callout exr\">\n    <div class=\"callout-tag\">Exercise 1.4</div>\n    Using the identity above, compute $\\sum_{k=1}^{100} k$.\n    <em>Answer: $5050$.</em>\n  </div>\n\n  <h2>Interactive Explorations</h2>\n  <p>The widgets below are defined with simple HTML attributes in your section content.\n  Sliders update the plot in real time.</p>\n\n  <div class=\"explore-widget\" data-explore=\"2d\" data-title=\"Sine wave — adjust amplitude and frequency\" data-params=\"[\n      {&quot;id&quot;:&quot;A&quot;,&quot;label&quot;:&quot;Amplitude A&quot;,&quot;min&quot;:0.1,&quot;max&quot;:3,&quot;step&quot;:0.1,&quot;value&quot;:1},\n      {&quot;id&quot;:&quot;f&quot;,&quot;label&quot;:&quot;Frequency f&quot;,&quot;min&quot;:0.5,&quot;max&quot;:5,&quot;step&quot;:0.5,&quot;value&quot;:1},\n      {&quot;id&quot;:&quot;phi&quot;,&quot;label&quot;:&quot;Phase φ&quot;,&quot;min&quot;:0,&quot;max&quot;:6.28,&quot;step&quot;:0.1,&quot;value&quot;:0}\n    ]\" data-fn=\"(x,p) =&gt; p.A * Math.sin(2*Math.PI*p.f*x + p.phi)\" data-xrange=\"[-2,2]\" data-xlabel=\"x\" data-ylabel=\"y\" style=\"height:260px;\">\n  </div>\n\n  <div class=\"explore-widget\" data-explore=\"3d\" data-title=\"3D surface — z = A·sin(f·x)·cos(f·y)\" data-params=\"[\n      {&quot;id&quot;:&quot;A&quot;,&quot;label&quot;:&quot;Amplitude A&quot;,&quot;min&quot;:0.5,&quot;max&quot;:3,&quot;step&quot;:0.5,&quot;value&quot;:1},\n      {&quot;id&quot;:&quot;f&quot;,&quot;label&quot;:&quot;Frequency f&quot;,&quot;min&quot;:1,&quot;max&quot;:5,&quot;step&quot;:1,&quot;value&quot;:2}\n    ]\" data-fn=\"(x,y,p) =&gt; p.A * Math.sin(p.f*x) * Math.cos(p.f*y)\" data-xrange=\"[-3,3]\" data-yrange=\"[-3,3]\" style=\"height:320px;\">\n  </div>\n\n  <h2>Inline Exercises</h2>\n\n  <div class=\"exercise-widget\" data-answer=\"\\frac{n(n+1)}{2}\" data-hint=\"Write S twice, forwards and backwards, then add.\">\n    <div class=\"exercise-prompt\">\n      Compute a closed form for $\\displaystyle\\sum_{k=1}^{n} k$.\n    </div>\n    <div class=\"exercise-input-row\">\n      <math-field class=\"exr-field\" placeholder=\"Your answer…\"></math-field>\n      <button class=\"exercise-check-btn\">Check</button>\n    </div>\n    <div class=\"exercise-result\"></div>\n    <div class=\"exercise-hint\"></div>\n  </div>\n\n  <div class=\"exercise-widget\" data-answer=\"x+1\" data-hint=\"Factor x²-1 as (x-1)(x+1).\">\n    <div class=\"exercise-prompt\">\n      Simplify $\\dfrac{x^2-1}{x-1}$ for $x\\neq 1$.\n    </div>\n    <div class=\"exercise-input-row\">\n      <math-field class=\"exr-field\" placeholder=\"Your answer…\"></math-field>\n      <button class=\"exercise-check-btn\">Check</button>\n    </div>\n    <div class=\"exercise-result\"></div>\n    <div class=\"exercise-hint\"></div>\n  </div>",
+   "sourceContentId": "tpl-demo-overview"
+  },
+  {
+   "id": "demo-chart",
+   "label": "§2  Plotly Chart",
+   "content": "<h1>Interactive Chart</h1>\n  <p class=\"quiz-meta\">Demo · §2 — Plotly.js</p>\n  <hr>\n  <p>The chart below is rendered by <strong>Plotly.js</strong>. It is interactive: hover for values, click legend items to toggle series, zoom with scroll or drag. The data was generated in JavaScript — in a real lesson you would supply your own arrays or compute them with Arquero.</p>\n\n  <div class=\"plot\">\n    <div class=\"plot-label\">Monthly Temperature — Two Cities (°F, illustrative)</div>\n    <div data-plot=\"demo-chart\" style=\"height:320px;\"></div>\n  </div>\n\n  <p>Charts are defined in the lesson's <code>plots</code> object and injected lazily — Plotly only runs once the div is visible, preventing the \"No DOM element\" error.</p>\n\n  <h2>How to Add a Chart</h2>\n  <p>In your <code>&lt;template&gt;</code>: add a div with a <code>data-plot</code> id. In the lesson config:</p>\n  <div class=\"math-display\" style=\"border-left-color:var(--gold);\">\n    <div class=\"math-label\" style=\"color:var(--gold);\">lesson config snippet</div>\n    <pre style=\"margin:0;font-family:var(--mono);font-size:.8rem;color:var(--text);\">plots: {\n  \"demo-chart\": L =&gt; Plotly.newPlot(el,\n    [{ x: months, y: cityA, name:\"City A\", ... }],\n    { ...L }\n  )\n}</pre>\n  </div>",
+   "sourceContentId": "tpl-demo-chart"
+  },
+  {
+   "id": "demo-table",
+   "label": "§3  Arquero Table",
+   "content": "<h1>Data Table</h1>\n  <p class=\"quiz-meta\">Demo · §3 — Arquero</p>\n  <hr>\n  <p><strong>Arquero</strong> is an in-browser data wrangling library (similar to pandas). The table below is computed at runtime: group-by, aggregate, and format — all client-side, no server needed.</p>\n\n  <div id=\"demo-table-wrap\"></div>\n\n  <h2>How it Works</h2>\n  <p>Define a function in the lesson's <code>tables</code> object that returns an HTML string (built from an Arquero table):</p>\n  <div class=\"math-display\" style=\"border-left-color:var(--gold);\">\n    <div class=\"math-label\" style=\"color:var(--gold);\">lesson config snippet</div>\n    <pre style=\"margin:0;font-family:var(--mono);font-size:.8rem;color:var(--text);\">tables: {\n  \"my-table-wrap\": () =&gt; {\n    const tbl = aq.from(rawData)\n      .groupby(\"category\")\n      .rollup({ mean: d =&gt; aq.op.mean(d.value) });\n    return renderAqTable(tbl);\n  }\n}</pre>\n  </div>\n  <p>In your template, place a div with the matching id: <code>&lt;div id=\"my-table-wrap\"&gt;&lt;/div&gt;</code>.</p>",
+   "sourceContentId": "tpl-demo-table"
+  },
+  {
+   "id": "demo-media",
+   "label": "§4  Audio & Video",
+   "content": "<h1>Audio &amp; Video</h1>\n  <p class=\"quiz-meta\">Demo · §4 — Media slots</p>\n  <hr>\n\n  <h2>Audio — Generated Placeholder</h2>\n  <p>The clip below is synthesized in the browser using the <strong>Web Audio API</strong> — no file needed. In a real lesson, set <code>audio.src</code> to any <code>.mp3</code> path and it plays from the top-bar player.</p>\n\n  <div class=\"callout def\">\n    <div class=\"callout-tag\">Placeholder Audio — 440 Hz tone, 3 seconds</div>\n    <div style=\"display:flex;align-items:center;gap:1rem;margin-top:.6rem;\">\n      <button id=\"demo-audio-play\" class=\"btn btn-primary\" style=\"min-width:90px;\">▶ Play</button>\n      <div style=\"flex:1;\">\n        <div style=\"height:4px;background:var(--border);border-radius:2px;overflow:hidden;\">\n          <div id=\"demo-audio-bar\" style=\"height:100%;width:0%;background:var(--accent);transition:width .1s linear;\"></div>\n        </div>\n        <div style=\"font-size:.7rem;color:var(--muted);margin-top:.3rem;\" id=\"demo-audio-time\">0.0 / 3.0 s</div>\n      </div>\n      <button id=\"demo-audio-stop\" class=\"btn btn-ghost\">■ Stop</button>\n    </div>\n  </div>\n\n  <h2>Video — Canvas Animation Placeholder</h2>\n  <p>The animation below is drawn live on a <strong>Canvas</strong> element — a stand-in for a Manim CE render. In a real lesson, replace it with a <code>&lt;video src=\"scene.mp4\"&gt;</code> tag.</p>\n\n  <div class=\"manim-slot\">\n    <div class=\"manim-header\">canvas-placeholder — Animated Demo (live canvas)</div>\n    <canvas id=\"demo-canvas\" width=\"800\" height=\"200\" style=\"width:100%;display:block;background:#000;\"></canvas>\n  </div>\n\n  <div class=\"callout ex\">\n    <div class=\"callout-tag\">Replacing with a real Manim CE video</div>\n    <ol style=\"margin:.4rem 0 0 1.2rem;line-height:2;font-size:.9rem;\">\n      <li>Write your <code>Scene</code> class in Python with Manim CE</li>\n      <li>Run <code>manim -qh scene.py MyScene</code> → produces <code>MyScene.mp4</code></li>\n      <li>Place it next to this HTML file</li>\n      <li>Replace the <code>&lt;canvas&gt;</code> tag with <code>&lt;video controls src=\"MyScene.mp4\"&gt;&lt;/video&gt;</code></li>\n    </ol>\n  </div>",
+   "sourceContentId": "tpl-demo-media"
+  },
+  {
+   "id": "demo-diagrams",
+   "label": "§5  Diagrams & Geometry",
+   "content": "<h1>Diagrams &amp; Interactive Geometry</h1>\n  <p class=\"quiz-meta\">Demo — Mermaid · JSXGraph</p>\n  <hr>\n\n  <h2>Mermaid.js — Text-to-Diagram</h2>\n  <p>Write diagrams in plain text inside a <code>&lt;pre class=\"mermaid\"&gt;</code> block.\n  Rendered automatically when the section is displayed.</p>\n\n  <div class=\"mermaid-wrap\">\n    <div class=\"mermaid-label\">Flowchart — Bayesian Updating Loop</div>\n    <pre class=\"mermaid\" data-mermaid-fallback=\"bayes-loop\">flowchart TD\n    A[Prior distribution] --&gt; C[Bayes rule]\n    B[Likelihood function] --&gt; C\n    C[Posterior distribution] --&gt; D[Prediction]\n    D --&gt;|Next observation| A\n    </pre>\n  </div>\n\n  <div class=\"mermaid-wrap\">\n    <div class=\"mermaid-label\">Sequence Diagram — PBGC Case Lifecycle</div>\n    <pre class=\"mermaid\" data-mermaid-fallback=\"pbgc-sequence\">sequenceDiagram\n    participant S as Sponsor\n    participant PBGC\n    participant T as Trustee\n    S-&gt;&gt;PBGC: Notice of termination\n    PBGC-&gt;&gt;PBGC: Actuarial valuation\n    PBGC-&gt;&gt;S: Determination letter\n    S-&gt;&gt;T: Transfer assets\n    T-&gt;&gt;PBGC: Asset inventory\n    PBGC-&gt;&gt;T: Benefit payment schedule\n    </pre>\n  </div>\n\n  <h2>JSXGraph — Interactive Mathematical Geometry</h2>\n  <p>Drag the blue points — all dependent objects update in real time.</p>\n\n  <div class=\"jsx-wrap\" data-jsx=\"circle-theorem\" data-title=\"Circle Theorem — inscribed angle over a diameter is always 90°\" data-init=\"circleTheoremBoard\" style=\"height:360px;\">\n  </div>\n\n  <div class=\"jsx-wrap\" data-jsx=\"derivative-explorer\" data-title=\"Derivative Explorer — drag the point, watch the tangent\" data-init=\"derivativeBoard\" style=\"height:340px;\">\n  </div>",
+   "sourceContentId": "tpl-demo-diagrams"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mc",
+   "stem": "Which library renders the interactive charts in this framework?",
+   "options": [
+    "D3.js",
+    "Chart.js",
+    "Plotly.js",
+    "Highcharts"
+   ],
+   "answer": 2,
+   "feedback": "Plotly.js is used for all charts. It handles interactivity (hover, zoom, pan) out of the box."
+  },
+  {
+   "type": "tf",
+   "richStem": true,
+   "stem": "<p>The mini Plotly widget below is rendered inside a quiz stem.</p>\n        <div class=\"explore-widget\" data-explore=\"2d\"\n          data-title=\"Quiz Stem Sine Widget\"\n          data-params='[{\"id\":\"a\",\"label\":\"Amplitude\",\"min\":0.2,\"max\":2,\"step\":0.1,\"value\":1}]'\n          data-fn=\"(x,p)=>p.a*Math.sin(x)\"\n          data-xrange=\"[-6.283,6.283]\"\n          data-xlabel=\"x\" data-ylabel=\"a sin(x)\"\n          style=\"height:240px;\"></div>\n        <p>The slider controls the amplitude.</p>",
+   "answer": true,
+   "feedback": "The rich quiz stem renderer runs the same Plotly/Explore initialization used by lesson sections."
+  },
+  {
+   "type": "tf",
+   "stem": "Lesson content in this framework is stored inside JavaScript template literals.",
+   "answer": false,
+   "feedback": "Content lives in HTML `<template>` tags so LaTeX can be written with single backslashes — no JS string escaping needed."
+  },
+  {
+   "type": "math",
+   "stem": "Euler's identity: (e^{ipi} + 1 =)",
+   "answer": "0",
+   "numeric": true,
+   "hint": "This is one of the most famous results in mathematics.",
+   "feedback": "(e^{ipi} = cospi + isinpi = -1), so (e^{ipi}+1=0)."
+  },
+  {
+   "type": "free",
+   "stem": "Describe one advantage of storing lesson content in HTML `<template>` tags rather than JavaScript strings.",
+   "feedback": "Templates are inert HTML — the browser doesn't parse or execute them. LaTeX is written exactly as-is (single backslashes, standard delimiters), KaTeX renders it cleanly, and authors don't need to understand JS string escaping rules."
+  }
+ ],
+ "helpers": {
+  "plotLayout": {
+   "paper_bgcolor": "rgba(0,0,0,0)",
+   "plot_bgcolor": "rgba(0,0,0,0)",
+   "font": {
+    "color": "#e2e8f0",
+    "family": "Segoe UI,system-ui,sans-serif",
+    "size": 12
+   },
+   "margin": {
+    "t": 10,
+    "b": 48,
+    "l": 48,
+    "r": 16
+   },
+   "xaxis": {
+    "gridcolor": "#252836",
+    "zerolinecolor": "#252836",
+    "color": "#64748b",
+    "linecolor": "#252836"
+   },
+   "yaxis": {
+    "gridcolor": "#252836",
+    "zerolinecolor": "#252836",
+    "color": "#64748b",
+    "linecolor": "#252836"
+   },
+   "legend": {
+    "bgcolor": "rgba(0, 0, 0, 0)",
+    "bordercolor": "#252836",
+    "font": {
+     "color": "#e2e8f0"
+    }
+   }
+  },
+  "renderAqTable": "Uses MathLesson built-in renderAqTable(tbl, caption) at runtime."
+ },
+ "plots": {
+  "demo-chart": "(L,el) => {\n      const months = [\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"];\n      const cityA  = [34,38,48,58,68,76,80,78,70,59,47,37];\n      const cityB  = [55,58,63,68,74,80,85,84,79,70,61,55];\n      Plotly.newPlot(el,[\n        { x:months, y:cityA, name:\"City A (North)\", mode:\"lines+markers\",\n          line:{color:\"#5ecbff\",width:2}, marker:{size:5} },\n        { x:months, y:cityB, name:\"City B (South)\", mode:\"lines+markers\",\n          line:{color:\"#fbbf24\",width:2}, marker:{size:5} },\n      ],{\n        ...L,\n        xaxis:{...L.xaxis, title:\"Month\"},\n        yaxis:{...L.yaxis, title:\"Temp (°F)\"},\n      },{displayModeBar:false,responsive:true});\n    }"
+ },
+ "tables": {
+  "demo-table-wrap": "() => {\n      const aq = window.aq;\n      const raw = [\n        {dept:\"Math\",  score:88, students:32},\n        {dept:\"Math\",  score:91, students:28},\n        {dept:\"Stats\", score:79, students:45},\n        {dept:\"Stats\", score:83, students:40},\n        {dept:\"CS\",    score:94, students:55},\n        {dept:\"CS\",    score:90, students:50},\n      ];\n      const tbl = aq.from(raw)\n        .groupby(\"dept\")\n        .rollup({\n          n:        aq.op.sum(\"students\"),\n          avg_score: d => aq.op.mean(d.score),\n          max_score: d => aq.op.max(d.score),\n        })\n        .orderby(\"dept\");\n      return renderAqTable(tbl, \"Exam Results by Department — Arquero Group-by\");\n    }"
+ },
+ "blockInventory": [
+  {
+   "id": "sine-wave-adjust-amplitude-and-frequency",
+   "type": "plotly",
+   "sectionIndex": 0,
+   "sectionLabel": "§1  Overview & Math",
+   "storage": "sections[0].content",
+   "source": "inline-explore-widget",
+   "label": "Sine wave — adjust amplitude and frequency"
+  },
+  {
+   "id": "3d-surface-z-a-sin-f-x-cos-f-y",
+   "type": "plotly",
+   "sectionIndex": 0,
+   "sectionLabel": "§1  Overview & Math",
+   "storage": "sections[0].content",
+   "source": "inline-explore-widget",
+   "label": "3D surface — z = A·sin(f·x)·cos(f·y)"
+  },
+  {
+   "id": "demo-chart",
+   "type": "plotly",
+   "sectionIndex": 1,
+   "sectionLabel": "§2  Plotly Chart",
+   "storage": "sections[1].content",
+   "source": "legacy-plots-registry",
+   "legacyRef": "demo-chart"
+  },
+  {
+   "id": "demo-table-wrap",
+   "type": "arquero",
+   "sectionIndex": 2,
+   "sectionLabel": "§3  Arquero Table",
+   "storage": "sections[2].content",
+   "source": "legacy-tables-registry",
+   "legacyRef": "demo-table-wrap"
+  },
+  {
+   "id": "canvas-placeholder-animated-demo-live-canvas",
+   "type": "manim-video",
+   "sectionIndex": 3,
+   "sectionLabel": "§4  Audio & Video",
+   "storage": "sections[3].content",
+   "source": "inline-manim-block",
+   "label": "canvas-placeholder — Animated Demo (live canvas)"
+  },
+  {
+   "id": "flowchart-bayesian-updating-loop",
+   "type": "mermaid",
+   "sectionIndex": 4,
+   "sectionLabel": "§5  Diagrams & Geometry",
+   "storage": "sections[4].content",
+   "source": "inline-mermaid-block",
+   "label": "Flowchart — Bayesian Updating Loop"
+  },
+  {
+   "id": "sequence-diagram-pbgc-case-lifecycle",
+   "type": "mermaid",
+   "sectionIndex": 4,
+   "sectionLabel": "§5  Diagrams & Geometry",
+   "storage": "sections[4].content",
+   "source": "inline-mermaid-block",
+   "label": "Sequence Diagram — PBGC Case Lifecycle"
+  },
+  {
+   "id": "circle-theorem",
+   "type": "jsxgraph",
+   "sectionIndex": 4,
+   "sectionLabel": "§5  Diagrams & Geometry",
+   "storage": "sections[4].content",
+   "source": "inline-jsxgraph-block",
+   "label": "Circle Theorem — inscribed angle over a diameter is always 90°"
+  },
+  {
+   "id": "derivative-explorer",
+   "type": "jsxgraph",
+   "sectionIndex": 4,
+   "sectionLabel": "§5  Diagrams & Geometry",
+   "storage": "sections[4].content",
+   "source": "inline-jsxgraph-block",
+   "label": "Derivative Explorer — drag the point, watch the tangent"
+  },
+  {
+   "id": "Quiz Stem Sine Widget",
+   "type": "plotly",
+   "questionIndex": 1,
+   "sectionLabel": "Quiz Q2",
+   "storage": "quiz[1].stem",
+   "source": "quiz-inline-explore-widget",
+   "label": "Quiz Stem Sine Widget"
+  }
+ ],
+ "toolAdapters": {
+  "registryVersion": "mathlesson.tool-adapters.v1",
+  "adapters": [
+   {
+    "id": "katex",
+    "label": "KaTeX",
+    "category": "math",
+    "count": 2,
+    "sections": [
+     {
+      "index": 1,
+      "label": "§2  Plotly Chart",
+      "count": 1
+     },
+     {
+      "index": 2,
+      "label": "§3  Arquero Table",
+      "count": 1
+     }
+    ],
+    "dependencies": [
+     {
+      "name": "katex",
+      "ready": true
+     },
+     {
+      "name": "renderMathInElement",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML/LaTeX",
+    "export": "native HTML + KaTeX",
+    "reveal": "rendered in deck",
+    "print": "avoid-break for displays"
+   },
+   {
+    "id": "plotly",
+    "label": "Plotly / Explore",
+    "category": "visual",
+    "count": 3,
+    "sections": [
+     {
+      "index": 0,
+      "label": "§1  Overview & Math",
+      "count": 2
+     },
+     {
+      "index": 1,
+      "label": "§2  Plotly Chart",
+      "count": 1
+     }
+    ],
+    "dependencies": [
+     {
+      "name": "Plotly",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML widget",
+    "export": "interactive in Reveal",
+    "reveal": "dedicated slide recommended",
+    "print": "avoid-break"
+   },
+   {
+    "id": "arquero",
+    "label": "Arquero",
+    "category": "data",
+    "count": 0,
+    "sections": [],
+    "dependencies": [
+     {
+      "name": "aq",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML widget",
+    "export": "rendered table",
+    "reveal": "split large tables",
+    "print": "allow-break for long tables"
+   },
+   {
+    "id": "mermaid",
+    "label": "Mermaid",
+    "category": "diagram",
+    "count": 4,
+    "sections": [
+     {
+      "index": 4,
+      "label": "§5  Diagrams & Geometry",
+      "count": 4
+     }
+    ],
+    "dependencies": [
+     {
+      "name": "mermaid",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML code block",
+    "export": "rendered diagram",
+    "reveal": "dedicated slide recommended",
+    "print": "avoid-break"
+   },
+   {
+    "id": "jsxgraph",
+    "label": "JSXGraph",
+    "category": "geometry",
+    "count": 2,
+    "sections": [
+     {
+      "index": 4,
+      "label": "§5  Diagrams & Geometry",
+      "count": 2
+     }
+    ],
+    "dependencies": [
+     {
+      "name": "JXG",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "HTML widget",
+    "export": "interactive where supported",
+    "reveal": "dedicated slide recommended",
+    "print": "avoid-break"
+   },
+   {
+    "id": "statistics",
+    "label": "Statistics / Probability",
+    "category": "calculation",
+    "count": 0,
+    "sections": [],
+    "dependencies": [
+     {
+      "name": "ss",
+      "ready": true
+     },
+     {
+      "name": "jStat",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "panel + reusable block",
+    "export": "rendered block",
+    "reveal": "split dense outputs",
+    "print": "avoid-break"
+   },
+   {
+    "id": "calculator",
+    "label": "Calculator",
+    "category": "calculation",
+    "count": 4,
+    "sections": [
+     {
+      "index": 0,
+      "label": "§1  Overview & Math",
+      "count": 4
+     }
+    ],
+    "dependencies": [
+     {
+      "name": "math",
+      "ready": true
+     },
+     {
+      "name": "nerdamer",
+      "ready": true
+     },
+     {
+      "name": "MathfieldElement",
+      "ready": true
+     }
+    ],
+    "ready": true,
+    "editor": "panel + inserted math",
+    "export": "static math/exercise",
+    "reveal": "split derivations",
+    "print": "avoid-break"
+   },
+   {
+    "id": "manim",
+    "label": "Manim Video",
+    "category": "media",
+    "count": 1,
+    "sections": [
+     {
+      "index": 3,
+      "label": "§4  Audio & Video",
+      "count": 1
+     }
+    ],
+    "dependencies": [],
+    "ready": true,
+    "editor": "HTML media slot",
+    "export": "embedded media reference",
+    "reveal": "dedicated slide recommended",
+    "print": "static placeholder"
+   },
+   {
+    "id": "svg",
+    "label": "SVG",
+    "category": "diagram",
+    "count": 0,
+    "sections": [],
+    "dependencies": [],
+    "ready": true,
+    "editor": "inline SVG",
+    "export": "inline SVG",
+    "reveal": "dedicated slide recommended",
+    "print": "avoid-break"
+   }
+  ]
+ },
+ "schemaRegistry": {
+  "registryVersion": "mathlesson.schema-registry.v4.4.0",
+  "blockSchemaVersion": "mathlesson.block.v4.4.0",
+  "fallbackType": "html-fallback",
+  "unknownBlockPolicy": "preserve-as-safe-html-fallback",
+  "diagnosticsPlacement": "author-app-only",
+  "types": {
+   "heading": {
+    "kind": "text",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "paragraph": {
+    "kind": "text",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "math": {
+    "kind": "math",
+    "renderer": "katex",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "callout": {
+    "kind": "semantic",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "grid": {
+    "kind": "layout",
+    "renderer": "css-grid",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource",
+     "metadata"
+    ]
+   },
+   "mermaid": {
+    "kind": "diagram",
+    "renderer": "mermaid",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "jsxgraph": {
+    "kind": "geometry",
+    "renderer": "jsxgraph",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "plotly": {
+    "kind": "plot",
+    "renderer": "plotly",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "explore-2d": {
+    "kind": "plot",
+    "renderer": "plotly-explore",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource",
+     "metadata"
+    ]
+   },
+   "explore-3d": {
+    "kind": "plot",
+    "renderer": "plotly-explore",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource",
+     "metadata"
+    ]
+   },
+   "table": {
+    "kind": "data",
+    "renderer": "html-table",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "svg": {
+    "kind": "diagram",
+    "renderer": "svg",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "stat-block": {
+    "kind": "statistics",
+    "renderer": "statistics",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource",
+     "metadata"
+    ]
+   },
+   "exercise": {
+    "kind": "assessment",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "manim": {
+    "kind": "media",
+    "renderer": "video-placeholder",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "html-fallback": {
+    "kind": "fallback",
+    "renderer": "safe-html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "displayHTML"
+    ]
+   },
+   "break": {
+    "kind": "layout",
+    "renderer": "html",
+    "required": [
+     "type",
+     "schemaVersion",
+     "rendererSource"
+    ]
+   },
+   "layout-control": {
+    "kind": "layout",
+    "renderer": "html-css",
+    "required": [
+     "type",
+     "schemaVersion",
+     "displayHTML"
+    ]
+   }
+  }
+ },
+ "blockSchemaVersion": "mathlesson.block.v4.4.0",
+ "structuredBlockSchema": {
+  "registryVersion": "mathlesson.schema-registry.v4.4.0",
+  "blockSchemaVersion": "mathlesson.block.v4.4.0",
+  "status": "warning",
+  "sections": [
+   {
+    "sectionIndex": 0,
+    "sectionLabel": "§1  Overview & Math",
+    "blockCount": 18,
+    "status": "valid",
+    "warnings": [],
+    "records": [
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Framework Demo",
+      "displayHTML": "<h1>Framework Demo</h1>",
+      "metadata": {
+       "title": "h1",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 0,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Showcasing all callout types · explorations · math",
+      "displayHTML": "<p class=\"quiz-meta\">Showcasing all callout types · explorations · math</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "quiz-meta",
+       "sectionIndex": 0,
+       "blockIndex": 1,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "break",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<hr>",
+      "displayHTML": "<hr>",
+      "metadata": {
+       "title": "break",
+       "originalType": "break",
+       "inferredType": "break",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 2,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Callout Types",
+      "displayHTML": "<h2>Callout Types</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 3,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Definition 1.1 — Normal Distribution</div>\n    A random variable $X$ is <strong>normally distributed</strong> with mean $\\mu$ and variance $\\sigma^2$ if:\n    $$f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}}\\exp\\!\\left(-\\frac{(x-\\mu)^2}{2\\sigma^2}\\right)$$\n  ",
+      "displayHTML": "<div class=\"callout def\">\n    <div class=\"callout-tag\">Definition 1.1 — Normal Distribution</div>\n    A random variable $X$ is <strong>normally distributed</strong> with mean $\\mu$ and variance $\\sigma^2$ if:\n    $$f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}}\\exp\\!\\left(-\\frac{(x-\\mu)^2}{2\\sigma^2}\\right)$$\n  </div>",
+      "metadata": {
+       "title": "Definition 1.1 — Normal Distribution",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout def",
+       "sectionIndex": 0,
+       "blockIndex": 4,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Theorem 1.2 — Pythagorean</div>\n    For any right triangle with legs $a$, $b$ and hypotenuse $c$:\n    $$a^2 + b^2 = c^2$$\n  ",
+      "displayHTML": "<div class=\"callout thm\">\n    <div class=\"callout-tag\">Theorem 1.2 — Pythagorean</div>\n    For any right triangle with legs $a$, $b$ and hypotenuse $c$:\n    $$a^2 + b^2 = c^2$$\n  </div>",
+      "metadata": {
+       "title": "Theorem 1.2 — Pythagorean",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout thm",
+       "sectionIndex": 0,
+       "blockIndex": 5,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Identity — Euler's Formula</div>\n    $$e^{i\\theta} = \\cos\\theta + i\\sin\\theta \\qquad \\Rightarrow \\qquad e^{i\\pi}+1=0$$\n  ",
+      "displayHTML": "<div class=\"callout id\">\n    <div class=\"callout-tag\">Identity — Euler's Formula</div>\n    $$e^{i\\theta} = \\cos\\theta + i\\sin\\theta \\qquad \\Rightarrow \\qquad e^{i\\pi}+1=0$$\n  </div>",
+      "metadata": {
+       "title": "Identity — Euler's Formula",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout id",
+       "sectionIndex": 0,
+       "blockIndex": 6,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Remark</div>\n    Euler's identity is often cited as the most beautiful equation in mathematics — it connects\n    $e$, $i$, $\\pi$, $1$, and $0$ in a single expression.\n  ",
+      "displayHTML": "<div class=\"callout rmk\">\n    <div class=\"callout-tag\">Remark</div>\n    Euler's identity is often cited as the most beautiful equation in mathematics — it connects\n    $e$, $i$, $\\pi$, $1$, and $0$ in a single expression.\n  </div>",
+      "metadata": {
+       "title": "Remark",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout rmk",
+       "sectionIndex": 0,
+       "blockIndex": 7,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Example 1.3</div>\n    If $a=3$ and $b=4$, then $c = \\sqrt{9+16} = 5$.\n  ",
+      "displayHTML": "<div class=\"callout ex\">\n    <div class=\"callout-tag\">Example 1.3</div>\n    If $a=3$ and $b=4$, then $c = \\sqrt{9+16} = 5$.\n  </div>",
+      "metadata": {
+       "title": "Example 1.3",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout ex",
+       "sectionIndex": 0,
+       "blockIndex": 8,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Proof — Sum of first $n$ integers</div>\n    Write $S = 1+2+\\cdots+n$ and $S = n+(n-1)+\\cdots+1$.\n    Adding: $2S = n(n+1)$, so $S = \\dfrac{n(n+1)}{2}$.\n  ",
+      "displayHTML": "<div class=\"callout prf\">\n    <div class=\"callout-tag\">Proof — Sum of first $n$ integers</div>\n    Write $S = 1+2+\\cdots+n$ and $S = n+(n-1)+\\cdots+1$.\n    Adding: $2S = n(n+1)$, so $S = \\dfrac{n(n+1)}{2}$.\n  </div>",
+      "metadata": {
+       "title": "Proof — Sum of first $n$ integers",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout prf",
+       "sectionIndex": 0,
+       "blockIndex": 9,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Exercise 1.4</div>\n    Using the identity above, compute $\\sum_{k=1}^{100} k$.\n    <em>Answer: $5050$.</em>\n  ",
+      "displayHTML": "<div class=\"callout exr\">\n    <div class=\"callout-tag\">Exercise 1.4</div>\n    Using the identity above, compute $\\sum_{k=1}^{100} k$.\n    <em>Answer: $5050$.</em>\n  </div>",
+      "metadata": {
+       "title": "Exercise 1.4",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout exr",
+       "sectionIndex": 0,
+       "blockIndex": 10,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Interactive Explorations",
+      "displayHTML": "<h2>Interactive Explorations</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 11,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "The widgets below are defined with simple HTML attributes in your section content.\n  Sliders update the plot in real time.",
+      "displayHTML": "<p>The widgets below are defined with simple HTML attributes in your section content.\n  Sliders update the plot in real time.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 12,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "explore-2d",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "{\"explore\":\"2d\",\"fn\":\"(x,p) => p.A * Math.sin(2*Math.PI*p.f*x + p.phi)\",\"params\":\"[\\n      {\\\"id\\\":\\\"A\\\",\\\"label\\\":\\\"Amplitude A\\\",\\\"min\\\":0.1,\\\"max\\\":3,\\\"step\\\":0.1,\\\"value\\\":1},\\n      {\\\"id\\\":\\\"f\\\",\\\"label\\\":\\\"Frequency f\\\",\\\"min\\\":0.5,\\\"max\\\":5,\\\"step\\\":0.5,\\\"value\\\":1},\\n      {\\\"id\\\":\\\"phi\\\",\\\"label\\\":\\\"Phase φ\\\",\\\"min\\\":0,\\\"max\\\":6.28,\\\"step\\\":0.1,\\\"value\\\":0}\\n    ]\"}",
+      "displayHTML": "<div class=\"explore-widget\" data-explore=\"2d\" data-title=\"Sine wave — adjust amplitude and frequency\" data-params=\"[\n      {&quot;id&quot;:&quot;A&quot;,&quot;label&quot;:&quot;Amplitude A&quot;,&quot;min&quot;:0.1,&quot;max&quot;:3,&quot;step&quot;:0.1,&quot;value&quot;:1},\n      {&quot;id&quot;:&quot;f&quot;,&quot;label&quot;:&quot;Frequency f&quot;,&quot;min&quot;:0.5,&quot;max&quot;:5,&quot;step&quot;:0.5,&quot;value&quot;:1},\n      {&quot;id&quot;:&quot;phi&quot;,&quot;label&quot;:&quot;Phase φ&quot;,&quot;min&quot;:0,&quot;max&quot;:6.28,&quot;step&quot;:0.1,&quot;value&quot;:0}\n    ]\" data-fn=\"(x,p) =&gt; p.A * Math.sin(2*Math.PI*p.f*x + p.phi)\" data-xrange=\"[-2,2]\" data-xlabel=\"x\" data-ylabel=\"y\" style=\"height:260px;\">\n  </div>",
+      "metadata": {
+       "title": "div .explore-widget",
+       "originalType": "html",
+       "inferredType": "explore-2d",
+       "classes": "explore-widget",
+       "sectionIndex": 0,
+       "blockIndex": 13,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "explore-3d",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "{\"explore\":\"3d\",\"fn\":\"(x,y,p) => p.A * Math.sin(p.f*x) * Math.cos(p.f*y)\",\"params\":\"[\\n      {\\\"id\\\":\\\"A\\\",\\\"label\\\":\\\"Amplitude A\\\",\\\"min\\\":0.5,\\\"max\\\":3,\\\"step\\\":0.5,\\\"value\\\":1},\\n      {\\\"id\\\":\\\"f\\\",\\\"label\\\":\\\"Frequency f\\\",\\\"min\\\":1,\\\"max\\\":5,\\\"step\\\":1,\\\"value\\\":2}\\n    ]\"}",
+      "displayHTML": "<div class=\"explore-widget\" data-explore=\"3d\" data-title=\"3D surface — z = A·sin(f·x)·cos(f·y)\" data-params=\"[\n      {&quot;id&quot;:&quot;A&quot;,&quot;label&quot;:&quot;Amplitude A&quot;,&quot;min&quot;:0.5,&quot;max&quot;:3,&quot;step&quot;:0.5,&quot;value&quot;:1},\n      {&quot;id&quot;:&quot;f&quot;,&quot;label&quot;:&quot;Frequency f&quot;,&quot;min&quot;:1,&quot;max&quot;:5,&quot;step&quot;:1,&quot;value&quot;:2}\n    ]\" data-fn=\"(x,y,p) =&gt; p.A * Math.sin(p.f*x) * Math.cos(p.f*y)\" data-xrange=\"[-3,3]\" data-yrange=\"[-3,3]\" style=\"height:320px;\">\n  </div>",
+      "metadata": {
+       "title": "div .explore-widget",
+       "originalType": "html",
+       "inferredType": "explore-3d",
+       "classes": "explore-widget",
+       "sectionIndex": 0,
+       "blockIndex": 14,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Inline Exercises",
+      "displayHTML": "<h2>Inline Exercises</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 0,
+       "blockIndex": 15,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "exercise",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<div class=\"exercise-widget\" data-answer=\"\\frac{n(n+1)}{2}\" data-hint=\"Write S twice, forwards and backwards, then add.\">\n    <div class=\"exercise-prompt\">\n      Compute a closed form for $\\displaystyle\\sum_{k=1}^{n} k$.\n    </div>\n    <div class=\"exercise-input-row\">\n      <math-field class=\"exr-field\" placeholder=\"Your answer…\"></math-field>\n      <button class=\"exercise-check-btn\">Check</button>\n    </div>\n    <div class=\"exercise-result\"></div>\n    <div class=\"exercise-hint\"></div>\n  </div>",
+      "displayHTML": "<div class=\"exercise-widget\" data-answer=\"\\frac{n(n+1)}{2}\" data-hint=\"Write S twice, forwards and backwards, then add.\">\n    <div class=\"exercise-prompt\">\n      Compute a closed form for $\\displaystyle\\sum_{k=1}^{n} k$.\n    </div>\n    <div class=\"exercise-input-row\">\n      <math-field class=\"exr-field\" placeholder=\"Your answer…\"></math-field>\n      <button class=\"exercise-check-btn\">Check</button>\n    </div>\n    <div class=\"exercise-result\"></div>\n    <div class=\"exercise-hint\"></div>\n  </div>",
+      "metadata": {
+       "title": "div .exercise-widget",
+       "originalType": "html",
+       "inferredType": "exercise",
+       "classes": "exercise-widget",
+       "sectionIndex": 0,
+       "blockIndex": 16,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "exercise",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<div class=\"exercise-widget\" data-answer=\"x+1\" data-hint=\"Factor x²-1 as (x-1)(x+1).\">\n    <div class=\"exercise-prompt\">\n      Simplify $\\dfrac{x^2-1}{x-1}$ for $x\\neq 1$.\n    </div>\n    <div class=\"exercise-input-row\">\n      <math-field class=\"exr-field\" placeholder=\"Your answer…\"></math-field>\n      <button class=\"exercise-check-btn\">Check</button>\n    </div>\n    <div class=\"exercise-result\"></div>\n    <div class=\"exercise-hint\"></div>\n  </div>",
+      "displayHTML": "<div class=\"exercise-widget\" data-answer=\"x+1\" data-hint=\"Factor x²-1 as (x-1)(x+1).\">\n    <div class=\"exercise-prompt\">\n      Simplify $\\dfrac{x^2-1}{x-1}$ for $x\\neq 1$.\n    </div>\n    <div class=\"exercise-input-row\">\n      <math-field class=\"exr-field\" placeholder=\"Your answer…\"></math-field>\n      <button class=\"exercise-check-btn\">Check</button>\n    </div>\n    <div class=\"exercise-result\"></div>\n    <div class=\"exercise-hint\"></div>\n  </div>",
+      "metadata": {
+       "title": "div .exercise-widget",
+       "originalType": "html",
+       "inferredType": "exercise",
+       "classes": "exercise-widget",
+       "sectionIndex": 0,
+       "blockIndex": 17,
+       "sectionLabel": "§1  Overview & Math",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     }
+    ]
+   },
+   {
+    "sectionIndex": 1,
+    "sectionLabel": "§2  Plotly Chart",
+    "blockCount": 9,
+    "status": "valid",
+    "warnings": [],
+    "records": [
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Interactive Chart",
+      "displayHTML": "<h1>Interactive Chart</h1>",
+      "metadata": {
+       "title": "h1",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 0,
+       "sectionLabel": "§2  Plotly Chart",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Demo · §2 — Plotly.js",
+      "displayHTML": "<p class=\"quiz-meta\">Demo · §2 — Plotly.js</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "quiz-meta",
+       "sectionIndex": 1,
+       "blockIndex": 1,
+       "sectionLabel": "§2  Plotly Chart",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "break",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<hr>",
+      "displayHTML": "<hr>",
+      "metadata": {
+       "title": "break",
+       "originalType": "break",
+       "inferredType": "break",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 2,
+       "sectionLabel": "§2  Plotly Chart",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "The chart below is rendered by <strong>Plotly.js</strong>. It is interactive: hover for values, click legend items to toggle series, zoom with scroll or drag. The data was generated in JavaScript — in a real lesson you would supply your own arrays or compute them with Arquero.",
+      "displayHTML": "<p>The chart below is rendered by <strong>Plotly.js</strong>. It is interactive: hover for values, click legend items to toggle series, zoom with scroll or drag. The data was generated in JavaScript — in a real lesson you would supply your own arrays or compute them with Arquero.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 3,
+       "sectionLabel": "§2  Plotly Chart",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "plotly",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<div class=\"plot\">\n    <div class=\"plot-label\">Monthly Temperature — Two Cities (°F, illustrative)</div>\n    <div data-plot=\"demo-chart\" style=\"height:320px;\"></div>\n  </div>",
+      "displayHTML": "<div class=\"plot\">\n    <div class=\"plot-label\">Monthly Temperature — Two Cities (°F, illustrative)</div>\n    <div data-plot=\"demo-chart\" style=\"height:320px;\"></div>\n  </div>",
+      "metadata": {
+       "title": "div .plot",
+       "originalType": "html",
+       "inferredType": "plotly",
+       "classes": "plot",
+       "sectionIndex": 1,
+       "blockIndex": 4,
+       "sectionLabel": "§2  Plotly Chart",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Charts are defined in the lesson's <code>plots</code> object and injected lazily — Plotly only runs once the div is visible, preventing the \"No DOM element\" error.",
+      "displayHTML": "<p>Charts are defined in the lesson's <code>plots</code> object and injected lazily — Plotly only runs once the div is visible, preventing the \"No DOM element\" error.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 5,
+       "sectionLabel": "§2  Plotly Chart",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "How to Add a Chart",
+      "displayHTML": "<h2>How to Add a Chart</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 6,
+       "sectionLabel": "§2  Plotly Chart",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "In your <code>&lt;template&gt;</code>: add a div with a <code>data-plot</code> id. In the lesson config:",
+      "displayHTML": "<p>In your <code>&lt;template&gt;</code>: add a div with a <code>data-plot</code> id. In the lesson config:</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 1,
+       "blockIndex": 7,
+       "sectionLabel": "§2  Plotly Chart",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<div class=\"math-label\" style=\"color:var(--gold);\">lesson config snippet</div>\n    <pre style=\"margin:0;font-family:var(--mono);font-size:.8rem;color:var(--text);\">plots: {\n  \"demo-chart\": L =&gt; Plotly.newPlot(el,\n    [{ x: months, y: cityA, name:\"City A\", ... }],\n    { ...L }\n  )\n}</pre>",
+      "displayHTML": "<div class=\"math-display\"><div class=\"math-label\" style=\"color:var(--gold);\">lesson config snippet</div>\n    <pre style=\"margin:0;font-family:var(--mono);font-size:.8rem;color:var(--text);\">plots: {\n  \"demo-chart\": L =&gt; Plotly.newPlot(el,\n    [{ x: months, y: cityA, name:\"City A\", ... }],\n    { ...L }\n  )\n}</pre></div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 1,
+       "blockIndex": 8,
+       "sectionLabel": "§2  Plotly Chart",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     }
+    ]
+   },
+   {
+    "sectionIndex": 2,
+    "sectionLabel": "§3  Arquero Table",
+    "blockCount": 9,
+    "status": "warning",
+    "warnings": [
+     "Block 5 [html-fallback]: Block was preserved as fallback HTML because its schema was unknown or malformed."
+    ],
+    "records": [
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Data Table",
+      "displayHTML": "<h1>Data Table</h1>",
+      "metadata": {
+       "title": "h1",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 0,
+       "sectionLabel": "§3  Arquero Table",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Demo · §3 — Arquero",
+      "displayHTML": "<p class=\"quiz-meta\">Demo · §3 — Arquero</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "quiz-meta",
+       "sectionIndex": 2,
+       "blockIndex": 1,
+       "sectionLabel": "§3  Arquero Table",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "break",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<hr>",
+      "displayHTML": "<hr>",
+      "metadata": {
+       "title": "break",
+       "originalType": "break",
+       "inferredType": "break",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 2,
+       "sectionLabel": "§3  Arquero Table",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<strong>Arquero</strong> is an in-browser data wrangling library (similar to pandas). The table below is computed at runtime: group-by, aggregate, and format — all client-side, no server needed.",
+      "displayHTML": "<p><strong>Arquero</strong> is an in-browser data wrangling library (similar to pandas). The table below is computed at runtime: group-by, aggregate, and format — all client-side, no server needed.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 3,
+       "sectionLabel": "§3  Arquero Table",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "html-fallback",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<div id=\"demo-table-wrap\"></div>",
+      "displayHTML": "<div id=\"demo-table-wrap\"></div>",
+      "metadata": {
+       "originalType": "html",
+       "migrationSourceVersion": "mathlesson.v4.9.22",
+       "sectionIndex": 2,
+       "blockIndex": 4,
+       "sectionLabel": "§3  Arquero Table"
+      },
+      "validationStatus": "warning",
+      "diagnostics": [
+       "Block was preserved as fallback HTML because its schema was unknown or malformed."
+      ]
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "How it Works",
+      "displayHTML": "<h2>How it Works</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 5,
+       "sectionLabel": "§3  Arquero Table",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Define a function in the lesson's <code>tables</code> object that returns an HTML string (built from an Arquero table):",
+      "displayHTML": "<p>Define a function in the lesson's <code>tables</code> object that returns an HTML string (built from an Arquero table):</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 6,
+       "sectionLabel": "§3  Arquero Table",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "math",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<div class=\"math-label\" style=\"color:var(--gold);\">lesson config snippet</div>\n    <pre style=\"margin:0;font-family:var(--mono);font-size:.8rem;color:var(--text);\">tables: {\n  \"my-table-wrap\": () =&gt; {\n    const tbl = aq.from(rawData)\n      .groupby(\"category\")\n      .rollup({ mean: d =&gt; aq.op.mean(d.value) });\n    return renderAqTable(tbl);\n  }\n}</pre>",
+      "displayHTML": "<div class=\"math-display\"><div class=\"math-label\" style=\"color:var(--gold);\">lesson config snippet</div>\n    <pre style=\"margin:0;font-family:var(--mono);font-size:.8rem;color:var(--text);\">tables: {\n  \"my-table-wrap\": () =&gt; {\n    const tbl = aq.from(rawData)\n      .groupby(\"category\")\n      .rollup({ mean: d =&gt; aq.op.mean(d.value) });\n    return renderAqTable(tbl);\n  }\n}</pre></div>",
+      "metadata": {
+       "title": "math display",
+       "originalType": "math",
+       "inferredType": "math",
+       "classes": "math-display",
+       "sectionIndex": 2,
+       "blockIndex": 7,
+       "sectionLabel": "§3  Arquero Table",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "In your template, place a div with the matching id: <code>&lt;div id=\"my-table-wrap\"&gt;&lt;/div&gt;</code>.",
+      "displayHTML": "<p>In your template, place a div with the matching id: <code>&lt;div id=\"my-table-wrap\"&gt;&lt;/div&gt;</code>.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 2,
+       "blockIndex": 8,
+       "sectionLabel": "§3  Arquero Table",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     }
+    ]
+   },
+   {
+    "sectionIndex": 3,
+    "sectionLabel": "§4  Audio & Video",
+    "blockCount": 10,
+    "status": "valid",
+    "warnings": [],
+    "records": [
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Audio & Video",
+      "displayHTML": "<h1>Audio &amp; Video</h1>",
+      "metadata": {
+       "title": "h1",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 0,
+       "sectionLabel": "§4  Audio & Video",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Demo · §4 — Media slots",
+      "displayHTML": "<p class=\"quiz-meta\">Demo · §4 — Media slots</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "quiz-meta",
+       "sectionIndex": 3,
+       "blockIndex": 1,
+       "sectionLabel": "§4  Audio & Video",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "break",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<hr>",
+      "displayHTML": "<hr>",
+      "metadata": {
+       "title": "break",
+       "originalType": "break",
+       "inferredType": "break",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 2,
+       "sectionLabel": "§4  Audio & Video",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Audio — Generated Placeholder",
+      "displayHTML": "<h2>Audio — Generated Placeholder</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 3,
+       "sectionLabel": "§4  Audio & Video",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "The clip below is synthesized in the browser using the <strong>Web Audio API</strong> — no file needed. In a real lesson, set <code>audio.src</code> to any <code>.mp3</code> path and it plays from the top-bar player.",
+      "displayHTML": "<p>The clip below is synthesized in the browser using the <strong>Web Audio API</strong> — no file needed. In a real lesson, set <code>audio.src</code> to any <code>.mp3</code> path and it plays from the top-bar player.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 4,
+       "sectionLabel": "§4  Audio & Video",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Placeholder Audio — 440 Hz tone, 3 seconds</div>\n    <div style=\"display:flex;align-items:center;gap:1rem;margin-top:.6rem;\">\n      <button id=\"demo-audio-play\" class=\"btn btn-primary\" style=\"min-width:90px;\">▶ Play</button>\n      <div style=\"flex:1;\">\n        <div style=\"height:4px;background:var(--border);border-radius:2px;overflow:hidden;\">\n          <div id=\"demo-audio-bar\" style=\"height:100%;width:0%;background:var(--accent);transition:width .1s linear;\"></div>\n        </div>\n        <div style=\"font-size:.7rem;color:var(--muted);margin-top:.3rem;\" id=\"demo-audio-time\">0.0 / 3.0 s</div>\n      </div>\n      <button id=\"demo-audio-stop\" class=\"btn btn-ghost\">■ Stop</button>\n    </div>\n  ",
+      "displayHTML": "<div class=\"callout def\">\n    <div class=\"callout-tag\">Placeholder Audio — 440 Hz tone, 3 seconds</div>\n    <div style=\"display:flex;align-items:center;gap:1rem;margin-top:.6rem;\">\n      <button id=\"demo-audio-play\" class=\"btn btn-primary\" style=\"min-width:90px;\">▶ Play</button>\n      <div style=\"flex:1;\">\n        <div style=\"height:4px;background:var(--border);border-radius:2px;overflow:hidden;\">\n          <div id=\"demo-audio-bar\" style=\"height:100%;width:0%;background:var(--accent);transition:width .1s linear;\"></div>\n        </div>\n        <div style=\"font-size:.7rem;color:var(--muted);margin-top:.3rem;\" id=\"demo-audio-time\">0.0 / 3.0 s</div>\n      </div>\n      <button id=\"demo-audio-stop\" class=\"btn btn-ghost\">■ Stop</button>\n    </div>\n  </div>",
+      "metadata": {
+       "title": "Placeholder Audio — 440 Hz tone, 3 seconds",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout def",
+       "sectionIndex": 3,
+       "blockIndex": 5,
+       "sectionLabel": "§4  Audio & Video",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Video — Canvas Animation Placeholder",
+      "displayHTML": "<h2>Video — Canvas Animation Placeholder</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 6,
+       "sectionLabel": "§4  Audio & Video",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "The animation below is drawn live on a <strong>Canvas</strong> element — a stand-in for a Manim CE render. In a real lesson, replace it with a <code>&lt;video src=\"scene.mp4\"&gt;</code> tag.",
+      "displayHTML": "<p>The animation below is drawn live on a <strong>Canvas</strong> element — a stand-in for a Manim CE render. In a real lesson, replace it with a <code>&lt;video src=\"scene.mp4\"&gt;</code> tag.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 3,
+       "blockIndex": 7,
+       "sectionLabel": "§4  Audio & Video",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "manim",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<div class=\"manim-slot\">\n    <div class=\"manim-header\">canvas-placeholder — Animated Demo (live canvas)</div>\n    <canvas id=\"demo-canvas\" width=\"800\" height=\"200\" style=\"width:100%;display:block;background:#000;\"></canvas>\n  </div>",
+      "displayHTML": "<div class=\"manim-slot\">\n    <div class=\"manim-header\">canvas-placeholder — Animated Demo (live canvas)</div>\n    <canvas id=\"demo-canvas\" width=\"800\" height=\"200\" style=\"width:100%;display:block;background:#000;\"></canvas>\n  </div>",
+      "metadata": {
+       "title": "div .manim-slot",
+       "originalType": "html",
+       "inferredType": "manim",
+       "classes": "manim-slot",
+       "sectionIndex": 3,
+       "blockIndex": 8,
+       "sectionLabel": "§4  Audio & Video",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "callout",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "\n    <div class=\"callout-tag\">Replacing with a real Manim CE video</div>\n    <ol style=\"margin:.4rem 0 0 1.2rem;line-height:2;font-size:.9rem;\">\n      <li>Write your <code>Scene</code> class in Python with Manim CE</li>\n      <li>Run <code>manim -qh scene.py MyScene</code> → produces <code>MyScene.mp4</code></li>\n      <li>Place it next to this HTML file</li>\n      <li>Replace the <code>&lt;canvas&gt;</code> tag with <code>&lt;video controls src=\"MyScene.mp4\"&gt;&lt;/video&gt;</code></li>\n    </ol>\n  ",
+      "displayHTML": "<div class=\"callout ex\">\n    <div class=\"callout-tag\">Replacing with a real Manim CE video</div>\n    <ol style=\"margin:.4rem 0 0 1.2rem;line-height:2;font-size:.9rem;\">\n      <li>Write your <code>Scene</code> class in Python with Manim CE</li>\n      <li>Run <code>manim -qh scene.py MyScene</code> → produces <code>MyScene.mp4</code></li>\n      <li>Place it next to this HTML file</li>\n      <li>Replace the <code>&lt;canvas&gt;</code> tag with <code>&lt;video controls src=\"MyScene.mp4\"&gt;&lt;/video&gt;</code></li>\n    </ol>\n  </div>",
+      "metadata": {
+       "title": "Replacing with a real Manim CE video",
+       "originalType": "callout",
+       "inferredType": "callout",
+       "classes": "callout ex",
+       "sectionIndex": 3,
+       "blockIndex": 9,
+       "sectionLabel": "§4  Audio & Video",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     }
+    ]
+   },
+   {
+    "sectionIndex": 4,
+    "sectionLabel": "§5  Diagrams & Geometry",
+    "blockCount": 11,
+    "status": "valid",
+    "warnings": [],
+    "records": [
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Diagrams & Interactive Geometry",
+      "displayHTML": "<h1>Diagrams &amp; Interactive Geometry</h1>",
+      "metadata": {
+       "title": "h1",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 4,
+       "blockIndex": 0,
+       "sectionLabel": "§5  Diagrams & Geometry",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Demo — Mermaid · JSXGraph",
+      "displayHTML": "<p class=\"quiz-meta\">Demo — Mermaid · JSXGraph</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "quiz-meta",
+       "sectionIndex": 4,
+       "blockIndex": 1,
+       "sectionLabel": "§5  Diagrams & Geometry",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "break",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "<hr>",
+      "displayHTML": "<hr>",
+      "metadata": {
+       "title": "break",
+       "originalType": "break",
+       "inferredType": "break",
+       "classes": "",
+       "sectionIndex": 4,
+       "blockIndex": 2,
+       "sectionLabel": "§5  Diagrams & Geometry",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Mermaid.js — Text-to-Diagram",
+      "displayHTML": "<h2>Mermaid.js — Text-to-Diagram</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 4,
+       "blockIndex": 3,
+       "sectionLabel": "§5  Diagrams & Geometry",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Write diagrams in plain text inside a <code>&lt;pre class=\"mermaid\"&gt;</code> block.\n  Rendered automatically when the section is displayed.",
+      "displayHTML": "<p>Write diagrams in plain text inside a <code>&lt;pre class=\"mermaid\"&gt;</code> block.\n  Rendered automatically when the section is displayed.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 4,
+       "blockIndex": 4,
+       "sectionLabel": "§5  Diagrams & Geometry",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "mermaid",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "flowchart TD\n    A[Prior distribution] --> C[Bayes rule]\n    B[Likelihood function] --> C\n    C[Posterior distribution] --> D[Prediction]\n    D -->|Next observation| A",
+      "displayHTML": "<div class=\"mermaid-wrap avoid-break\"><div class=\"mermaid-label\">Flowchart — Bayesian Updating Loop</div><pre class=\"mermaid\">flowchart TD\n    A[Prior distribution] --&gt; C[Bayes rule]\n    B[Likelihood function] --&gt; C\n    C[Posterior distribution] --&gt; D[Prediction]\n    D --&gt;|Next observation| A</pre></div>",
+      "metadata": {
+       "title": "Flowchart — Bayesian Updating Loop",
+       "originalType": "mermaid",
+       "inferredType": "mermaid",
+       "classes": "mermaid-wrap",
+       "sectionIndex": 4,
+       "blockIndex": 5,
+       "sectionLabel": "§5  Diagrams & Geometry",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "mermaid",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "sequenceDiagram\n    participant S as Sponsor\n    participant PBGC\n    participant T as Trustee\n    S->>PBGC: Notice of termination\n    PBGC->>PBGC: Actuarial valuation\n    PBGC->>S: Determination letter\n    S->>T: Transfer assets\n    T->>PBGC: Asset inventory\n    PBGC->>T: Benefit payment schedule",
+      "displayHTML": "<div class=\"mermaid-wrap avoid-break\"><div class=\"mermaid-label\">Sequence Diagram — PBGC Case Lifecycle</div><pre class=\"mermaid\">sequenceDiagram\n    participant S as Sponsor\n    participant PBGC\n    participant T as Trustee\n    S-&gt;&gt;PBGC: Notice of termination\n    PBGC-&gt;&gt;PBGC: Actuarial valuation\n    PBGC-&gt;&gt;S: Determination letter\n    S-&gt;&gt;T: Transfer assets\n    T-&gt;&gt;PBGC: Asset inventory\n    PBGC-&gt;&gt;T: Benefit payment schedule</pre></div>",
+      "metadata": {
+       "title": "Sequence Diagram — PBGC Case Lifecycle",
+       "originalType": "mermaid",
+       "inferredType": "mermaid",
+       "classes": "mermaid-wrap",
+       "sectionIndex": 4,
+       "blockIndex": 6,
+       "sectionLabel": "§5  Diagrams & Geometry",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "heading",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "JSXGraph — Interactive Mathematical Geometry",
+      "displayHTML": "<h2>JSXGraph — Interactive Mathematical Geometry</h2>",
+      "metadata": {
+       "title": "h2",
+       "originalType": "heading",
+       "inferredType": "heading",
+       "classes": "",
+       "sectionIndex": 4,
+       "blockIndex": 7,
+       "sectionLabel": "§5  Diagrams & Geometry",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "paragraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "Drag the blue points — all dependent objects update in real time.",
+      "displayHTML": "<p>Drag the blue points — all dependent objects update in real time.</p>",
+      "metadata": {
+       "title": "paragraph",
+       "originalType": "paragraph",
+       "inferredType": "paragraph",
+       "classes": "",
+       "sectionIndex": 4,
+       "blockIndex": 8,
+       "sectionLabel": "§5  Diagrams & Geometry",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "jsxgraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "circleTheoremBoard",
+      "displayHTML": "<div class=\"jsx-wrap\" data-jsx=\"circle-theorem\" data-title=\"Circle Theorem — inscribed angle over a diameter is always 90°\" data-init=\"circleTheoremBoard\" style=\"height:360px;\">\n  </div>",
+      "metadata": {
+       "title": "div .jsx-wrap",
+       "originalType": "html",
+       "inferredType": "jsxgraph",
+       "classes": "jsx-wrap",
+       "sectionIndex": 4,
+       "blockIndex": 9,
+       "sectionLabel": "§5  Diagrams & Geometry",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     },
+     {
+      "type": "jsxgraph",
+      "schemaVersion": "mathlesson.block.v4.4.0",
+      "rendererSource": "derivativeBoard",
+      "displayHTML": "<div class=\"jsx-wrap\" data-jsx=\"derivative-explorer\" data-title=\"Derivative Explorer — drag the point, watch the tangent\" data-init=\"derivativeBoard\" style=\"height:340px;\">\n  </div>",
+      "metadata": {
+       "title": "div .jsx-wrap",
+       "originalType": "html",
+       "inferredType": "jsxgraph",
+       "classes": "jsx-wrap",
+       "sectionIndex": 4,
+       "blockIndex": 10,
+       "sectionLabel": "§5  Diagrams & Geometry",
+       "migrationSourceVersion": "mathlesson.v4.9.22"
+      },
+      "validationStatus": "valid",
+      "diagnostics": []
+     }
+    ]
+   }
+  ]
+ },
+ "schemaValidation": {
+  "registryVersion": "mathlesson.schema-registry.v4.4.0",
+  "blockSchemaVersion": "mathlesson.block.v4.4.0",
+  "status": "warning",
+  "diagnosticsPlacement": "author-app-only",
+  "warnings": [
+   "§3  Arquero Table: Block 5 [html-fallback]: Block was preserved as fallback HTML because its schema was unknown or malformed."
+  ]
+ },
+ "structuredBlocks": [
+  {
+   "sectionIndex": 0,
+   "sectionLabel": "§1  Overview & Math",
+   "blockCount": 18,
+   "blocks": [
+    {
+     "index": 0,
+     "type": "heading",
+     "title": "h1",
+     "className": ""
+    },
+    {
+     "index": 1,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": "quiz-meta"
+    },
+    {
+     "index": 2,
+     "type": "break",
+     "title": "break",
+     "className": ""
+    },
+    {
+     "index": 3,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 4,
+     "type": "callout",
+     "title": "Definition 1.1 — Normal Distribution",
+     "className": "callout def"
+    },
+    {
+     "index": 5,
+     "type": "callout",
+     "title": "Theorem 1.2 — Pythagorean",
+     "className": "callout thm"
+    },
+    {
+     "index": 6,
+     "type": "callout",
+     "title": "Identity — Euler's Formula",
+     "className": "callout id"
+    },
+    {
+     "index": 7,
+     "type": "callout",
+     "title": "Remark",
+     "className": "callout rmk"
+    },
+    {
+     "index": 8,
+     "type": "callout",
+     "title": "Example 1.3",
+     "className": "callout ex"
+    },
+    {
+     "index": 9,
+     "type": "callout",
+     "title": "Proof — Sum of first $n$ integers",
+     "className": "callout prf"
+    },
+    {
+     "index": 10,
+     "type": "callout",
+     "title": "Exercise 1.4",
+     "className": "callout exr"
+    },
+    {
+     "index": 11,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 12,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 13,
+     "type": "html",
+     "title": "div .explore-widget",
+     "className": "explore-widget"
+    },
+    {
+     "index": 14,
+     "type": "html",
+     "title": "div .explore-widget",
+     "className": "explore-widget"
+    },
+    {
+     "index": 15,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 16,
+     "type": "html",
+     "title": "div .exercise-widget",
+     "className": "exercise-widget"
+    },
+    {
+     "index": 17,
+     "type": "html",
+     "title": "div .exercise-widget",
+     "className": "exercise-widget"
+    }
+   ]
+  },
+  {
+   "sectionIndex": 1,
+   "sectionLabel": "§2  Plotly Chart",
+   "blockCount": 9,
+   "blocks": [
+    {
+     "index": 0,
+     "type": "heading",
+     "title": "h1",
+     "className": ""
+    },
+    {
+     "index": 1,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": "quiz-meta"
+    },
+    {
+     "index": 2,
+     "type": "break",
+     "title": "break",
+     "className": ""
+    },
+    {
+     "index": 3,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 4,
+     "type": "html",
+     "title": "div .plot",
+     "className": "plot"
+    },
+    {
+     "index": 5,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 6,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 7,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 8,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    }
+   ]
+  },
+  {
+   "sectionIndex": 2,
+   "sectionLabel": "§3  Arquero Table",
+   "blockCount": 9,
+   "blocks": [
+    {
+     "index": 0,
+     "type": "heading",
+     "title": "h1",
+     "className": ""
+    },
+    {
+     "index": 1,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": "quiz-meta"
+    },
+    {
+     "index": 2,
+     "type": "break",
+     "title": "break",
+     "className": ""
+    },
+    {
+     "index": 3,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 4,
+     "type": "html",
+     "title": "div",
+     "className": ""
+    },
+    {
+     "index": 5,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 6,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 7,
+     "type": "math",
+     "title": "math display",
+     "className": "math-display"
+    },
+    {
+     "index": 8,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    }
+   ]
+  },
+  {
+   "sectionIndex": 3,
+   "sectionLabel": "§4  Audio & Video",
+   "blockCount": 10,
+   "blocks": [
+    {
+     "index": 0,
+     "type": "heading",
+     "title": "h1",
+     "className": ""
+    },
+    {
+     "index": 1,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": "quiz-meta"
+    },
+    {
+     "index": 2,
+     "type": "break",
+     "title": "break",
+     "className": ""
+    },
+    {
+     "index": 3,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 4,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 5,
+     "type": "callout",
+     "title": "Placeholder Audio — 440 Hz tone, 3 seconds",
+     "className": "callout def"
+    },
+    {
+     "index": 6,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 7,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 8,
+     "type": "html",
+     "title": "div .manim-slot",
+     "className": "manim-slot"
+    },
+    {
+     "index": 9,
+     "type": "callout",
+     "title": "Replacing with a real Manim CE video",
+     "className": "callout ex"
+    }
+   ]
+  },
+  {
+   "sectionIndex": 4,
+   "sectionLabel": "§5  Diagrams & Geometry",
+   "blockCount": 11,
+   "blocks": [
+    {
+     "index": 0,
+     "type": "heading",
+     "title": "h1",
+     "className": ""
+    },
+    {
+     "index": 1,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": "quiz-meta"
+    },
+    {
+     "index": 2,
+     "type": "break",
+     "title": "break",
+     "className": ""
+    },
+    {
+     "index": 3,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 4,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 5,
+     "type": "mermaid",
+     "title": "Flowchart — Bayesian Updating Loop",
+     "className": "mermaid-wrap"
+    },
+    {
+     "index": 6,
+     "type": "mermaid",
+     "title": "Sequence Diagram — PBGC Case Lifecycle",
+     "className": "mermaid-wrap"
+    },
+    {
+     "index": 7,
+     "type": "heading",
+     "title": "h2",
+     "className": ""
+    },
+    {
+     "index": 8,
+     "type": "paragraph",
+     "title": "paragraph",
+     "className": ""
+    },
+    {
+     "index": 9,
+     "type": "html",
+     "title": "div .jsx-wrap",
+     "className": "jsx-wrap"
+    },
+    {
+     "index": 10,
+     "type": "html",
+     "title": "div .jsx-wrap",
+     "className": "jsx-wrap"
+    }
+   ]
+  }
+ ]
+}
