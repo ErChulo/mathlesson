@@ -4,6 +4,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0-rc.15] - 2026-12-18
+
+Seventeenth release candidate. The new app was compared with v4.9.22 side by side in eight areas: lessons, quizzes and exercises, Calculator and Statistics, editor inserts, student copies and slide decks, printing, saved data, and keys and phone size. The results and every remaining difference are in [the parity record](docs/testing/parity-record.md). No real phone was used.
+
+### Fixed
+
+- An exercise hint stays on screen after a right answer, as in v4.9.22.
+- Simplify and expand in the Calculator keep the equals sign of an equation (`x^2-4=0` gives `-4+x^2=0`).
+- The plot form in the Insert bar has the x label, y label (2D), y range (3D) and height that v4.9.22's form had. A plot's height now sets its drawn size.
+- The Insert buttons write the same text as v4.9.22's, except the three-column grid (its old formula was broken) and the code boards (board code is not run).
+- The statistics block carries its title (`data-stat-title`), as in v4.9.22.
+
+### Added
+
+- `tools/parity/compare-apps.mjs`: runs v4.9.22 and the new app through the same steps and prints where they differ. Records are in `docs/testing/parity/`.
+
+### Changed
+
+- The docs no longer have "needs a person" sections; one line says no real phone was used.
+
 ## [0.4.0-rc.14] - 2026-12-18
 
 Sixteenth release candidate for testing. Parity is not claimed: [what was compared](docs/testing/parity-record.md) is recorded (now including every control reachable from the sidebar), and nothing was tried on a real iPhone. A single-file download is attached to the GitHub release.
