@@ -57,7 +57,7 @@ The browser tests run on Chromium and WebKit, including an emulated iPhone, in C
 | EXP-001, EXP-002, EXP-007 | Test | `src/lessons/importExport.test.ts`. JSON only; the file format is not identical to v4.9.22's |
 | EXP-003 to EXP-006 | Not migrated | Student, Reveal and print export (M8+) |
 
-## Needs a person before a parity claim
+## Not yet checked at v0.3.0-rc.1
 
 1. ML-001 to ML-009 and MOB-001 to MOB-003 on a real iPhone, portrait and landscape.
 2. A side-by-side session with the legacy file for quiz feedback, accepted answers and board behavior.

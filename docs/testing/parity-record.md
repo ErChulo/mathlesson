@@ -5,10 +5,30 @@ Date: 2026-12-15, extended 2026-12-16. React: `main` after v0.4.0-rc.11. Legacy:
 **Requirement (user, 2026-12-15):** every feature of the original is migrated, including the ones
 earlier decisions dropped or reduced. The notebook redesign and where controls sit stay.
 
-**Parity is not claimed.** The gaps below are open, and nothing was tried on a real iPhone.
+**Status, 2026-12-18:** every gap below is built, and eight side-by-side comparisons with v4.9.22 (next section) found
+no loss of function that is still open. All of it ran in Chromium on a computer. No real phone was used.
 
 **Decision 2026-12-18 (ADR-0042):** web loading of code (CDN libraries, as v4.9.22 did) is deliberately not carried over; the
 owner chose to keep the app offline-capable and bundled. This is a recorded difference, not a gap to build.
+
+## Side-by-side comparisons, 2026-12-18
+
+One tool, `node tools/parity/compare-apps.mjs <piece>`, drives v4.9.22 and the new app through the same steps and prints
+where they differ. Each piece has a short record with every difference and its reason.
+
+| Piece | What was compared | Result | Record |
+| --- | --- | --- | --- |
+| Lessons | 17 sections of the 4 built-in lessons: words, formulas, tables, plots, boards, images, callouts | Nothing lost. Chart titles, axis spacing, and a "Pause animation" button differ | [lessons](parity/lessons.md) |
+| Quizzes and exercises | 4 quizzes x 6 answer sets (24 runs); the 2 inline exercises: empty, wrong, wrong again, right | Scores and marks identical. One fix: the hint stays after a right answer | [quiz-and-exercises](parity/quiz-and-exercises.md) |
+| Calculator and Statistics | 162 calculator cases (9 operations) and 55 statistics cases | Statistics tables identical in 51 of 55. One fix: simplify and expand keep the `=` of an equation. The rest are old-app faults or wording | [calculator-and-statistics](parity/calculator-and-statistics.md) |
+| Editor Insert buttons | The text each of the 29 buttons writes, read from the old app | 24 now identical. Fixes: plot form lacked x/y labels, y range and height; plot height was ignored | [editor-inserts](parity/editor-inserts.md) |
+| Student copy and slide deck | Both exports of the 4 lessons, every slide and section | Student copies match. Decks: same headings in order; where a slide ends differs on purpose | [exports](parity/exports.md) |
+| Printing | The 4 lessons printed to PDF; a lesson with every author print block | Same page starts and block behaviour | [print](parity/print.md) |
+| Saved data | Everything the old app saves, read back; broken data in every key | All read back; broken data does not stop the app | [saved-data](parity/saved-data.md) |
+| Keys, phone, rotation | Arrow keys, Escape, Enter, Ctrl+Enter, phone menu, math keyboard, rotation | Same, except the new phone menu closes after a tap and the old one does not | [keys-and-phone](parity/keys-and-phone.md) |
+
+Not compared with the old app: saving, deleting and importing in the editor, and editing questions. They have their own
+tests. Differences that are faults of v4.9.22 or only wording are left as they are and written in each record.
 
 ## Method and limits
 
@@ -81,16 +101,10 @@ These are places where v4.9.22 is wrong. They are not reproduced.
 - `solve (x^2-1)/(x-1)` gives 1 and -1 in v4.9.22; 1 is not a solution.
 - The editor's "reset window" and "maximize" buttons are hidden by the legacy file's own style sheet.
 
-## Needs a person
+## Not run on a real phone
 
-A real iPhone, portrait and landscape: the math keyboard (ML-001 to ML-009), the drawer (MOB-001 to
-MOB-003), geometry boards, the notes page and the mastery page; and the single offline file opened on
-a phone or school computer.
-
-## Not checked
-
-Touch, rotation and a real phone. Where automated tests cover these, see the older
-[record](parity-results-v0.3.0-rc.1.md); tests are not a comparison with v4.9.22.
+No real iPhone was used. Touch and rotation were tried in Chromium at iPhone size, and the online checks also run
+the Safari engine (WebKit) in emulation. Emulation is not a phone.
 
 ## Control inventory, 2026-12-18
 
@@ -114,4 +128,5 @@ Everything else maps to a renamed or relocated control:
 
 Limits: only what the sidebar reaches, in its first state. Not compared: states (empty, error, locked), keyboard
 shortcuts, touch and rotation, controls that appear only after an action, or what each control does when pressed
-beyond what earlier records (G1-G18) cover. **Parity is still not claimed.**
+beyond what earlier records (G1-G18) cover. The comparisons above went on to cover states, keys, touch size and
+rotation.

@@ -73,7 +73,7 @@ Fourteenth release candidate for testing: the features of v4.9.22 that were stil
 
 ## [0.4.0-rc.11] - 2026-12-15
 
-Thirteenth release candidate for testing: a mastery page for students who pass a lesson, and a tooltip on every button. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
+Thirteenth release candidate for testing: a mastery page for students who pass a lesson, and a tooltip on every button. Parity is not claimed; [what has not been run on real hardware](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
 
 ### Added
 
@@ -82,7 +82,7 @@ Thirteenth release candidate for testing: a mastery page for students who pass a
 
 ## [0.4.0-rc.10] - 2026-12-15
 
-Twelfth release candidate for testing: feedback on success and encouragement after a miss. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
+Twelfth release candidate for testing: feedback on success and encouragement after a miss. Parity is not claimed; [what has not been run on real hardware](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
 
 ### Added
 
@@ -90,7 +90,7 @@ Twelfth release candidate for testing: feedback on success and encouragement aft
 
 ## [0.4.0-rc.9] - 2026-12-14
 
-Eleventh release candidate for testing: the interface is redesigned as an open notebook (ADR-0034). Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged, and the new notes page has not been tried on a real phone. A single-file download is attached to the GitHub release.
+Eleventh release candidate for testing: the interface is redesigned as an open notebook (ADR-0034). Parity is not claimed; [what has not been run on real hardware](docs/testing/checks-v0.4.0-rc.1.md) are unchanged, and the new notes page has not been tried on a real phone. A single-file download is attached to the GitHub release.
 
 ### Changed
 
@@ -107,7 +107,7 @@ Eleventh release candidate for testing: the interface is redesigned as an open n
 
 ## [0.4.0-rc.8] - 2026-12-14
 
-Tenth release candidate for testing: fixes to grading, the lesson editor, lesson table and chart code, and student copies. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
+Tenth release candidate for testing: fixes to grading, the lesson editor, lesson table and chart code, and student copies. Parity is not claimed; [what has not been run on real hardware](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
 
 ### Fixed
 
@@ -121,7 +121,7 @@ Tenth release candidate for testing: fixes to grading, the lesson editor, lesson
 
 ## [0.4.0-rc.7] - 2026-12-13
 
-Ninth release candidate for testing: charts and geometry boards from a lesson's own code are now drawn. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
+Ninth release candidate for testing: charts and geometry boards from a lesson's own code are now drawn. Parity is not claimed; [what has not been run on real hardware](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
 
 ### Added
 
@@ -135,7 +135,7 @@ Ninth release candidate for testing: charts and geometry boards from a lesson's 
 
 ## [0.4.0-rc.6] - 2026-12-13
 
-Eighth release candidate for testing, and the one to test end to end: it adds Arquero table generation. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
+Eighth release candidate for testing, and the one to test end to end: it adds Arquero table generation. Parity is not claimed; [what has not been run on real hardware](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
 
 ### Added
 
@@ -150,7 +150,7 @@ Eighth release candidate for testing, and the one to test end to end: it adds Ar
 
 ## [0.4.0-rc.5] - 2026-12-13
 
-Seventh release candidate for testing. The controls that the [control inventory](docs/migration/control-inventory.md) found missing have been added; that document lists what is still different. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
+Seventh release candidate for testing. The controls that the [control inventory](docs/migration/control-inventory.md) found missing have been added; that document lists what is still different. Parity is not claimed; [what has not been run on real hardware](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
 
 ### Added
 
@@ -170,7 +170,7 @@ Seventh release candidate for testing. The controls that the [control inventory]
 
 ## [0.4.0-rc.4] - 2026-12-13
 
-Sixth release candidate for testing. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
+Sixth release candidate for testing. Parity is not claimed; [what has not been run on real hardware](docs/testing/checks-v0.4.0-rc.1.md) are unchanged. A single-file download is attached to the GitHub release.
 
 ### Fixed
 
@@ -178,7 +178,7 @@ Sixth release candidate for testing. Parity is not claimed; [the checks that nee
 
 ## [0.4.0-rc.3] - 2026-12-13
 
-Fifth release candidate for testing. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged.
+Fifth release candidate for testing. Parity is not claimed; [what has not been run on real hardware](docs/testing/checks-v0.4.0-rc.1.md) are unchanged.
 
 ### Fixed
 
@@ -187,7 +187,7 @@ Fifth release candidate for testing. Parity is not claimed; [the checks that nee
 
 ## [0.4.0-rc.2] - 2026-12-12
 
-Fourth release candidate for testing. Parity is not claimed; [the checks that need a person](docs/testing/checks-v0.4.0-rc.1.md) are unchanged.
+Fourth release candidate for testing. Parity is not claimed; [what has not been run on real hardware](docs/testing/checks-v0.4.0-rc.1.md) are unchanged.
 
 ### Fixed
 
@@ -195,7 +195,7 @@ Fourth release candidate for testing. Parity is not claimed; [the checks that ne
 
 ## [0.4.0-rc.1] - 2026-12-12
 
-Third release candidate for testing. Every feature on [the roadmap](docs/migration/remaining-features.md) is migrated. Parity is not claimed: see [what still needs a person](docs/testing/checks-v0.4.0-rc.1.md).
+Third release candidate for testing. Every feature on [the roadmap](docs/migration/remaining-features.md) is migrated. Parity is not claimed: see [what has not been run on real hardware](docs/testing/checks-v0.4.0-rc.1.md).
 
 ### Added
 

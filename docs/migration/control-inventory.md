@@ -52,6 +52,13 @@ Superseded on 2026-12-15 by the [parity record](../testing/parity-record.md), wh
 | Editor window: reset and maximize | The editor is a page, not a window |
 | Authoring prompt v1.5 | Prompt v1.8 |
 
+### Found later by the side-by-side comparison (2026-12-18)
+
+This inventory read control names. It missed fields inside a control's form: the plot form of the Insert bar had no x
+label, y label, y range or height. Those were added (`docs/testing/parity/editor-inserts.md`). Where each control sits
+and what it writes was then compared for the Insert bar, the Calculator, Statistics, the quiz and the exercises; see
+`docs/testing/parity-record.md`.
+
 ### Still different (2026-12-18)
 
 - Placement and naming, from the approved redesign: narration player above the section, not a top-bar pill; "Menu" and "Import lesson"; "Edit whole section" and "Edit by block"; the editor is a page, not a window with reset and maximize.

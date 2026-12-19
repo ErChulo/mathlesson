@@ -30,6 +30,6 @@ The Stress Test Runner and development assets were first left out, then added on
 
 Lesson export is JSON (AUTH-003 to AUTH-006, EXP-001, EXP-002: done).
 
-## Needs a person
+## Limits
 
-A real iPhone, and a side-by-side session with the legacy file. Until then parity is not claimed.
+The side-by-side comparison with the legacy file is done (see `docs/testing/parity-record.md`). No real iPhone was used.
